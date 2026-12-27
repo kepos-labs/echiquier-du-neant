@@ -1,4 +1,4 @@
-import {FRAMES,FORMATIONS,SQ,newGame,info,normalMoves,spellActions,playMove,playSpell,outcome,cpuChoice} from './engine.mjs';
+import {FRAMES,FORMATIONS,SQ,newGame,info,normalMoves,spellActions,playMove,playSpell,outcome,cpuChoice,isCheck,stunnedAt,burnedAt,RES_COST,isSingleSpell} from './engine.mjs?v=2';
 const $=id=>document.getElementById(id);
 const pieces={p:'♟',n:'♞',b:'♝',r:'♜',q:'♛',k:'♚'};
 const titles={p:'pion',n:'cavalier',b:'fou',r:'tour',q:'dame',k:'roi'};
@@ -6,14 +6,14 @@ const colors={w:'Blancs',b:'Noirs'};
 let game=null,mode='cpu',spell=null,source=null,flipped=false,focusSquare='e2',boardButtons=new Map(),pendingPromo=null,timer=null,lastResult=null,available=new Map();
 function make(tag,cls='',txt=''){let e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e;}
 function formation(container,id){container.replaceChildren(...FORMATIONS[id].toLowerCase().split('').map(p=>make('span','',pieces[p])));}
-function powerMeta(sp){return sp.uses+' charge'+(sp.uses>1?'s':'')+(sp.cd?' · CD '+sp.cd:' · Ultime');}
+function powerMeta(sp){return sp.uses+' charge'+(sp.uses>1?'s':'')+(sp.cd?' · CD '+sp.cd:sp.uses===1?' · Ultime':' · Sans CD');}
 function preview(id,idOut){
  const frame=FRAMES[id],out=$(idOut);out.replaceChildren();out.className='frame-preview';out.style.setProperty('--frame',frame.color);
  const ident=make('div','frame-identity'),symbol=make('span','sigil',frame.sigil);symbol.setAttribute('aria-hidden','true');
  const title=make('div');title.append(make('h3','',frame.name),make('small','',frame.role));ident.append(symbol,title);
- const formationEl=make('div','formation');formationEl.setAttribute('aria-label','Formation de départ : classique');formation(formationEl,id);
+ const formationEl=make('div','formation');formationEl.setAttribute('aria-label',id==='dagath'?'Formation : quatre cavaliers':'Formation de départ : classique');formation(formationEl,id);
  const spells=make('div','preview-spells');for(const sp of frame.spells){let row=make('div','preview-spell');row.append(make('span','',sp.name),make('span','',powerMeta(sp)));spells.append(row);}
- out.append(ident,make('p','',frame.desc),formationEl,spells);
+ if(!frame.spells.length)spells.append(make('p','','Pouvoirs non définis, formation jouable.'));out.append(ident,make('p','',frame.desc),formationEl,spells);
 }
 function refreshDraft(){preview($('whiteFrame').value,'previewW');preview($('blackFrame').value,'previewB');}
 for(const id of ['whiteFrame','blackFrame'])$(id).addEventListener('change',refreshDraft);
@@ -42,63 +42,71 @@ $('board').addEventListener('keydown',e=>{
 function player(label,c){let e=$(label),f=FRAMES[game.frames[c]];e.style.setProperty('--frame',f.color);e.classList.toggle('active',game.chess.turn()===c&&!lastResult);e.replaceChildren();
  const icon=make('span','sigil',f.sigil);icon.setAttribute('aria-hidden','true');
  const ident=make('div');ident.append(make('strong','',f.name+' · '+colors[c]),make('small','',c==='b'&&mode==='cpu'?'Céphalon · IA simple':f.role));
- e.append(icon,ident,make('span','turns','Tours '+game.turns[c]));}
+ if(game.frames[c]==='ember')ident.append(make('small','ember-resource','Flammes '+game.flames[c]+' · Bonus feu '+game.bonus[c]));e.append(icon,ident,make('span','turns','Tours '+game.turns[c]));}
 function spellOptions(id){return available.get(id)||[]}
-function setMode(id){if(lastResult||isCpu())return;spell=id;source=null;render(false);if(id){const first=spellOptions(id)[0]?.from;if(first)focusOn(first);}}
+function setMode(id){if(lastResult||isCpu())return;spell=id;source=null;render(false);if(id){const first=spellOptions(id)[0]?.from;if(first&&SQ.includes(first))focusOn(first);else if(id==='inferno')$('graveChoices').querySelector('button:not(:disabled)')?.focus();}}
 function createPower(sp){
  const s=info(game,sp),opts=spellOptions(sp.id),btn=make('button','power');btn.type='button';btn.dataset.spell=sp.id;
  btn.style.setProperty('--frame',FRAMES[game.frames[game.chess.turn()]].color);
- btn.setAttribute('aria-pressed',String(spell===sp.id));btn.disabled=Boolean(lastResult||isCpu()||!s.remaining||s.wait||!opts.length);
+ btn.setAttribute('aria-pressed',String(spell===sp.id));btn.disabled=Boolean(lastResult||isCpu()||(!s.bonus&&(!s.remaining||s.wait))||!opts.length);
  const num=make('span','number',String(FRAMES[game.frames[game.chess.turn()]].spells.indexOf(sp)+1).padStart(2,'0'));num.setAttribute('aria-hidden','true');
  const text=make('span');text.append(make('strong','',sp.name),make('small','',sp.en),make('span','details',sp.desc));
- const charge=make('span','charges');charge.append(make('span','charge-line',s.remaining+'/'+sp.uses+' charge'+(sp.uses>1?'s':'')),make('span','',!s.remaining?'Épuisé':s.wait?'CD '+s.wait:opts.length?'Prêt':'Sans cible'));
+ const charge=make('span','charges');charge.append(make('span','charge-line',s.remaining+'/'+sp.uses+' charge'+(sp.uses>1?'s':'')),make('span','',s.bonus?'Bonus gratuit':!s.remaining?'Épuisé':s.wait?'CD '+s.wait:opts.length?'Prêt':'Sans cible'));
  btn.append(num,text,charge);btn.addEventListener('click',()=>setMode(spell===sp.id?null:sp.id));return btn;
 }
 function drawPowers(){
  const c=game.chess.turn(),frame=FRAMES[game.frames[c]];
  $('frameLabel').textContent=frame.name+' // '+frame.role;
- const quick=$('quickbar');quick.replaceChildren(...frame.spells.map(sp=>{const s=info(game,sp),b=make('button','quick-power');b.type='button';b.style.setProperty('--frame',frame.color);b.setAttribute('aria-pressed',String(spell===sp.id));b.disabled=Boolean(lastResult||isCpu()||!s.remaining||s.wait||!spellOptions(sp.id).length);b.append(make('strong','',sp.name),make('small','',!s.remaining?'Épuisé':s.wait?'CD '+s.wait:'Prêt · '+s.remaining+'/'+sp.uses));b.addEventListener('click',()=>setMode(spell===sp.id?null:sp.id));return b;}));
+ const quick=$('quickbar');quick.replaceChildren(...frame.spells.map(sp=>{const s=info(game,sp),b=make('button','quick-power');b.type='button';b.style.setProperty('--frame',frame.color);b.setAttribute('aria-pressed',String(spell===sp.id));b.disabled=Boolean(lastResult||isCpu()||(!s.bonus&&(!s.remaining||s.wait))||!spellOptions(sp.id).length);b.append(make('strong','',sp.name),make('small','',s.bonus?'Bonus gratuit':!s.remaining?'Épuisé':s.wait?'CD '+s.wait:'Prêt · '+s.remaining+'/'+sp.uses));b.addEventListener('click',()=>setMode(spell===sp.id?null:sp.id));return b;}));
 
  const active=document.activeElement?.dataset?.spell;
  $('powers').replaceChildren(...frame.spells.map(createPower));
- if(active){const b=[...$('powers').children].find(x=>x.dataset.spell===active&&!x.disabled);if(b)b.focus({preventScroll:true});}
+ if(!frame.spells.length)$('powers').append(make('p','no-spells','Dagath est en test de formation : quatre cavaliers, aucun pouvoir pour l’instant.'));if(active){const b=[...$('powers').children].find(x=>x.dataset.spell===active&&!x.disabled);if(b)b.focus({preventScroll:true});}
  $('normal').disabled=Boolean(lastResult||isCpu());$('normal').setAttribute('aria-pressed',String(!spell));$('normal').textContent=spell?'Annuler le pouvoir':'Coup classique';
 }
 function drawHistory(){
  const list=$('history');list.replaceChildren();$('moveCount').textContent=game.log.length+' action'+(game.log.length===1?'':'s');
  if(!game.log.length){list.append(make('li','empty','Aucun coup joué.'));return;}
- game.log.forEach((m,i)=>{const li=make('li');li.append(make('span','',Math.floor(i/2+1)+'. '+(m.color==='w'?'B':'N')),make('span',m.type==='spell'?'spell-log':'',m.text));list.append(li)});list.scrollTop=list.scrollHeight;
+ game.log.forEach((m,i)=>{const li=make('li');li.append(make('span','',Math.floor((m.bonus?m.ply:m.ply-1)/2+1)+'. '+(m.color==='w'?'B':'N')+(m.bonus?' +':'')),make('span',m.type==='spell'?'spell-log':'',m.text));list.append(li)});list.scrollTop=list.scrollHeight;
 }
 function drawSquares(){
- const g=game,c=g.chess.turn(),check=g.chess.isCheck();
+ const g=game,c=g.chess.turn(),check=isCheck(g);
  let actions=spell?spellOptions(spell):(source?normalMoves(g,source):normalMoves(g));
  const targets=new Set(source?actions.filter(m=>m.from===source).map(m=>m.to):[]);
  const sources=new Set(spell?actions.map(m=>m.from):[]);
  for(const [s,b] of boardButtons){const p=g.chess.get(s);
   b.classList.toggle('last',g.last?.from===s||g.last?.to===s);b.classList.toggle('selected',s===source);
   b.classList.toggle('target',targets.has(s));b.classList.toggle('spell-target',Boolean(spell&&targets.has(s)));b.classList.toggle('occupied',Boolean(p));b.classList.toggle('source',Boolean(spell&&!source&&sources.has(s)));
-  b.classList.toggle('check',Boolean(check&&p?.type==='k'&&p.color===c));b.classList.toggle('stunned',g.stun?.square===s);
+  b.classList.toggle('check',Boolean(check&&p?.type==='k'&&p.color===c));b.classList.toggle('stunned',Boolean(stunnedAt(g,s)));b.classList.toggle('burned',burnedAt(g,s));const terrain=g.terrain[s];for(const k of ['fire','ice','wall'])b.classList.toggle('terrain-'+k,terrain?.kind===k);let field=b.querySelector('.terrain-badge');if(terrain){if(!field){field=make('span','terrain-badge');field.setAttribute('aria-hidden','true');b.append(field);}field.textContent=({fire:'♨',ice:'❄',wall:'▰'})[terrain.kind]+Math.ceil((terrain.until-g.ply)/2);}else field?.remove();
   b.parentElement.setAttribute('aria-selected',String(s===source));
   let label=s+' : '+(p?titles[p.type]+(p.color==='w'?' blanc':' noir'):'vide');
-  if(s===source)label+=' · choisie';if(targets.has(s))label+=' · cible légale';if(g.stun?.square===s)label+=' · immobilisée';b.setAttribute('aria-label',label);
+  if(s===source)label+=' · choisie';if(targets.has(s))label+=' · cible légale';if(stunnedAt(g,s))label+=' · immobilisée';if(burnedAt(g,s))label+=' · embrasée';if(terrain)label+=' · '+({fire:'feu',ice:'glace',wall:'mur'})[terrain.kind]+' · '+(terrain.until-g.ply)+' demi-tours restants';b.setAttribute('aria-label',label);
   const piece=b.firstChild;piece.className='piece '+(p?.color||'');piece.textContent=p?pieces[p.type]:'';
  }
 }
 function drawStatus(){
- const c=game.chess.turn(),check=game.chess.isCheck(),out=lastResult;let status,help;
+ const c=game.chess.turn(),check=isCheck(game),out=lastResult;let status,help;
  if(out){status=out.type==='win'?colors[out.winner]+' victorieux · '+out.reason:'Partie nulle · '+out.reason;help='Relance un duel pour essayer une autre combinaison.';}
  else{status=colors[c]+' · '+FRAMES[game.frames[c]].name+(check?' · Échec !':'');const sp=FRAMES[game.frames[c]].spells.find(x=>x.id===spell);
- help=isCpu()?'Le Céphalon calcule son coup…':sp?(source?'Choisis une cible violette. Le pouvoir consomme ton tour.':'Sélectionne la pièce source encadrée en violet.'):(source?'Choisis une case légale éclairée.':'Choisis une pièce ou active un pouvoir.');
+ help=isCpu()?'Le Céphalon calcule son coup…':sp?(isSingleSpell(sp.id)?(sp.id==='fireball'&&info(game,sp).bonus?'Choisis une case encadrée : lancer gratuit.':'Choisis une case ou pièce encadrée en violet.'):source?'Choisis une cible violette. Le pouvoir consomme ton tour.':sp.id==='inferno'?'Choisis une pièce capturée dans le panneau Inferno.':'Sélectionne la pièce source encadrée en violet.'):(source?'Choisis une case légale éclairée.':'Choisis une pièce ou active un pouvoir.');
  if(game.stun?.color===c)help+=' '+game.stun.square+' est immobilisée ce tour.';}
  if($('status').textContent!==status)$('status').textContent=status;$('instruction').textContent=help;$('boardHint').textContent=help;
  $('boardBanner').hidden=!out;$('boardBanner').textContent=out?status:'';
+}
+function drawGrave(){
+ const tray=$('graveTray'),list=$('graveChoices');
+ const show=spell==='inferno'&&!lastResult&&!isCpu();tray.hidden=!show;list.replaceChildren();
+ if(!show)return;const c=game.chess.turn(),items=game.grave[c];
+ for(const p of items){const key='grave:'+p.id,b=make('button','grave-choice',pieces[p.type]+' '+titles[p.type]+' · '+RES_COST[p.type]+'🔥');b.type='button';b.disabled=!spellOptions('inferno').some(a=>a.from===key);b.setAttribute('aria-pressed',String(source===key));
+ b.addEventListener('click',()=>{source=key;render(false);const first=spellOptions('inferno').find(a=>a.from===key)?.to;if(first)focusOn(first);});list.append(b);}
+ if(!items.length)list.append(make('span','','Aucune pièce capturée.'));
 }
 function render(changed=true){
  if(changed){
   available=new Map();const f=FRAMES[game.frames[game.chess.turn()]];for(const sp of f.spells)available.set(sp.id,spellActions(game,sp.id));
   lastResult=outcome(game);player('playerB','b');player('playerW','w');drawHistory();
  }
- drawSquares();drawPowers();drawStatus();
+ drawSquares();drawPowers();drawStatus();drawGrave();
  if(changed&&!lastResult&&isCpu()){
   clearTimeout(timer);const current=game;timer=setTimeout(()=>{if(game!==current||!isCpu()||lastResult)return;
    const move=cpuChoice(game);if(!move)return;
@@ -109,14 +117,14 @@ function render(changed=true){
 function afterAction(){source=null;spell=null;render(true);}
 function squareClick(s){
  if(!game||lastResult||isCpu())return;
- const p=game.chess.get(s),c=game.chess.turn(),moves=spell?spellOptions(spell):normalMoves(game);
+ const p=game.chess.get(s),c=game.chess.turn(),moves=spell?spellOptions(spell):normalMoves(game);if(spell&&isSingleSpell(spell)){if(moves.some(a=>a.from===s&&a.to===s)&&playSpell(game,spell,s,s))afterAction();return;}
  if(source===s){source=null;render(false);return;}
  if(source){const options=moves.filter(m=>m.from===source&&m.to===s);if(options.length){
    if(spell){if(playSpell(game,spell,source,s))afterAction();}
    else if(options.some(m=>m.promotion)){pendingPromo={from:source,to:s};$('promotion').showModal();}
    else if(playMove(game,source,s))afterAction();return;
  }}
- if(moves.some(m=>m.from===s)){source=s;render(false);return;}
+ if(spell==='inferno')return;if(moves.some(m=>m.from===s)){source=s;render(false);return;}
  if(!spell&&p?.color===c){source=null;render(false);}
 }
 $('normal').addEventListener('click',()=>setMode(null));

@@ -6,11 +6,15 @@
 - Interface responsive, tests moteur et navigateur.
 - Intégration à l'accueil du Relais.
 
-## Prochain : laboratoire des règles
+## Livré : Alpha 0.2 — laboratoire des règles
 - Moteur de terrain temporaire : cases de feu/glace, barrières, glissades.
 - Ressources par joueur, identité de pièce, captures historisées, résurrection.
-- Ember, Frost et Dagath en laboratoire, équilibrer durées, charges, effets sur les échecs et le tempo.
+- Ember, Frost et Dagath jouables en laboratoire ; Dagath dispose de sa formation seule.
 - Cas de test ciblés : interaction de terrain avec chemin, roque, roi/échec, cavaliers, promotion, coup/pouvoir, expiration, répétitions, IA.
+
+## Prochain : équilibrage
+- Tester les duels et retours joueurs, ajuster coûts et durées.
+- Définir les pouvoirs de Dagath et les augments.
 
 ## Plus tard : communauté
 - Profils et progression déblocant Warframes, pouvoirs et augments, en conservant un budget de puissance équitable.

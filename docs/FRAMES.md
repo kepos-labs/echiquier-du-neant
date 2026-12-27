@@ -12,10 +12,10 @@ Les coûts de l'alpha sont des valeurs de départ, à équilibrer en jouant. Tou
 
 Les trois pouvoirs 1 sont la base validée. Les 6 pouvoirs 2/3 et leurs coûts restent expérimentaux. Formation classique pour les trois premières Warframes.
 
-## Déblocables — concepts approuvés, pas encore jouables
+## Laboratoire — jouables sans déblocage
 
 ### Dagath
-Formation : tour, cavalier, cavalier, reine, roi, cavalier, cavalier, tour. Les deux fous sont remplacés par des cavaliers. Pouvoirs à définir.
+Formation : tour, cavalier, cavalier, reine, roi, cavalier, cavalier, tour. Les deux fous sont remplacés par des cavaliers. Pouvoirs à définir ; en attendant, joue avec sa formation seule.
 
 ### Ember — terrain et ressource
 - **Passif** : immune aux effets du feu.
@@ -23,7 +23,7 @@ Formation : tour, cavalier, cavalier, reine, roi, cavalier, cavalier, tour. Les 
 - **Immolation** : embrase une pièce, génère une flamme par nouvelle pièce embrasée. Toutes les trois nouvelles pièces embrasées, une Boule de feu supplémentaire gratuite est disponible pendant son tour.
 - **Inferno** : une seule fois dans la partie. Ressuscite une pièce alliée capturée dans une case vide de son propre camp, en consommant jusqu'à cinq flammes : pion 1, cavalier 2, fou 3, tour 4, reine 5. Aucun roi ressuscitable.
 
-À préciser lors du développement : identité des pièces embrasées, durée, seuil exact de la case de résurrection, coûts/recharges des pouvoirs, expiration des terrains et interaction avec échec et mat. Le bonus de Boule de feu doit être explicitement borné et non récursif.
+**Alpha 0.2** : Boule de feu 3 charges / CD 2 (terrain jusqu'au prochain tour du lanceur) ; Immolation 8 charges, sans CD, appliquée à n'importe quelle pièce non royale une seule fois par identité ; 3 embrasements distincts accordent 1 lancer bonus (avant le coup principal, 1 bonus maximum par tour, sans consommer la charge normale). Inferno 1 charge, limité aux pièces alliées effectivement capturées (pions sur deuxième rangée, autres pièces sur les deux premières rangées de son propre camp). Les flammes sont dépensées ; le nombre historique d'embrasements n'est pas réinitialisé.
 
 ### Frost — terrain et immobilisation
 - **Passif** : immune aux effets de froid au sol.
@@ -31,4 +31,4 @@ Formation : tour, cavalier, cavalier, reine, roi, cavalier, cavalier, tour. Les 
 - **Snow Globe** : sélectionne un pion, établit un mur sur ses trois cases devant lui (gauche, centre, droite) pendant deux tours.
 - **Avalanche** : cible une pièce alliée et immobilise les pièces sur ses huit cases adjacentes, y compris les alliées, pendant deux tours.
 
-À préciser : cases de mur occupées, interaction avec cavaliers et attaques, glissade sur le bord, capture et promotion, contrôle des cases d'une pièce gelée, roi et échec, compteur de durée, et comportement de l'IA. Les effets au sol sont à distinguer de l'immobilisation directe.
+**Alpha 0.2** : Freeze 4 charges / CD 2 ; Snow Globe 3 charges / CD 4 ; Avalanche 1 charge. Feu et murs bloquent occupation, traversée et lignes d’attaque (Ember ignore le feu). Les cavaliers sautent les obstacles mais ne peuvent pas atterrir sur une case bloquée. Snow Globe exige ses trois cases libres et sans terrain, même Frost ne traverse pas les murs. Freeze fait glisser selon la direction normalisée du déplacement, sans capture supplémentaire ni sortie du plateau ; Frost ignore les glissades. Le gel d’Avalanche dure deux tours personnels par pièce ; il empêche les mouvements, pas le contrôle des cases. Les rois ne peuvent pas être immobilisés. Un mouvement classique sur la glace peut promouvoir ; les pouvoirs ne promeuvent pas. Les échecs sont évalués avec le terrain en vigueur puis après son expiration.
