@@ -1,11 +1,11 @@
 {
   "name": "echiquier-du-neant",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "node preview.mjs",
-    "test": "node qa/engine.test.mjs && node qa/terrain.test.mjs",
+    "test": "node qa/engine.test.mjs && node qa/terrain.test.mjs && node qa/wave2.test.mjs",
     "test:browser": "node qa/browser.test.mjs"
   },
   "engines": {

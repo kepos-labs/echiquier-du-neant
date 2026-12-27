@@ -4,13 +4,14 @@
 
 [Jouer à l’alpha publique](https://archimedean.pages.dev/echiquier/).
 
-## Alpha 0.2 — laboratoire ouvert
+## Alpha 0.3 — laboratoire ouvert
 - Mag, Volt et Excalibur : trois pouvoirs par personnage.
 - Duel local à deux ou entraînement contre un Céphalon heuristique.
 - Coups classiques, pouvoirs, échec et mat, pat, cooldowns et charges.
 - Ember : feu, Immolation et flammes, lancer bonus et Inferno (résurrection).
 - Frost : glissade, Snow Globe et Avalanche.
-- Dagath : formation à quatre cavaliers jouable, pouvoirs à définir.
+- Dagath, Loki, Rhino, Nova, Nekros, Limbo, Saryn, Vauban, Nidus, Equinox et Mirage jouables avec pouvoirs et passifs expérimentaux.
+- Tous les personnages sont sélectionnables sans compte ni progression ; les pouvoirs de la seconde vague se débloquent en cours de partie, avec une option de disponibilité immédiate pour le laboratoire.
 
 ## Développement local
 Prérequis : Node.js 24 (aucune dépendance à installer).
@@ -28,6 +29,7 @@ Ouvrir http://localhost:8788/echiquier/. Le test navigateur utilise Chrome/Chrom
 - `qa/` : tests du moteur et du navigateur sur une instance locale isolée.
 - [Règles et Warframes](docs/FRAMES.md).
 - [Roadmap](docs/ROADMAP.md).
+- [Règles et passifs de la vague 2](docs/WAVE-2.md).
 
 Le déploiement du Relais demeure indépendant du dépôt. Les changements de jeu se testent d’abord localement puis s'intègrent à la route `/echiquier/` du site. Aucun pipeline payant n’est configuré.
 

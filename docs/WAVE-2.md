@@ -65,3 +65,26 @@ Formation : cavaliers sur a/h et tours b/g.
 - Une pièce hors Faille traverse une pièce dans la Faille mais ne termine pas sur une case occupée, même d'un autre plan.
 - Pour les collisions de déplacement collectif : seules les destinations libres avant déplacement sont admissibles ; deux prétendants à la même case ne bougent pas.
 - Les seuils de dispo n'ajoutent pas de progression hors partie, pas de matchmaking ou comptes.
+
+## Passifs des starters validés
+- Mag, Polarité : un pion ennemi adjacent orthogonalement à deux pièces alliées de Mag ne peut avancer (les captures restent possibles).
+- Volt, Surcharge : les tours peuvent franchir un unique pion allié lors d'un déplacement sans capture.
+- Excalibur, Parade : une pièce non royale venant de capturer ne peut être capturée par un pion au tour adverse suivant.
+
+## Nidus — La marée infestée
+Formation sans Dame : Tour d1, 4 Pions avancés b3/d3/e3/g3 ; miroir noir. Passif Mutation : pion qui atteint la 6e rangée peut se muter en cavalier (choix sur coup classique ; les pouvoirs ne promeuvent pas encore).
+- Virulence (3, CD3) : un ou deux pions d'une même colonne avancent d'une case libre.
+- Larve (2, CD5) : attire un pion adjacent vers le centre vide ; priorité orthogonale, puis diagonale, puis coordonnées (une seule pièce peut occuper la case).
+- Voracité (1) : zone 3×3 sans roi, 2 tours, pions alliés dedans peuvent capturer droit devant.
+
+## Equinox — Dualité Jour / Nuit
+Formation RR N Q K BBB : 2 Tours, Cavalier, Dame, Roi, 3 Fous ; roque côté Dame seul si légal. Passif Métamorphose : pièces de Jour a–d immunisées aux immobilisations, Nuit e–h immunisées aux déplacements forcés.
+- Repos & Rage (3, CD3) : immobilise une pièce adverse non-Roi en Nuit un tour, ou force un pion ennemi Jour à avancer d'une case libre.
+- Pacification & Provocation (2, CD5) : échange deux pièces alliées non royales de zones opposées.
+- Réparation & Mutilation (1) : si pièces Jour > Nuit, détruit un pion adverse à portée 2 ; sinon, protège les pièces alliées en Nuit des captures par pions durant le prochain tour adverse.
+
+## Mirage — Palais des glaces
+Formation standard avec deux clones c3/f3 (c6/f6 pour les noirs) : faux pions, bloquent les lignes et avancent d'une case, ne capturent ni ne promeuvent. Passif Galerie des glaces : Dame se déplace, les clones suivent d'une case normalisée si libre.
+- Tour de passe-passe (3, CD2) : piège un clone pour deux tours, le preneur non-Roi est immobilisé un tour.
+- Éclipse (2, CD4) : un clone est incapturable jusqu'au prochain tour.
+- Prisme (1) : échange la Dame et un clone. Le second clone peut suivre la Dame, celui échangé ne se déplace pas deux fois.

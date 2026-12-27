@@ -1,22 +1,23 @@
-import {FRAMES,FORMATIONS,SQ,newGame,info,normalMoves,spellActions,playMove,playSpell,outcome,cpuChoice,isCheck,stunnedAt,burnedAt,RES_COST,isSingleSpell} from './engine.mjs?v=2';
+import {FRAMES,FORMATIONS,SQ,newGame,info,normalMoves,spellActions,playMove,playSpell,outcome,cpuChoice,isCheck,stunnedAt,burnedAt,RES_COST,isSingleSpell,availableSpells,GLOBAL,MODES} from './engine.mjs?v=3';
 const $=id=>document.getElementById(id);
 const pieces={p:'♟',n:'♞',b:'♝',r:'♜',q:'♛',k:'♚'};
 const titles={p:'pion',n:'cavalier',b:'fou',r:'tour',q:'dame',k:'roi'};
 const colors={w:'Blancs',b:'Noirs'};
 let game=null,mode='cpu',spell=null,source=null,flipped=false,focusSquare='e2',boardButtons=new Map(),pendingPromo=null,timer=null,lastResult=null,available=new Map();
 function make(tag,cls='',txt=''){let e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e;}
-function formation(container,id){container.replaceChildren(...FORMATIONS[id].toLowerCase().split('').map(p=>make('span','',pieces[p])));}
-function powerMeta(sp){return sp.uses+' charge'+(sp.uses>1?'s':'')+(sp.cd?' · CD '+sp.cd:sp.uses===1?' · Ultime':' · Sans CD');}
+function formation(container,id){const squares=[];for(const p of FORMATIONS[id].toLowerCase())if(/[1-8]/.test(p))for(let i=0;i<Number(p);i++)squares.push(make('span','empty-slot','·'));else squares.push(make('span','',pieces[p]));container.replaceChildren(...squares);}
+function powerMeta(sp){return sp.uses+' charge'+(sp.uses>1?'s':'')+(sp.unlock?' · T'+sp.unlock:'')+(sp.cd?' · CD '+sp.cd:sp.uses===1?' · Ultime':' · Sans CD');}
 function preview(id,idOut){
  const frame=FRAMES[id],out=$(idOut);out.replaceChildren();out.className='frame-preview';out.style.setProperty('--frame',frame.color);
  const ident=make('div','frame-identity'),symbol=make('span','sigil',frame.sigil);symbol.setAttribute('aria-hidden','true');
  const title=make('div');title.append(make('h3','',frame.name),make('small','',frame.role));ident.append(symbol,title);
- const formationEl=make('div','formation');formationEl.setAttribute('aria-label',id==='dagath'?'Formation : quatre cavaliers':'Formation de départ : classique');formation(formationEl,id);
+ const formationEl=make('div','formation');formationEl.setAttribute('aria-label','Formation de départ');formation(formationEl,id);
  const spells=make('div','preview-spells');for(const sp of frame.spells){let row=make('div','preview-spell');row.append(make('span','',sp.name),make('span','',powerMeta(sp)));spells.append(row);}
- if(!frame.spells.length)spells.append(make('p','','Pouvoirs non définis, formation jouable.'));out.append(ident,make('p','',frame.desc),formationEl,spells);
+ if(!frame.spells.length)spells.append(make('p','','Pouvoirs non définis, formation jouable.'));out.append(ident,make('p','',frame.desc),formationEl);if(id==='rhino')out.append(make('p','','+ pion f3/f6 · 3 tours · 0 fou'));if(id==='nekros')out.append(make('p','','+ pions avancés c3/f3 (c6/f6)'));if(id==='vauban')out.append(make('p','','Tours b/g · cavaliers a/h · sans roque'));if(id==='nidus')out.append(make('p','','12 pions · 3 tours · aucune Dame'));if(id==='equinox')out.append(make('p','','Aile Jour a–d / Nuit e–h · roque côté Dame seulement'));if(id==='mirage')out.append(make('p','','2 clones en c3/f3 (c6/f6)'));out.append(spells);
 }
 function refreshDraft(){preview($('whiteFrame').value,'previewW');preview($('blackFrame').value,'previewB');}
 for(const id of ['whiteFrame','blackFrame'])$(id).addEventListener('change',refreshDraft);
+for(const id of ['whiteFrame','blackFrame'])for(const [key,f] of Object.entries(FRAMES)){const o=[...$(id).options].find(o=>o.value===key)||make('option');o.textContent=f.name+' · '+f.role;o.value=key;if(!o.parentElement)$(id).append(o);}
 refreshDraft();formation($('dagathFormation'),'dagath');
 const isCpu=()=>game&&mode==='cpu'&&game.chess.turn()==='b';
 function focusOn(s){const prev=boardButtons.get(focusSquare);if(prev)prev.tabIndex=-1;focusSquare=s;const button=boardButtons.get(s);if(button){button.tabIndex=0;button.focus({preventScroll:true});button.scrollIntoView({block:'nearest',inline:'nearest'});}}
@@ -44,24 +45,24 @@ function player(label,c){let e=$(label),f=FRAMES[game.frames[c]];e.style.setProp
  const ident=make('div');ident.append(make('strong','',f.name+' · '+colors[c]),make('small','',c==='b'&&mode==='cpu'?'Céphalon · IA simple':f.role));
  if(game.frames[c]==='ember')ident.append(make('small','ember-resource','Flammes '+game.flames[c]+' · Bonus feu '+game.bonus[c]));e.append(icon,ident,make('span','turns','Tours '+game.turns[c]));}
 function spellOptions(id){return available.get(id)||[]}
-function setMode(id){if(lastResult||isCpu())return;spell=id;source=null;render(false);if(id){const first=spellOptions(id)[0]?.from;if(first&&SQ.includes(first))focusOn(first);else if(id==='inferno')$('graveChoices').querySelector('button:not(:disabled)')?.focus();}}
+function setMode(id){if(lastResult||isCpu())return;if(GLOBAL.has(id)||spellOptions(id).some(a=>a.from==='global'&&a.to==='global')){if(playSpell(game,id,'global','global'))afterAction();return;}spell=id;source=null;render(false);if(id){const first=spellOptions(id)[0]?.from;if(first&&SQ.includes(first))focusOn(first);else if(id==='inferno'||id==='shadows'||MODES[id])$('graveChoices').querySelector('button:not(:disabled)')?.focus();}}
 function createPower(sp){
  const s=info(game,sp),opts=spellOptions(sp.id),btn=make('button','power');btn.type='button';btn.dataset.spell=sp.id;
  btn.style.setProperty('--frame',FRAMES[game.frames[game.chess.turn()]].color);
  btn.setAttribute('aria-pressed',String(spell===sp.id));btn.disabled=Boolean(lastResult||isCpu()||(!s.bonus&&(!s.remaining||s.wait))||!opts.length);
  const num=make('span','number',String(FRAMES[game.frames[game.chess.turn()]].spells.indexOf(sp)+1).padStart(2,'0'));num.setAttribute('aria-hidden','true');
  const text=make('span');text.append(make('strong','',sp.name),make('small','',sp.en),make('span','details',sp.desc));
- const charge=make('span','charges');charge.append(make('span','charge-line',s.remaining+'/'+sp.uses+' charge'+(sp.uses>1?'s':'')),make('span','',s.bonus?'Bonus gratuit':!s.remaining?'Épuisé':s.wait?'CD '+s.wait:opts.length?'Prêt':'Sans cible'));
+ const charge=make('span','charges');charge.append(make('span','charge-line',s.remaining+'/'+sp.uses+' charge'+(sp.uses>1?'s':'')),make('span','',s.bonus?'Bonus gratuit':!s.remaining?'Épuisé':s.unlockWait?'Disponible T'+(game.turns[game.chess.turn()]+s.unlockWait+1):s.wait?'CD '+s.wait:opts.length?'Prêt':'Sans cible'));
  btn.append(num,text,charge);btn.addEventListener('click',()=>setMode(spell===sp.id?null:sp.id));return btn;
 }
 function drawPowers(){
  const c=game.chess.turn(),frame=FRAMES[game.frames[c]];
- $('frameLabel').textContent=frame.name+' // '+frame.role;
- const quick=$('quickbar');quick.replaceChildren(...frame.spells.map(sp=>{const s=info(game,sp),b=make('button','quick-power');b.type='button';b.style.setProperty('--frame',frame.color);b.setAttribute('aria-pressed',String(spell===sp.id));b.disabled=Boolean(lastResult||isCpu()||(!s.bonus&&(!s.remaining||s.wait))||!spellOptions(sp.id).length);b.append(make('strong','',sp.name),make('small','',s.bonus?'Bonus gratuit':!s.remaining?'Épuisé':s.wait?'CD '+s.wait:'Prêt · '+s.remaining+'/'+sp.uses));b.addEventListener('click',()=>setMode(spell===sp.id?null:sp.id));return b;}));
+ $('frameLabel').textContent=frame.name+' // '+frame.role;$('passiveInfo').textContent=frame.desc;
+ const quick=$('quickbar');quick.replaceChildren(...availableSpells(game).map(sp=>{const s=info(game,sp),b=make('button','quick-power');b.type='button';b.style.setProperty('--frame',frame.color);b.setAttribute('aria-pressed',String(spell===sp.id));b.disabled=Boolean(lastResult||isCpu()||(!s.bonus&&(!s.remaining||s.wait))||!spellOptions(sp.id).length);b.append(make('strong','',sp.name),make('small','',s.bonus?'Bonus gratuit':!s.remaining?'Épuisé':s.unlockWait?'T'+(game.turns[game.chess.turn()]+s.unlockWait+1):s.wait?'CD '+s.wait:'Prêt · '+s.remaining+'/'+sp.uses));b.addEventListener('click',()=>setMode(spell===sp.id?null:sp.id));return b;}));
 
  const active=document.activeElement?.dataset?.spell;
- $('powers').replaceChildren(...frame.spells.map(createPower));
- if(!frame.spells.length)$('powers').append(make('p','no-spells','Dagath est en test de formation : quatre cavaliers, aucun pouvoir pour l’instant.'));if(active){const b=[...$('powers').children].find(x=>x.dataset.spell===active&&!x.disabled);if(b)b.focus({preventScroll:true});}
+ $('powers').replaceChildren(...availableSpells(game).map(createPower));
+ if(active){const b=[...$('powers').children].find(x=>x.dataset.spell===active&&!x.disabled);if(b)b.focus({preventScroll:true});}
  $('normal').disabled=Boolean(lastResult||isCpu());$('normal').setAttribute('aria-pressed',String(!spell));$('normal').textContent=spell?'Annuler le pouvoir':'Coup classique';
 }
 function drawHistory(){
@@ -77,33 +78,35 @@ function drawSquares(){
  for(const [s,b] of boardButtons){const p=g.chess.get(s);
   b.classList.toggle('last',g.last?.from===s||g.last?.to===s);b.classList.toggle('selected',s===source);
   b.classList.toggle('target',targets.has(s));b.classList.toggle('spell-target',Boolean(spell&&targets.has(s)));b.classList.toggle('occupied',Boolean(p));b.classList.toggle('source',Boolean(spell&&!source&&sources.has(s)));
-  b.classList.toggle('check',Boolean(check&&p?.type==='k'&&p.color===c));b.classList.toggle('stunned',Boolean(stunnedAt(g,s)));b.classList.toggle('burned',burnedAt(g,s));const terrain=g.terrain[s];for(const k of ['fire','ice','wall'])b.classList.toggle('terrain-'+k,terrain?.kind===k);let field=b.querySelector('.terrain-badge');if(terrain){if(!field){field=make('span','terrain-badge');field.setAttribute('aria-hidden','true');b.append(field);}field.textContent=({fire:'♨',ice:'❄',wall:'▰'})[terrain.kind]+Math.ceil((terrain.until-g.ply)/2);}else field?.remove();
+  b.classList.toggle('check',Boolean(check&&p?.type==='k'&&p.color===c));b.classList.toggle('stunned',Boolean(stunnedAt(g,s)));b.classList.toggle('burned',burnedAt(g,s));const terrain=g.terrain[s];for(const k of ['fire','ice','wall','portal','mine','photon','orb','bastille','infested'])b.classList.toggle('terrain-'+k,terrain?.kind===k);let field=b.querySelector('.terrain-badge');if(terrain){if(!field){field=make('span','terrain-badge');field.setAttribute('aria-hidden','true');b.append(field);}field.textContent=({fire:'♨',ice:'❄',wall:'▰',portal:'◎',mine:'✴',photon:'✦',orb:'◉',bastille:'▧',infested:'✿'})[terrain.kind]+(terrain.until===null?'':Math.ceil((terrain.until-g.ply)/2));}else field?.remove();
   b.parentElement.setAttribute('aria-selected',String(s===source));
   let label=s+' : '+(p?titles[p.type]+(p.color==='w'?' blanc':' noir'):'vide');
-  if(s===source)label+=' · choisie';if(targets.has(s))label+=' · cible légale';if(stunnedAt(g,s))label+=' · immobilisée';if(burnedAt(g,s))label+=' · embrasée';if(terrain)label+=' · '+({fire:'feu',ice:'glace',wall:'mur'})[terrain.kind]+' · '+(terrain.until-g.ply)+' demi-tours restants';b.setAttribute('aria-label',label);
-  const piece=b.firstChild;piece.className='piece '+(p?.color||'');piece.textContent=p?pieces[p.type]:'';
+  if(s===source)label+=' · choisie';if(targets.has(s))label+=' · cible légale';if(stunnedAt(g,s))label+=' · immobilisée';if(burnedAt(g,s))label+=' · embrasée';if(terrain)label+=' · '+({fire:'feu',ice:'glace',wall:'mur',portal:'portail',mine:'mine',photon:'frappe programmée',orb:'orbe',bastille:'Bastille',infested:'Infestation'})[terrain.kind]+(terrain.until===null?'':(' · '+(terrain.until-g.ply)+' demi-tours restants'));const fx=g.fx?.[g.ids?.[s]]||{};for(const [cl,val] of [['rift',fx.rift>g.ply],['shield',fx.shield||fx.eclipse>g.ply],['trapped',fx.trap>g.ply],['shadow',fx.shadow>g.ply],['marked',fx.mark>g.ply],['spore',fx.spores],['no-capture',p&&fx.silence>g.turns[p.color]],['parade',p&&fx.parade>g.turns[p.color==='w'?'b':'w']],['corroded',g.corrosion?.[s]]]){b.classList.toggle(cl,Boolean(val));if(val)label+=' · '+({rift:'dans la Faille',shield:'protégée',shadow:'ombre',marked:'marquée',trapped:'piégée',spore:'infectée', 'no-capture':'capture interdite',parade:'Parade',corroded:'corrodée'})[cl];}if(fx.token)label=s+' : '+(fx.token==='mue'?'Mue':fx.token==='clone'?'Clone':'Leurre');b.setAttribute('aria-label',label);
+  const piece=b.firstChild;piece.className='piece '+(p?.color||'');piece.textContent=p?(fx.token==='decoy'?'◈':fx.token==='mue'?'♧':fx.token==='clone'?'♙':pieces[p.type]):'';
  }
 }
 function drawStatus(){
  const c=game.chess.turn(),check=isCheck(game),out=lastResult;let status,help;
  if(out){status=out.type==='win'?colors[out.winner]+' victorieux · '+out.reason:'Partie nulle · '+out.reason;help='Relance un duel pour essayer une autre combinaison.';}
- else{status=colors[c]+' · '+FRAMES[game.frames[c]].name+(check?' · Échec !':'');const sp=FRAMES[game.frames[c]].spells.find(x=>x.id===spell);
- help=isCpu()?'Le Céphalon calcule son coup…':sp?(isSingleSpell(sp.id)?(sp.id==='fireball'&&info(game,sp).bonus?'Choisis une case encadrée : lancer gratuit.':'Choisis une case ou pièce encadrée en violet.'):source?'Choisis une cible violette. Le pouvoir consomme ton tour.':sp.id==='inferno'?'Choisis une pièce capturée dans le panneau Inferno.':'Sélectionne la pièce source encadrée en violet.'):(source?'Choisis une case légale éclairée.':'Choisis une pièce ou active un pouvoir.');
+ else{status=colors[c]+' · '+FRAMES[game.frames[c]].name+(check?' · Échec !':'');const sp=availableSpells(game).find(x=>x.id===spell);
+ help=isCpu()?'Le Céphalon calcule son coup…':sp?(isSingleSpell(sp.id)?(sp.id==='fireball'&&info(game,sp).bonus?'Choisis une case encadrée : lancer gratuit.':'Choisis une case ou pièce encadrée en violet.'):source?'Choisis une cible violette. Le pouvoir consomme ton tour.':(sp.id==='inferno'||sp.id==='shadows')?'Choisis une pièce capturée dans le panneau de résurrection.':MODES[sp.id]?'Choisis le mode à activer.':'Sélectionne la pièce source encadrée en violet.'):(source?'Choisis une case légale éclairée.':'Choisis une pièce ou active un pouvoir.');
  if(game.stun?.color===c)help+=' '+game.stun.square+' est immobilisée ce tour.';}
  if($('status').textContent!==status)$('status').textContent=status;$('instruction').textContent=help;$('boardHint').textContent=help;
  $('boardBanner').hidden=!out;$('boardBanner').textContent=out?status:'';
 }
 function drawGrave(){
  const tray=$('graveTray'),list=$('graveChoices');
- const show=spell==='inferno'&&!lastResult&&!isCpu();tray.hidden=!show;list.replaceChildren();
+ const show=(spell==='inferno'||spell==='shadows'||MODES[spell])&&!lastResult&&!isCpu();tray.hidden=!show;list.replaceChildren();
  if(!show)return;const c=game.chess.turn(),items=game.grave[c];
- for(const p of items){const key='grave:'+p.id,b=make('button','grave-choice',pieces[p.type]+' '+titles[p.type]+' · '+RES_COST[p.type]+'🔥');b.type='button';b.disabled=!spellOptions('inferno').some(a=>a.from===key);b.setAttribute('aria-pressed',String(source===key));
- b.addEventListener('click',()=>{source=key;render(false);const first=spellOptions('inferno').find(a=>a.from===key)?.to;if(first)focusOn(first);});list.append(b);}
+ if(MODES[spell]){$('trayTitle').textContent='Choisir le mode';for(const mode of MODES[spell]){const key='mode:'+mode,b=make('button','grave-choice',mode[0].toUpperCase()+mode.slice(1));b.type='button';b.disabled=!spellOptions(spell).some(a=>a.from===key);b.setAttribute('aria-pressed',String(source===key));b.addEventListener('click',()=>{if(spellOptions(spell).some(a=>a.from===key&&a.to===key)){if(playSpell(game,spell,key,key))afterAction();}else{source=key;render(false);const first=spellOptions(spell).find(a=>a.from===key)?.to;if(first)focusOn(first);}});list.append(b);}return;}
+ $('trayTitle').textContent=spell==='shadows'?'Ombres des morts · ressusciter':'Inferno · choisir une pièce capturée';
+ for(const p of items){const key='grave:'+p.id,b=make('button','grave-choice',pieces[p.type]+' '+titles[p.type]+(spell==='inferno'?' · '+RES_COST[p.type]+'🔥':''));b.type='button';b.disabled=!spellOptions(spell).some(a=>a.from===key);b.setAttribute('aria-pressed',String(source===key));b.addEventListener('click',()=>{source=key;render(false);const first=spellOptions(spell).find(a=>a.from===key)?.to;if(first)focusOn(first);});list.append(b);}
  if(!items.length)list.append(make('span','','Aucune pièce capturée.'));
+
 }
 function render(changed=true){
  if(changed){
-  available=new Map();const f=FRAMES[game.frames[game.chess.turn()]];for(const sp of f.spells)available.set(sp.id,spellActions(game,sp.id));
+  available=new Map();for(const sp of availableSpells(game))available.set(sp.id,spellActions(game,sp.id));
   lastResult=outcome(game);player('playerB','b');player('playerW','w');drawHistory();
  }
  drawSquares();drawPowers();drawStatus();drawGrave();
@@ -118,13 +121,13 @@ function afterAction(){source=null;spell=null;render(true);}
 function squareClick(s){
  if(!game||lastResult||isCpu())return;
  const p=game.chess.get(s),c=game.chess.turn(),moves=spell?spellOptions(spell):normalMoves(game);if(spell&&isSingleSpell(spell)){if(moves.some(a=>a.from===s&&a.to===s)&&playSpell(game,spell,s,s))afterAction();return;}
- if(source===s){source=null;render(false);return;}
+ if(source===s){if(spell&&moves.some(a=>a.from===s&&a.to===s)){if(playSpell(game,spell,s,s))afterAction();return;}source=null;render(false);return;}
  if(source){const options=moves.filter(m=>m.from===source&&m.to===s);if(options.length){
    if(spell){if(playSpell(game,spell,source,s))afterAction();}
-   else if(options.some(m=>m.promotion)){pendingPromo={from:source,to:s};$('promotion').showModal();}
+   else if(options.some(m=>m.promotion)){pendingPromo={from:source,to:s};for(const b of $('promoChoices').querySelectorAll('button'))b.hidden=!options.some(m=>m.promotion===b.value);$('promotion').showModal();}
    else if(playMove(game,source,s))afterAction();return;
  }}
- if(spell==='inferno')return;if(moves.some(m=>m.from===s)){source=s;render(false);return;}
+ if(spell==='inferno'||spell==='shadows'||MODES[spell])return;if(moves.some(m=>m.from===s)){source=s;render(false);return;}
  if(!spell&&p?.color===c){source=null;render(false);}
 }
 $('normal').addEventListener('click',()=>setMode(null));
@@ -139,4 +142,4 @@ function back(){clearTimeout(timer);game=null;source=null;spell=null;document.bo
 $('restart').addEventListener('click',()=>{if(!game?.log.length||lastResult)back();else $('resetDialog').showModal();});
 $('noReset').addEventListener('click',()=>$('resetDialog').close());
 $('yesReset').addEventListener('click',()=>{$('resetDialog').close();back();});
-$('start').addEventListener('click',()=>{clearTimeout(timer);document.body.classList.add('playing');game=newGame($('whiteFrame').value,$('blackFrame').value);mode=$('mode').value;flipped=false;source=null;spell=null;lastResult=null;focusSquare='e2';document.querySelector('.board-zone').classList.remove('flipped');$('setup').hidden=true;$('game').hidden=false;drawBoard();render(true);focusOn('e2');});
+$('start').addEventListener('click',()=>{clearTimeout(timer);document.body.classList.add('playing');game=newGame($('whiteFrame').value,$('blackFrame').value);if($('labUnlock').checked)for(const c of ['w','b'])for(const slot of Object.values(game.slots[c])){slot.unlockAt=0;slot.readyAt=0;}mode=$('mode').value;flipped=false;source=null;spell=null;lastResult=null;focusSquare='e2';document.querySelector('.board-zone').classList.remove('flipped');$('setup').hidden=true;$('game').hidden=false;drawBoard();render(true);focusOn('e2');});

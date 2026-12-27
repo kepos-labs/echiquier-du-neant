@@ -10,12 +10,12 @@ Les coûts de l'alpha sont des valeurs de départ, à équilibrer en jouant. Tou
 | Volt | Vitesse : un pion avance d'une case, puis d'une case dans n'importe quelle direction libre | Bouclier électrique : une tour peut se déplacer d'une case en diagonale vide | Décharge : déplacement orthogonal de deux cases d'une pièce alliée non royale, saut autorisé |
 | Excalibur | Élan tranchant : un pion avance de trois cases libres | Aveuglement radial : immobilise une pièce adverse non royale pour son prochain tour, sans supprimer son contrôle des cases | Lame exaltée : supprime à distance une pièce adverse non royale située à deux cases maximum en ligne libre |
 
-Les trois pouvoirs 1 sont la base validée. Les 6 pouvoirs 2/3 et leurs coûts restent expérimentaux. Formation classique pour les trois premières Warframes.
+Les trois pouvoirs 1 sont la base validée. Les passifs de Mag, Volt et Excalibur figurent dans [la vague 2](WAVE-2.md). Les 6 pouvoirs 2/3 et leurs coûts restent expérimentaux. Formation classique pour les trois premières Warframes.
 
 ## Laboratoire — jouables sans déblocage
 
 ### Dagath
-Formation : tour, cavalier, cavalier, reine, roi, cavalier, cavalier, tour. Les deux fous sont remplacés par des cavaliers. Pouvoirs à définir ; en attendant, joue avec sa formation seule.
+Formation : tour, cavalier, cavalier, reine, roi, cavalier, cavalier, tour. Les deux fous sont remplacés par des cavaliers. Pouvoirs et passif définis dans [la vague 2](WAVE-2.md).
 
 ### Ember — terrain et ressource
 - **Passif** : immune aux effets du feu.

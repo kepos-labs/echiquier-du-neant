@@ -12,9 +12,12 @@
 - Ember, Frost et Dagath jouables en laboratoire ; Dagath dispose de sa formation seule.
 - Cas de test ciblés : interaction de terrain avec chemin, roque, roi/échec, cavaliers, promotion, coup/pouvoir, expiration, répétitions, IA.
 
+## Livré : Alpha 0.3
+- Seize Warframes, passifs, formations asymétriques, terrains, Faille, objets et ressources. Tous les personnages sélectionnables, disponibilité des pouvoirs dans la partie et mode test rapide.
+
 ## Prochain : équilibrage
 - Tester les duels et retours joueurs, ajuster coûts et durées.
-- Définir les pouvoirs de Dagath et les augments.
+- Équilibrer la vague 2, puis définir les augments.
 
 ## Plus tard : communauté
 - Profils et progression déblocant Warframes, pouvoirs et augments, en conservant un budget de puissance équitable.
