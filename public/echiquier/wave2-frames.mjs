@@ -54,6 +54,22 @@ export const WAVE2={
   {id:'eclipse',name:'Éclipse',en:'Eclipse',uses:2,cd:4,desc:'Un clone ne peut plus être capturé jusqu’à ton prochain tour.'},
   {id:'prism',name:'Prisme',en:'Prism',uses:1,cd:0,desc:'Échange ta Dame avec un de tes clones en jeu.'}
  ]}
+,
+ khora:{name:'Khora',role:'Familier · Chaînes',color:'#d2bb7b',sigil:'♞',desc:'Lien de Venari : si capturé, Venari revient une fois après trois de tes tours, sur une case libre près du Roi.',spells:[
+  {id:'whip',name:'Fouet acéré',en:'Whipclaw',uses:3,cd:3,desc:'Repousse d’une case un ennemi non royal à 2 cases en ligne droite de Venari ou de ta Dame.'},
+  {id:'ensnare',name:'Rets',en:'Ensnare',uses:2,cd:4,desc:'Immobilise un ennemi non royal et un voisin adverse orthogonal, un tour.'},
+  {id:'strangledome',name:'Cage de Strangledôme',en:'Strangledome',uses:1,cd:0,desc:'Sur une case vide sans Roi adjacent, crée une cage de quatre cases orthogonales : les ennemis ne peuvent y entrer ni en sortir pendant 2 tours.'}
+ ]},
+ atlas:{name:'Atlas',role:'Colosse tellurique',color:'#c6a889',sigil:'⬢',desc:'Gravats : à sa première capture, chaque Golem gagne un bouclier annulant la prochaine capture. Un Golem se déplace comme un Roi non royal.',spells:[
+  {id:'landslide',name:'Éboulement',en:'Landslide',uses:3,cd:3,desc:'Déplace un Golem ou Pion de 2 cases libres en ligne droite et immobilise un ennemi non royal une case devant son arrivée.'},
+  {id:'tectonics',name:'Tectonique',en:'Tectonics',uses:2,cd:4,desc:'Mur de pierre sur deux cases vides orthogonales adjacentes, pendant deux tours.'},
+  {id:'petrify',name:'Pétrification',en:'Petrify',uses:1,cd:0,desc:'Ennemi non royal à portée 2 d’une pièce alliée : immobilisé et incapturable pour ses deux prochains tours.'}
+ ]},
+ xaku:{name:'Xaku',role:'Assemblage du Néant',color:'#c4b8db',sigil:'✧',desc:'Esquive du Néant : la première tentative de capture d’une pièce mineure alliée échoue et consomme le tour adverse.',spells:[
+  {id:'grasp',name:'Étreinte de Lohk',en:'Grasp of Lohk',uses:3,cd:3,desc:'Choisis un pion allié, une pièce adverse non royale à portée 2, puis imite son mouvement vers une case vide.'},
+  {id:'lost',name:'Les Égarés',en:'The Lost',uses:2,cd:4,desc:'Ennemi non royal à portée 2 d’une pièce alliée : choisis capture interdite au prochain tour ou recul d’une case libre.'},
+  {id:'vast',name:'Le Vaste Temps Intemporel',en:'The Vast Untime',uses:1,cd:0,desc:'Réduit la portée ennemie non royale (hors pions) d’une case pendant deux de ses tours et tes CD en cours de 2 tours.'}
+ ]}
 
 };
-export const WAVE_FORMATIONS={dagath:'RNNQKNNR',loki:'RNBQKBNR',rhino:'RNRQK1NR',nova:'RNBQKBNR',nekros:'R1BQKBNR',limbo:'RNBQKBNR',saryn:'RNBQKBNR',vauban:'NRBQKBRN',nidus:'RNBRKBNR',equinox:'RRNQKBBB',mirage:'RNBQKBNR'};
+export const WAVE_FORMATIONS={dagath:'RNNQKNNR',loki:'RNBQKBNR',rhino:'RNRQK1NR',nova:'RNBQKBNR',nekros:'R1BQKBNR',limbo:'RNBQKBNR',saryn:'RNBQKBNR',vauban:'NRBQKBRN',nidus:'RNBRKBNR',equinox:'RRNQKBBB',mirage:'RNBQKBNR',khora:'RNNQKB1R',atlas:'R1BQKB1R',xaku:'1NBQKBN1'};

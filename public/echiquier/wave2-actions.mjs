@@ -1,7 +1,7 @@
-import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,inRift,tokenAt,forceImmune,day} from './terrain.mjs?v=3';
-export const WAVE_SINGLE=new Set(['wyrd','doom','decoy','disarm','ironskin','stomp','banish','stasis','cataclysm','spores','miasma','mine','photon','larva','ravenous','rest','mend','sleight','eclipse']);
-export const GLOBAL=new Set(['disarm','stasis','miasma']);
-export const MODES={molecular:['slow','speed'],bastille:['bastille','vortex']};
+import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,inRift,tokenAt,forceImmune,day,rayClear} from './terrain.mjs?v=4';
+export const WAVE_SINGLE=new Set(['wyrd','doom','decoy','disarm','ironskin','stomp','banish','stasis','cataclysm','spores','miasma','mine','photon','larva','ravenous','rest','mend','sleight','eclipse','ensnare','strangledome','petrify','vast']);
+export const GLOBAL=new Set(['disarm','stasis','miasma','vast']);
+export const MODES={molecular:['slow','speed'],bastille:['bastille','vortex'],lost:['silence','retreat']};
 export const ORB_MOVE={id:'orbmove',name:'Déplacer l’orbe',en:'Antimatter Drop',uses:1,cd:0,desc:'Déplace l’orbe d’une case gratuitement avant ton coup ; il détruit un pion adverse percuté.'};
 const range=(a,b)=>Math.max(...delta(a,b).map(Math.abs));
 const zone=(s,n)=>SQ.filter(t=>range(s,t)<=n);
@@ -17,6 +17,7 @@ export function waveActions(g,id,from,pos,make){
  const add=(a,b,d)=>{if(from&&from!==a)return;const x=make(g,{kind:id,from:a,to:b,power:true,...d});if(x)out.push(x);};
  if(GLOBAL.has(id)){
    let d;
+   if(id==='vast')d={team:[{color:enemy,xakuSlow:g.turns[enemy]+2}],reduceCD:true};
    if(id==='disarm')d={team:[{color:enemy,disarm:g.turns[enemy]+2}]};
    if(id==='stasis'){const freeze=Object.keys(pos).filter(s=>foe(s)&&inRift(g,s)).map(s=>({...frozen(g,s,enemy),until:g.turns[enemy]+2}));if(freeze.length)d={freeze};}
    if(id==='miasma'){const cells=Object.keys(pos).filter(s=>foe(s)&&fxAt(g,s).sporeOwner===c&&fxAt(g,s).spores>0),destroy=cells.filter(s=>pos[s].type==='p'&&fxAt(g,s).spores>=2),freeze=cells.filter(s=>!destroy.includes(s)).map(s=>frozen(g,s,enemy));if(cells.length)d={destroy,freeze};}
@@ -28,6 +29,18 @@ export function waveActions(g,id,from,pos,make){
    if(z.every(t=>!g.terrain[t]))add('mode:bastille',s,{terrain:Object.fromEntries(z.map(t=>[t,{kind:'bastille',owner:c,until:g.ply+4}]))});
    const moves=[];for(const t of z){const p=pos[t];if(!p||royal(p)||tokenAt(g,t)||anchor(g,p,c,t)||s===t)continue;const [dx,dy]=delta(t,s),to=at(t,Math.sign(dx),Math.sign(dy));if(open(to,p.color))moves.push({from:t,to,force:true});}
    const transfers=moves.filter(m=>moves.filter(x=>x.to===m.to).length===1);if(transfers.length)add('mode:vortex',s,{transfers});
+  }return out;
+ }
+ if(id==='lost'){for(const s of SQ)if(foe(s)&&min(pos,s,c)<=2){add('mode:silence',s,{fx:[patch(g,s,{silence:g.turns[enemy]+1})]});const p=pos[s],t=retreat(s,p);if(open(t,enemy)&&!anchor(g,p,c,s))add('mode:retreat',s,{transfers:[{from:s,to:t,force:true}]});}return out;}
+ if(id==='grasp'){
+  for(const a of SQ)if(own(a)&&pos[a].type==='p'&&canMove(g,a,c))for(const model of SQ)if(foe(model)&&range(a,model)<=2){
+   const key='copy:'+a+':'+model;if(from&&from!==key)continue;
+   const q=pos[model],golem=fxAt(g,model).golem;
+   for(const to of SQ)if(open(to,c)){
+      const [dx,dy]=delta(a,to),x=Math.abs(dx),y=Math.abs(dy);
+      let ok=golem?Math.max(x,y)===1:q.type==='n'?x*y===2:q.type==='p'?dx===0&&dy===(c==='w'?1:-1):((q.type==='q'&&(x===y||x*y===0)||q.type==='r'&&x*y===0||q.type==='b'&&x===y)&&rayClear(g,pos,a,to,c));
+      if(ok)add(key,to,{transfers:[{from:a,to}]});
+   }
   }return out;
  }
  if(id==='shadows'){
@@ -63,6 +76,9 @@ export function waveActions(g,id,from,pos,make){
    }else if(id==='ravenous'){const z=zone(s,1);if(z.length===9&&z.every(t=>!royal(pos[t])&&!g.terrain[t]))d={terrain:Object.fromEntries(z.map(t=>[t,{kind:'infested',owner:c,until:g.ply+4}]))};}
    else if(id==='rest'&&foe(s)){if(!day(s))d={freeze:[frozen(g,s,enemy)]};else if(p.type==='p'&&!anchor(g,p,c,s)){const t=at(s,0,p.color==='w'?1:-1);if(open(t,enemy))d={transfers:[{from:s,to:t,force:true}]};}}
    else if(id==='mend'&&foe(s)&&p.type==='p'&&min(pos,s,c)<=2)d={destroy:[s]};
+   else if(id==='ensnare'&&foe(s)){const t=Object.keys(pos).sort().find(t=>foe(t)&&man(s,t)===1);d={freeze:[frozen(g,s,enemy),...(t?[frozen(g,t,enemy)]:[])]};}
+   else if(id==='strangledome'&&free(s)&&!zone(s,1).some(t=>royal(pos[t]))){const z=[at(s,0,1),at(s,0,-1),at(s,1,0),at(s,-1,0)];if(z.every(t=>t&&!g.terrain[t]))d={terrain:Object.fromEntries(z.map(t=>[t,{kind:'cage',owner:c,until:g.ply+4,group:s}]))};}
+   else if(id==='petrify'&&foe(s)&&min(pos,s,c)<=2)d={fx:[patch(g,s,{petrified:g.turns[enemy]+2})],freeze:[{...frozen(g,s,enemy),until:g.turns[enemy]+2}]};
    else if((id==='sleight'||id==='eclipse')&&p?.color===c&&tokenAt(g,s)==='clone')d={fx:[patch(g,s,id==='sleight'?{trap:g.ply+4}:{eclipse:g.ply+2})]};
 
    if(d)add(s,s,d);
@@ -83,6 +99,9 @@ export function waveActions(g,id,from,pos,make){
   else if(id==='antimatter'&&own(a)&&free(b)&&adjacent(a,b)&&!Object.values(g.terrain).some(t=>t.kind==='orb'&&t.owner===c))d={terrain:{[b]:{kind:'orb',owner:c,until:g.ply+3,ready:g.turns[c]+1}}};
   else if(id==='terror'&&own(a)&&foe(b)&&range(a,b)<=2&&!anchor(g,q,c,b)&&open(retreat(b,q),enemy))d={transfers:[{from:b,to:retreat(b,q),force:true}]};
   else if(id==='soulpunch'&&own(a)&&p.type==='p'&&foe(b)&&a[0]===b[0]&&man(a,b)<=3&&!anchor(g,q,c,b)&&open(retreat(b,q),enemy))d={destroy:[a],transfers:[{from:b,to:retreat(b,q),force:true}]};
+  else if(id==='whip'&&own(a)&&(p.type==='q'||fxAt(g,a).venari)&&foe(b)&&range(a,b)<=2&&(a[0]===b[0]||a[1]===b[1]||Math.abs(delta(a,b)[0])===Math.abs(delta(a,b)[1]))&&open(retreat(b,q),enemy)&&!anchor(g,q,c,b))d={transfers:[{from:b,to:retreat(b,q),force:true}]};
+  else if(id==='landslide'&&own(a)&&(p.type==='p'||fxAt(g,a).golem)&&canMove(g,a,c)&&open(b,c)){const [dx,dy]=delta(a,b),x=Math.abs(dx),y=Math.abs(dy);if(Math.max(x,y)===2&&(x===y||!x||!y)&&(p.type!=='p'||dx===0&&dy===(c==='w'?2:-2))&&open(at(a,Math.sign(dx),Math.sign(dy)),c)){const t=at(b,Math.sign(dx),Math.sign(dy));d={transfers:[{from:a,to:b}],freeze:foe(t)?[frozen(g,t,enemy)]:[]};}}
+  else if(id==='tectonics'&&free(a)&&free(b)&&man(a,b)===1)d={terrain:{[a]:{kind:'wall',owner:c,until:g.ply+4},[b]:{kind:'wall',owner:c,until:g.ply+4}}};
   else if(id==='pacify'&&own(a)&&own(b)&&!royal(p)&&!royal(q)&&day(a)!==day(b)&&canMove(g,a,c)&&canMove(g,b,c))d={transfers:[{from:a,to:b},{from:b,to:a}]};
   else if(id==='prism'&&own(a)&&p.type==='q'&&q?.color===c&&tokenAt(g,b)==='clone')d={transfers:[{from:a,to:b},{from:b,to:a}]};
   else if(id==='molt'&&own(a)&&!royal(p)&&canMove(g,a,c)&&free(b)&&man(a,b)===1&&!g.terrain[a]){const t=token(g,c,a,'mue');d={transfers:[{from:a,to:b},t.transfer],fx:[t.fx]};}

@@ -88,3 +88,23 @@ Formation standard avec deux clones c3/f3 (c6/f6 pour les noirs) : faux pions, b
 - Tour de passe-passe (3, CD2) : piège un clone pour deux tours, le preneur non-Roi est immobilisé un tour.
 - Éclipse (2, CD4) : un clone est incapturable jusqu'au prochain tour.
 - Prisme (1) : échange la Dame et un clone. Le second clone peut suivre la Dame, celui échangé ne se déplace pas deux fois.
+
+## Khora — Dompteuse d’acier
+Formation : deux Cavaliers b1/c1, Fou f1 et Venari (déplacement cavalier) d3, g1 vide ; miroir noir. Lien de Venari : un seul retour automatique après trois tours personnels achevés, sur première case adjacente libre et légale du Roi (si aucune, remise au prochain tour disponible). Venari ne rejoint pas le cimetière de résurrection.
+- Fouet acéré (3, CD3) : repousse ennemi non-Roi à 2 cases en ligne droite de Venari ou de la Dame.
+- Rets (2, CD4) : immobilise une cible et un ennemi orthogonalement voisin (priorité par coordonnées), 1 tour personnel.
+- Cage de Strangledôme (1) : centre vide sans Roi voisin (8 cases), trap de quatre cases orthogonales pendant deux tours ; un ennemi peut circuler à l'intérieur si légal, pas passer le bord (y compris les lignes d'attaque).
+
+## Atlas — Colosse tellurique
+Formation sans cavaliers b/g ; Golems c3/f3 (c6/f6), non royaux, se déplacent/capturent à une case dans les huit directions. Passif Gravats : première capture de chacun donne un bouclier annulant la prochaine tentative de capture classique.
+- Éboulement (3, CD3) : Golem de 2 cases en ligne droite libre (pion en avant) sans capture ; immobilise 1 tour l'ennemi non royal juste après la case d'arrivée.
+- Tectonique (2, CD4) : deux cases vides orthogonales adjacentes, murs 2 tours.
+- Pétrification (1) : une pièce ennemie non royale à portée 2, immobilisée et incapturable pour ses deux prochains tours. Le contrôle des cases reste actif conformément aux règles du gel.
+
+## Xaku — Assemblage du Néant
+Formation sans tours a/h, + Cavalier d3, Fou e3, Pions a3/h3 (miroir noir), pas de roque. Esquive du Néant : première tentative de capture classique d'un Cavalier ou Fou allié échoue, l'attaquant ne quitte pas sa case, le tour est consommé si le roi reste en sécurité.
+- Étreinte de Lohk (3, CD3) : trois clics, pion allié, modèle adverse non royal à portée 2, destination vide selon la géométrie du modèle. Pas de capture, ni promotion par ce pouvoir.
+- Les Égarés (2, CD4) : mode silence (capture interdite au prochain tour adverse) ou recul d'une case libre de l'ennemi vers son camp ; cible à portée 2 d'un allié, non-Roi.
+- Le Vaste Temps Intemporel (1) : portée ennemie non royale hors Pions réduite d'une case (minimum 1) pendant 2 tours adverses, propre cooldown en cours réduit de 2 (seuil initial inchangé). Les Cavaliers ne peuvent plus effectuer leur déplacement en L pendant l'effet.
+
+**Alpha 0.4 :** 19 Warframes, toutes sélectionnables sans aucune économie de compte. Les valeurs sont expérimentales. Les testeurs peuvent activer la disponibilité immédiate des pouvoirs pour accélérer les duels.

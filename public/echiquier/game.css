@@ -18,3 +18,5 @@ a{color:inherit;text-underline-offset:.2em} button,select{font:inherit;color:inh
 .square.terrain-infested{background:#719d46;background-image:repeating-linear-gradient(45deg,transparent 0 7px,#b6d77c77 7px 10px)}.square.trapped .piece{filter:drop-shadow(0 0 4px #d5ace7)}
 
 .passive-info{font-size:.77rem;line-height:1.4;margin:0;color:var(--dim);padding:.5rem .7rem;border-left:2px solid var(--gold);background:#22251c;border-radius:4px}
+
+.square.terrain-cage{background:#a18a55;background-image:repeating-linear-gradient(90deg,transparent 0 6px,#40331388 6px 9px)}

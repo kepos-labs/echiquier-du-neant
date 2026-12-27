@@ -15,6 +15,9 @@
 ## Livré : Alpha 0.3
 - Seize Warframes, passifs, formations asymétriques, terrains, Faille, objets et ressources. Tous les personnages sélectionnables, disponibilité des pouvoirs dans la partie et mode test rapide.
 
+## Livré : Alpha 0.4
+- Dix-neuf Warframes ; unités spéciales Venari/Golems, Xaku et copie de déplacement. Correction du journal des déplacements de pouvoirs.
+
 ## Prochain : équilibrage
 - Tester les duels et retours joueurs, ajuster coûts et durées.
 - Équilibrer la vague 2, puis définir les augments.
