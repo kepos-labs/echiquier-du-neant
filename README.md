@@ -1,0 +1,35 @@
+# Échiquier du Néant
+
+**Un jeu d’échecs asymétrique inspiré de Warframe.** Chaque joueur choisit une Warframe, une formation et des pouvoirs. Un pouvoir remplace normalement un coup d’échecs, avec des charges et des temps de recharge en tours personnels.
+
+[Jouer à l’alpha publique](https://archimedean.pages.dev/echiquier/).
+
+## Alpha 0.1
+- Mag, Volt et Excalibur : trois pouvoirs par personnage.
+- Duel local à deux ou entraînement contre un Céphalon heuristique.
+- Coups classiques, pouvoirs, échec et mat, pat, cooldowns et charges.
+- Dagath : concept de formation à quatre cavaliers, non encore jouable.
+
+## Développement local
+Prérequis : Node.js 24 (aucune dépendance à installer).
+
+```sh
+npm run dev
+npm test
+npm run test:browser
+```
+
+Ouvrir http://localhost:8788/echiquier/. Le test navigateur utilise Chrome/Chromium installé (si nécessaire, définir `CHROME_PATH` vers l’exécutable). Les tests n’accèdent à aucun compte, service d’administration ni donnée privée.
+
+## Structure
+- `public/echiquier/` : six fichiers autonomes, moteur et interface tels que publiés dans Le Relais.
+- `qa/` : tests du moteur et du navigateur sur une instance locale isolée.
+- [Règles et Warframes](docs/FRAMES.md).
+- [Roadmap](docs/ROADMAP.md).
+
+Le déploiement du Relais demeure indépendant du dépôt. Les changements de jeu se testent d’abord localement puis s'intègrent à la route `/echiquier/` du site. Aucun pipeline payant n’est configuré.
+
+## Contributions et licences
+Projet communautaire non officiel, sans affiliation à Digital Extremes. Warframe et ses personnages appartiennent à leurs ayants droit. Aucun asset propriétaire du jeu n’est inclus.
+
+Le dépôt est public pour suivre son développement ; la licence du code original reste à choisir. Le composant tiers chess.js 1.4.0 est distribué sous [BSD-2-Clause](public/echiquier/LICENSE-chess.txt) avec sa notice.

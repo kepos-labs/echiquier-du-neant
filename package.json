@@ -1,0 +1,14 @@
+{
+  "name": "echiquier-du-neant",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node preview.mjs",
+    "test": "node qa/engine.test.mjs",
+    "test:browser": "node qa/browser.test.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
