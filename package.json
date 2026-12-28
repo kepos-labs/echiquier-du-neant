@@ -1,11 +1,11 @@
 {
   "name": "echiquier-du-neant",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "node preview.mjs",
-    "test": "node qa/engine.test.mjs && node qa/terrain.test.mjs && node qa/wave2.test.mjs && node qa/special.test.mjs && node qa/audit.test.mjs && node qa/balance.test.mjs && node qa/wave3.test.mjs && node qa/wave4.test.mjs && node qa/wave5.test.mjs && node qa/wave6.test.mjs && node qa/wave7.test.mjs && node qa/wave8.test.mjs && node qa/wave9.test.mjs && node qa/review09.test.mjs && node qa/wave10.test.mjs && node qa/wave11.test.mjs && node qa/wave12.test.mjs && node qa/full-roster-interactions.test.mjs",
+    "test": "node qa/engine.test.mjs && node qa/terrain.test.mjs && node qa/wave2.test.mjs && node qa/special.test.mjs && node qa/audit.test.mjs && node qa/balance.test.mjs && node qa/wave3.test.mjs && node qa/wave4.test.mjs && node qa/wave5.test.mjs && node qa/wave6.test.mjs && node qa/wave7.test.mjs && node qa/wave8.test.mjs && node qa/wave9.test.mjs && node qa/review09.test.mjs && node qa/wave10.test.mjs && node qa/wave11.test.mjs && node qa/wave12.test.mjs && node qa/full-roster-interactions.test.mjs && node qa/presentation.test.mjs",
     "test:matrix": "node qa/matrix.test.mjs",
     "test:deep": "node qa/deep-smoke.test.mjs",
     "test:browser": "node qa/browser.test.mjs && node qa/wave12-browser.test.mjs"

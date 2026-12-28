@@ -91,24 +91,25 @@ export function pawnStop(g,s,p){return p.type==='p'&&!blessedAt(g,s,p.color)&&g.
 // Traversal for marked targets only: ordinary terrain/attack rays remain unchanged.
 export function piercePath(g,pos,from,to,color,max=1){if(!from||!to||from===to||!cageAllows(g,from,to,color)||blocks(g,to,color)||inRift(g,from)!==inRift(g,to))return null;const [dx,dy]=delta(from,to),n=Math.max(Math.abs(dx),Math.abs(dy));if(!(dx===0||dy===0||Math.abs(dx)===Math.abs(dy)))return null;let pierced=0;const path=[];for(let i=1;i<=n;i++){const s=at(from,i*Math.sign(dx),i*Math.sign(dy));if(!s||!cageAllows(g,from,s,color))return null;path.push(s);if(i===n)break;const p=pos[s],wall=blocks(g,s,color);if(royal(p)||stoppingTile(g.terrain,s,color)||wall&&!['wall','glass','anvil','pillar'].includes(g.terrain[s]?.kind))return null;if((p&&inRift(g,s)===inRift(g,from)||wall)&&++pierced>max)return null;}return {path,pierced};}
 export function rayClear(g,pos,from,to,color,terrain=g.terrain){if(!cageAllows(g,from,to,color,terrain))return false;const [dx,dy]=delta(from,to),n=Math.max(Math.abs(dx),Math.abs(dy));if(!(dx===0||dy===0||Math.abs(dx)===Math.abs(dy)))return false;for(let i=1;i<n;i++){const s=at(from,i*Math.sign(dx),i*Math.sign(dy));if(pos[s]&&inRift(g,s)===inRift(g,from)||unitBlocks(g,s,pos[from]||{color},from,terrain)||!cageAllows(g,from,s,color,terrain)||stoppingTile(terrain,s,color))return false;}return !unitBlocks(g,to,pos[from]||{color},from,terrain);}
-export function attacked(g,pos,target,by,terrain=g.terrain,only=null){
+export function attacked(g,pos,target,by,terrain=g.terrain,only=null,trace=null){
  if(!target)return false;
- if(royal(pos[target])&&Object.entries(pos).some(([s,p])=>(!only||s===only)&&p.color===by&&royal(p)&&KING.some(([x,y])=>moveAt(g,s,x,y,by)===target)))return true;
+ const adjacentRoyal=royal(pos[target])&&Object.entries(pos).find(([s,p])=>(!only||s===only)&&p.color===by&&royal(p)&&KING.some(([x,y])=>moveAt(g,s,x,y,by)===target));if(adjacentRoyal){if(trace)trace.push(adjacentRoyal[0],target);return true;}
  for(const [from,p] of Object.entries(pos)){
   if(p.color!==by||from===target||unitBlocks(g,target,p,from,terrain)||(only&&from!==only)||!cageAllows(g,from,target,by,terrain)||!lanternAllows(g,pos,from,target,by)||inRift(g,from)!==inRift(g,target)||tokenAt(g,from)||fxAt(g,from).petrified>g.turns[by])continue;
+  const success=(path=[target])=>{if(trace)trace.push(from,...path);return true;};
   const f=fxAt(g,from),step=(dx,dy)=>moveAt(g,from,dx,dy,by),hit=dirs=>dirs.some(([dx,dy])=>step(dx,dy)===target);
-  if(f.special&&f.special!=='laika'){const [dx,dy]=delta(from,target),n=cheb(from,target),max=specialLimit(f.special,dx,dy);if(!max||n>reach(g,from,p,max))continue;let clear=true;for(let i=1;i<n;i++){const t=at(from,Math.sign(dx)*i,Math.sign(dy)*i);if(!t||unitBlocks(g,t,p,from,terrain)||!cageAllows(g,from,t,by,terrain)||stoppingTile(terrain,t,by,p)||webStops(g,terrain,t,p,from)||pos[t]&&inRift(g,t)===inRift(g,from)){clear=false;break;}}if(clear)return true;continue;}
-  if(f.brother){const [x,y]=delta(from,target),n=Math.max(Math.abs(x),Math.abs(y)),orth=x===0||y===0,diag=Math.abs(x)===Math.abs(y),cap=f.brother==='sirius'?(diag?7:orth?1:0):(orth?4:diag?1:0);if(cap&&n<=reach(g,from,p,cap)&&rayClear(g,pos,from,target,by,terrain))return true;continue;}
-  if(f.golem){if(hit(KING))return true;continue;}
-  if(f.razor>g.ply){if(hit([...KING,...KNIGHT]))return true;continue;}
-  if(p.type==='b'&&g.frames[by]==='mesa'&&!f.mesaMoved&&hit(ORTH))return true;
-  if(p.type==='p'){const d=by==='w'?1:-1;if(hit([[-1,d],[1,d]])||terrain[from]?.kind==='infested'&&terrain[from].owner===by&&step(0,d)===target||g.frames[by]==='ivara'&&enemyHalf(from,by)&&hit([[-1,-d],[1,-d]]))return true;continue;}
-  if(p.type==='n'){if(reach(g,from,p,2)>=2&&hit(KNIGHT))return true;continue;}
-  if(p.type==='k'){if(hit(KING))return true;continue;}
+  if(f.special&&f.special!=='laika'){const [dx,dy]=delta(from,target),n=cheb(from,target),max=specialLimit(f.special,dx,dy);if(!max||n>reach(g,from,p,max))continue;let clear=true;for(let i=1;i<n;i++){const t=at(from,Math.sign(dx)*i,Math.sign(dy)*i);if(!t||unitBlocks(g,t,p,from,terrain)||!cageAllows(g,from,t,by,terrain)||stoppingTile(terrain,t,by,p)||webStops(g,terrain,t,p,from)||pos[t]&&inRift(g,t)===inRift(g,from)){clear=false;break;}}if(clear)return success();continue;}
+  if(f.brother){const [x,y]=delta(from,target),n=Math.max(Math.abs(x),Math.abs(y)),orth=x===0||y===0,diag=Math.abs(x)===Math.abs(y),cap=f.brother==='sirius'?(diag?7:orth?1:0):(orth?4:diag?1:0);if(cap&&n<=reach(g,from,p,cap)&&rayClear(g,pos,from,target,by,terrain))return success();continue;}
+  if(f.golem){if(hit(KING))return success();continue;}
+  if(f.razor>g.ply){if(hit([...KING,...KNIGHT]))return success();continue;}
+  if(p.type==='b'&&g.frames[by]==='mesa'&&!f.mesaMoved&&hit(ORTH))return success();
+  if(p.type==='p'){const d=by==='w'?1:-1;if(hit([[-1,d],[1,d]])||terrain[from]?.kind==='infested'&&terrain[from].owner===by&&step(0,d)===target||g.frames[by]==='ivara'&&enemyHalf(from,by)&&hit([[-1,-d],[1,-d]]))return success();continue;}
+  if(p.type==='n'){if(reach(g,from,p,2)>=2&&hit(KNIGHT))return success();continue;}
+  if(p.type==='k'){if(hit(KING))return success();continue;}
   // Only test rays that can reach the target. Cylindrical files may provide two distinct arcs.
   const [dx,dy]=delta(from,target),xs=by&&g.frames[by]==='zephyr'?[dx,dx-8,dx+8]:[dx];
   for(const x of xs){const n=Math.max(Math.abs(x),Math.abs(dy)),orth=x===0||dy===0,diag=Math.abs(x)===Math.abs(dy);if(!n||n>7||!(p.type==='q'&&(orth||diag)||p.type==='r'&&orth||p.type==='b'&&diag)||n>reach(g,from,p,f.twin?(diag?2:3):7))continue;
-   let clear=true;for(let i=1;i<n;i++){const t=step(Math.sign(x)*i,Math.sign(dy)*i);if(!t||t===from||blocks(g,t,by,terrain)||!cageAllows(g,from,t,by,terrain)||stoppingTile(terrain,t,by)||webStops(g,terrain,t,p,from)||pos[t]&&inRift(g,t)===inRift(g,from)){clear=false;break;}}if(clear)return true;
+   let clear=true;for(let i=1;i<n;i++){const t=step(Math.sign(x)*i,Math.sign(dy)*i);if(!t||t===from||blocks(g,t,by,terrain)||!cageAllows(g,from,t,by,terrain)||stoppingTile(terrain,t,by)||webStops(g,terrain,t,p,from)||pos[t]&&inRift(g,t)===inRift(g,from)){clear=false;break;}}if(clear)return success(trace?Array.from({length:n},(_,i)=>step(Math.sign(x)*(i+1),Math.sign(dy)*(i+1))):undefined);
   }
  }
  return false;
