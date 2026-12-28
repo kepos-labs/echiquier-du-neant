@@ -1,4 +1,4 @@
-import {SQ,other,delta,adjacent,man,at,wrapAt,royal,empty,blocks,fxAt,tokenAt,forceImmune,inRift,rayClear,attacked,allowedLanding,pieceKind,cheb,noStop,cageAllows} from './terrain.mjs?v=9';
+import {SQ,other,delta,adjacent,man,at,wrapAt,royal,empty,blocks,fxAt,tokenAt,forceImmune,inRift,rayClear,attacked,allowedLanding,pieceKind,cheb,noStop,cageAllows} from './terrain.mjs?v=10';
 export const WAVE4_SINGLE=new Set(['smoke','well','warcry','smite','hallowed','reckoning','vampire','reap','gloom','summonshadow','lightverse','darkverse','lantern','razorwing']);
 export const WAVE4_GLOBAL=new Set(['blessing']);
 export const WAVE4_MODES={tornado:['left','right']};

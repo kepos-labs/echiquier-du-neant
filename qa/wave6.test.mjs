@@ -5,7 +5,7 @@ const lab=(w,b,fen)=>E.newGame(w,b,fen,{rapid:true});
 const mv=(g,f,t,p)=>assert.ok(E.playMove(g,f,t,p),f+' '+t),sp=(g,id,f,t=f)=>assert.ok(E.playSpell(g,id,f,t),id+' '+f+' '+t),can=(g,f,t)=>E.normalMoves(g,f).some(m=>m.to===t),has=(g,id,f,t=f)=>E.spellActions(g,id,f).some(a=>a.to===t);
 const specs={banshee:[[3,3,2],[2,4,5],[1,0,11]],harrow:[[3,3,2],[2,4,5],[1,0,12]],lavos:[[3,3,2],[2,4,5],[1,0,11]],gara:[[3,3,2],[2,4,5],[1,0,12]],nezha:[[3,3,2],[2,4,5],[1,0,11]],baruuk:[[3,3,2],[2,5,5],[1,0,8]]};
 for(const [f,v] of Object.entries(specs))test(f+' metadata',()=>assert.deepEqual(E.FRAMES[f]?.spells.map(s=>[s.uses,s.cd,s.unlock||1]),v));
-test('50 frames four tiers 3/10/17/15/5',()=>assert.deepEqual(E.FRAME_TIERS.map(t=>t.keys.length),[3,10,17,15,5]));
+test('54 frames four tiers 3/14/17/15/5',()=>assert.deepEqual(E.FRAME_TIERS.map(t=>t.keys.length),[3,14,17,15,5]));
 test('Banshee targeted ward increases opponent cooldown once',()=>{let g=lab('mag','banshee','4k3/3bp3/8/8/8/8/8/K7 w - - 0 1');sp(g,'pull','e7','e5');assert.equal(g.slots.w.pull.readyAt,5);});
 test('Banshee boom moves far target first',()=>{let g=lab('banshee','volt','4k3/8/3n4/3p4/3R4/8/8/K7 w - - 0 1');sp(g,'sonicboom','d4','d5');assert.equal(g.chess.get('d7')?.type,'n');assert.equal(g.chess.get('d6')?.type,'p');});
 test('Banshee sonar bypasses shield and reduces CD',()=>{let g=lab('banshee','rhino','k7/8/3n4/8/3R4/8/8/K7 w - - 0 1');g.fx[g.ids.d6]={shield:true,shieldUntil:10};g.slots.w.sonicboom.readyAt=8;sp(g,'sonar','d6');mv(g,'a8','b8');mv(g,'d4','d6');assert.equal(g.chess.get('d6')?.color,'w');assert.equal(g.slots.w.sonicboom.readyAt,7);});

@@ -1,11 +1,11 @@
 {
   "name": "echiquier-du-neant",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "node preview.mjs",
-    "test": "node qa/engine.test.mjs && node qa/terrain.test.mjs && node qa/wave2.test.mjs && node qa/special.test.mjs && node qa/audit.test.mjs && node qa/balance.test.mjs && node qa/wave3.test.mjs && node qa/wave4.test.mjs && node qa/wave5.test.mjs && node qa/wave6.test.mjs && node qa/wave7.test.mjs && node qa/wave8.test.mjs && node qa/wave9.test.mjs && node qa/review09.test.mjs",
+    "test": "node qa/engine.test.mjs && node qa/terrain.test.mjs && node qa/wave2.test.mjs && node qa/special.test.mjs && node qa/audit.test.mjs && node qa/balance.test.mjs && node qa/wave3.test.mjs && node qa/wave4.test.mjs && node qa/wave5.test.mjs && node qa/wave6.test.mjs && node qa/wave7.test.mjs && node qa/wave8.test.mjs && node qa/wave9.test.mjs && node qa/review09.test.mjs && node qa/wave10.test.mjs",
     "test:matrix": "node qa/matrix.test.mjs",
     "test:browser": "node qa/browser.test.mjs"
   },
