@@ -1,3 +1,4 @@
+import {cpuAcceptsDraw} from '../public/echiquier/match-end.mjs';
 import assert from 'node:assert/strict';
 import {newGame,spellActions,playSpell,info,FRAMES,classifyFrame,outcome,spellUnlocked,simulateLegalOption} from '../public/echiquier/engine.mjs';
 import {freshProfile,priceFor,purchase,settleMatch,beginMatch,createStore,renewContracts,PROFILE_KEY} from '../public/echiquier/progression.mjs';
@@ -7,7 +8,7 @@ assert.throws(()=>purchase(p,'mag',3),/ordre/);assert.throws(()=>purchase(p,'rhi
 p.balance=10000;for(const id of ['mag','volt','excalibur']){p=purchase(p,id,2);p=purchase(p,id,3);}assert.equal(p.balance,9610);assert.equal(p.kits.mag,3);p=purchase(p,'zephyr',1);assert.equal(p.kits.zephyr,1);
 const g=newGame('mag','volt',undefined,{rapid:true,kitLevels:{w:1,b:1}});assert.equal(info(g,FRAMES.mag.spells[1]).lockedShop,true);assert.equal(spellActions(g,'polarize').length,0);assert.equal(playSpell(g,'polarize','d2','e2'),false);assert.ok(spellActions(g,'pull').length);
 const p0=freshProfile(),match=beginMatch(p0,'mag',{id:'win1'});const mate=newGame('mag','volt','7k/6Q1/6K1/8/8/8/8/8 b - - 0 1',{kitLevels:{w:1,b:1}});assert.equal(outcome(mate)?.winner,'w');const earned=settleMatch(p0,match,mate,'finished','2026-12-28');assert.equal(earned.balance,180);assert.equal(settleMatch(earned,match,mate,'finished','2026-12-28'),earned);
-const early=newGame('mag','volt',undefined,{kitLevels:{w:1,b:1}});let abandoned=settleMatch(earned,beginMatch(earned,'mag',{id:'early'}),early,'abandon','2026-12-28');assert.equal(abandoned.balance,earned.balance);early.turns={w:8,b:8};abandoned=settleMatch(abandoned,beginMatch(abandoned,'mag',{id:'late'}),early,'abandon','2026-12-28');assert.equal(abandoned.balance,earned.balance+85);
+const early=newGame('mag','volt',undefined,{kitLevels:{w:1,b:1}});let abandoned=settleMatch(earned,beginMatch(earned,'mag',{id:'early'}),early,'abandon','2026-12-28');assert.equal(abandoned.balance,earned.balance);early.turns={w:8,b:7};abandoned=settleMatch(abandoned,beginMatch(abandoned,'mag',{id:'seven'}),early,'abandon','2026-12-28');assert.equal(abandoned.balance,earned.balance);assert.equal(abandoned.ledger.at(-1).rounds,7);assert.equal(abandoned.ledger.at(-1).breakdown.base,0);early.turns={w:8,b:8};abandoned=settleMatch(abandoned,beginMatch(abandoned,'mag',{id:'late'}),early,'abandon','2026-12-28');assert.equal(abandoned.balance,earned.balance+85);
 assert.equal(settleMatch(abandoned,{...match,id:'discovery',mode:'discovery'},mate,'finished','2026-12-28'),abandoned);assert.equal(settleMatch(abandoned,{...match,id:'rapid',rapid:true},mate,'finished','2026-12-28'),abandoned);
 const db=new Map();const storage={getItem:k=>db.get(k)??null,setItem:(k,v)=>db.set(k,v)};const store=createStore(storage);store.transact(()=>earned);assert.equal(createStore(storage).read().balance,180);db.set(PROFILE_KEY,'oops');assert.throws(()=>createStore(storage).read(),/illisible/);
 console.log('PASS progression domain, prices, economy, engine lock and persistent ledger');
@@ -22,3 +23,9 @@ const failing=createStore({getItem:()=>JSON.stringify(p0),setItem:()=>{throw Err
 console.log('PASS kit-limited mate, bonus parent lock, contract/daily accounting, terminal rewards and storage failure');
 
 const kings='4k3/8/8/8/8/8/8/4K3 w - - 0 1';const resLocked=newGame('sevagoth','mag',kings,{kitLevels:{w:1,b:1}}),resFull=newGame('sevagoth','mag',kings,{kitLevels:{w:3,b:1}});assert.equal(outcome(resLocked).reason,'Rois seuls');assert.equal(outcome(resFull),null);console.log('PASS locked resurrection cannot postpone kings-only draw');
+
+// Negotiation policy is independent of terminal rewards, including the seven/eight boundary.
+const drawEven=newGame('mag','volt');drawEven.turns={w:8,b:7};assert.equal(cpuAcceptsDraw(drawEven),false);drawEven.turns={w:8,b:8};assert.equal(cpuAcceptsDraw(drawEven),true);
+const drawAhead=newGame('mag','volt','4k3/8/8/8/8/8/7r/4K3 w - - 0 1');drawAhead.turns={w:8,b:8};assert.equal(cpuAcceptsDraw(drawAhead),false);
+const drawBehind=newGame('mag','volt','4k3/8/8/8/8/8/7R/4K3 w - - 0 1');drawBehind.turns={w:8,b:8};assert.equal(cpuAcceptsDraw(drawBehind),true);
+console.log('PASS negotiated CPU draw policy, seven/eight boundary, equal/ahead/behind');

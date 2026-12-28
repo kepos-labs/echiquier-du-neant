@@ -36,6 +36,8 @@ Le palier exprime la complexité, pas une hiérarchie de puissance.
 
 ## Dernières versions
 
+- **0.16.2 - Fin de partie et stabilité :** cartes interactives stables au clic, abandon et proposition de nulle ; accord local ou décision du Céphalon (huit tours complets minimum, position matérielle non favorable). Les nulles négociées ne rapportent aucun Vestige.
+
 - **0.16.1 — Codex et arsenal :** guide du joueur à jour, tableau des cinq paliers, cartes de pouvoir lisibles pour les deux camps et inspection adverse épinglable ; suppression des infobulles natives sur ces cartes.
 - **0.16 — Archives Orokin :** sélection à deux terminaux animés, passifs, formations et pouvoirs issus du roster ; animation désactivable et respect des préférences de mouvement réduit.
 - **0.15 — Illustrations tactiques :** 22 types d’unités et invocations, terrains, statuts et ressources représentés visuellement ; formes et badges préservés pour la lisibilité.

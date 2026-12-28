@@ -166,3 +166,7 @@ body.playing .player{margin:0}.player.active .hud-resources:not(:has(.hud-resour
 @media(min-width:1051px) and (max-height:800px){body.playing .arena{--stage-size:clamp(19rem,calc(100dvh - 26rem),45rem)}.playing .player-dock .power{padding:.45rem;min-height:6.25rem;gap:.22rem}.playing .player-dock .power[aria-pressed=true]{padding:calc(.45rem - 1px)}.playing .player-dock .power strong{font-size:.84rem}.playing .player-dock .power small{font-size:.69rem}.playing .player-dock .power .details{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:.73rem;line-height:1.35;margin-top:.25rem}.playing .player-dock .power .charges{font-size:.68rem;line-height:1.25}}
 
 @media(min-width:1051px) and (min-height:801px){body.playing .arena{--stage-size:clamp(19rem,calc(100dvh - 28rem),45rem)}.player-dock .power .details{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}}
+
+/* Match controls share the existing tactical surface and remain visible after a result. */
+.match-controls{padding:.7rem;border:1px solid #414639;border-radius:9px;background:var(--surface)}
+.match-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin-top:.45rem}.match-actions button{font-size:.8rem;min-height:42px;padding:.45rem}.match-actions #abandon{border-color:#986d60;color:#f0bbab}.match-controls p{margin:.4rem 0 0;color:var(--dim);font-size:.78rem}.match-controls p:empty{display:none}
