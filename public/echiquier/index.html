@@ -4,13 +4,13 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#161813"><meta name="description" content="Échecs tactiques inspirés de Warframe : choisissez une Warframe, jouez ses pouvoirs à la place d’un coup. Prototype communautaire.">
 <meta property="og:title" content="Échiquier du Néant · Le Relais"><meta property="og:description" content="67 Warframes en laboratoire : pouvoirs, terrain, résurrection et formations."><meta property="og:url" content="https://archimedean.pages.dev/echiquier/"><meta property="og:image" content="https://archimedean.pages.dev/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
-<title>Échiquier du Néant · Le Relais</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./game.css?v=16.3">
-<script type="module" src="./game.mjs?v=16.3"></script>
+<title>Échiquier du Néant · Le Relais</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./game.css?v=16.4">
+<script type="module" src="./game.mjs?v=16.4"></script>
 </head>
 <body>
 <a class="skip" href="#main">Aller au jeu</a>
 <div class="shell">
-<header class="top"><a href="/" class="brand"><span aria-hidden="true">◆</span> TAU // LE RELAIS</a><span class="code">SIMULATION 01 · ALPHA 0.16.3</span></header>
+<header class="top"><a href="/" class="brand"><span aria-hidden="true">◆</span> TAU // LE RELAIS</a><span class="code">SIMULATION 01 · ALPHA 0.16.4</span></header>
 <main id="main">
 <div class="mast"><div><p class="eyebrow">CONCLAVE / LABORATOIRE TACTIQUE</p><h1>Échiquier du Néant</h1><p>Le jeu des rois, réinventé par les Tenno.</p></div><span class="badge">LABORATOIRE · NON CLASSÉ</span></div>
 <section id="setup" class="setup">
@@ -21,7 +21,7 @@
     <article class="draft"><label for="blackFrame"><span class="side-dot black-dot"></span> Joueur noir</label><select id="blackFrame"><option value="volt">Volt · Mobilité</option><option value="mag">Mag · Contrôle</option><option value="excalibur">Excalibur · Offensive</option><option value="ember">Ember · Feu / Ressources</option><option value="frost">Frost · Glace / Terrain</option><option value="dagath">Dagath · Escadron maudit</option></select><div id="previewB"></div></article>
   </div>
   <section class="roster-overview" aria-labelledby="rosterHeading">
-    <div class="roster-head"><div><p class="eyebrow">CODEX // ARSENAL DU NÉANT</p><h3 id="rosterHeading">67 Warframes · 201 pouvoirs</h3></div><span class="badge">ALPHA 0.16.3</span></div>
+    <div class="roster-head"><div><p class="eyebrow">CODEX // ARSENAL DU NÉANT</p><h3 id="rosterHeading">67 Warframes · 201 pouvoirs</h3></div><span class="badge">ALPHA 0.16.4</span></div>
     <ul id="rosterTiers" class="roster-tiers" aria-label="Répartition du roster par palier"></ul>
     <p>Les paliers distinguent la complexité des kits, pas leur puissance. Les formations, passifs et pouvoirs sont détaillés dans chaque archive Orokin.</p>
   </section>
@@ -35,7 +35,7 @@
 </section>
 <section id="game" hidden aria-label="Partie d’échecs">
  <div class="arena">
-  <aside class="duel-side white-side" data-camp="w"><h2 class="camp-heading"><span class="side-dot white-dot"></span> Blancs</h2><div id="arsenalW" class="camp-arsenal"><div class="player-dock"><div class="power-head"><h2>Arsenal actif</h2><span id="frameLabel" class="code"></span></div><p id="passiveInfo" class="passive-info"></p><p class="arsenal-hint">Clique pour armer un pouvoir, survole pour inspecter.</p><div id="powers" class="powers"></div></div></div><div id="railContentW" class="camp-captures"></div><section class="inspector"><div class="power-head"><h2>Inspecteur</h2><button id="pinInspector" type="button" aria-pressed="false">Épingler</button></div><div id="inspectContent"></div></section><div class="webcam-reserve">OBS · Zone caméra</div></aside>
+  <aside class="duel-side white-side" data-camp="w"><h2 class="camp-heading"><span class="side-dot white-dot"></span> Blancs</h2><div id="arsenalW" class="camp-arsenal"><div class="player-dock"><div class="power-head"><h2>Arsenal actif</h2><span id="frameLabel" class="code"></span></div><p id="passiveInfo" class="passive-info"></p><p class="arsenal-hint">Clique pour armer un pouvoir, survole pour inspecter.</p><div id="powers" class="powers"></div></div></div><div id="railContentW" class="camp-captures"></div><div class="webcam-reserve">OBS · Zone caméra</div></aside>
   <div class="board-zone">
    <div class="player" id="playerB"></div>
    <div id="quickbar" class="quickbar" role="group" aria-label="Pouvoirs rapides"></div><p id="boardHint" class="board-hint"></p><div id="graveTray" class="grave-tray" hidden><p id="trayTitle">Choisir une option</p><div id="graveChoices"></div></div><div class="board-surround">
@@ -44,13 +44,12 @@
    </div>
    <div class="player" id="playerW"></div>
    <div class="board-tools"><button id="flip" type="button">↻ Retourner</button><button id="normal" type="button">Coup classique</button><button id="restart" type="button">Nouvelle partie</button></div>
-  </div>
-  <aside class="right duel-side black-side" data-camp="b"><h2 class="camp-heading"><span class="side-dot black-dot"></span> Noirs</h2><div id="arsenalB" class="camp-arsenal"><section class="opponent-arsenal" aria-labelledby="opponentHeading"><div class="power-head"><h2 id="opponentHeading">Arsenal adverse</h2><span id="opponentName" class="code"></span></div><p class="arsenal-hint">Lecture seule · clique pour épingler une capacité dans l’inspecteur.</p><div id="opponentCards" class="opponent-cards"></div></section></div><div id="railContentB" class="camp-captures"></div>
-
+   <div class="duel-debrief"><section class="inspector"><div class="power-head"><h2>Inspecteur</h2><button id="pinInspector" type="button" aria-pressed="false">Épingler</button></div><div id="inspectContent"></div></section><div class="history"><div class="power-head"><h2>Journal du duel</h2><span class="code" id="moveCount"></span></div><ol id="history"></ol></div></div>
    <section class="match-controls" aria-labelledby="matchControlsTitle"><div class="power-head"><h2 id="matchControlsTitle">Fin de partie</h2></div><div class="match-actions"><button id="drawOffer" type="button">Proposer la nulle</button><button id="abandon" type="button">Abandonner</button></div><p id="drawNotice" role="status" aria-live="polite"></p></section>
    <section id="matchReward" class="match-reward" hidden><p class="eyebrow">PROGRESSION LOCALE</p><p id="rewardText"></p><button id="retryReward" type="button" hidden>Réessayer la sauvegarde</button></section>
-
-   <div class="history"><div class="power-head"><h2>Journal du duel</h2><span class="code" id="moveCount"></span></div><ol id="history"></ol></div><div class="hud-settings"><label><input id="streamMode" type="checkbox"> Mode stream</label><label><input id="contrastMode" type="checkbox"> Contraste renforcé</label><label><input id="reducedFx" type="checkbox"> Effets réduits</label></div>
+   <div class="hud-settings"><label><input id="streamMode" type="checkbox"> Mode stream</label><label><input id="contrastMode" type="checkbox"> Contraste renforcé</label><label><input id="reducedFx" type="checkbox"> Effets réduits</label></div>
+  </div>
+  <aside class="right duel-side black-side" data-camp="b"><h2 class="camp-heading"><span class="side-dot black-dot"></span> Noirs</h2><div id="arsenalB" class="camp-arsenal"><section class="opponent-arsenal" aria-labelledby="opponentHeading"><div class="power-head"><h2 id="opponentHeading">Arsenal adverse</h2><span id="opponentName" class="code"></span></div><p class="arsenal-hint">Lecture seule · clique pour épingler une capacité dans l’inspecteur.</p><div id="opponentCards" class="opponent-cards"></div></section></div><div id="railContentB" class="camp-captures"></div>
   </aside>
  </div>
 </section>

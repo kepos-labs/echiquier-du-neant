@@ -198,3 +198,12 @@ body.playing .board-zone{grid-area:board;grid-template-areas:'opponent' 'hint' '
 /* The transmission floats on the upper edge, never over the pieces. The hint keeps its space. */
 .turn-transmission{top:-.1rem;left:50%;transform:translate(-50%,-100%);display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:0;padding:.28rem .7rem;max-width:calc(100% - .8rem);white-space:nowrap;box-shadow:0 3px 14px #1117}.turn-transmission .eyebrow{margin:0;font-size:.57rem;line-height:1}.turn-transmission h2{font-size:.87rem;line-height:1.15}.turn-transmission #instruction{display:none}.board-zone:has(.turn-transmission:not(.dismissed)) .board-hint{visibility:hidden}
 @media(max-width:580px){.turn-transmission{top:-.1rem;gap:.3rem;padding:.24rem .45rem}.turn-transmission .eyebrow{font-size:.52rem}.turn-transmission h2{font-size:.77rem}}
+
+/* Shared camp rows align capture boxes regardless of roster; debrief follows the board. */
+body.playing .arena{grid-template-areas:'white board black' 'white board black' 'white board black' 'white board black';grid-template-rows:auto auto auto minmax(0,1fr)}
+.duel-side{grid-template-rows:subgrid;align-self:stretch;row-gap:normal}.camp-arsenal{display:flex;flex-direction:column;align-self:stretch}.camp-arsenal>.player-dock,.camp-arsenal>.opponent-arsenal{flex:1;grid-area:auto}.camp-captures{align-self:start}
+body.playing .board-zone{grid-template-areas:'opponent' 'hint' 'tray' 'board' 'white' 'tools' 'debrief' 'end' 'reward' 'settings';align-self:start}
+.duel-debrief{grid-area:debrief;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;align-items:stretch;margin-top:.35rem;min-width:0}.duel-debrief .inspector,.duel-debrief .history{min-width:0;margin:0;overflow-wrap:anywhere}.duel-debrief .history ol{max-height:12rem}.duel-debrief .history .power-head{flex-wrap:wrap}.board-zone>.match-controls{grid-area:end}.board-zone>.match-reward{grid-area:reward}.board-zone>.hud-settings{grid-area:settings}
+@media(max-width:1050px){body.playing .arena{grid-template-areas:'board board' 'white black' 'white black' 'white black' 'white black';grid-template-rows:auto auto auto auto minmax(0,1fr)}}
+@media(max-width:760px){body.playing .board-zone{grid-template-areas:'opponent' 'quick' 'hint' 'tray' 'board' 'white' 'tools' 'debrief' 'end' 'reward' 'settings'}}
+@media(max-width:580px){body.playing .arena{grid-template-areas:'board' 'white' 'black';grid-template-rows:auto auto auto}.duel-side{grid-template-rows:none;align-self:start;row-gap:.6rem}.duel-debrief{grid-template-columns:1fr}}

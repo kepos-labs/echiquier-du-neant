@@ -36,6 +36,8 @@ Le palier exprime la complexité, pas une hiérarchie de puissance.
 
 ## Dernières versions
 
+- **0.16.4 - HUD harmonisé :** prises des deux camps alignées ; inspecteur et journal sous le plateau, commandes de fin de partie en dessous.
+
 - **0.16.3 - HUD face à face :** arsenaux Blancs/Noirs fixes, prises sous chaque camp, annonce flottante de tour et mouvements animés selon les identités réelles du moteur. Respect du mode Effets réduits.
 
 - **0.16.2 - Fin de partie et stabilité :** cartes interactives stables au clic, abandon et proposition de nulle ; accord local ou décision du Céphalon (huit tours complets minimum, position matérielle non favorable). Les nulles négociées ne rapportent aucun Vestige.
