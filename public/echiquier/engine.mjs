@@ -1,28 +1,28 @@
 import { Chess } from './chess.mjs';
-import {SQ,other,xy,delta,man,adjacent,at,boardMap as map,royal,allowedLanding,empty,activeTerrain,blocks,slippery,rayClear,attacked,kingInCheck,terrainPseudoMoves,fxAt,inRift,tokenAt,captureAllowed,pawnStop,pinnedPawn,forceImmune,day,cageAllows,pieceKind,noStop,cheb,wrapAt,moveAt,moveDelta,trinityLinked,material,lanternAllows,enemyHalf,blessedAt,sonarBypass,stoppingTile,heavyImmune,reserved,captureBypass,unitBlocks,webStops,minorKind,protectionPurge} from './terrain.mjs?v=12';
-import {WAVE2,WAVE_FORMATIONS} from './wave2-frames.mjs?v=12';
-import {waveActions,WAVE_SINGLE,GLOBAL as WAVE2_GLOBAL,MODES as WAVE2_MODES,ORB_MOVE} from './wave2-actions.mjs?v=12';
-import {WAVE3,WAVE3_FORMATIONS} from './wave3-frames.mjs?v=12';
-import {wave3Actions,wave3BonusSpells,WAVE3_SINGLE,WAVE3_GLOBAL,WAVE3_MODES} from './wave3-actions.mjs?v=12';
-import {WAVE4,WAVE4_FORMATIONS} from './wave4-frames.mjs?v=12';
-import {wave4Actions,WAVE4_SINGLE,WAVE4_GLOBAL,WAVE4_MODES} from './wave4-actions.mjs?v=12';
-import {WAVE5,WAVE5_FORMATIONS} from './wave5-frames.mjs?v=12';
-import {wave5Actions,WAVE5_SINGLE,WAVE5_GLOBAL,WAVE5_MODES,bansheeTax} from './wave5-actions.mjs?v=12';
-import {WAVE6,WAVE6_FORMATIONS} from './wave6-frames.mjs?v=12';
-import {wave6Actions,WAVE6_SINGLE,WAVE6_GLOBAL} from './wave6-actions.mjs?v=12';
-import {WAVE7,WAVE7_FORMATIONS} from './wave7-frames.mjs?v=12';
-import {wave7Actions,WAVE7_SINGLE,WAVE7_MODES,WAVE7_BONUS,balloonPop} from './wave7-actions.mjs?v=12';
-import {WAVE8,WAVE8_FORMATIONS} from './wave8-frames.mjs?v=12';
-import {wave8Actions,WAVE8_SINGLE,rollFor,grantDecree,challengeSatisfied,randomAt} from './wave8-actions.mjs?v=12';
-import {WAVE9,WAVE9_FORMATIONS} from './wave9-frames.mjs?v=12';
-import {wave9Actions,WAVE9_SINGLE,wave9BonusSpells} from './wave9-actions.mjs?v=12';
-import {WAVE10,WAVE10_FORMATIONS} from './wave10-frames.mjs?v=12';
-import {wave10Actions,WAVE10_SINGLE,NEW_MALUS} from './wave10-actions.mjs?v=12';
-import {WAVE11,WAVE11_FORMATIONS} from './wave11-frames.mjs?v=12';
-import {wave11Actions,WAVE11_SINGLE,wave11RestoreCaptured,wave11OnCapture,wave11AfterMoves,wave11Start,wave11Commit} from './wave11-actions.mjs?v=12';
+import {SQ,other,xy,delta,man,adjacent,at,boardMap as map,royal,allowedLanding,empty,activeTerrain,blocks,slippery,rayClear,attacked,kingInCheck,terrainPseudoMoves,fxAt,inRift,tokenAt,captureAllowed,pawnStop,pinnedPawn,forceImmune,day,cageAllows,pieceKind,noStop,cheb,wrapAt,moveAt,moveDelta,trinityLinked,material,lanternAllows,enemyHalf,blessedAt,sonarBypass,stoppingTile,heavyImmune,reserved,captureBypass,unitBlocks,webStops,minorKind,protectionPurge} from './terrain.mjs?v=13';
+import {WAVE2,WAVE_FORMATIONS} from './wave2-frames.mjs?v=13';
+import {waveActions,WAVE_SINGLE,GLOBAL as WAVE2_GLOBAL,MODES as WAVE2_MODES,ORB_MOVE} from './wave2-actions.mjs?v=13';
+import {WAVE3,WAVE3_FORMATIONS} from './wave3-frames.mjs?v=13';
+import {wave3Actions,wave3BonusSpells,WAVE3_SINGLE,WAVE3_GLOBAL,WAVE3_MODES} from './wave3-actions.mjs?v=13';
+import {WAVE4,WAVE4_FORMATIONS} from './wave4-frames.mjs?v=13';
+import {wave4Actions,WAVE4_SINGLE,WAVE4_GLOBAL,WAVE4_MODES} from './wave4-actions.mjs?v=13';
+import {WAVE5,WAVE5_FORMATIONS} from './wave5-frames.mjs?v=13';
+import {wave5Actions,WAVE5_SINGLE,WAVE5_GLOBAL,WAVE5_MODES,bansheeTax} from './wave5-actions.mjs?v=13';
+import {WAVE6,WAVE6_FORMATIONS} from './wave6-frames.mjs?v=13';
+import {wave6Actions,WAVE6_SINGLE,WAVE6_GLOBAL} from './wave6-actions.mjs?v=13';
+import {WAVE7,WAVE7_FORMATIONS} from './wave7-frames.mjs?v=13';
+import {wave7Actions,WAVE7_SINGLE,WAVE7_MODES,WAVE7_BONUS,balloonPop} from './wave7-actions.mjs?v=13';
+import {WAVE8,WAVE8_FORMATIONS} from './wave8-frames.mjs?v=13';
+import {wave8Actions,WAVE8_SINGLE,rollFor,grantDecree,challengeSatisfied,randomAt} from './wave8-actions.mjs?v=13';
+import {WAVE9,WAVE9_FORMATIONS} from './wave9-frames.mjs?v=13';
+import {wave9Actions,WAVE9_SINGLE,wave9BonusSpells} from './wave9-actions.mjs?v=13';
+import {WAVE10,WAVE10_FORMATIONS} from './wave10-frames.mjs?v=13';
+import {wave10Actions,WAVE10_SINGLE,NEW_MALUS} from './wave10-actions.mjs?v=13';
+import {WAVE11,WAVE11_FORMATIONS} from './wave11-frames.mjs?v=13';
+import {floodArrivals,wave11Actions,WAVE11_SINGLE,wave11RestoreCaptured,wave11OnCapture,wave11AfterMoves,wave11Start,wave11Commit} from './wave11-actions.mjs?v=13';
 export const GLOBAL=new Set([...WAVE2_GLOBAL,...WAVE3_GLOBAL,...WAVE4_GLOBAL,...WAVE5_GLOBAL,...WAVE6_GLOBAL]);
 export const MODES={...WAVE2_MODES,...WAVE3_MODES,...WAVE4_MODES,...WAVE5_MODES,...WAVE7_MODES};
-export {SQ} from './terrain.mjs?v=12';
+export {SQ} from './terrain.mjs?v=13';
 export const FRAMES={
   mag:{name:'Mag',role:'Contrôle',color:'#82c9cc',sigil:'◉',desc:'Polarité : un pion ennemi adjacent orthogonalement à deux de tes pièces ne peut pas avancer (il peut capturer).',spells:[
     {id:'pull',name:'Attraction',en:'Pull',cd:3,uses:3,unlock:2,desc:'Attire un pion adverse de deux cases vers ton camp, si les deux cases sont libres. Pas de promotion par pouvoir.'},
@@ -216,7 +216,13 @@ function makeAction(g,desc){
  for(const cap of captures){
     const actual=!cap.saved&&!cap.token&&!cap.shadow&&!cap.golem&&!cap.venari&&!fx[attacker]?.sevaShadow;
     wave11OnCapture({g,desc,pos,ids,fx,team,c,cap,actual,attacker,attackPiece,freeze,state:wave11State});
-    if(actual&&desc.kind==='normal'&&g.frames[cap.color]==='caliban'&&['p','n','b','r','q'].includes(pieceKind(g,desc.from,attackPiece))){team[cap.color].adaptKind=pieceKind(g,desc.from,attackPiece);team[cap.color].adaptUntil=g.ply+3;}
+    if(actual&&desc.kind==='normal'&&g.frames[cap.color]==='caliban'&&!royal(attackPiece)){
+      const source=fxAt(g,desc.from);
+      if(!tokenAt(g,desc.from)&&!source.golem&&!source.venari&&!source.shadow){
+        team[cap.color].adaptKind=pieceKind(g,desc.from,attackPiece);
+        team[cap.color].adaptUntil=g.ply+3;
+      }
+    }
     if(actual&&desc.kind==='normal'&&g.frames[c]==='uriel'&&(pieceKind(g,desc.from,attackPiece)==='demon'||cap.sulfurMark>g.ply&&cap.sulfurOwner===c)){team[c].sulfur=Math.min(3,(team[c].sulfur||0)+1);sulfurCD++;}
     if(actual&&desc.kind==='normal'&&g.frames[cap.color]==='brysko'&&cap.type!=='p'&&Object.entries(before).some(([s,p])=>p.color===cap.color&&pieceKind(g,s,p)==='laika'))bryskoReset[cap.color]=true;
     if(cap.special==='laika'&&!team[cap.color].laikaUsed){team[cap.color].laikaUsed=true;team[cap.color].laikaPending=g.turns[cap.color]+2;team[cap.color].laikaId=cap.id;}
@@ -306,6 +312,9 @@ function makeAction(g,desc){
  }
  if(desc.releaseBalloons&&!returnBalloons(Object.values(offboard).filter(x=>x.owner===c),{...v,offboard,ply:g.ply,turns:g.turns},terrain,true))return null;
  const nextPly=g.ply+(bonus?0:1),nextTurns={...g.turns};if(!bonus)nextTurns[c]++;
+ const flooding=g.frames.w==='hydroid'||g.frames.b==='hydroid';
+ if(flooding)floodArrivals({...g,ids,fx,team,terrain,offboard},pos,terrain,g.ids,nextTurns);
+ const beforeReturns=flooding&&!bonus?{...ids}:null;
  // Check the acting king before terrain and temporary states expire, then simulate expiration and delayed events.
  v={...g,ids,fx,team,corrosion,offboard};
  if(kingInCheck(v,pos,c,terrain)||bonus&&kingInCheck(v,pos,other(c),terrain))return null;
@@ -372,6 +381,7 @@ function makeAction(g,desc){
  }
  if(!bonus&&g.frames[c]==='brysko'&&team[c].laikaPending>0&&nextTurns[c]>=team[c].laikaPending&&!Object.entries(pos).some(([s,p])=>p.color===c&&fx[ids[s]]?.special==='laika')&&!Object.values(offboard).some(x=>x.p.color===c&&x.fx.special==='laika')){const anchors=SQ.filter(s=>pos[s]?.color===c&&['r','q','k'].includes(pieceKind(vv,s,pos[s]))),opKing=SQ.find(s=>royal(pos[s])&&pos[s].color===other(c));for(const s of SQ.filter(t=>anchors.some(a=>adjacent(a,t))&&empty(pos,t)&&!blocks(vv,t,c,next)&&!noStop(vv,t,c,next))){const id=team[c].laikaId||c+':laika-return';pos[s]={type:'n',color:c};ids[s]=id;fx[id]={special:'laika'};if(!kingInCheck(vv,pos,c,next)&&!attacked(vv,pos,opKing,c,next,s)){delete team[c].laikaPending;recalledIds.push(id);affected.push(s);reset=true;break;}delete pos[s];delete ids[s];delete fx[id];}}
  if(!bonus){const side=other(c);for(const [s,p] of Object.entries(pos))if(p.color===side&&p.type==='p'&&SQ.some(t=>pos[t]?.color===c&&fx[ids[t]]?.token==='oversphere'&&man(t,s)===1))fx[ids[s]]={...fx[ids[s]],silence:Math.max(fx[ids[s]]?.silence||0,nextTurns[side]+1)};}
+ if(beforeReturns)floodArrivals({...vv,terrain:next},pos,next,beforeReturns,nextTurns);
  if(!bonus)wave11Start(vv,pos,next,c);
  if(kingInCheck(vv,pos,c,next))return null;
  if(!bonus&&g.frames[c]==='koumei'&&team[c].challenge){const ch=team[c].challenge;if(desc.kind==='normal'&&ch.until>g.turns[c]&&challengeSatisfied(ch.id,moving,c,captures,kingInCheck(vv,pos,other(c),next))){decreeAward=grantDecree(team[c],ch.rewardSeed);delete team[c].challenge;}else if(ch.until<=nextTurns[c])delete team[c].challenge;}

@@ -1,5 +1,5 @@
-import {FRAMES} from './engine.mjs?v=12';
-import {actionPreview,zoneEdges,xy,terrainTokens,geometryInfo,pieceLabel,pieceStatuses,abilitySummary,resourceWidgets,classifyFrame,checkPaths} from './presentation.mjs';
+import {FRAMES} from './engine.mjs?v=13';
+import {actionPreview,zoneEdges,xy,terrainTokens,geometryInfo,pieceLabel,pieceStatuses,abilitySummary,resourceWidgets,classifyFrame,checkPaths} from './presentation.mjs?v=13';
 const ns='http://www.w3.org/2000/svg';
 const el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!=null)a.textContent=text;return a;};
 const svg=(tag,attrs)=>{const a=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))a.setAttribute(k,v);return a;};

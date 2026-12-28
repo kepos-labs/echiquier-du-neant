@@ -1,5 +1,5 @@
-import {decorateSquare,drawPreview,inspect,addPlayerWidgets,updateRail,resetInspector,inspectAbility} from './hud.mjs';
-import {FRAMES,FORMATIONS,FRAME_TIERS,anomalyFlags,SQ,newGame,info,normalMoves,spellActions,playMove,playSpell,outcome,cpuChoice,isCheck,stunnedAt,burnedAt,RES_COST,isSingleSpell,availableSpells,GLOBAL,MODES} from './engine.mjs?v=12';
+import {decorateSquare,drawPreview,inspect,addPlayerWidgets,updateRail,resetInspector,inspectAbility} from './hud.mjs?v=13';
+import {FRAMES,FORMATIONS,FRAME_TIERS,anomalyFlags,SQ,newGame,info,normalMoves,spellActions,playMove,playSpell,outcome,cpuChoice,isCheck,stunnedAt,burnedAt,RES_COST,isSingleSpell,availableSpells,GLOBAL,MODES} from './engine.mjs?v=13';
 const $=id=>document.getElementById(id);
 const pieces={p:'♟',n:'♞',b:'♝',r:'♜',q:'♛',k:'♚'};
 const titles={p:'pion',n:'cavalier',b:'fou',r:'tour',q:'dame',k:'roi'};

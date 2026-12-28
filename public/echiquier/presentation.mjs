@@ -1,6 +1,6 @@
 // Read-only presentation adapters. Legal actions are evaluated by engine.mjs, never by the renderer.
-import {stunnedAt,info,FRAMES,classifyFrame,simulateLegalOption} from './engine.mjs?v=12';
-import {reach,boardMap,attacked,other,kingInCheck,pieceKind,specialLimit} from './terrain.mjs';
+import {stunnedAt,info,FRAMES,classifyFrame,simulateLegalOption} from './engine.mjs?v=13';
+import {reach,boardMap,attacked,other,kingInCheck,pieceKind,specialLimit} from './terrain.mjs?v=13';
 const square=s=>typeof s==='string'&&/^[a-h][1-8]$/.test(s);
 export const xy=s=>[s.charCodeAt(0)-97,8-Number(s[1])];
 const active=(value,clock)=>Number(value)>clock;
