@@ -5,3 +5,5 @@ qa/*.png
 .env.*
 .DS_Store
 Thumbs.db
+
+private-rooms.sqlite*

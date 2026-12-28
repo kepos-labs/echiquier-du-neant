@@ -58,3 +58,9 @@ Le déploiement du Relais demeure indépendant du dépôt. Les changements de je
 Projet communautaire non officiel, sans affiliation à Digital Extremes. Warframe et ses personnages appartiennent à leurs ayants droit. Aucun asset propriétaire du jeu n’est inclus.
 
 Le dépôt est public pour suivre son développement ; la licence du code original reste à choisir. Le composant tiers chess.js 1.4.0 est distribué sous [BSD-2-Clause](public/echiquier/LICENSE-chess.txt) avec sa notice.
+
+### Laboratoire des duels privés (branche expérimentale, non publiée)
+
+- `npm run dev:private` : arbitre + interface locale uniquement (`http://127.0.0.1:8789/`), SQLite privé ignoré par git.
+- `npm run test:private-codec` ; `npm run test:private-server` ; `npm run test:private-browser` : vérifications moteur, contrat HTTP, deux profils Chromium indépendants.
+- [Contrat et limites](docs/PRIVATE-SERVER-PROTOTYPE.md). Koumei reste exclue du réseau expérimental tant que l'entropie et ses intentions ne sont pas prouvées non prédictibles. Aucun Vestige et aucun hébergement distant dans ce jalon.
