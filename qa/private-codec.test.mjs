@@ -41,3 +41,31 @@ for(const intent of [{kind:'spell',spellId:'sketch',from:'mode:anvil',to:'d4'},{
 
 // Regression: Nekros shadow expires while Atlas's petrification timer is still active.
 const orphan0=lab('nekros','atlas','7k/8/8/8/1r6/8/1B5P/K7 b - - 0 1'),orphanEncoded=encodeCanonical(orphan0);let orphanState=orphan0;const orphanJournal=[];for(const intent of [{kind:'move',from:'b4',to:'b2'},{kind:'spell',spellId:'shadows',from:'grave:w:b2',to:'c2'},{kind:'move',from:'h8',to:'g8'},{kind:'move',from:'h2',to:'h3'},{kind:'move',from:'g8',to:'h8'},{kind:'move',from:'h3',to:'h4'},{kind:'spell',spellId:'petrify',from:'c2',to:'c2'},{kind:'move',from:'h4',to:'h5'},{kind:'move',from:'h8',to:'g8'},{kind:'move',from:'h5',to:'h6'}]){const r=await applyIntent(orphanState,{seat:orphanState.chess.turn(),actionId:'orphan-'+orphanJournal.length,expectedSeq:orphanJournal.length,intent});assert.ok(r.ok,r.code);orphanState=r.state;orphanJournal.push(r.entry);await roundtrip(orphanState);if(orphanJournal.length===9){assert.ok(!Object.values(orphanState.ids).includes('w:b2'));assert.equal(orphanState.frozen['w:b2'].until,5);assert.ok(!projectPublic(orphanState).board.some(p=>p.id==='w:b2'));}if(orphanJournal.length===10)assert.equal(orphanState.frozen['w:b2'],undefined);}assert.equal(await stateDigest(await replayJournal(orphanEncoded,orphanJournal)),await stateDigest(orphanState));const forged=decodeCanonical(encodeCanonical(initial));forged.frozen['w:missing']={color:'w',until:4};assert.throws(()=>encodeCanonical(forged),/historical proof/);console.log('PASS expired frozen shadow retains inert timer with historical proof only, then expires, replay parity');
+
+for(const [frame,bonus,from,to,ep] of [
+ ['chroma','thornstep','e5','d6','-'],
+ ['chroma','thornstep','e5','f5','d6'],
+ ['chroma','thornstep','e4','d3','-'],
+ ['nova','orbmove','d4','d5','-']
+]){
+ const black=from==='e4';
+ let game=newGame(black?'volt':frame,black?frame:'volt',undefined,{seed:9,kitLevels:{w:3,b:3}});
+ const start=encodeCanonical(game),entries=[];
+ const moves=black?['a2a3','e7e5','e2e3','e5e4','b1c3','g8f6','a3a4','b8c6','h2h3','thorns','d2d4',bonus]:
+   ['e2e4','e7e6','e4e5','b8c6','g1f3','a7a6','b1c3','h7h6',
+   ...(frame==='nova'?['d2d3','a6a5','antimatter']:['thorns']),'d7d5',bonus];
+ for(const step of moves){
+  const intent=privateIntents(game).find(i=>step===bonus?i.spellId===step&&i.from===from&&i.to===to:
+    step==='thorns'?i.spellId===step&&i.from===from:
+    step==='antimatter'?i.spellId===step&&i.from==='d3'&&i.to==='d4':
+    i.kind==='move'&&i.from+i.to===step);
+  assert.ok(intent,step);
+  const r=await applyIntent(game,{seat:game.chess.turn(),expectedSeq:entries.length,actionId:'ep'+entries.length,intent});
+  assert.ok(r.ok);entries.push(r.entry);game=r.state;
+ }
+ assert.equal(snapshot(game).fen.split(' ')[3],ep);
+ assert.equal(game.chess.turn(),black?'b':'w');
+ await roundtrip(game);
+ assert.equal(await stateDigest(await replayJournal(start,entries)),await stateDigest(game));
+ console.log('PASS bonus en passant',bonus,to);
+}

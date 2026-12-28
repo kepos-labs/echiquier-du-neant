@@ -101,9 +101,17 @@ function fenFor(g,pos,affected,reset,ep='-',bonus=false){
  const old=g.chess.fen({forceEnpassantSquare:true}).split(' '),before=map(g.chess),c=g.chess.turn();
  let rights=old[2]==='-'?'':old[2];
  for(const s of affected){const p=before[s],r=rookRight(p,s);if(r)rights=rights.replace(r,'');if(royal(p))rights=rights.replace(p.color==='w'?/[KQ]/g:/[kq]/g,'');}
+ if(bonus){
+  ep=old[3];
+  if(ep!=='-'){
+   // A free action can occupy the target or remove the pawn without ending the turn.
+   const pawn=pos[ep[0]+(c==='w'?'5':'4')];
+   if(pos[ep]||pawn?.type!=='p'||pawn.color===c)ep='-';
+  }
+ }
  const rows=[];
  for(let rank=8;rank>=1;rank--){let row='',n=0;for(const f of 'abcdefgh'){const p=pos[f+rank];if(!p)n++;else{if(n){row+=n;n=0;}row+=p.color==='w'?p.type.toUpperCase():p.type;}}if(n)row+=n;rows.push(row);}
- return rows.join('/')+' '+(bonus?c:other(c))+' '+(rights||'-')+' '+(bonus?old[3]:ep)+' '+(bonus?Number(old[4]):reset?0:Number(old[4])+1)+' '+(Number(old[5])+(!bonus&&c==='b'?1:0));
+ return rows.join('/')+' '+(bonus?c:other(c))+' '+(rights||'-')+' '+ep+' '+(bonus?Number(old[4]):reset?0:Number(old[4])+1)+' '+(Number(old[5])+(!bonus&&c==='b'?1:0));
 }
 function expireShield(f,ply){
  if(f.shieldUntil!==undefined&&f.shieldUntil<=ply){delete f.shield;delete f.shieldUntil;delete f.halo;}
