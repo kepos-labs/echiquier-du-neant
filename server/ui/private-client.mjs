@@ -13,7 +13,8 @@ const errors={ROOM_COMMAND_LIMIT:'Limite de commandes atteinte. Crée une nouvel
 function showError(e){message(errors[e.message]||'Action non appliquée : '+e.message);}
 async function sync(force=false){if(!session||polling||busy&&!force)return;polling=true;try{const next=await request(route());connectivity(true);accept(next);}catch(e){if(e.status===401||e.status===404){showError(e);forget();}else{connectivity(false);if(force)showError(e);}}finally{polling=false;}}
 const pendingKey=key+'.pending';
-const invite=new URL(location.href).searchParams.get('room')?.toUpperCase()||'';
+const currentInvite=()=>new URL(location.href).searchParams.get('room')?.toUpperCase()||'';
+const invite=currentInvite();
 let rosterReady=false,starting=false,pending=null;
 function storePending(value){
  pending=value;
@@ -37,7 +38,7 @@ async function enter(create){
  if(!pending){
   const claim=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))))
     .replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
-  storePending({claim,invite,until:Date.now()+300000,code:create?null:$('code').value.trim().toUpperCase(),preset:$('preset').value});
+  storePending({claim,invite:currentInvite(),until:Date.now()+300000,code:create?null:$('code').value.trim().toUpperCase(),preset:$('preset').value});
  }
  const {code,claim,preset}=pending;
  busy=true;render();
