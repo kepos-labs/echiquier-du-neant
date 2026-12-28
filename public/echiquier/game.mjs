@@ -1,9 +1,10 @@
+import {cpuAcceptsDraw} from './match-end.mjs?v=16.2';
 import {renderPieceArt} from './art.mjs?v=15';
 import {pieceKind} from './terrain.mjs?v=14';
 import {pieceLabel} from './presentation.mjs?v=15';
 import {beginMatch,settleMatch,kitLevel,mastery} from './progression.mjs?v=14';
 import {bindShop,loadProfile,currentProfile,storageError,profileTransaction} from './shop.mjs?v=14';
-import {decorateSquare,drawPreview,inspect,addPlayerWidgets,updateRail,resetInspector,inspectAbility} from './hud.mjs?v=15';
+import {decorateSquare,drawPreview,inspect,addPlayerWidgets,updateRail,resetInspector,inspectAbility,drawOpponentArsenal} from './hud.mjs?v=16.3';
 import {FRAMES,FORMATIONS,FRAME_TIERS,anomalyFlags,SQ,newGame,info,normalMoves,spellActions,playMove,playSpell,outcome,cpuChoice,isCheck,stunnedAt,burnedAt,RES_COST,isSingleSpell,availableSpells,GLOBAL,MODES} from './engine.mjs?v=14';
 const $=id=>document.getElementById(id);
 const pieces={p:'♟',n:'♞',b:'♝',r:'♜',q:'♛',k:'♚'};
@@ -13,24 +14,76 @@ let game=null,mode='cpu',spell=null,source=null,flipped=false,focusSquare='e2',b
 function make(tag,cls='',txt=''){let e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e;}
 function formation(container,id){const squares=[];for(const p of FORMATIONS[id].toLowerCase())if(/[1-8]/.test(p))for(let i=0;i<Number(p);i++)squares.push(make('span','empty-slot','·'));else squares.push(make('span','',id==='wukong'&&p==='q'?'◈':id==='siriusorion'&&p==='q'?'☀':pieces[p]));container.replaceChildren(...squares);}
 function powerMeta(sp){return sp.uses+' charge'+(sp.uses>1?'s':'')+(sp.unlock?' · T'+sp.unlock:'')+(sp.cd?' · CD '+sp.cd:sp.uses===1?' · Ultime':' · Sans CD');}
+function archiveStream(id,frame,tier){
+ const stream=make('div','archive-stream');stream.setAttribute('aria-hidden','true');
+ const status=make('div');status.append(make('b','','◆ ARCHIVE AUTHENTIFIÉE '),make('span','archive-cursor'));
+ const row=make('div','archive-stream-row');
+ for(const line of ['> INDEX // '+id.toUpperCase()+' · '+tier,'> SIGNATURE // '+frame.role.toUpperCase(),'> CANAUX // '+frame.spells.length+' · DOSSIER SYNCHRONISÉ'])row.append(make('span','archive-stream-line',line));
+ stream.append(status,row);return stream;
+}
+const motionControl=$('draftMotion'),draftGrid=document.querySelector('.draft-grid');
+motionControl.addEventListener('click',()=>{const off=draftGrid.dataset.motion!=='off';draftGrid.dataset.motion=off?'off':'on';motionControl.textContent=off?'Reprendre les animations':'Pause des animations';});
+
 function preview(id,idOut){
- const frame=FRAMES[id],out=$(idOut);out.replaceChildren();out.className='frame-preview';out.style.setProperty('--frame',frame.color);
+ const frame=FRAMES[id],out=$(idOut),level=$('playTrack').value==='progression'?(kitLevel(currentProfile(),$('whiteFrame').value)||1):3;
+ const archiveKey=id+'|'+level;if(out.dataset.archiveKey===archiveKey)return;out.dataset.archiveKey=archiveKey;
+ out.replaceChildren();out.className='frame-preview archive-terminal';out.style.setProperty('--frame',frame.color);
+ const tier=FRAME_TIERS.findIndex(t=>t.keys.includes(id))+1;
+ const index=make('div','archive-index');index.append(make('span','','◆ ARCHIVE OROKIN // P'+tier),make('span','',idOut==='previewW'?'CANAL 01 · BLANC':'CANAL 02 · NOIR'));out.append(index);
  const ident=make('div','frame-identity'),symbol=make('span','sigil',frame.sigil);symbol.setAttribute('aria-hidden','true');
  const title=make('div');title.append(make('h3','',frame.name),make('small','',frame.role));ident.append(symbol,title);
  const formationEl=make('div','formation');formationEl.setAttribute('aria-label','Formation de départ');formation(formationEl,id);
- const spells=make('div','preview-spells'),level=$('playTrack').value==='progression'?(kitLevel(currentProfile(),$('whiteFrame').value)||1):3;for(const [i,sp] of frame.spells.entries()){let row=make('div','preview-spell'+(i>=level?' preview-locked':''));row.append(make('span','',sp.name),make('span','',i>=level?'🔒 Boutique':powerMeta(sp)));spells.append(row);}
- if(!frame.spells.length)spells.append(make('p','','Pouvoirs non définis, formation jouable.'));out.append(ident,make('p','',frame.desc),formationEl);if(id==='rhino')out.append(make('p','','+ pion f3/f6 · 3 tours · 0 fou'));if(id==='nekros')out.append(make('p','','+ pions avancés c3/f3 (c6/f6)'));if(id==='vauban')out.append(make('p','','Tours b/g · cavaliers a/h · sans roque'));if(id==='nidus')out.append(make('p','','12 pions · 3 tours · aucune Dame'));if(id==='equinox')out.append(make('p','','Aile Jour a–d / Nuit e–h · sans roque'));if(id==='mirage')out.append(make('p','','2 clones en c3/f3 (c6/f6)'));if(id==='khora')out.append(make('p','','Venari en d3/d6 · trou en g1/g8'));if(id==='atlas')out.append(make('p','','2 Golems c3/f3 (c6/f6) · pas de cavalier'));if(id==='mesa')out.append(make('p','','4 Fous, aucun Cavalier'));if(id==='gauss')out.append(make('p','','Pions d/e avancés en rangée 3 (6 pour les noirs)'));if(id==='wukong')out.append(make('p','','Jumeaux d1/d3 (d8/d6 pour les noirs), aucune Dame'));if(id==='titania')out.append(make('p','','Fous a/h, Tours c/f, sans roque'));if(id==='kullervo')out.append(make('p','','4 Fous, 3 Cavaliers, aucune Dame'));if(id==='siriusorion')out.append(make('p','','Sirius d1/d8, Orion d3/d6 · aucune Dame · frère actif + étoiles'));if(anomalyFlags(id).length)out.append(make('small','anomaly-tag','ANOMALIE · '+anomalyFlags(id).map(f=>({topology:'topologie',offboard:'hors-jeu',autonomy:'autonomie','double-kit':'double-kit',wheel:'roue',kit:'kit'})[f]||f).join(' / ')));if(id==='zephyr')out.append(make('p','','Pions a/h avancés ; couture a/h active'));if(id==='xaku')out.append(make('p','','Aucune tour · unités avancées en a3/d3/e3/h3 (rang 6 pour les noirs)'));out.append(spells);
+ const spells=make('div','preview-spells');for(const [i,sp] of frame.spells.entries()){const row=make('details','preview-spell'+(i>=level?' preview-locked':'')),summary=make('summary');summary.append(make('span','',sp.name),make('span','',i>=level?'🔒 Boutique · '+powerMeta(sp):powerMeta(sp)));row.append(summary,make('p','archive-spell-description',sp.desc));spells.append(row);}
+ if(!frame.spells.length)spells.append(make('p','','Pouvoirs non définis, formation jouable.'));out.append(ident,archiveStream(id,frame,tier),make('h4','archive-section','01 // PASSIF'),make('p','archive-passive',frame.desc),make('h4','archive-section','02 // FORMATION'),formationEl);if(id==='rhino')out.append(make('p','','+ pion f3/f6 · 3 tours · 0 fou'));if(id==='nekros')out.append(make('p','','+ pions avancés c3/f3 (c6/f6)'));if(id==='vauban')out.append(make('p','','Tours b/g · cavaliers a/h · sans roque'));if(id==='nidus')out.append(make('p','','12 pions · 3 tours · aucune Dame'));if(id==='equinox')out.append(make('p','','Aile Jour a–d / Nuit e–h · sans roque'));if(id==='mirage')out.append(make('p','','2 clones en c3/f3 (c6/f6)'));if(id==='khora')out.append(make('p','','Venari en d3/d6 · trou en g1/g8'));if(id==='atlas')out.append(make('p','','2 Golems c3/f3 (c6/f6) · pas de cavalier'));if(id==='mesa')out.append(make('p','','4 Fous, aucun Cavalier'));if(id==='gauss')out.append(make('p','','Pions d/e avancés en rangée 3 (6 pour les noirs)'));if(id==='wukong')out.append(make('p','','Jumeaux d1/d3 (d8/d6 pour les noirs), aucune Dame'));if(id==='titania')out.append(make('p','','Fous a/h, Tours c/f, sans roque'));if(id==='kullervo')out.append(make('p','','4 Fous, 3 Cavaliers, aucune Dame'));if(id==='siriusorion')out.append(make('p','','Sirius d1/d8, Orion d3/d6 · aucune Dame · frère actif + étoiles'));if(anomalyFlags(id).length)out.append(make('small','anomaly-tag','ANOMALIE · '+anomalyFlags(id).map(f=>({topology:'topologie',offboard:'hors-jeu',autonomy:'autonomie','double-kit':'double-kit',wheel:'roue',kit:'kit'})[f]||f).join(' / ')));if(id==='zephyr')out.append(make('p','','Pions a/h avancés ; couture a/h active'));if(id==='xaku')out.append(make('p','','Aucune tour · unités avancées en a3/d3/e3/h3 (rang 6 pour les noirs)'));out.append(make('h4','archive-section','03 // CAPACITÉS'),spells);let i=0;for(const el of out.children){if(el===index||el===spells||el.classList.contains('archive-stream'))continue;el.classList.add('archive-reveal');el.style.setProperty('--line',Math.min(i++,5));}
 }
 function refreshDraft(){preview($('whiteFrame').value,'previewW');preview($('blackFrame').value,'previewB');$('seedField').hidden=$('playTrack').value==='progression'||![$('whiteFrame').value,$('blackFrame').value].includes('koumei');}
 for(const id of ['whiteFrame','blackFrame'])$(id).addEventListener('change',refreshDraft);
 function populateRoster(){const allow=$('allowAnomalies').checked,progress=$('playTrack').value==='progression';
  for(const id of ['whiteFrame','blackFrame']){const element=$(id),selected=element.value,groups=[];
-  for(const tier of FRAME_TIERS){const group=make('optgroup');group.label=tier.label;for(const key of tier.keys){if(!allow&&anomalyFlags(key).length||progress&&((id==='whiteFrame'&&!kitLevel(currentProfile(),key))||(anomalyFlags(key).length&&mastery(currentProfile())<3)))continue;const f=FRAMES[key],o=make('option','',f.name+' · '+f.role);o.value=key;if(progress&&id==='whiteFrame')o.textContent+=' · Kit '+kitLevel(currentProfile(),key)+'/3';group.append(o);}if(group.children.length)groups.push(group);}
+  for(const tier of FRAME_TIERS){const group=make('optgroup');group.label=tier.label;for(const key of tier.keys){if(!allow&&anomalyFlags(key).length||progress&&((id==='whiteFrame'&&!kitLevel(currentProfile(),key))||(anomalyFlags(key).length&&mastery(currentProfile())<3)))continue;const f=FRAMES[key],o=make('option','',f.name+' · '+f.role);o.value=key;o.style.setProperty('--option-color',f.color);if(progress&&id==='whiteFrame')o.textContent+=' · Kit '+kitLevel(currentProfile(),key)+'/3';group.append(o);}if(group.children.length)groups.push(group);}
   element.replaceChildren(...groups);element.value=FRAMES[selected]&&(allow||!anomalyFlags(selected).length)&&(!progress||((id!=='whiteFrame'||kitLevel(currentProfile(),selected))&&(!anomalyFlags(selected).length||mastery(currentProfile())>=3)))?selected:(id==='whiteFrame'?'mag':'volt');
  }refreshDraft();
 }
 function syncTrack(){const progress=$('playTrack').value==='progression';if(progress){$('mode').value='cpu';$('labUnlock').checked=false;}$('mode').disabled=progress;$('labUnlock').disabled=progress;$('start').disabled=progress&&!!storageError();$('trackHint').textContent=progress?'Progression solo · difficulté Normal · ton adversaire utilise le même nombre de pouvoirs débloqués. Aucun test rapide ni duel local ne rapporte de Vestiges.':'Découverte : toutes les Warframes et tous les pouvoirs accessibles, sans gain de Vestiges.';populateRoster();}
-$('playTrack').addEventListener('change',()=>{loadProfile();syncTrack();});$('allowAnomalies').addEventListener('change',populateRoster);bindShop({onClose:syncTrack});syncTrack();formation($('dagathFormation'),'dagath');
+$('playTrack').addEventListener('change',()=>{loadProfile();syncTrack();});$('allowAnomalies').addEventListener('change',populateRoster);bindShop({onClose:syncTrack});syncTrack();
+const rosterTiers=$('rosterTiers'),tierRoster=$('tierRoster'),tierFrames=$('tierFrames');
+const tierButtons=[];let displayedTier=null,pinnedTier=null,focusTier=null;
+function showTier(index){
+ if(index===null){tierRoster.hidden=true;displayedTier=null;}
+ else if(displayedTier!==index||tierRoster.hidden){
+  const tier=FRAME_TIERS[index];$('tierRosterTitle').textContent=tier.label;$('tierRosterCount').textContent=tier.keys.length+' WARFRAMES // CODEX COMPLET';
+  tierFrames.replaceChildren(...tier.keys.map(key=>{const frame=FRAMES[key],li=make('li','tier-frame',frame.name);li.style.setProperty('--frame',frame.color);return li;}));
+  displayedTier=index;tierRoster.hidden=false;
+ }
+ tierButtons.forEach((b,i)=>{b.setAttribute('aria-expanded',String(displayedTier===i));b.classList.toggle('tier-pinned',pinnedTier===i);});
+}
+for(const [index,tier] of FRAME_TIERS.entries()){
+ const li=make('li','roster-tier');li.dataset.count=String(tier.keys.length);
+ const button=make('button','tier-trigger');button.type='button';button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls','tierRoster');
+ const count=make('strong','',String(tier.keys.length)),label=make('span','',tier.label),mark=make('span','tier-marker','⌄');mark.setAttribute('aria-hidden','true');button.append(count,label,mark);li.append(button);rosterTiers.append(li);tierButtons.push(button);
+ button.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')showTier(index);});
+ button.addEventListener('focus',()=>{focusTier=index;showTier(index);});
+ button.addEventListener('click',()=>{pinnedTier=pinnedTier===index?null:index;if(pinnedTier===null)focusTier=null;showTier(pinnedTier);});
+}
+const overview=rosterTiers.closest('.roster-overview');
+overview.addEventListener('pointerleave',()=>showTier(pinnedTier??focusTier));
+overview.addEventListener('focusout',e=>{if(!overview.contains(e.relatedTarget)){focusTier=null;showTier(pinnedTier);}});
+overview.addEventListener('keydown',e=>{if(e.key==='Escape'){pinnedTier=null;focusTier=null;showTier(null);e.preventDefault();}});
+$('rosterHeading').textContent=Object.keys(FRAMES).length+' Warframes · '+Object.values(FRAMES).reduce((n,f)=>n+f.spells.length,0)+' pouvoirs';
+let previousPieces=new Map(),turnKey=null,moveEffects=[];
+function dismissTurn(){$('turnTransmission').classList.add('dismissed');}
+function showTurn(){const c=game.chess.turn(),key=c+':'+game.turns[c];if(lastResult){dismissTurn();return;}if(key===turnKey)return;turnKey=key;$('turnTransmission').style.setProperty('--frame',FRAMES[game.frames[c]].color);$('turnTransmission').classList.remove('dismissed');}
+function clearMoveEffects(){for(const a of moveEffects)a.cancel();moveEffects=[];for(const b of boardButtons.values())b.parentElement.classList.remove('piece-moving','piece-impact');}
+function animateCommitted(){
+ const next=new Map(Object.entries(game.ids).filter(([sq])=>game.chess.get(sq)).map(([sq,id])=>[id,sq]));
+ clearMoveEffects();const before=previousPieces;previousPieces=next;
+ if(!before.size||$('reducedFx').checked||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const moves=[];for(const [id,to] of next){const from=before.get(id);if(!from||from===to)continue;const a=boardButtons.get(from),b=boardButtons.get(to);if(!a||!b)continue;const ar=a.getBoundingClientRect(),br=b.getBoundingClientRect();moves.push({b,dx:ar.left-br.left,dy:ar.top-br.top});}
+ for(const {b,dx,dy} of moves){const cell=b.parentElement,piece=b.querySelector('.piece');cell.classList.add('piece-moving');const effect=piece.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'translate(0,0)'}],{duration:Math.min(300,170+Math.hypot(dx,dy)*.18),easing:'cubic-bezier(.2,.72,.26,1)'});moveEffects.push(effect);effect.onfinish=()=>{cell.classList.remove('piece-moving');};}
+ for(const [id,sq] of before)if(!next.has(id)){const cell=boardButtons.get(sq)?.parentElement;if(cell)cell.classList.add('piece-impact');}
+}
+$('reducedFx').addEventListener('change',()=>{if($('reducedFx').checked)clearMoveEffects();});
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{if(e.matches)clearMoveEffects();});
 const isCpu=()=>game&&mode==='cpu'&&game.chess.turn()==='b';
 function focusOn(s){const prev=boardButtons.get(focusSquare);if(prev)prev.tabIndex=-1;focusSquare=s;const button=boardButtons.get(s);if(button){button.tabIndex=0;button.focus({preventScroll:true});button.scrollIntoView({block:'nearest',inline:'nearest'});}}
 function drawBoard(){
@@ -43,14 +96,14 @@ function drawBoard(){
  b.append(make('span','piece'));b.firstChild.setAttribute('aria-hidden','true');
  if(file===0){const coord=make('span','coordinate rank',s[1]);coord.setAttribute('aria-hidden','true');b.append(coord);}
  if(rank===7){const coord=make('span','coordinate file',s[0]);coord.setAttribute('aria-hidden','true');b.append(coord);}
- b.addEventListener('pointerdown',e=>{touchCandidate=e.pointerType==='touch'?s:null;});b.addEventListener('click',()=>{focusOn(s);const candidate=touchCandidate;touchCandidate=null;if(candidate===s&&previewOption(s)&&touchConfirmed!==s){touchConfirmed=s;hoverSquare(s);return;}touchConfirmed=null;squareClick(s);});b.addEventListener('focus',()=>{if(focusSquare!==s){boardButtons.get(focusSquare)?.setAttribute('tabindex','-1');focusSquare=s;b.tabIndex=0;}});
- b.addEventListener('pointerenter',()=>hoverSquare(s));b.addEventListener('pointerleave',()=>{if(touchConfirmed!==s)drawPreview(game,null,flipped);});b.addEventListener('focus',()=>hoverSquare(s));boardButtons.set(s,b);cell.append(b);row.append(cell);
+ b.addEventListener('pointerdown',e=>{if(!isCpu())dismissTurn();touchCandidate=e.pointerType==='touch'?s:null;});b.addEventListener('click',()=>{if(!isCpu())dismissTurn();focusOn(s);const candidate=touchCandidate;touchCandidate=null;if(candidate===s&&previewOption(s)&&touchConfirmed!==s){touchConfirmed=s;hoverSquare(s);return;}touchConfirmed=null;squareClick(s);});b.addEventListener('focus',()=>{if(focusSquare!==s){boardButtons.get(focusSquare)?.setAttribute('tabindex','-1');focusSquare=s;b.tabIndex=0;}});
+ b.addEventListener('pointerenter',()=>hoverSquare(s));b.addEventListener('pointerleave',()=>{if(game&&touchConfirmed!==s)drawPreview(game,null,flipped);});b.addEventListener('focus',()=>hoverSquare(s));boardButtons.set(s,b);cell.append(b);row.append(cell);
  }board.append(row);}
  board.setAttribute('aria-label','Échiquier, '+(flipped?'noirs':'blancs')+' en bas'+(Object.values(game.frames).includes('zephyr')?' · couture a/h pour Zephyr':''));
 }
 $('board').addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!e.target.matches('button.square'))return;
- const order=flipped?[...SQ].reverse():SQ,i=order.indexOf(e.target.dataset.square),x=i%8,y=Math.floor(i/8),d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;
+ const order=flipped?[...SQ].reverse():SQ,i=order.indexOf(e.target.dataset.square),x=i%8,y=Math.floor(i/8),d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;if(!isCpu())dismissTurn();
  const nx=x+d[0],ny=y+d[1];if(nx<0||nx>7||ny<0||ny>7)return;e.preventDefault();focusOn(order[ny*8+nx]);});
 function player(label,c){let e=$(label),f=FRAMES[game.frames[c]];e.style.setProperty('--frame',f.color);e.classList.toggle('active',game.chess.turn()===c&&!lastResult);e.replaceChildren();
  const icon=make('span','sigil',f.sigil);icon.setAttribute('aria-hidden','true');
@@ -58,7 +111,7 @@ function player(label,c){let e=$(label),f=FRAMES[game.frames[c]];e.style.setProp
  if(game.frames[c]==='jade')ident.append(make('small','protea-resource','Chant : '+(game.team[c].jadeSong==='fury'?'Fureur':'Grâce')));if(game.frames[c]==='uriel')ident.append(make('small','protea-resource','Soufre '+(game.team[c].sulfur||0)+'/3'));if(game.frames[c]==='narin')ident.append(make('small','protea-resource','Glace '+(game.team[c].ice||0)+'/4'));if(game.frames[c]==='caliban'&&game.team[c].adaptUntil>game.ply)ident.append(make('small','protea-resource','Adaptation : '+titles[game.team[c].adaptKind]));if(game.frames[c]==='ember')ident.append(make('small','ember-resource','Flammes '+game.flames[c]+' · Bonus feu '+game.bonus[c]));if(game.frames[c]==='protea')ident.append(make('small','protea-resource','Cadence '+(game.team[c].cadenceReady?'charge gratuite prête':(game.team[c].cadenceCount||0)+'/3')));if(game.frames[c]==='siriusorion')ident.append(make('small','protea-resource','Actif : '+(game.team[c].activeBrother==='orion'?'Orion':'Sirius')+' · Étoiles '+(game.team[c].stars||[]).map(x=>x==='sirius'?'☀':'☾').join(' ')+(game.team[c].stars?.length?'':'0')));if(game.frames[c]==='grendel'){const belly=Object.values(game.offboard||{}).filter(x=>x.type==='belly'&&x.owner===c);ident.append(make('small','protea-resource','Ventre '+belly.length+'/2 '+belly.map(x=>pieces[x.p.type]).join(' ')));}if(game.frames[c]==='koumei'){const t=game.team[c],last=[...game.log].reverse().find(x=>x.color===c&&x.dice);ident.append(make('small','protea-resource','Décrets '+(t.decrees||[]).map(x=>({fortune:'Fortune',silk:'Soie',aegis:'Égide'})[x]).join(' · ')+' · Graine '+game.rngSeed));if(last)ident.append(make('small','protea-resource','Dés '+last.dice.join(' / ')+' · '+last.dice.reduce((a,b)=>a+b,0)));if(t.challenge)ident.append(make('small','protea-resource','Défi : '+({pawn:'Pion en 5e rangée',minor:'Capture par Cavalier/Fou',center:'Non-pion au centre',check:'Donner échec'})[t.challenge.id]+' ('+(t.challenge.until-game.turns[c])+' tours)'));}if(game.frames[c]==='follie')ident.append(make('small','protea-resource','Ballons '+Object.values(game.offboard||{}).filter(x=>x.owner===c).length));if(game.frames[c]==='baruuk')ident.append(make('small','protea-resource','Retenue '+(game.team[c].restraint??4)+'/4'));if(game.frames[c]==='sevagoth')ident.append(make('small','protea-resource','Âmes '+(game.team[c].souls||0)+'/4'));if(game.frames[c]==='dante')ident.append(make('small','protea-resource','Pages '+(game.team[c].pages||0)+'/2 · '+(game.team[c].lastVerse==='light'?'Triomphe':game.team[c].lastVerse==='dark'?'Tragédie':'Aucun verset')));if(game.frames[c]==='citrine')ident.append(make('small','protea-resource','Éclats '+(game.team[c].shards||0)+'/3'));if(game.frames[c]==='octavia')ident.append(make('small','protea-resource',(game.turns[c]+1)%2?'Temps fort':'Temps faible'));if(game.frames[c]==='temple')ident.append(make('small','protea-resource','Lizzie '+(game.team[c].lizzie||0)+'/3 · '+(game.team[c].lastActionWasMove?'Contre-Temps':'Hors Sync')));if(game.frames[c]==='nokko')ident.append(make('small','protea-resource','Décomposition '+(game.team[c].decompositionUsed?'utilisée':'disponible')));e.append(icon,ident,make('span','turns','Tour '+(game.turns[c]+1)));addPlayerWidgets(game,c,e);}
 function spellOptions(id){return available.get(id)||[]}
 function multiPrefix(id,actions=spellOptions(id)){if(id==='crucible')return 'creuset';if(id==='razorwhirl')return 'whirl';if(id==='mercy')return 'mercy';if(id==='hakchum')return 'frost';if(id==='takedown'&&actions.some(a=>a.from.startsWith('summon:')))return 'summon';return id==='regurgitate'?'belly': id==='grasp'?'copy':id==='chakram'?'chakra':id==='bloodletting'?'blood':['raksh','ulfrun'].includes(id)?'hunt':id==='shatter'&&actions.some(a=>a.from.startsWith('cut:'))?'cut':null;}
-function setMode(id){if(lastResult||isCpu())return;if(GLOBAL.has(id)||spellOptions(id).some(a=>a.from==='global'&&a.to==='global')){if(playSpell(game,id,'global','global'))afterAction();return;}spell=id;source=null;render(false);if(id){const first=spellOptions(id)[0]?.from;if(first&&SQ.includes(first))focusOn(first);else if(id==='regurgitate')$('graveChoices').querySelector('button:not(:disabled)')?.focus();else if(multiPrefix(id)&&first)focusOn(first.split(':')[1]);else if(id==='inferno'||id==='shadows'||MODES[id])$('graveChoices').querySelector('button:not(:disabled)')?.focus();}}
+function setMode(id){if(lastResult||isCpu())return;dismissTurn();if(GLOBAL.has(id)||spellOptions(id).some(a=>a.from==='global'&&a.to==='global')){if(playSpell(game,id,'global','global'))afterAction();return;}spell=id;source=null;render(false);if(id){const first=spellOptions(id)[0]?.from;if(first&&SQ.includes(first))focusOn(first);else if(id==='regurgitate')$('graveChoices').querySelector('button:not(:disabled)')?.focus();else if(multiPrefix(id)&&first)focusOn(first.split(':')[1]);else if(id==='inferno'||id==='shadows'||MODES[id])$('graveChoices').querySelector('button:not(:disabled)')?.focus();}}
 function powerState(s,opts,compact=false){return s.lockedShop?'🔒 Boutique':s.disabled?'Silence':s.restraintBlocked?'Retenue requise : 0':s.bonus?'Action gratuite':s.unlockWait?(compact?'T':'Disponible T')+(game.turns[game.chess.turn()]+s.unlockWait+1):s.wait?'CD '+s.wait:!s.remaining&&!s.free?'Épuisé':s.free?'Charge gratuite':opts.length?(compact?'Prêt · '+s.remaining:'Prêt'):'Sans cible';}
 function powerDisabled(s,opts){return Boolean(lastResult||isCpu()||s.lockedShop||s.disabled||s.restraintBlocked||(!s.bonus&&(s.wait||(!s.remaining&&!s.free)))||!opts.length);}
 function createPower(sp){
@@ -68,10 +121,10 @@ function createPower(sp){
  const num=make('span','number',s.bonus?'↺':String(FRAMES[game.frames[game.chess.turn()]].spells.indexOf(sp)+1).padStart(2,'0'));num.setAttribute('aria-hidden','true');
  const text=make('span');text.append(make('strong','',sp.name),make('small','',sp.en),make('span','details',sp.desc));
  const charge=make('span','charges');charge.append(make('span','charge-line',s.remaining+'/'+sp.uses+' charge'+(sp.uses>1?'s':'')),make('span','',sp.id==='fireball'&&s.bonus?'Bonus gratuit':powerState(s,opts)));
- btn.append(num,text,charge);btn.title=sp.desc;const inspectPower=()=>inspectAbility(sp,powerState(s,opts));btn.addEventListener('focus',inspectPower);btn.addEventListener('pointerenter',inspectPower);btn.addEventListener('click',()=>setMode(spell===sp.id?null:sp.id));return btn;
+ btn.append(num,text,charge);const inspectPower=()=>inspectAbility(sp,powerState(s,opts));btn.addEventListener('focus',inspectPower);btn.addEventListener('pointerenter',inspectPower);btn.addEventListener('click',()=>setMode(spell===sp.id?null:sp.id));return btn;
 }
 function drawPowers(){
- const c=game.chess.turn(),frame=FRAMES[game.frames[c]];
+ const c=game.chess.turn(),frame=FRAMES[game.frames[c]];const dock=$('powers').closest('.player-dock'),other=$('opponentCards').closest('.opponent-arsenal');const current=$('arsenal'+c.toUpperCase()),opposing=$('arsenal'+(c==='w'?'B':'W'));if(dock.parentElement!==current){current.append(dock);opposing.append(other);}dock.classList.toggle('camp-active',!lastResult);other.classList.remove('camp-active');
  $('frameLabel').textContent=frame.name+' // '+frame.role;$('passiveInfo').textContent=frame.desc;
  const quick=$('quickbar');quick.replaceChildren(...availableSpells(game).map(sp=>{const s=info(game,sp),b=make('button','quick-power');b.type='button';b.style.setProperty('--frame',frame.color);b.setAttribute('aria-pressed',String(spell===sp.id));b.disabled=powerDisabled(s,spellOptions(sp.id));b.append(make('strong','',sp.name),make('small','',sp.id==='fireball'&&s.bonus?'Bonus gratuit':powerState(s,spellOptions(sp.id),true)));b.addEventListener('click',()=>setMode(spell===sp.id?null:sp.id));return b;}));
 
@@ -132,9 +185,9 @@ function render(changed=true){
  touchConfirmed=null;drawPreview(game,null,flipped);
  if(changed){
   normalAvailable=normalMoves(game);available=new Map();for(const sp of availableSpells(game))available.set(sp.id,spellActions(game,sp.id));
-  lastResult=outcome(game);if(lastResult&&progressMatch)settleProgress('finished');$('abandon').hidden=!progressMatch||!!lastResult;document.querySelector('.board-zone').classList.toggle('local-black',mode==='local'&&game.chess.turn()==='b');player('playerB','b');player('playerW','w');drawHistory();updateRail(game);inspect(game,null);
+  lastResult=outcome(game);if(lastResult&&progressMatch)settleProgress('finished');$('drawNotice').textContent='';player('playerB','b');player('playerW','w');drawHistory();updateRail(game);drawOpponentArsenal(game,game.chess.turn()==='w'?'b':'w');inspect(game,null);
  }
- drawSquares();drawPowers();drawStatus();drawGrave();
+ drawSquares();drawPowers();drawStatus();drawGrave();if(changed){animateCommitted();showTurn();}else if(lastResult)dismissTurn();$('abandon').disabled=!!lastResult;$('drawOffer').disabled=!!lastResult||isCpu();
  if(changed&&!lastResult&&isCpu()){
   clearTimeout(timer);const current=game;timer=setTimeout(()=>{if(game!==current||!isCpu()||lastResult)return;
    const move=cpuChoice(game);if(!move)return;
@@ -156,18 +209,28 @@ function squareClick(s){
  if(!spell&&p?.color===c){source=null;render(false);}
 }
 $('normal').addEventListener('click',()=>setMode(null));
-$('flip').addEventListener('click',()=>{flipped=!flipped;document.querySelector('.board-zone').classList.toggle('flipped',flipped);drawBoard();drawSquares();drawPreview(game,null,flipped);});
-$('game').addEventListener('keydown',e=>{if(['1','2','3'].includes(e.key)&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!$('promotion').open&&!$('resetDialog').open){const sp=FRAMES[game.frames[game.chess.turn()]].spells[Number(e.key)-1];if(sp&&!powerDisabled(info(game,sp),spellOptions(sp.id))){e.preventDefault();setMode(spell===sp.id?null:sp.id);}return;}if(e.key==='Escape'&&!$('promotion').open&&!$('resetDialog').open&&!isCpu()){source=null;spell=null;render(false);}});
+$('flip').addEventListener('click',()=>{clearMoveEffects();flipped=!flipped;document.querySelector('.board-zone').classList.toggle('flipped',flipped);drawBoard();drawSquares();drawPreview(game,null,flipped);});
+$('game').addEventListener('keydown',e=>{if(['1','2','3'].includes(e.key)&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!$('promotion').open&&!$('resetDialog').open&&!$('drawDialog').open&&!$('abandonDialog').open){const sp=FRAMES[game.frames[game.chess.turn()]].spells[Number(e.key)-1];if(sp&&!powerDisabled(info(game,sp),spellOptions(sp.id))){e.preventDefault();setMode(spell===sp.id?null:sp.id);}return;}if(e.key==='Escape'&&!$('promotion').open&&!$('resetDialog').open&&!$('drawDialog').open&&!$('abandonDialog').open&&!isCpu()){source=null;spell=null;render(false);}});
 $('promoChoices').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!pendingPromo)return;
  const p=pendingPromo;pendingPromo=null;$('promotion').close();if(playMove(game,p.from,p.to,b.value))afterAction();focusOn(p.to);
 });
 $('promoCancel').addEventListener('click',()=>{$('promotion').close();pendingPromo=null;});
 $('promotion').addEventListener('cancel',()=>{pendingPromo=null;});
-function back(){clearTimeout(timer);game=null;progressMatch=null;settlementKind=null;$('matchReward').hidden=true;$('abandon').hidden=true;source=null;spell=null;document.body.classList.remove('playing');$('game').hidden=true;$('setup').hidden=false;loadProfile();syncTrack();$('start').focus();}
+function back(){clearMoveEffects();previousPieces.clear();turnKey=null;clearTimeout(timer);game=null;progressMatch=null;settlementKind=null;$('matchReward').hidden=true;$('drawNotice').textContent='';source=null;spell=null;document.body.classList.remove('playing');$('game').hidden=true;$('setup').hidden=false;loadProfile();syncTrack();$('start').focus();}
 $('restart').addEventListener('click',()=>{if(!game?.log.length||lastResult)back();else{$('resetDialog').querySelector('p').textContent=progressMatch?'Le duel sera annulé sans récompense, quels que soient les tours joués. Utilise Abandonner pour une défaite volontaire.':'La partie locale actuelle sera perdue.';$('resetDialog').showModal();}});
 $('noReset').addEventListener('click',()=>$('resetDialog').close());
 $('yesReset').addEventListener('click',()=>{$('resetDialog').close();back();});
-$('abandon').addEventListener('click',()=>{if(game&&progressMatch&&!lastResult)$('abandonDialog').showModal();});
+function finishVoluntary(result,kind){
+ if(!game||lastResult)return;clearTimeout(timer);source=null;spell=null;lastResult=result;
+ if(progressMatch&&kind==='abandon')settleProgress('abandon');
+ else if(progressMatch){$('matchReward').hidden=false;$('retryReward').hidden=true;$('rewardText').textContent='Nulle négociée : aucun Vestige ni contrat.';}
+ player('playerB','b');player('playerW','w');render(false);
+}
+function resigningSide(){return mode==='cpu'?'w':game.chess.turn();}
+$('abandon').addEventListener('click',()=>{if(!game||lastResult)return;const c=resigningSide();$('abandonText').textContent=colors[c]+' abandonnent leur partie.'+(progressMatch?" Avant huit tours complets, aucun Vestige ; ensuite, défaite et affinité éventuelle, sans contrat.":' Aucun Vestige en Découverte.');$('abandonDialog').showModal();});
 $('noAbandon').addEventListener('click',()=>$('abandonDialog').close());
-$('yesAbandon').addEventListener('click',()=>{$('abandonDialog').close();if(!game||!progressMatch||lastResult)return;clearTimeout(timer);source=null;spell=null;lastResult={type:'win',winner:'b',reason:'Abandon'};settleProgress('abandon');$('abandon').hidden=true;render(false);});
-$('start').addEventListener('click',()=>{clearTimeout(timer);const progress=$('playTrack').value==='progression';loadProfile();if(progress&&storageError()){syncTrack();return;}const w=$('whiteFrame').value,b=$('blackFrame').value;progressMatch=null;settlementKind=null;$('matchReward').hidden=true;$('retryReward').hidden=true;if(progress){try{progressMatch=beginMatch(currentProfile(),w,{id:crypto.randomUUID(),opponent:b});}catch(e){$('profileWarning').textContent=e.message;$('profileWarning').hidden=false;return;}}document.body.classList.add('playing');resetInspector();game=newGame(w,b,undefined,{rapid:!progress&&$('labUnlock').checked,seed:progress||$('gameSeed').value===''?undefined:Number($('gameSeed').value),kitLevels:progressMatch?{w:progressMatch.kit,b:progressMatch.kit}:undefined});mode=progress?'cpu':$('mode').value;flipped=false;source=null;spell=null;lastResult=null;focusSquare='e2';document.querySelector('.board-zone').classList.remove('flipped');$('setup').hidden=true;$('game').hidden=false;drawBoard();render(true);focusOn('e2');});
+$('yesAbandon').addEventListener('click',()=>{$('abandonDialog').close();if(!game||lastResult)return;finishVoluntary({type:'win',winner:resigningSide()==='w'?'b':'w',reason:'Abandon'},'abandon');});
+$('drawOffer').addEventListener('click',()=>{if(!game||lastResult||isCpu())return;const c=game.chess.turn();$('drawNotice').textContent='';$('drawText').textContent=mode==='local'?colors[c]+' proposent la nulle. '+colors[c==='w'?'b':'w']+', acceptez-vous ?':'Envoyer la proposition au Céphalon ?'+(progressMatch?' Une nulle négociée ne rapporte aucun Vestige.':'');$('yesDraw').textContent=mode==='local'?'Accepter la nulle':'Envoyer la proposition';$('drawDialog').showModal();});
+$('noDraw').addEventListener('click',()=>{$('drawDialog').close();$('drawNotice').textContent='Proposition annulée ou refusée.';});
+$('yesDraw').addEventListener('click',()=>{$('drawDialog').close();if(!game||lastResult||isCpu())return;if(mode==='cpu'&&!cpuAcceptsDraw(game)){$('drawNotice').textContent='Le Céphalon refuse la nulle.';return;}$('drawNotice').textContent='Proposition acceptée.';finishVoluntary({type:'draw',reason:'Accord mutuel'},'draw');});
+$('start').addEventListener('click',()=>{clearMoveEffects();previousPieces.clear();turnKey=null;clearTimeout(timer);const progress=$('playTrack').value==='progression';loadProfile();if(progress&&storageError()){syncTrack();return;}const w=$('whiteFrame').value,b=$('blackFrame').value;progressMatch=null;settlementKind=null;$('matchReward').hidden=true;$('retryReward').hidden=true;if(progress){try{progressMatch=beginMatch(currentProfile(),w,{id:crypto.randomUUID(),opponent:b});}catch(e){$('profileWarning').textContent=e.message;$('profileWarning').hidden=false;return;}}document.body.classList.add('playing');resetInspector();game=newGame(w,b,undefined,{rapid:!progress&&$('labUnlock').checked,seed:progress||$('gameSeed').value===''?undefined:Number($('gameSeed').value),kitLevels:progressMatch?{w:progressMatch.kit,b:progressMatch.kit}:undefined});mode=progress?'cpu':$('mode').value;flipped=false;source=null;spell=null;lastResult=null;focusSquare='e2';document.querySelector('.board-zone').classList.remove('flipped');$('setup').hidden=true;$('game').hidden=false;drawBoard();render(true);focusOn('e2');});

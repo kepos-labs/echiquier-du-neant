@@ -53,13 +53,22 @@
 - Échiquier central, arsenaux, inspecteur, ressources et dock hors-plateau.
 - Grammaire visuelle commune et aperçu basé sur les actions légales réellement simulées ; interface clavier, tactile, 16:9 et mobile.
 
-## Alpha 0.14 - progression locale (candidat)
+## Livré : Alpha 0.14 - progression locale
 - Mode Découverte libre conservé ; solo Progression contre le Céphalon Normal avec kits progressifs, alignement des pouvoirs adverses et verrous moteur.
 - Boutique, Vestiges, maîtrise, trois contrats, registre idempotent et sauvegarde locale sans compte.
 - Aucun paiement, intégration Twitch, compte partagé ou multijoueur distant.
 
+## Livré : Alpha 0.15 – illustrations tactiques
+- Illustrations des 22 types d’unités et invocations, jetons de terrain, statuts et jauges ; maintien des indices tactiques accessibles.
+
+## Livré : Alpha 0.16 – archives Orokin
+- Terminaux de sélection animés à deux camps, informations du roster, option de pause et mouvement réduit.
+
+## Alpha 0.16.1 – guide du joueur et arsenaux
+- Guide actualisé, répartition des paliers issue du roster, véritables cartes des deux camps, lecture et inspection adverse sans lancer de pouvoir.
+
 ## Prochain : multijoueur distant
-- Priorité : parties privées par invitation, lien ou code, avec validation serveur du moteur et reprise de connexion.
+- Priorité : parties privées par invitation, lien ou code, avec validation serveur du moteur et reprise de connexion. Prototype local testé sur branche dédiée, non déployé ; audit et sécurisation du serveur avant ouverture.
 - Après stabilisation des matchs privés : matchmaking aléatoire ; étude des modes de progression et des règles équitables avant toute récompense en ligne.
 
 ## En parallèle : équilibrage
