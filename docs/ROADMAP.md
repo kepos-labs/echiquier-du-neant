@@ -39,12 +39,36 @@
 - Ventre/ballons hors-plateau, duo autonome, dés déterministes et défis, filtre Anomalies.
 - Audit indépendant Hermès avant publication.
 
-## Prochain : équilibrage
-- Tester les duels et retours joueurs, ajuster coûts et durées.
-- Équilibrer la vague 2, puis définir les augments.
+## Alpha 0.10 - quatre nouveaux spécialistes
+- Roster de 54 Warframes, 162 pouvoirs : Cyte-09, Chroma, Gyre et Voruna.
+
+## Alpha 0.11 - formations et derniers kits asymétriques
+- Roster de 61 Warframes, 183 pouvoirs : Caliban, Yareli, Jade, Oraxia, Uriel, Brysko et Narin.
+
+## Alpha 0.12 - roster intégral
+- 67 Warframes et 201 pouvoirs ; distribution des paliers 3/14/24/21/5.
+- Citrine, Hydroid, Octavia, Qorvex, Temple et Nokko ; revue des interactions et audit indépendant.
+
+## Livré : Alpha 0.13 - HUD tactique
+- Échiquier central, arsenaux, inspecteur, ressources et dock hors-plateau.
+- Grammaire visuelle commune et aperçu basé sur les actions légales réellement simulées ; interface clavier, tactile, 16:9 et mobile.
+
+## Alpha 0.14 - progression locale (candidat)
+- Mode Découverte libre conservé ; solo Progression contre le Céphalon Normal avec kits progressifs, alignement des pouvoirs adverses et verrous moteur.
+- Boutique, Vestiges, maîtrise, trois contrats, registre idempotent et sauvegarde locale sans compte.
+- Aucun paiement, intégration Twitch, compte partagé ou multijoueur distant.
+
+## Prochain : multijoueur distant
+- Priorité : parties privées par invitation, lien ou code, avec validation serveur du moteur et reprise de connexion.
+- Après stabilisation des matchs privés : matchmaking aléatoire ; étude des modes de progression et des règles équitables avant toute récompense en ligne.
+
+## En parallèle : équilibrage
+- Tester les duels et retours joueurs, ajuster coûts et durées ; valider la courbe économique sur de vraies parties.
+- IA Facile/Difficile : comportements distincts mesurables avant de modifier les récompenses.
+- Affiner les prévisualisations, l'inspection et la lisibilité des kits complexes, puis définir les augments.
 
 ## Plus tard : communauté
-- Profils et progression déblocant Warframes, pouvoirs et augments, en conservant un budget de puissance équitable.
+- Profil distant lorsque nécessaire : connexion, authentification, données sauvegardées et synchronisées.
 - Points de chaîne Twitch : examiner les possibilités officielles avant intégration ; pas de conversion d'argent.
 - Multijoueur distant, invitations, matchmaking, tournois, journal des parties. Le moteur devra être validé côté serveur, pas seulement dans le navigateur.
 - Modération, protection contre la triche, sauvegarde et reprise.

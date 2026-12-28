@@ -1,6 +1,6 @@
 // Read-only presentation adapters. Legal actions are evaluated by engine.mjs, never by the renderer.
-import {stunnedAt,info,FRAMES,classifyFrame,simulateLegalOption} from './engine.mjs?v=13';
-import {reach,boardMap,attacked,other,kingInCheck,pieceKind,specialLimit} from './terrain.mjs?v=13';
+import {stunnedAt,info,FRAMES,classifyFrame,simulateLegalOption} from './engine.mjs?v=14';
+import {reach,boardMap,attacked,other,kingInCheck,pieceKind,specialLimit} from './terrain.mjs?v=14';
 const square=s=>typeof s==='string'&&/^[a-h][1-8]$/.test(s);
 export const xy=s=>[s.charCodeAt(0)-97,8-Number(s[1])];
 const active=(value,clock)=>Number(value)>clock;
@@ -21,7 +21,7 @@ const tiles={
  spring:['slide','»','Tremplin d’encre','Une pièce alliée peut rebondir de 1 à 2 cases libres dans la même direction.'],
  fire:['hazard','▲','Feu','Empêche l’occupation et la traversée sauf immunité au feu (Ember, Nezha, Temple, Démons et feu allié d’Uriel).'],
  noStop:['hazard','⊘','Éventail de grenades','Les adversaires peuvent traverser, mais ne peuvent pas terminer leur mouvement sur la case.'],
- flood:['hazard','≈','Case inondée','Les adversaires non royaux qui s’y arrêtent subissent les effets de pillage corrosif et de portée réduite ; Hydroid ignore ces malus.'],
+ flood:['hazard','≈','Case inondée','Les adversaires non royaux qui y arrivent (même par déplacement forcé) perdent leurs protections et subissent une portée réduite au prochain tour personnel, sauf Cavaliers et assimilés pour la portée. Hydroid ignore ces malus.'],
  corrosion:['hazard','⊘','Corrosion','Seuls les pions adverses ne peuvent pas terminer leur déplacement ici, sauf immunité.'],
  portal:['portal','↔','Trou de ver','Une pièce qui termine son coup ici rejoint l’autre portail si la sortie permet son arrivée.'],
  zipline:['portal','↔','Tyrolienne','Un pion allié peut rejoindre l’autre extrémité sans capture.'],

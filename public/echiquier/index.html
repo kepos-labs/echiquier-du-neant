@@ -4,23 +4,30 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#161813"><meta name="description" content="Échecs tactiques inspirés de Warframe : choisissez une Warframe, jouez ses pouvoirs à la place d’un coup. Prototype communautaire.">
 <meta property="og:title" content="Échiquier du Néant · Le Relais"><meta property="og:description" content="67 Warframes en laboratoire : pouvoirs, terrain, résurrection et formations."><meta property="og:url" content="https://archimedean.pages.dev/echiquier/"><meta property="og:image" content="https://archimedean.pages.dev/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
-<title>Échiquier du Néant · Le Relais</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./game.css?v=13">
-<script type="module" src="./game.mjs?v=13"></script>
+<title>Échiquier du Néant · Le Relais</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./game.css?v=14">
+<script type="module" src="./game.mjs?v=14"></script>
 </head>
 <body>
 <a class="skip" href="#main">Aller au jeu</a>
 <div class="shell">
-<header class="top"><a href="/" class="brand"><span aria-hidden="true">◆</span> TAU // LE RELAIS</a><span class="code">SIMULATION 01 · ALPHA 0.13</span></header>
+<header class="top"><a href="/" class="brand"><span aria-hidden="true">◆</span> TAU // LE RELAIS</a><span class="code">SIMULATION 01 · ALPHA 0.14</span></header>
 <main id="main">
 <div class="mast"><div><p class="eyebrow">CONCLAVE / LABORATOIRE TACTIQUE</p><h1>Échiquier du Néant</h1><p>Le jeu des rois, réinventé par les Tenno.</p></div><span class="badge">LABORATOIRE · NON CLASSÉ</span></div>
 <section id="setup" class="setup">
+ <div class="profile-strip"><div><p class="eyebrow">VESTIGES DU NÉANT / PROFIL LOCAL</p><strong><span id="profileBalance">0</span> Vestiges</strong><p id="profileWarning" role="alert" hidden></p></div><label class="track-label">Mode de jeu<select id="playTrack"><option value="discovery">Découverte · Arsenal complet, libre</option><option value="progression">Progression · CÉPHALON Normal</option></select></label><button id="openShop" type="button" class="primary">Boutique &amp; maîtrise ↗</button></div><p id="trackHint" class="track-hint">Découverte : toutes les Warframes et tous les pouvoirs accessibles, sans gain de Vestiges.</p>
   <div class="setup-intro"><div><h2>Choisir ses Warframes</h2><p>Les pouvoirs coûtent un tour entier, sauf les actions bonus explicitement indiquées. Les pouvoirs de certaines Warframes s’activent selon les tours personnels ; le test rapide supprime ce délai initial. À toi de construire le tempo.</p></div><label class="mode-label" for="mode">Mode de duel<select id="mode"><option value="cpu">Entraînement solo · contre le Céphalon</option><option value="local">Duel local · deux joueurs</option></select></label></div>
   <div class="draft-grid">
     <article class="draft"><label for="whiteFrame"><span class="side-dot white-dot"></span> Joueur blanc</label><select id="whiteFrame"><option value="mag">Mag · Contrôle</option><option value="volt">Volt · Mobilité</option><option value="excalibur">Excalibur · Offensive</option><option value="ember">Ember · Feu / Ressources</option><option value="frost">Frost · Glace / Terrain</option><option value="dagath">Dagath · Formation seule</option></select><div id="previewW"></div></article>
     <article class="draft"><label for="blackFrame"><span class="side-dot black-dot"></span> Joueur noir</label><select id="blackFrame"><option value="volt">Volt · Mobilité</option><option value="mag">Mag · Contrôle</option><option value="excalibur">Excalibur · Offensive</option><option value="ember">Ember · Feu / Ressources</option><option value="frost">Frost · Glace / Terrain</option><option value="dagath">Dagath · Formation seule</option></select><div id="previewB"></div></article>
   </div>
   <div class="locked"><div class="locked-symbol" aria-hidden="true">♞</div><div><div class="eyebrow">FORMATION · EXPÉRIMENTALE</div><h3>Dagath // Les quatre cavaliers</h3><div class="formation" id="dagathFormation" aria-label="Tour, cavalier, cavalier, dame, roi, cavalier, cavalier, tour"></div><p>Quatre cavaliers et trois pouvoirs de contrôle, avec Destinée funeste.</p></div><span class="badge lock">TEST LIBRE</span></div>
-  <div class="start-row"><div><strong>67 Warframes accessibles, cinq paliers, sans déblocage du roster.</strong><p>La progression, les augments et les points Twitch viendront après les tests d'équilibrage.</p></div><label class="lab-toggle seed-field" id="seedField" hidden>Graine (Koumei)<input type="number" id="gameSeed" min="0" max="4294967295" step="1" placeholder="Aléatoire"></label><label class="lab-toggle"><input type="checkbox" id="allowAnomalies" checked> Autoriser les Anomalies</label><label class="lab-toggle"><input type="checkbox" id="labUnlock"> Test rapide : tous les pouvoirs disponibles dès le tour 1</label><button id="start" class="primary">Lancer le duel <span aria-hidden="true">↗</span></button></div>
+  <div class="start-row"><div><strong>67 Warframes · cinq paliers.</strong><p>Le mode Découverte reste libre. Les augments et l’intégration Twitch viendront plus tard.</p></div><label class="lab-toggle seed-field" id="seedField" hidden>Graine (Koumei)<input type="number" id="gameSeed" min="0" max="4294967295" step="1" placeholder="Aléatoire"></label><label class="lab-toggle"><input type="checkbox" id="allowAnomalies" checked> Autoriser les Anomalies</label><label class="lab-toggle"><input type="checkbox" id="labUnlock"> Test rapide : tous les pouvoirs disponibles dès le tour 1</label><button id="start" class="primary">Lancer le duel <span aria-hidden="true">↗</span></button></div>
+</section>
+<section id="shop" class="shop" hidden aria-label="Boutique des Warframes">
+ <header class="shop-head"><div><p class="eyebrow">ARSENAL / VESTIGES DU NÉANT</p><h2>Arsenal de progression</h2><p>Le châssis déverrouille la formation, le passif et la Mineure. Complète ton kit à ton rythme.</p></div><div class="shop-balance"><span class="eyebrow">SOLDE LOCAL</span><strong><span id="shopBalance">0</span> Vestiges</strong><small id="shopMastery"></small></div><button id="closeShop" type="button">← Retour au duel</button></header>
+ <section class="contract-section"><div class="power-head"><h2>Contrats</h2><button id="renewContracts" type="button">Renouveler les contrats terminés</button></div><p>Primes uniques de 100 Vestiges. Renouvellement gratuit une fois par jour ; les objectifs en cours restent acquis.</p><div id="contractsList" class="contracts-list"></div></section>
+ <div class="shop-filter"><label>Palier<select id="shopTier"><option value="all">Tous les paliers</option><option value="1">P1 · Starters</option><option value="2">P2 · Directes</option><option value="3">P3 · Spécialistes</option><option value="4">P4 · Asymétriques</option><option value="5">P5 · Anomalies</option></select></label><label>Rechercher<input id="shopSearch" type="search" placeholder="Mag, Nidus…"></label><label class="lab-toggle"><input id="shopOwned" type="checkbox"> Mes Warframes</label><span id="shopCount" class="code"></span></div>
+ <p id="shopNotice" role="status" aria-live="polite"></p><div id="shopCards" class="shop-cards"></div><p class="shop-note">Progression enregistrée dans ce navigateur uniquement. Pas de compte, pas de synchronisation, pas d’argent réel. La maîtrise 3 (trois kits complets) ouvre les Anomalies.</p>
 </section>
 <section id="game" hidden aria-label="Partie d’échecs">
  <div class="arena">
@@ -32,11 +39,11 @@
      <svg id="actionOverlay" class="action-overlay" viewBox="0 0 8 8" aria-hidden="true"></svg><div id="boardBanner" class="board-banner" hidden></div>
    </div>
    <div class="player" id="playerW"></div><div class="player-dock"><div class="power-head"><h2>Arsenal actif</h2><span id="frameLabel" class="code"></span></div><p id="passiveInfo" class="passive-info"></p><div id="powers" class="powers"></div></div>
-   <div class="board-tools"><button id="flip" type="button">↻ Retourner</button><button id="normal" type="button">Coup classique</button><button id="restart" type="button">Nouvelle partie</button></div>
+   <div class="board-tools"><button id="flip" type="button">↻ Retourner</button><button id="normal" type="button">Coup classique</button><button id="restart" type="button">Nouvelle partie</button><button id="abandon" type="button" hidden>Abandonner</button></div>
   </div>
   <aside class="right">
    <div class="turn-panel"><p class="eyebrow">TRANSMISSION TACTIQUE</p><h2 id="status" role="status" aria-live="polite"></h2><p id="instruction"></p></div>
-   <section class="inspector"><div class="power-head"><h2>Inspecteur</h2><button id="pinInspector" type="button" aria-pressed="false">Épingler</button></div><div id="inspectContent"></div></section>
+   <section id="matchReward" class="match-reward" hidden><p class="eyebrow">PROGRESSION LOCALE</p><p id="rewardText"></p><button id="retryReward" type="button" hidden>Réessayer la sauvegarde</button></section><section class="inspector"><div class="power-head"><h2>Inspecteur</h2><button id="pinInspector" type="button" aria-pressed="false">Épingler</button></div><div id="inspectContent"></div></section>
    <div class="history"><div class="power-head"><h2>Journal du duel</h2><span class="code" id="moveCount"></span></div><ol id="history"></ol></div><div class="hud-settings"><label><input id="streamMode" type="checkbox"> Mode stream</label><label><input id="contrastMode" type="checkbox"> Contraste renforcé</label><label><input id="reducedFx" type="checkbox"> Effets réduits</label></div>
   </aside>
  </div>
@@ -52,4 +59,5 @@
 </div>
 <dialog id="promotion" aria-labelledby="promoTitle"><h2 id="promoTitle">Promotion du pion</h2><p>Choisissez la nouvelle pièce.</p><div id="promoChoices" class="promo-options"><button value="q">♕ Dame</button><button value="r">♖ Tour</button><button value="b">♗ Fou</button><button value="n">♘ Cavalier</button><button value="p">♙ Conserver le pion</button></div><button id="promoCancel">Annuler</button></dialog>
 <dialog id="resetDialog" aria-labelledby="resetTitle"><h2 id="resetTitle">Terminer ce duel ?</h2><p>La partie locale actuelle sera perdue.</p><div class="dialog-actions"><button id="noReset">Reprendre</button><button class="primary" id="yesReset">Nouvelle partie</button></div></dialog>
+<dialog id="abandonDialog" aria-labelledby="abandonTitle"><h2 id="abandonTitle">Abandonner ce duel ?</h2><p>Avant huit tours complets, aucun Vestige. Au-delà, la défaite et le bonus d’affinité éventuel sont crédités, mais pas les contrats.</p><div class="dialog-actions"><button id="noAbandon" type="button">Reprendre</button><button id="yesAbandon" type="button" class="primary">Abandonner</button></div></dialog>
 </body></html>

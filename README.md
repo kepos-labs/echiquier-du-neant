@@ -19,7 +19,7 @@
 - Cyte-09, Chroma, Gyre et Voruna : 54 Warframes, 162 capacités principales, cinq paliers (3/14/17/15/5).
 - Caliban, Yareli, Jade, Oraxia, Uriel, Brysko et Narin : 61 Warframes, 183 capacités principales, cinq paliers (3/14/18/21/5).
 - Citrine, Hydroid, Octavia, Qorvex, Temple et Nokko complètent le roster : 67 Warframes, 201 capacités principales, cinq paliers (3/14/24/21/5).
-- Tous les personnages sont sélectionnables sans compte ni progression ; les pouvoirs de certaines Warframes se débloquent en cours de partie, avec une option de disponibilité immédiate pour le laboratoire.
+- Le mode Découverte reste ouvert aux 67 Warframes, à leurs 201 pouvoirs, au duel local et au test rapide, sans récompenses. En progression solo, un profil local au navigateur conserve les Vestiges, les contrats et les kits achetés. Aucun compte distant ni synchronisation.
 
 ## Développement local
 Prérequis : Node.js 24 (aucune dépendance à installer).
@@ -38,7 +38,10 @@ Ouvrir http://localhost:8788/echiquier/. Le test navigateur utilise Chrome/Chrom
 - `qa/` : tests du moteur et du navigateur sur une instance locale isolée.
 - [Règles et Warframes](docs/FRAMES.md).
 - [Roadmap](docs/ROADMAP.md).
-- [Roster alpha 0.9 : référence active](docs/ROSTER-0.9.md).
+- [Roster alpha 0.12 : référence active](docs/ROSTER-0.12.md).
+- [Alpha 0.14 : boutique et progression locale](docs/ALPHA-14-PROGRESSION.md).
+- [Alpha 0.13 : HUD tactique et prévisualisations](docs/ALPHA-13-HUD.md).
+- [Roster alpha 0.9 : archive](docs/ROSTER-0.9.md).
 - [Alpha 0.9 : intégration et vérification](docs/ALPHA-09.md).
 - [Roster alpha 0.8 : archive](docs/ROSTER-0.8.md).
 - [Alpha 0.8 : intégration et vérification](docs/ALPHA-08.md).

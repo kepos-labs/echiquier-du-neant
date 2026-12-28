@@ -1,4 +1,4 @@
-import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,unitBlocks,fxAt,tokenAt,forceImmune,inRift,rayClear,allowedLanding,pieceKind,cheb,noStop,cageAllows,protectionPurge,sourceCanAct,minorKind,heavyImmune} from './terrain.mjs?v=13';
+import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,unitBlocks,fxAt,tokenAt,forceImmune,inRift,rayClear,allowedLanding,pieceKind,cheb,noStop,cageAllows,protectionPurge,sourceCanAct,minorKind,heavyImmune} from './terrain.mjs?v=14';
 const ORTH=[[0,1],[0,-1],[1,0],[-1,0]],DIR=[...ORTH,[1,1],[-1,1],[1,-1],[-1,-1]];
 const MALUS=['silence','slow','darkVerse','noAdvanceUntil','spores','sporeOwner','idle','mark','markOwner','ashThreatTurn','vampire','vampireOwner','curseId','curseOwner','curseUntil','rift','riftOwner','riftGroup','petrified','givre','givreOwner','sulfurMark','sulfurOwner','nyxRange','talons','talonsOwner','cyteMark','cyteOwner'];
 export const WAVE10_SINGLE=new Set(['progeny','seasnares','aquablades','riptide','judgment','web','remedium','sulfur']);
