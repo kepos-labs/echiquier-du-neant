@@ -14,3 +14,7 @@ Priorité : 22 unités/jetons, avec distinction de camp par forme (socle rond iv
 - `npm test` : vérifications moteur, progression, 121 aperçus de pouvoirs et nouveau test de couverture des assets. `npm run test:browser` : trois suites headless, test de 44 combinaisons type/camp, vrai duel Atlas/Mirage, vérification à 390 et 1920 px, ressource et terrain réels, fallback d'image. Aucune exception JS signalée.
 - Les planches d'impacts sont prêtes et découpées mais **aucune animation d'impact n'est présentée comme une résolution exacte** avant le contrat d'événements moteur. Les variantes cosmétiques des Démons et les six pièces orthodoxes restent pour un lot ultérieur ; celles-ci conservent leurs glyphes historiques.
 - Pas de changement aux règles, aux CD, à la boutique ou aux comptes. Les 67 Warframes restent en mode Découverte.
+
+## Production
+
+28/12/2026 : Cloudflare Pages a accepté 268/268 fichiers. Comparaison HTTP : 265/268 exacts au premier passage, les trois derniers exacts après propagation. Les 28 fichiers non-jeu sont strictement identiques à l'alpha 0.14. Le scénario `QA_ORIGIN=https://archimedean.pages.dev node qa/art-browser.test.mjs` a également réussi sur le site public (44 sprites et test du vrai duel). Aucun profil de joueur réel modifié. Archive précédente 0.14 conservée pour retour arrière.
