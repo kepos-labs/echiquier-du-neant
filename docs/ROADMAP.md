@@ -30,6 +30,10 @@
 - 34 Warframes, 102 pouvoirs, quatre paliers 3/2/13/16 ; neuf nouveaux kits dont Zephyr, remaniement Ash et Trinity.
 - Topologie cylindrique asymétrique avec liseré et prévisualisation des passages a/h.
 
+## Alpha 0.8 - contre-pouvoirs et protections
+- 46 Warframes, 138 pouvoirs, quatre paliers 3/10/17/16.
+- Silence, purge active, murs de verre, cases Alchimiques, Retenue, chaînes et rotations locales.
+
 ## Prochain : équilibrage
 - Tester les duels et retours joueurs, ajuster coûts et durées.
 - Équilibrer la vague 2, puis définir les augments.

@@ -14,6 +14,7 @@
 - Protea, Ivara, Wisp, Mesa, Gauss et Wukong : six nouveaux kits, 25 Warframes et 75 pouvoirs au total.
 - Ash, Trinity, Sevagoth, Dante, Titania, Kullervo et Zephyr : 32 Warframes, 96 pouvoirs ; Zephyr change la topologie du plateau.
 - Valkyr et Oberon ajoutés ; Ash et Trinity révisés : 34 Warframes et 102 pouvoirs en quatre paliers (3/2/13/16).
+- Banshee, Harrow, Lavos, Gara, Nezha, Baruuk, Styanax, Nyx, Garuda, Hildryn, Revenant, Inaros : 46 Warframes, 138 pouvoirs, quatre paliers 3/10/17/16.
 - Tous les personnages sont sélectionnables sans compte ni progression ; les pouvoirs de certaines Warframes se débloquent en cours de partie, avec une option de disponibilité immédiate pour le laboratoire.
 
 ## Développement local
@@ -33,7 +34,9 @@ Ouvrir http://localhost:8788/echiquier/. Le test navigateur utilise Chrome/Chrom
 - `qa/` : tests du moteur et du navigateur sur une instance locale isolée.
 - [Règles et Warframes](docs/FRAMES.md).
 - [Roadmap](docs/ROADMAP.md).
-- [Roster alpha 0.7 : référence active](docs/ROSTER-0.7.md).
+- [Roster alpha 0.8 : référence active](docs/ROSTER-0.8.md).
+- [Alpha 0.8 : intégration et vérification](docs/ALPHA-08.md).
+- [Roster alpha 0.7 : archive](docs/ROSTER-0.7.md).
 - [Alpha 0.7 : détails et vérification](docs/ALPHA-07.md).
 - [Roster alpha 0.6 : archive](docs/ROSTER-0.6.md).
 - [Alpha 0.6 : détails et vérification](docs/ALPHA-06.md).

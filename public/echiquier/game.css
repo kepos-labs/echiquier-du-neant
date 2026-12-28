@@ -29,3 +29,5 @@ a{color:inherit;text-underline-offset:.2em} button,select{font:inherit;color:inh
 .square.seam-edge[data-square^="a"]:hover:not(:disabled){border-left:3px solid #78e1dd}.square.seam-edge[data-square^="h"]:hover:not(:disabled){border-right:3px solid #78e1dd}.flipped .square.seam-edge[data-square^="a"]:hover:not(:disabled){border-left:0;border-right:3px solid #78e1dd}.flipped .square.seam-edge[data-square^="h"]:hover:not(:disabled){border-right:0;border-left:3px solid #78e1dd}
 
 .square.terrain-blessed{box-shadow:inset 0 0 0 2px #a8d16c;background-image:linear-gradient(145deg,#88ba4a48,#cde49b30)}.terrain-blessed .terrain-badge{background:#324724;color:#e3f7b3}
+
+.square.terrain-glass{background-image:linear-gradient(135deg,#a4e9e9a0 0 42%,#edfaff91 42% 52%,#85c9d2a0 52%);box-shadow:inset 0 0 0 2px #c7ffff}.terrain-glass .terrain-badge{background:#356e76;color:#e5ffff}.square.terrain-alchemical{box-shadow:inset 0 0 0 2px #90cb56;background-image:repeating-linear-gradient(45deg,transparent 0 6px,#80bc4850 6px 9px)}.terrain-alchemical .terrain-badge{background:#314928;color:#d9ffa0}
