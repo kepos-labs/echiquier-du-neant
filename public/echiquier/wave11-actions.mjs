@@ -48,7 +48,7 @@ export function wave11Actions(g,id,from,pos,make){
  for(const a of from?[from]:SQ)for(const b of SQ){if(!SQ.includes(a))continue;let d;const p=pos[a],dir=direction(a,b);
   if(id==='crystallize'&&(own(a)&&!royal(p)||owned('prism').includes(a))&&foe(b)&&cheb(a,b)<=3){const boosted=(g.team[c].shards||0)>=3,targets=[b,...order(a,SQ.filter(t=>t!==b&&foe(t)&&cheb(a,t)<=3)).slice(0,boosted?2:1)],cp=targets.map(t=>crystal(t,true));d={fx:cp.map(x=>x.fx),clearFx:cp.map(x=>x.clear),freeze:targets.map(t=>freeze(t)),directTargets:[b],team:boosted?[{color:c,shards:0}]:[]};}
   else if(id==='tempest'&&free(a)&&free(b)&&man(a,b)===1&&anchor(a,3)&&anchor(b,3)&&tileOf('flood').length<=2)d=flood([a,b],3,4);
-  else if(id==='tidalsurge'&&own(a)&&nonQueen(a)&&dir&&man(a,b)===2&&open(b)&&allowedLanding(p,b)){const mid=at(a,...dir);if(open(mid)&&[a,mid].every(s=>!g.terrain[s]||g.terrain[s].kind==='flood'&&g.terrain[s].owner===c)){const target=at(b,...dir),m=push(target,at(target,...dir));d={transfers:[{from:a,to:b},...(m?[m]:[])],...flood([a,mid],2,4),wave11Land:m?b:null};}}
+  else if(id==='tidalsurge'&&own(a)&&nonQueen(a)&&dir&&(!dir[0]||!dir[1])&&man(a,b)===2&&open(b)&&allowedLanding(p,b)){const mid=at(a,...dir);if(open(mid)&&[a,mid].every(s=>!g.terrain[s]||g.terrain[s].kind==='flood'&&g.terrain[s].owner===c)){const target=at(b,...dir),m=push(target,at(target,...dir));d={transfers:[{from:a,to:b},...(m?[m]:[])],...flood([a,mid],2,4),wave11Land:m?b:null};}}
   else if(id==='resonator'&&(owned('mallet').length?owned('mallet').includes(a):own(a)&&nonQueen(a))&&dir&&cheb(a,b)===2&&open(b)&&allowedLanding(p,b)&&open(at(a,...dir))){const candidates=ORTH.map(([x,y])=>at(b,2*x,2*y)).filter(foe),board={...pos};delete board[a];board[b]=p;for(const t of candidates){const step=direction(t,b),mid=at(t,...step),m=push(t,mid,board);if(m&&rayClear(g,board,t,b,enemy)){d={transfers:[{from:a,to:b},m],wave11Land:b,purgeIds:tokenAt(g,a)==='mallet'?[g.ids[a]]:[]};break;}}if(!d)d={transfers:[{from:a,to:b}],purgeIds:tokenAt(g,a)==='mallet'?[g.ids[a]]:[]};}
   else if(id==='containment'&&own(a)&&!royal(p)&&man(a,b)===1){const central=cellsOn(a,dir,3),perp=dir[0]?[0,1]:[-1,0],band=central.flatMap(t=>[at(t,...perp),t,at(t,-perp[0],-perp[1])]);if(central.length===3&&band.every(Boolean)&&!band.some(t=>royal(pos[t]))){const board={...pos},transfers=[],marks=[];for(const center of central)for(const sign of [1,-1]){const t=at(center,sign*perp[0],sign*perp[1]),m=push(t,center,board);if(m){delete board[t];board[center]=pos[t];transfers.push(m);marks.push(radiation(t));}}if(transfers.length)d={transfers,fx:marks};}}
   else if(id==='pyrotechnics'&&free(a)&&anchor(a,3)&&tileOf('fire').length<2){const sync=g.team[c].lastActionWasMove===true,possible=SQ.filter(t=>t!==a&&free(t)&&cheb(a,t)<=2);if(sync&&tileOf('fire').length===0&&possible.length?possible.includes(b):a===b){const target=ORTH.map(([x,y])=>at(a,x,y)).find(foe);d={terrain:Object.fromEntries([fire(a),...(b!==a?[fire(b)]:[])]),fx:target?[silence(target)]:[],sync};}}
@@ -82,14 +82,23 @@ export function wave11OnCapture({g,desc,pos,ids,fx,team,c,cap,actual,attacker,at
  }
  if(g.frames[c]==='nokko'&&desc.from&&SQ.some(s=>pos[s]?.color===c&&fx[ids[s]]?.token==='mushroom_dawn'&&man(s,desc.from)===1)&&!state.dawnRefunded){state.cd++;state.dawnRefunded=true;}
 }
+// Check arrivals independently of end-of-move passives, including forced moves and returns.
+export function floodArrivals(view,pos,terrain,previousIds,turnsAfter){
+ for(const [s,tile] of Object.entries(terrain)){
+  if(tile.kind!=='flood'||previousIds[s]===view.ids[s])continue;
+  const p=pos[s],id=view.ids[s];
+  if(!p||royal(p)||tokenAt(view,s)||p.color===tile.owner||view.frames[p.color]==='hydroid')continue;
+  const f=(view.fx[id]??={}),purge=protectionPurge(view,pos,s,tile.owner);
+  for(const key of purge.keys)delete f[key];
+  Object.assign(f,purge.extras);
+  if(!['n','venari','laika','shadow'].includes(pieceKind(view,s,p)))f.floodSlow=Math.max(f.floodSlow||0,turnsAfter[p.color]+1);
+ }
+}
 export function wave11AfterMoves({g,desc,pos,ids,fx,team,terrain,c,moving,captures,freeze}){
  const frame=g.frames[c],view={...g,ids,fx,team,terrain};
  if(desc.kind==='normal'&&frame==='octavia'&&(g.turns[c]+1)%2===0&&!captures.length)for(const m of moving)if(m.p.color===c&&minor(pieceKind(g,m.from,m.p))&&fx[m.id])clearMalus(fx[m.id]);
  for(const m of moving){const s=Object.keys(ids).find(t=>ids[t]===m.id),p=pos[s];if(!s||p?.color!==c||royal(p)||tokenAt(view,s)||m.revive)continue;
-  const f=fx[m.id]||{},enemy=other(c),tile=terrain[s];
-  if(tile?.kind==='flood'&&tile.owner!==c&&frame!=='hydroid'){
-   const r=protectionPurge(view,pos,s,tile.owner);for(const k of r.keys)delete f[k];Object.assign(f,r.extras);if(!['n','venari','laika','shadow'].includes(pieceKind(view,s,p)))f.floodSlow=Math.max(f.floodSlow||0,g.turns[c]+2);
-  }
+  const f=fx[m.id]||{},enemy=other(c);
   if(g.frames[enemy]==='qorvex'&&Object.entries(terrain).some(([t,v])=>v.owner===enemy&&v.kind==='pillar'&&man(s,t)===1))f.radiationUntil=Math.max(f.radiationUntil||0,ownerUntil(g,enemy,2));
   if(g.frames[enemy]==='octavia'&&SQ.some(t=>pos[t]?.color===enemy&&fx[ids[t]]?.token==='mallet'&&(team[enemy].ampliUntil>g.ply?cheb(s,t)===1:man(s,t)===1)))f.silence=Math.max(f.silence||0,g.turns[c]+2);
   fx[m.id]=f;
