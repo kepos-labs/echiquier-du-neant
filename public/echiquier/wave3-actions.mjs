@@ -21,7 +21,7 @@ export function wave3Actions(g,id,from,pos,make){
   for(const s of SQ)if(own(s)&&!royal(pos[s])){
    const f=fxAt(g,s),anchor=id==='anchorRecall',to=anchor?f.anchor:f.willoDest;
    if(!to||!open(to)||!allowedLanding(pos[s],to)||!(anchor?f.anchorUntil>g.turns[c]:f.willoAt===g.turns[c]))continue;
-   add(s,to,{bonus:true,bonusKind:id,teleport:true,transfers:[{from:s,to}],purgeIds:anchor?[g.ids[s]]:[],clearFx:[{id:g.ids[s],keys:anchor?['anchor','anchorUntil','silence','slow','rift','riftOwner','mark','markOwner','spores','sporeOwner','idle','petrified']:['willoDest','willoAt']}]});
+   add(s,to,{bonus:true,bonusKind:id,teleport:true,transfers:[{from:s,to}],purgeIds:anchor?[g.ids[s]]:[],clearFx:[{id:g.ids[s],keys:anchor?['anchor','anchorUntil','silence','slow','rift','riftOwner','riftGroup','mark','markOwner','spores','sporeOwner','idle','petrified']:['willoDest','willoAt']}]});
   }return out;
  }
  if(WAVE3_SINGLE.has(id)){

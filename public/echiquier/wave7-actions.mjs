@@ -9,7 +9,14 @@ export function wave7Actions(g,id,from,pos,make){
  const c=g.chess.turn(),enemy=other(c),out=[],own=s=>pos[s]?.color===c&&!tokenAt(g,s),foe=s=>pos[s]?.color===enemy&&!royal(pos[s])&&!tokenAt(g,s),nonQueen=s=>!['k','q'].includes(pieceKind(g,s,pos[s])),open=(s,color=c)=>empty(pos,s)&&!blocks(g,s,color)&&!noStop(g,s,color),free=s=>open(s)&&!g.terrain[s],patch=(s,data)=>({id:g.ids[s],...data}),freeze=s=>({id:g.ids[s],color:pos[s].color,until:g.turns[pos[s].color]+1}),ink=s=>patch(s,{ink:g.ply+4,inkOwner:c}),add=(a,b,d)=>{if(from&&from!==a)return;const x=make(g,{kind:id,from:a,to:b,power:true,...d});if(x)out.push(x);};
  if(id==='balloonPop'){add('global','global',{bonus:true,bonusKind:id,releaseBalloons:true});return out;}
  if(id==='perspective'){
-  for(const a of from?[from]:SQ)if(own(a)&&!royal(pos[a]))for(const b of SQ)if(open(b)&&cheb(a,b)<=3&&allowedLanding(pos[a],b)){const d={teleport:true,transfers:[{from:a,to:b}],perspectiveInk:true};add(a,b,d);if(g.terrain[b]?.kind==='spring'&&g.terrain[b].owner===c)for(const n of [1,2]){const x=make(g,{kind:id,from:a,to:b,power:true,...d,springRebound:n});if(x&&x.land!==b)out.push({...x,to:x.land,springEntry:b});}}return out;
+  for(const a of from?[from]:SQ)if(own(a)&&!royal(pos[a]))for(const b of SQ)if(open(b)&&cheb(a,b)<=3&&allowedLanding(pos[a],b)){const d={teleport:true,transfers:[{from:a,to:b}],perspectiveInk:true};add(a,b,d);if(g.terrain[b]?.kind==='spring'&&g.terrain[b].owner===c)for(const n of [1,2]){const x=make(g,{kind:id,from:a,to:b,power:true,...d,springRebound:n});if(x&&x.land!==b)out.push({...x,to:x.land,springEntry:b});}}
+  // The UI and CPU replay a command by source and destination only.
+  const commands=new Map();
+  for(const action of out){
+   const key=action.from+':'+action.to,prior=commands.get(key);
+   if(!prior||(action.springRebound||0)<(prior.springRebound||0))commands.set(key,action);
+  }
+  return [...commands.values()];
  }
  if(id==='sketch'){
   const count=Object.values(g.terrain).filter(t=>t.owner===c&&['spring','anvil'].includes(t.kind)).length+Object.keys(pos).filter(s=>own(s)||pos[s]?.color===c).filter(s=>tokenAt(g,s)==='effigy').length;if(count>=2)return out;

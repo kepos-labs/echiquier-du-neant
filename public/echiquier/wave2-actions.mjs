@@ -68,7 +68,7 @@ export function waveActions(g,id,from,pos,make){
    else if(id==='ironskin'&&own(s)&&!royal(p)&&p.type!=='q'&&!Object.keys(pos).some(t=>pos[t].color===c&&fxAt(g,t).shield))d={fx:[patch(g,s,{shield:true,shieldUntil:g.ply+6})]};
    else if(id==='stomp'&&own(s)){const freeze=zone(s,2).filter(foe).map(t=>frozen(g,t,enemy));if(freeze.length)d={freeze};}
    else if(id==='banish'&&p&&!royal(p)&&!tokenAt(g,s))d={fx:[patch(g,s,{rift:g.ply+6+(p.color===c?0:1),riftOwner:p.color})]};
-   else if(id==='cataclysm'){const z=zone(s,1);if(z.length===9&&!z.some(t=>royal(pos[t]))){const fx=z.filter(t=>pos[t]&&!tokenAt(g,t)).map(t=>patch(g,t,{rift:g.ply+6,riftOwner:c}));if(fx.length)d={fx};}}
+   else if(id==='cataclysm'){const z=zone(s,1);if(z.length===9&&!z.some(t=>royal(pos[t]))){const fx=z.filter(t=>pos[t]&&!tokenAt(g,t)).map(t=>patch(g,t,{rift:g.ply+6,riftOwner:c,riftGroup:c+":"+g.ply}));if(fx.length)d={fx};}}
    else if(id==='spores'&&foe(s))d={infect:[{id:g.ids[s],owner:c}]};
    else if(id==='mine'&&free(s)&&Object.values(g.terrain).filter(t=>t.kind==='mine'&&t.owner===c).length<2)d={terrain:{[s]:{kind:'mine',owner:c,until:null}}};
    else if(id==='photon'&&!g.terrain[s])d={terrain:{[s]:{kind:'photon',owner:c,until:g.ply+2}}};

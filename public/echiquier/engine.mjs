@@ -95,11 +95,14 @@ function fenFor(g,pos,affected,reset,ep='-',bonus=false){
  for(let rank=8;rank>=1;rank--){let row='',n=0;for(const f of 'abcdefgh'){const p=pos[f+rank];if(!p)n++;else{if(n){row+=n;n=0;}row+=p.color==='w'?p.type.toUpperCase():p.type;}}if(n)row+=n;rows.push(row);}
  return rows.join('/')+' '+(bonus?c:other(c))+' '+(rights||'-')+' '+(bonus?old[3]:ep)+' '+(bonus?Number(old[4]):reset?0:Number(old[4])+1)+' '+(Number(old[5])+(!bonus&&c==='b'?1:0));
 }
+function expireShield(f,ply){
+ if(f.shieldUntil!==undefined&&f.shieldUntil<=ply){delete f.shield;delete f.shieldUntil;delete f.halo;}
+}
 function makeAction(g,desc){
  const c=g.chess.turn(),before=map(g.chess),pos={...before},ids={...g.ids},captures=[],affected=[],bonus=!!desc.bonus;
  const offboard=Object.fromEntries(Object.entries(g.offboard||{}).map(([id,x])=>[id,{...x,fx:{...x.fx}}]));if(Object.keys(desc.terrain||{}).some(s=>reserved(g,s)))return null;
  let transfers=(desc.transfers||[]).map(t=>({...t})),captureSquares=[...(desc.captures||[])],terrain={...g.terrain,...desc.terrain},fx=Object.fromEntries(Object.entries(g.fx).map(([id,f])=>[id,{...f}])),team={w:{...g.team.w},b:{...g.team.b}},corrosion={...g.corrosion},freeze=[...(desc.freeze||[])],profane=0,reset=!!desc.revive,ep=desc.ep||'-',shieldHit=false,energyRefund=0,kullervoCD=0,dantePages=0,sonarCD=0,lavosCD=0,garudaCD={w:0,b:0},inkRefund=0,effigySacrifice=null,captureResolution=null,storedIds=[],threadHits=[],decreeAward=null;
- for(const x of desc.fx||[]){const {id,...rest}=x;fx[id]={...fx[id],...rest};}
+ for(const x of desc.fx||[]){const {id,...rest}=x;fx[id]={...fx[id],...rest};if(rest.rift&&!rest.riftGroup)delete fx[id].riftGroup;}
  for(const x of desc.team||[]){const {color,...rest}=x;team[color]={...team[color],...rest};}
  for(const x of desc.clearFx||[])for(const key of x.keys)if(fx[x.id])delete fx[x.id][key];
  for(const s of desc.removeTerrain||[])delete terrain[s];
@@ -131,7 +134,7 @@ function makeAction(g,desc){
  for(const s of captureSquares)if(!remove(s,true))return null;
  for(const s of desc.destroy||[])if(!remove(s))return null;
  for(const s of desc.balloonTargets||[]){const p=pos[s],id=ids[s];if(!p||royal(p)||pieceKind(g,s,p)==='q'||!id)return null;offboard[id]={id,p:{...p},fx:{...fx[id],hasMoved:true},square:s,owner:c,type:'balloon',until:g.ply+4};if(!remove(s))return null;}
- function thaw(entry,phase,move=false){const f={...entry.fx};if(entry.type==='belly'){const p=entry.p,dp=phase.ply-entry.storedPly,dt=phase.turns[p.color]-entry.storedTurns[p.color],de=phase.turns[other(p.color)]-entry.storedTurns[other(p.color)];for(const k of ['silence','slow','petrified','stoneStripped','darkVerse','noAdvanceUntil','ashThreatTurn','nyxRange','anchorUntil','willoAt','hasteAt'])if(Number.isFinite(f[k]))f[k]+=dt;if(Number.isFinite(f.parade))f.parade+=de;for(const k of ['mark','rift','shadow','expires','trap','eclipse','shieldUntil','defy','kinetic','smoke','wellGuard','furyUntil','vampire','gloom','guard','triumph','lantern','razor','curseUntil','sonar','splinter','elude','frontGuard','pillageHeavy','aegisUntil','thrall','stripBlessing','stripNight','ink','talons','omamori','riposte'])if(Number.isFinite(f[k]))f[k]+=dp;if(entry.frozen&&entry.frozen.until>entry.storedTurns[p.color])freeze.push({id:entry.id,color:p.color,until:entry.frozen.until+dt});}if(move&&['p','r','k'].includes(entry.p.type))f.hasMoved=true;return f;}
+ function thaw(entry,phase,move=false){const f={...entry.fx};if(entry.type==='belly'){const p=entry.p,dp=phase.ply-entry.storedPly,dt=phase.turns[p.color]-entry.storedTurns[p.color],de=phase.turns[other(p.color)]-entry.storedTurns[other(p.color)];for(const k of ['silence','slow','petrified','stoneStripped','darkVerse','noAdvanceUntil','ashThreatTurn','nyxRange','anchorUntil','willoAt','hasteAt'])if(Number.isFinite(f[k]))f[k]+=dt;if(Number.isFinite(f.parade))f.parade+=de;for(const k of ['mark','rift','shadow','expires','trap','eclipse','shieldUntil','defy','kinetic','smoke','wellGuard','furyUntil','vampire','gloom','guard','triumph','lantern','razor','curseUntil','sonar','splinter','elude','frontGuard','pillageHeavy','aegisUntil','thrall','stripBlessing','stripNight','ink','talons','omamori','riposte'])if(Number.isFinite(f[k]))f[k]+=dp;if(entry.frozen&&entry.frozen.until>entry.storedTurns[p.color])freeze.push({id:entry.id,color:p.color,until:entry.frozen.until+dt});}expireShield(f,phase.ply);if(move&&['p','r','k'].includes(entry.p.type))f.hasMoved=true;return f;}
  for(const s of desc.bellyTargets||[]){const p=pos[s],id=ids[s];if(!p||royal(p)||!id)return null;offboard[id]={id,p:{...p},fx:{...fx[id]},square:s,owner:c,type:'belly',until:g.ply+6,storedPly:g.ply,storedTurns:{...g.turns},frozen:g.frozen[id]?{...g.frozen[id]}:null};storedIds.push(id);if(!remove(s))return null;}
  if(desc.bellyDestroy){if(!offboard[desc.bellyDestroy]||offboard[desc.bellyDestroy].owner!==c)return null;delete offboard[desc.bellyDestroy];reset=true;}
  if(desc.bellyRelease){const entry=offboard[desc.bellyRelease.id];if(!entry||entry.owner!==c)return null;delete offboard[entry.id];fx[entry.id]=thaw(entry,g,true);transfers.push({from:entry.id,id:entry.id,to:desc.bellyRelease.to,p:entry.p,revive:true});reset=true;}
@@ -256,7 +259,7 @@ function makeAction(g,desc){
  if(desc.koumeiRoll){if(desc.challenge)team[c].challenge={...desc.challenge};if(desc.grantNow){decreeAward=grantDecree(team[c],desc.koumeiRoll.rewardSeed);if(desc.challenge)delete team[c].challenge;}}
  if(bonus)for(const [s,id] of Object.entries(ids))if(g.ids[s]!==id&&fx[id]){delete fx[id].ashThreatTurn;delete fx[id].stillTurns;}
  // Renewal purges only after a normal action actually lands on allied Hallowed Ground.
- if(desc.kind==='normal'&&g.frames[c]==='oberon')for(const m of moving){const s=Object.keys(ids).find(s=>ids[s]===m.id);if(!s||!blessedAt(g,s,c,terrain))continue;const f=fx[m.id]||{};for(const k of ['silence','slow','darkVerse','noAdvanceUntil','spores','sporeOwner','idle','mark','markOwner','ashThreatTurn','vampire','vampireOwner','curseId','curseOwner','curseUntil','rift','riftOwner','petrified'])delete f[k];fx[m.id]=f;desc.purgeIds=[...(desc.purgeIds||[]),m.id];}
+ if(desc.kind==='normal'&&g.frames[c]==='oberon')for(const m of moving){const s=Object.keys(ids).find(s=>ids[s]===m.id);if(!s||!blessedAt(g,s,c,terrain))continue;const f=fx[m.id]||{};for(const k of ['silence','slow','darkVerse','noAdvanceUntil','spores','sporeOwner','idle','mark','markOwner','ashThreatTurn','vampire','vampireOwner','curseId','curseOwner','curseUntil','rift','riftOwner','riftGroup','petrified'])delete f[k];fx[m.id]=f;desc.purgeIds=[...(desc.purgeIds||[]),m.id];}
  for(const [s,id] of Object.entries(ids)){const f=fx[id];if(f?.furyUntil>g.ply||heavyImmune(g,pos[s])&&f)delete f.silence;}
  if(desc.kind==='normal'&&g.frames[c]==='nezha'&&desc.ep&&desc.ep!=='-'&&moving.length===1&&moving[0].p.type==='p'&&moving[0].to===desc.to&&!terrain[desc.ep])terrain[desc.ep]={kind:'fire',owner:c,until:g.ply+2};
  function returnBalloons(records,phase,tiles,explicit){
@@ -274,7 +277,7 @@ function makeAction(g,desc){
  v={...g,ids,fx,team,corrosion,offboard};
  if(kingInCheck(v,pos,c,terrain)||bonus&&kingInCheck(v,pos,other(c),terrain))return null;
  if(!bonus){
-  for(const f of Object.values(fx))if(f.shieldUntil!==undefined&&f.shieldUntil<=nextPly){delete f.shield;delete f.shieldUntil;delete f.halo;}
+  for(const f of Object.values(fx))expireShield(f,nextPly);
   for(const [s,t] of Object.entries(terrain))if(t.kind==='photon'&&t.until<=nextPly&&pos[s]?.type==='p'&&pos[s].color!==t.owner){const trial={...pos};delete trial[s];if(!kingInCheck(v,trial,c,terrain))remove(s);}
   // Expiration is an automatic phase, never a way to leave the previous mover's king in check.
   // Scheduled owner-start removal that would expose the non-active king is delayed one ply.
@@ -290,12 +293,22 @@ function makeAction(g,desc){
     if(kingInCheck(phase,pos,c,trial)){for(const [s,t] of group)terrain[s]=kept[s]={...t,until:nextPly+1};}
     else for(const [s] of group)delete kept[s];
   }
+  // A single Cataclysm restores its attackers and blockers atomically.
+  const exits=new Map();
+  for(const id of [...dueRifts].sort()){
+    const key=fx[id].riftGroup?'zone:'+fx[id].riftGroup:'piece:'+id;
+    if(!exits.has(key))exits.set(key,[]);
+    exits.get(key).push(id);
+  }
+  for(const batch of exits.values()){
+    const owner=fx[batch[0]].riftOwner||pos[Object.keys(ids).find(s=>ids[s]===batch[0])]?.color;
+    for(const id of batch)delete fx[id].rift;
+    if(owner===other(c)&&kingInCheck(phase,pos,c,kept)){
+      for(const id of batch)fx[id].rift=nextPly+1;
+    }else for(const id of batch){delete fx[id].riftOwner;delete fx[id].riftGroup;}
+  }
   for(const [s,id] of Object.entries(ids)){
     const f=fx[id];if(!f)continue;
-    if(dueRifts.has(id)){
-      const owner=f.riftOwner||pos[s].color;delete f.rift;delete f.riftOwner;
-      if(owner===other(c)&&kingInCheck(phase,pos,c,kept)){f.rift=nextPly+1;f.riftOwner=owner;}
-    }
     const timer=f.expires&&f.expires<=nextPly?'expires':f.shadow&&f.shadow<=nextPly?'shadow':null;
     if(timer){const trial={...pos};delete trial[s];if(pos[s].color===other(c)&&kingInCheck(phase,trial,c,kept))f[timer]=nextPly+1;else remove(s);}
   }

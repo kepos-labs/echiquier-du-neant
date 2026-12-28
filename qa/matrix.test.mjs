@@ -10,6 +10,7 @@ for(const white of frames)for(const black of frames){
   const before=JSON.stringify({...g,chess:g.chess.fen({forceEnpassantSquare:true}),seen:[...g.seen]});
   const normals=E.normalMoves(g),powers=E.availableSpells(g).flatMap(s=>E.spellActions(g,s.id).map(a=>({id:s.id,from:a.from,to:a.to})));
   assert.equal(JSON.stringify({...g,chess:g.chess.fen({forceEnpassantSquare:true}),seen:[...g.seen]}),before,white+'/'+black+' generation mutated state');
+  assert.equal(new Set(powers.map(a=>JSON.stringify([a.id,a.from,a.to]))).size,powers.length,white+'/'+black+' ambiguous spell');
   if(E.outcome(g))break;
   const spell=powers.length&&(!normals.length||i%3!==2);
   const a=spell?powers[rand(powers.length)]:normals[rand(normals.length)];
@@ -24,6 +25,10 @@ for(const white of frames)for(const black of frames){
   assert.equal(Object.keys(g.ids).length,pieces.length);
   for(const slots of Object.values(g.slots))for(const slot of Object.values(slots))assert.ok(slot.remaining>=0,'negative charge');
   for(const [id,x] of Object.entries(g.offboard||{})){assert.ok(!Object.values(g.ids).includes(id),'offboard id duplicated');assert.notEqual(x.p.type,'k');}
+  for(const id of Object.values(g.ids)){
+   const f=g.fx[id];
+   if(f?.shield&&f.shieldUntil!==undefined)assert.ok(f.shieldUntil>g.ply,'expired shield on board');
+  }
   actions++;if(spell)casts++;
  }
  duels++;

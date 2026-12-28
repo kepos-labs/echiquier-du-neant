@@ -17,4 +17,50 @@ test('Independent Follie rebound triggers mandatory Frost slide',()=>{let g=lab(
 test('Independent royal rebound plus ice into attack rejected',()=>{let g=lab('follie','frost','7k/8/r7/8/8/8/3K4/8 w - - 0 1');g.terrain.d3={kind:'spring',owner:'w',until:10};g.terrain.d5={kind:'ice',owner:'b',until:10};assert.equal(can(g,'d2','d5'),false);assert.equal(can(g,'d2','d6'),false);});
 test('H10 snapshot includes entire state and is detached',()=>{let g=lab('koumei','follie');const s=E.snapshot(g);for(const k of ['ids','fx','corrosion','burned','bonusAt','seen','offboard','rngSeed','rollIndex','team','ply'])assert.ok(k in s,k);s.ids.a2='bad';assert.notEqual(g.ids.a2,'bad');});
 test('H09/H10 CPU choice deterministic and completely nonmutating',()=>{let g=lab('koumei','follie',undefined,7);const before=JSON.stringify(E.snapshot(g)),a=E.cpuChoice(g),b=E.cpuChoice(g);assert.equal(JSON.stringify(E.snapshot(g)),before);assert.deepEqual([a.type,a.id,a.from,a.to],[b.type,b.id,b.from,b.to]);});
+test('H11 Cataclysm restores the blocking pawn and rook together regardless of move history',()=>{
+ for(const [a,b] of [['a6','b6'],['d6','e6']]){
+  const g=lab('volt','limbo','8/7R/k2r4/3p3R/8/N1B5/3K4/8 b - - 0 1');
+  g.slots.b.banish.remaining=0;
+  sp(g,'cataclysm','d5');mv(g,'d2','c2');mv(g,a,b);mv(g,'c2','d2');mv(g,b,a);mv(g,'h5','h6');
+  assert.equal(E.outcome(g),null);
+  for(const s of ['d6','d5'])assert.equal(g.fx[g.ids[s]].rift,undefined);
+  assert.ok(can(g,'d6','h6'));
+ }
+});
+test('H12 Iron Skin expires in balloons before the next capture',()=>{
+ const g=lab('rhino','follie','7k/8/8/8/3N3r/8/8/K7 w - - 0 1'),id=g.ids.d4;
+ sp(g,'ironskin','d4');sp(g,'sketch','mode:spring','c4');mv(g,'a1','b1');sp(g,'pleinair','d4');
+ mv(g,'b1','a1');mv(g,'h8','g8');mv(g,'a1','b1');
+ assert.equal(g.ids.d4,id);mv(g,'h4','d4');assert.equal(g.ids.d4,'b:h4');
+ assert.ok(g.grave.w.some(p=>p.id===id));
+});
+test('H13 direct Perspective wins over an ambiguous spring path through a thread',()=>{
+ const g=lab('follie','koumei','7k/8/8/8/R7/8/8/7K w - - 0 1',9);
+ sp(g,'sketch','mode:spring','b4');sp(g,'kumihimo','c3','c5');
+ const options=E.spellActions(g,'perspective').filter(a=>a.from==='a4'&&a.to==='d4');
+ assert.equal(options.length,1);assert.equal(options[0].springEntry,undefined);
+ sp(g,'perspective','a4','d4');
+ assert.equal(g.terrain.c4.kind,'thread');assert.equal(g.fx[g.ids.d4].silence,undefined);
+ assert.deepEqual(g.terrain,options[0].next);
+});
+test('H11 unsafe Cataclysm exit postpones the whole zone, then releases it',()=>{
+ const g=lab('volt','limbo','7k/8/3rn3/8/8/8/2K5/8 b - - 0 1');
+ sp(g,'cataclysm','d5');mv(g,'c2','c1');mv(g,'h8','g8');mv(g,'c1','c2');mv(g,'g8','h8');mv(g,'c2','d2');
+ assert.equal(E.isCheck(g,'w'),false);
+ for(const s of ['d6','e6'])assert.equal(g.fx[g.ids[s]].rift,7);
+ mv(g,'h8','g8');assert.equal(E.isCheck(g,'w'),true);
+ for(const s of ['d6','e6'])assert.equal(g.fx[g.ids[s]].rift,undefined);
+});
+test('H12 Belly suspends the same shield instead of expiring it',()=>{
+ const g=lab('rhino','grendel','7k/8/8/3r4/3N4/8/8/K7 w - - 0 1');
+ sp(g,'ironskin','d4');sp(g,'feast','d5','d4');
+ mv(g,'a1','b1');mv(g,'h8','g8');mv(g,'b1','a1');mv(g,'g8','h8');mv(g,'a1','b1');
+ assert.equal(g.fx[g.ids.d4].shieldUntil,12);
+ mv(g,'d5','d4');assert.equal(g.ids.d4,'w:d4');assert.equal(g.ids.d5,'b:d5');
+});
+test('H13 Perspective keeps the rebound beyond direct range',()=>{
+ const g=lab('follie','volt','7k/8/8/8/R7/8/8/7K w - - 0 1');
+ sp(g,'sketch','mode:spring','d4');mv(g,'h8','g8');
+ sp(g,'perspective','a4','f4');assert.equal(g.ids.f4,'w:a4');
+});
 console.log(n+' audit review cases');

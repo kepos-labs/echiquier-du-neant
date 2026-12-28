@@ -27,3 +27,12 @@ Point de départ audité : `84565f27a46d423a1918a9c21ff948e296908aa1` (50 Warfra
 ## Limites
 
 Il s'agit d'une validation d'alpha jouable, pas d'une preuve exhaustive de l'absence de bugs. La matrice explore six demi-coups en mode laboratoire par appariement ; elle ne remplace ni les cas ciblés de fin de partie ni les playtests humains du tempo, des délais et de l'équilibrage. Les interactions rares entre effets différés et empilements de statuts restent un axe de tests.
+
+## Second audit — candidat de départ 4baa8fb
+
+- H11 — Une même zone de Cataclysme revient en bloc. Si ce retour menace le Roi du joueur précédent, le groupe est reporté ensemble. Les Exils restent individuels. Le test compare deux historiques qui donnaient un faux mat selon l’ordre des pièces.
+- H12 — Le retour des Ballons purge les boucliers expirés. Le Ventre décale d’abord les échéances pour conserver la durée restante.
+- H13 — Pour une même source et destination de Perspective, le trajet direct légal est prioritaire, puis le rebond légal le plus court. Les destinations accessibles uniquement par rebond restent proposées.
+- H14 — La matrice contrôle l’unicité des commandes de pouvoirs et les échéances des boucliers actifs. Les six régressions ciblées dans qa/review09.test.mjs couvrent également les cas tardifs, absents des six premiers demi-coups de la matrice.
+
+Validation locale après correction — 424 tests ciblés, Chrome PC/mobile et 2 500 appariements réussis (15 000 actions, 8 779 lancers, une seule action bonus). La matrice ne suffit donc toujours pas à valider les actions gratuites.
