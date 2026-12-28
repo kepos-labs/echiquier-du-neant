@@ -15,3 +15,9 @@ Tests ciblés : 351 cas moteur passés ; tests navigateur PC/mobile avec Silence
 
 ## Archive candidate, non publiée
 45 fichiers publics : 31 identiques à la production, 6 fichiers de jeu modifiés et 8 modules de jeu ajoutés. SHA256 `8c74c81e51d05ae9188a5b3bc8d13880b123668ea96db643b28567c1c07acea8`. Aucun changement sur le site en production.
+
+## Validation finale
+- 351 tests moteur ciblés réussis.
+- 2 116 appariements ordonnés, 12 695 actions légales exécutées et 7 706 pouvoirs. Matrice rejouée après correction de purge conditionnelle et des immunités : résultat identique. Un appariement se termine avant les six actions prévues.
+- Navigateur PC/mobile : 46 personnages en quatre groupes, Silence de Banshee, verre de Gara, Chakram de Nezha, Retenue de Baruuk, Saignée de Garuda, et régressions des versions précédentes ; aucune exception JS.
+- Les tests vérifient la légalité et le fonctionnement, pas le niveau de puissance relatif des kits.
