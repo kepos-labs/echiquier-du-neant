@@ -22,7 +22,7 @@ Point de départ audité : `84565f27a46d423a1918a9c21ff948e296908aa1` (50 Warfra
 
 - 418 tests ciblés réussis, dont 14 nouveaux cas de régression dans `qa/review09.test.mjs`.
 - Tests navigateur Chrome réussis : PC/mobile, sélection 50 Warframes, filtre Anomalies, capacités et interactions principales ; aucune exception JavaScript.
-- Matrice des 2 500 appariements ordonnés : résultat final à consigner après exécution.
+- Matrice des 2 500 appariements ordonnés réussie : 15 000 actions, 8 779 lancers de capacités et 1 action bonus (commit d071e1d).
 
 ## Limites
 
