@@ -26,6 +26,9 @@ export const phalanx=(g,p,s,pos=boardMap(g.chess))=>p?.type==='p'&&g.frames[p.co
 export const silkImmune=(g,p)=>p&&g.frames[p.color]==='koumei'&&g.team[p.color]?.decrees?.includes('silk')&&['n','b'].includes(p.type);
 export const forceImmune=(g,p,s,owner)=>fxAt(g,s).petrified>g.turns[p.color]||g.frames[p.color]==='vauban'&&p.color!==owner||g.frames[p.color]==='equinox'&&!day(s)||p.color!==owner&&(trinityLinked(g,p,s)||blessedAt(g,s,p.color)||phalanx(g,p,s)||silkImmune(g,p));
 export const tokenAt=(g,s)=>fxAt(g,s).token;
+// Physical source (not a passive range anchor or recipient): must be capable of acting.
+export function sourceCanAct(g,s,p){if(!p||royal(p)||tokenAt(g,s)||inRift(g,s))return false;const immune=g.frames[p.color]==='equinox'&&day(s)||trinityLinked(g,p,s)||blessedAt(g,s,p.color)||fxAt(g,s).furyUntil>g.ply;return !(fxAt(g,s).aegisUntil>g.ply||!immune&&(g.frozen[g.ids[s]]?.until>g.turns[p.color]||g.stun?.square===s));}
+
 export const reserved=(g,s)=>Object.values(g.offboard||{}).some(p=>p.type!=='belly'&&p.square===s);
 export const noStop=(g,s,color,terrain=g.terrain)=>reserved(g,s)||terrain[s]?.kind==='noStop'&&terrain[s].owner!==color;
 export const cheb=(a,b)=>Math.max(...delta(a,b).map(Math.abs));

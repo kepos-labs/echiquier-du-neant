@@ -40,7 +40,7 @@ export function waveActions(g,id,from,pos,make){
    const q=pos[model],golem=fxAt(g,model).golem;
    for(const to of SQ)if(open(to,c)){
       const [dx,dy]=delta(a,to),x=Math.abs(dx),y=Math.abs(dy);
-      let ok=fxAt(g,model).razor>g.ply?(Math.max(x,y)===1||x*y===2):fxAt(g,model).twin?((x*y===0&&Math.max(x,y)<=3||x===y&&x<=2)&&rayClear(g,pos,a,to,c)):golem?Math.max(x,y)===1:q.type==='n'?x*y===2:q.type==='p'?dx===0&&dy===(c==='w'?1:-1):((q.type==='q'&&(x===y||x*y===0)||q.type==='r'&&x*y===0||q.type==='b'&&x===y)&&rayClear(g,pos,a,to,c));
+      const brother=fxAt(g,model).brother;let ok=brother?((brother==='sirius'?(x===y||x+y===1):(x*y===0||x===1&&y===1))&&rayClear(g,pos,a,to,c)):fxAt(g,model).razor>g.ply?(Math.max(x,y)===1||x*y===2):fxAt(g,model).twin?((x*y===0&&Math.max(x,y)<=3||x===y&&x<=2)&&rayClear(g,pos,a,to,c)):golem?Math.max(x,y)===1:q.type==='n'?x*y===2:q.type==='p'?dx===0&&dy===(c==='w'?1:-1):((q.type==='q'&&(x===y||x*y===0)||q.type==='r'&&x*y===0||q.type==='b'&&x===y)&&rayClear(g,pos,a,to,c));
       if(ok&&Math.max(x,y)<=3&&allowedLanding(pos[a],to))add(key,to,{transfers:[{from:a,to}]});
    }
   }return out;

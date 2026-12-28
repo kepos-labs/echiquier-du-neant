@@ -1,4 +1,4 @@
-import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,tokenAt,forceImmune,inRift,allowedLanding,pieceKind,cheb,noStop,cageAllows,protectionPurge,minorKind,enemyHalf,stoppingTile} from './terrain.mjs?v=9';
+import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,tokenAt,forceImmune,inRift,allowedLanding,pieceKind,cheb,noStop,cageAllows,protectionPurge,minorKind,enemyHalf,stoppingTile,sourceCanAct} from './terrain.mjs?v=9';
 const DIR=[[0,1],[0,-1],[1,0],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]],CENTER=['d4','e4','d5','e5'];
 export const WAVE8_SINGLE=new Set(['omikuji','bunraku']);
 const DECREES=['fortune','silk','aegis'],CHALLENGES=['pawn','minor','center','check'];
@@ -10,11 +10,11 @@ export function challengeSatisfied(id,moves,c,captures,checked){const m=moves[0]
 export function wave8Actions(g,id,from,pos,make){
  const c=g.chess.turn(),enemy=other(c),out=[],own=s=>pos[s]?.color===c&&!tokenAt(g,s),foe=s=>pos[s]?.color===enemy&&!royal(pos[s])&&!tokenAt(g,s),nonQueen=s=>!['k','q'].includes(pieceKind(g,s,pos[s])),open=(s,color=c,board=pos)=>empty(board,s)&&!blocks(g,s,color)&&!noStop(g,s,color),free=s=>open(s)&&!g.terrain[s],patch=(s,data)=>({id:g.ids[s],...data}),freeze=(s,n=1)=>({id:g.ids[s],color:pos[s].color,until:g.turns[pos[s].color]+n}),add=(a,b,d)=>{if(from&&from!==a)return;const x=make(g,{kind:id,from:a,to:b,power:true,...d});if(x)out.push(x);};
  const belly=Object.values(g.offboard||{}).filter(x=>x.type==='belly'&&x.owner===c);if(id==='feast'){
-  if(belly.length>=2)return out;for(const a of from?[from]:SQ)if(own(a)&&!royal(pos[a]))for(const b of SQ)if(foe(b)&&man(a,b)===1&&minorKind(pieceKind(g,b,pos[b]))&&!inRift(g,b)&&!(fxAt(g,b).petrified>g.turns[enemy]))add(a,b,{bellyTargets:[b],directTargets:[b]});return out;
+  if(belly.length>=2)return out;for(const a of from?[from]:SQ)if(own(a)&&sourceCanAct(g,a,pos[a]))for(const b of SQ)if(foe(b)&&man(a,b)===1&&minorKind(pieceKind(g,b,pos[b]))&&!inRift(g,b)&&!(fxAt(g,b).petrified>g.turns[enemy]))add(a,b,{bellyTargets:[b],directTargets:[b]});return out;
  }
  if(id==='nourish'){if(!belly.length)return out;for(const a of from?[from]:SQ)if(own(a)&&nonQueen(a))for(const b of SQ)if(own(b)&&nonQueen(b))add(a,b,{nourish:true,fx:[...new Set([a,b])].map(s=>patch(s,{riposte:g.ply+2}))});return out;}
  if(id==='regurgitate'){
-  for(const entry of belly)for(const a of SQ)if(own(a)&&!royal(pos[a])){const key='belly:'+encodeURIComponent(entry.id)+':'+a;if(from&&from!==key)continue;for(const [dx,dy] of DIR){const b=at(a,dx,dy);if(!b)continue;let last=null,impact=null;for(let i=1;i<=4;i++){const t=at(a,dx*i,dy*i);if(!t||!open(t,entry.p.color)||!allowedLanding(entry.p,t)){if(t&&foe(t))impact=t;break;}last=t;if(stoppingTile(g.terrain,t,entry.p.color))break;}if(!last)continue;
+  for(const entry of belly)for(const a of SQ)if(own(a)&&sourceCanAct(g,a,pos[a])){const key='belly:'+encodeURIComponent(entry.id)+':'+a;if(from&&from!==key)continue;for(const [dx,dy] of DIR){const b=at(a,dx,dy);if(!b)continue;let last=null,impact=null;for(let i=1;i<=4;i++){const t=at(a,dx*i,dy*i);if(!t||!open(t,entry.p.color)||!allowedLanding(entry.p,t)){if(t&&foe(t))impact=t;break;}last=t;if(stoppingTile(g.terrain,t,entry.p.color))break;}if(!last)continue;
    if(impact&&entry.p.type==='p'){const r=protectionPurge(g,pos,impact,c);add(key,b,{bellyDestroy:entry.id,clearFx:[{id:g.ids[impact],keys:r.keys}],fx:[patch(impact,r.extras)],freeze:[freeze(impact,2)],directTargets:[impact]});continue;}
    const d={bellyRelease:{id:entry.id,to:last},freeze:[{id:entry.id,color:entry.p.color,until:g.turns[entry.p.color]+1}]};if(impact){const p=pos[impact],t=at(impact,dx,dy);if(!forceImmune(g,p,impact,c)&&open(t,p.color)&&allowedLanding(p,t)&&cageAllows(g,impact,t,p.color))d.transfers=[{from:impact,to:t,force:true}];else d.freeze.push(freeze(impact,2));d.directTargets=[impact];}add(key,b,d);
   }}return out;

@@ -13,7 +13,7 @@ import {wave6Actions,WAVE6_SINGLE,WAVE6_GLOBAL} from './wave6-actions.mjs?v=9';
 import {WAVE7,WAVE7_FORMATIONS} from './wave7-frames.mjs?v=9';
 import {wave7Actions,WAVE7_SINGLE,WAVE7_MODES,WAVE7_BONUS,balloonPop} from './wave7-actions.mjs?v=9';
 import {WAVE8,WAVE8_FORMATIONS} from './wave8-frames.mjs?v=9';
-import {wave8Actions,WAVE8_SINGLE,rollFor,grantDecree,challengeSatisfied} from './wave8-actions.mjs?v=9';
+import {wave8Actions,WAVE8_SINGLE,rollFor,grantDecree,challengeSatisfied,randomAt} from './wave8-actions.mjs?v=9';
 export const GLOBAL=new Set([...WAVE2_GLOBAL,...WAVE3_GLOBAL,...WAVE4_GLOBAL,...WAVE5_GLOBAL,...WAVE6_GLOBAL]);
 export const MODES={...WAVE2_MODES,...WAVE3_MODES,...WAVE4_MODES,...WAVE5_MODES,...WAVE7_MODES};
 export {SQ} from './terrain.mjs?v=9';
@@ -98,17 +98,17 @@ function fenFor(g,pos,affected,reset,ep='-',bonus=false){
 function makeAction(g,desc){
  const c=g.chess.turn(),before=map(g.chess),pos={...before},ids={...g.ids},captures=[],affected=[],bonus=!!desc.bonus;
  const offboard=Object.fromEntries(Object.entries(g.offboard||{}).map(([id,x])=>[id,{...x,fx:{...x.fx}}]));if(Object.keys(desc.terrain||{}).some(s=>reserved(g,s)))return null;
- let transfers=(desc.transfers||[]).map(t=>({...t})),captureSquares=[...(desc.captures||[])],terrain={...g.terrain,...desc.terrain},fx=Object.fromEntries(Object.entries(g.fx).map(([id,f])=>[id,{...f}])),team={w:{...g.team.w},b:{...g.team.b}},corrosion={...g.corrosion},freeze=[...(desc.freeze||[])],profane=0,reset=!!desc.revive,ep=desc.ep||'-',shieldHit=false,energyRefund=0,kullervoCD=0,dantePages=0,sonarCD=0,lavosCD=0,garudaCD={w:0,b:0},inkRefund=0,effigySacrifice=null,storedIds=[],threadHits=[],decreeAward=null;
+ let transfers=(desc.transfers||[]).map(t=>({...t})),captureSquares=[...(desc.captures||[])],terrain={...g.terrain,...desc.terrain},fx=Object.fromEntries(Object.entries(g.fx).map(([id,f])=>[id,{...f}])),team={w:{...g.team.w},b:{...g.team.b}},corrosion={...g.corrosion},freeze=[...(desc.freeze||[])],profane=0,reset=!!desc.revive,ep=desc.ep||'-',shieldHit=false,energyRefund=0,kullervoCD=0,dantePages=0,sonarCD=0,lavosCD=0,garudaCD={w:0,b:0},inkRefund=0,effigySacrifice=null,captureResolution=null,storedIds=[],threadHits=[],decreeAward=null;
  for(const x of desc.fx||[]){const {id,...rest}=x;fx[id]={...fx[id],...rest};}
  for(const x of desc.team||[]){const {color,...rest}=x;team[color]={...team[color],...rest};}
  for(const x of desc.clearFx||[])for(const key of x.keys)if(fx[x.id])delete fx[x.id][key];
  for(const s of desc.removeTerrain||[])delete terrain[s];
  for(const s of desc.removeCorrosion||[])delete corrosion[s];
  const ownKing=Object.keys(before).find(s=>royal(before[s])&&before[s].color===c);
- if(desc.kind==='normal')for(const s of captureSquares){const p=before[s];if(!p||royal(p)||pieceKind(g,s,p)==='q'||sonarBypass(g,s,c)||g.frames[p.color]!=='follie'||tokenAt(g,s))continue;const t=SQ.find(t=>before[t]?.color===p.color&&tokenAt(g,t)==='effigy'&&cheb(s,t)<=1);if(t){effigySacrifice=t;transfers=[];captureSquares=[];ep='-';shieldHit=true;break;}}
+ if(desc.kind==='normal')for(const s of captureSquares){const p=before[s];if(!p||royal(p)||pieceKind(g,s,p)==='q'||sonarBypass(g,s,c)||g.frames[p.color]!=='follie'||tokenAt(g,s))continue;const t=SQ.find(t=>before[t]?.color===p.color&&tokenAt(g,t)==='effigy'&&cheb(s,t)<=1);if(t){effigySacrifice=t;captureResolution='effigy';transfers=[];captureSquares=[];ep='-';shieldHit=true;break;}}
  const dodge=s=>!sonarBypass(g,s,c)&&before[s]&&g.frames[before[s].color]==='xaku'&&['n','b'].includes(pieceKind(g,s,before[s]))&&!team[before[s].color].evadeUsed&&!attacked(g,before,ownKing,before[s].color,g.terrain,s);
  if(desc.kind==='normal'&&captureSquares.some(s=>!sonarBypass(g,s,c)&&(fx[ids[s]]?.shield||dodge(s)))){
-   for(const s of captureSquares){if(sonarBypass(g,s,c))continue;if(fx[ids[s]]?.shield){if(fx[ids[s]].halo&&!royal(before[desc.from]))freeze.push({id:g.ids[desc.from],color:c,until:g.turns[c]+2});delete fx[ids[s]].halo;delete fx[ids[s]].shield;delete fx[ids[s]].shieldUntil;}else if(dodge(s))team[before[s].color].evadeUsed=true;}
+   for(const s of captureSquares){if(sonarBypass(g,s,c))continue;if(fx[ids[s]]?.shield){captureResolution=fx[ids[s]].halo?'halo':'shield';if(fx[ids[s]].halo&&!royal(before[desc.from]))freeze.push({id:g.ids[desc.from],color:c,until:g.turns[c]+2});delete fx[ids[s]].halo;delete fx[ids[s]].shield;delete fx[ids[s]].shieldUntil;}else if(dodge(s)){captureResolution='evade';team[before[s].color].evadeUsed=true;}}
    transfers=[];captureSquares=[];ep='-';shieldHit=true;
  }
  // Mines intercept motion before any requested capture or downstream push.
@@ -141,16 +141,16 @@ function makeAction(g,desc){
  let v={...g,ids,fx,team,corrosion,offboard};
  for(const m of moving)if(royal(m.p)&&attacked(v,pos,m.to,other(m.p.color),terrain))return null;
  if(desc.springRebound){const m=moving[0];if(!m||m.revive||m.p.color!==c||terrain[m.to]?.kind!=='spring'||terrain[m.to].owner!==c||desc.castle)return null;const [dx,dy]=moveDelta(g,m.from,m.to,m.p.color),dir=[Math.sign(dx),Math.sign(dy)];let dst=m.to;
-  for(let i=1;i<=desc.springRebound;i++){const t=moveAt(g,m.to,dir[0]*i,dir[1]*i,m.p.color);if(!empty(pos,t)||blocks(v,t,c,terrain)||!cageAllows(v,m.to,t,c,terrain)||stoppingTile(terrain,t,c)||!allowedLanding(m.p,t)&&desc.power)return null;dst=t;}
+  for(let i=1;i<=desc.springRebound;i++){const t=moveAt(g,m.to,dir[0]*i,dir[1]*i,m.p.color);if(!empty(pos,t)||blocks(v,t,c,terrain)||!cageAllows(v,m.to,t,c,terrain)||!allowedLanding(m.p,t)&&desc.power)return null;dst=t;const tile=terrain[t];if(tile?.kind==='thread'&&tile.owner!==c&&!royal(m.p)&&['slow','barrage'].includes(tile.mode)){threadHits.push({id:m.id,color:c,mode:tile.mode});for(const [u,v] of Object.entries(terrain))if(v.kind==='thread'&&v.group===tile.group)delete terrain[u];if(tile.mode==='barrage')break;}if(stoppingTile(terrain,t,c,m.p)){if(terrain[t]?.kind==='mine')delete terrain[t];break;}}
   if(dst===m.to||noStop(v,dst,c,terrain))return null;delete pos[m.to];delete ids[m.to];pos[dst]={...m.p};ids[dst]=m.id;m.final=dst;affected.push(dst);ep='-';
  }
  const slips=[];
- if(!desc.castle&&!desc.teleport)for(const m of moving)if(!m.revive&&!['n','venari','shadow'].includes(pieceKind(g,m.from,m.p))&&!(desc.kind==='normal'&&desc.jumpPath)&&slippery(g,m.to,m.p.color,terrain)&&!forceImmune(g,m.p,m.to,terrain[m.to].owner)){
-   const [dx,dy]=m.path?.length?moveDelta(g,m.path.length>1?m.path.at(-2):m.from,m.to,m.p.color):moveDelta(g,m.from,m.to,m.p.color),s=moveAt(g,m.to,Math.sign(dx),Math.sign(dy),m.p.color);
-   if(empty(pos,s)&&!blocks(g,s,m.p.color,terrain)&&cageAllows(g,m.to,s,m.p.color,terrain)&&!(m.p.type==='p'&&desc.power&&!allowedLanding(m.p,s)))slips.push({m,s});
+ if(!desc.castle&&(!desc.teleport||desc.springRebound))for(const m of moving)if(!m.revive&&!['n','venari','shadow'].includes(pieceKind(g,m.from,m.p))&&!(desc.kind==='normal'&&desc.jumpPath)&&slippery(g,m.final,m.p.color,terrain)&&!forceImmune(g,m.p,m.final,terrain[m.final].owner)){
+   const origin=m.final,[dx,dy]=m.path?.length?moveDelta(g,m.path.length>1?m.path.at(-2):m.from,m.to,m.p.color):moveDelta(g,m.from,m.to,m.p.color),s=moveAt(g,origin,Math.sign(dx),Math.sign(dy),m.p.color);
+   if(empty(pos,s)&&!blocks(g,s,m.p.color,terrain)&&cageAllows(g,origin,s,m.p.color,terrain)&&!(m.p.type==='p'&&desc.power&&!allowedLanding(m.p,s)))slips.push({m,s,origin});
  }
- for(const {m,s} of slips)if(slips.filter(x=>x.s===s).length===1&&empty(pos,s)){delete pos[m.to];delete ids[m.to];pos[s]={...m.p};ids[s]=m.id;m.final=s;affected.push(s);ep='-';}
- for(const m of moving)if(!m.revive&&!desc.teleport&&terrain[m.final]?.kind==='portal'){
+ for(const {m,s,origin} of slips)if(slips.filter(x=>x.s===s).length===1&&empty(pos,s)){delete pos[origin];delete ids[origin];pos[s]={...m.p};ids[s]=m.id;m.final=s;affected.push(s);ep='-';}
+ for(const m of moving)if(!m.revive&&(!desc.teleport||desc.springRebound)&&terrain[m.final]?.kind==='portal'){
    const t=terrain[m.final],exit=t.exit;
    if(empty(pos,exit)&&allowedLanding(m.p,exit)&&!blocks(g,exit,m.p.color,terrain)&&cageAllows(g,m.final,exit,m.p.color,terrain)&&!forceImmune(g,m.p,m.final,t.owner)){
       delete pos[m.final];delete ids[m.final];pos[exit]={...m.p};ids[exit]=m.id;m.final=exit;affected.push(exit);ep='-';
@@ -326,7 +326,7 @@ function makeAction(g,desc){
  }
  if(kingInCheck(vv,pos,c,next))return null;
  if(!bonus&&g.frames[c]==='koumei'&&team[c].challenge){const ch=team[c].challenge;if(desc.kind==='normal'&&ch.until>g.turns[c]&&challengeSatisfied(ch.id,moving,c,captures,kingInCheck(vv,pos,other(c),next))){decreeAward=grantDecree(team[c],ch.rewardSeed);delete team[c].challenge;}else if(ch.until<=nextTurns[c])delete team[c].challenge;}
- try{const ch=new Chess(fenFor(g,pos,affected,reset,ep,bonus));return {...desc,ch,ids,captures,terrain,next,land,moves:moving,fx,team,corrosion,freeze,profane,shieldHit,energyRefund,kullervoCD,dantePages,sonarCD,lavosCD,garudaCD,inkRefund,offboard,storedIds,decreeAward};}catch{return null;}
+ try{const ch=new Chess(fenFor(g,pos,affected,reset,ep,bonus));return {...desc,ch,ids,captures,terrain,next,land,moves:moving,fx,team,corrosion,freeze,profane,shieldHit,captureResolution,energyRefund,kullervoCD,dantePages,sonarCD,lavosCD,garudaCD,inkRefund,offboard,storedIds,decreeAward};}catch{return null;}
 }
 function normalAction(g,m){
  const pos=map(g.chess),p=pos[m.from],c=g.chess.turn(),d=c==='w'?1:-1;let transfers=[{from:m.from,to:m.to,path:m.path}],captures=[],ep='-',castle=false;
@@ -461,37 +461,41 @@ export function playMove(g,from,to,promotion='q'){
  if(outcome(g))return false;
  const m=normalMoves(g,from).find(m=>m.to===to&&(!m.promotion||m.promotion===promotion));
  if(!m)return false;const c=g.chess.turn(),a=m.action||normalAction(g,m);if(!a)return false;
- return commitAction(g,a,c,{text:m.san+(a.shieldHit?' · bouclier brisé':a.land!==to?' · terrain → '+a.land:''),type:'move'});
+ return commitAction(g,a,c,{text:m.san+(a.captureResolution?' · '+({shield:'bouclier brisé',halo:'halo brisé',effigy:'Autoportrait détruit',evade:'esquive du Néant'})[a.captureResolution]:a.land!==to?' · terrain → '+a.land:''),type:'move'});
+}
+function applySpellCost(g,a,id){const c=g.chess.turn(),sp=spellOf(g,id),s=g.slots[c][id];if(!sp)return false;
+ if(!a.bonus&&s){const free=info(g,sp).free;if(!free)s.remaining--;const cd=sp.cd>0&&g.team[c].decrees?.includes('fortune')?Math.max(2,sp.cd-1):sp.cd;s.readyAt=g.turns[c]+1+cd+bansheeTax(g,id,a)+(a.koumeiRoll?.bad?1:0);if(g.frames[c]==='protea'){if(free)a.team[c].cadenceReady=false;else{a.team[c].cadenceCount=(g.team[c].cadenceCount||0)+1;if(a.team[c].cadenceCount>=3){a.team[c].cadenceCount=0;a.team[c].cadenceReady=true;}}}}
+ return true;
 }
 export function playSpell(g,id,from,to=from){
  if(outcome(g))return false;const sp=spellOf(g,id);if(!sp)return false;
  const a=spellActions(g,id,from).find(m=>m.to===to);if(!a)return false;
- const c=g.chess.turn(),s=g.slots[c][id];
- if(!a.bonus&&s){const free=info(g,sp).free;if(!free)s.remaining--;const cd=sp.cd>0&&g.team[c].decrees?.includes('fortune')?Math.max(2,sp.cd-1):sp.cd;s.readyAt=g.turns[c]+1+cd+bansheeTax(g,id,a)+(a.koumeiRoll?.bad?1:0);if(g.frames[c]==='protea'){if(free)a.team[c].cadenceReady=false;else{a.team[c].cadenceCount=(g.team[c].cadenceCount||0)+1;if(a.team[c].cadenceCount>=3){a.team[c].cadenceCount=0;a.team[c].cadenceReady=true;}}}}
+ const c=g.chess.turn();applySpellCost(g,a,id);
  const action=a.revive?a.revive.type.toUpperCase()+' → '+to:from==='global'?'activation':from===to?to:from+' → '+to;
  return commitAction(g,a,c,{text:sp.name+(a.bonus?' (bonus)':'')+' · '+action+(a.land!==to&&a.moves?.length?' · arrivée → '+a.land:''),type:'spell',id});
 }
 export function outcome(g){
- const c=g.chess.turn();
+ const c=g.chess.turn();const has=normalMoves(g).length||availableSpells(g).some(s=>spellActions(g,s.id).length>0);if(!has)return isCheck(g)?{type:'win',winner:other(c),reason:'Échec et mat'}:{type:'draw',reason:'Pat'};
  if(!Object.keys(g.offboard||{}).length&&Object.entries(map(g.chess)).filter(([s])=>!tokenAt(g,s)).every(([,p])=>royal(p))&&!['w','b'].some(x=>g.frames[x]==='ember'&&g.slots[x].inferno.remaining&&g.grave[x].some(p=>RES_COST[p.type]&&RES_COST[p.type]<=g.flames[x])||g.frames[x]==='nekros'&&g.slots[x].shadows.remaining&&g.grave[x].some(p=>!['q','k'].includes(p.type))||g.frames[x]==='sevagoth'&&g.slots[x].summonshadow.remaining))return {type:'draw',reason:'Rois seuls'};
  if(Number(g.chess.fen().split(' ')[4])>=100)return {type:'draw',reason:'50 coups sans prise ni déplacement de pion'};
  if((g.seen.get(positionKey(g))||0)>=3)return {type:'draw',reason:'Triple répétition, ressources et terrain inclus'};
- const has=normalMoves(g).length||availableSpells(g).some(s=>spellActions(g,s.id).length>0);
- return has?null:isCheck(g)?{type:'win',winner:other(c),reason:'Échec et mat'}:{type:'draw',reason:'Pat'};
+ return null;
 }
-export function snapshot(g){return {fen:g.chess.fen(),frames:g.frames,turns:g.turns,slots:g.slots,stun:g.stun,log:g.log,last:g.last,terrain:g.terrain,frozen:g.frozen,grave:g.grave,flames:g.flames,bonus:g.bonus,offboard:g.offboard,rngSeed:g.rngSeed,rollIndex:g.rollIndex,team:g.team};}
-function evaluate(ch,c,a={}){const values={p:1,n:3.1,b:3.3,r:5,q:9,k:0};let score=0;for(const p of ch.board().flat().filter(Boolean)){const [x,y]=xy(p.square),sign=p.color===c?1:-1;const value=a.fx?.[a.ids?.[p.square]]?.token?(.5):values[p.type];score+=sign*(value+(p.type==='k'?0:(3.5-Math.abs(x-3.5)+3.5-Math.abs(y-4.5))*0.025)+(p.type==='p'?(p.color==='w'?y-2:7-y)*0.09:0));}return score;}
-export function cpuChoice(g,random=Math.random){
- const c=g.chess.turn(),choices=[];
+export function snapshot(g){const {chess,seen,...rest}=g;return structuredClone({fen:chess.fen({forceEnpassantSquare:true}),...rest,seen:[...seen]});}
+function cloneGame(g){const {chess,...rest}=g;return {...structuredClone(rest),chess:new Chess(chess.fen({forceEnpassantSquare:true}))};}
+function cloneAction(a){const {ch,...rest}=a;return {...structuredClone(rest),ch:new Chess(ch.fen({forceEnpassantSquare:true}))};}
+function evaluate(ch,c,a={}){const values={p:1,n:3.1,b:3.3,r:5,q:9,k:0};let score=0;for(const p of ch.board().flat().filter(Boolean)){const [x,y]=xy(p.square),sign=p.color===c?1:-1;const f=a.fx?.[a.ids?.[p.square]]||{};const value=f.token?0.5:(f.twin||f.brother)?5:values[p.type];score+=sign*(value+(p.type==='k'?0:(3.5-Math.abs(x-3.5)+3.5-Math.abs(y-4.5))*0.025)+(p.type==='p'?(p.color==='w'?y-2:7-y)*0.09:0));}return score;}
+export function cpuChoice(g,random){
+ const c=g.chess.turn(),choices=[];let salt=0;const jitter=random||(()=>randomAt(g.rngSeed,100000+g.ply*128+salt++)/4294967296);
  for(const m of normalMoves(g)){const a=m.action||normalAction(g,m);if(a)choices.push({type:'move',from:m.from,to:m.to,promotion:m.promotion,score:evaluate(a.ch,c,a),a});}
  for(const s of availableSpells(g))for(const a of spellActions(g,s.id)){
    const utility=(s.id==='immolate'?.48:(a.bonus?.12:0))+(a.freeze?.filter(f=>f.color!==c).length||0)*.15;
    choices.push({type:'spell',id:s.id,from:a.from,to:a.to,score:evaluate(a.ch,c,a)-(s.uses===1?.7:.3)+utility,a});
  }
- // Penalize immediately hanging material. When terrain is active, use terrain-aware pseudo-moves.
- choices.sort((a,b)=>b.score-a.score);choices.splice(60);for(const choice of choices){const a=choice.a;let loss=0;const variant={...g,chess:a.ch,terrain:a.next,ids:a.ids,fx:a.fx,team:a.team,corrosion:a.corrosion};const replies=terrainPseudoMoves(variant,null,()=>false);
-  if(!a.bonus)for(const m of replies)if(m.captured){loss=Math.max(loss,(RES_COST[m.captured]||0)*.69);}
-  choice.score-=loss;choice.score+=random()*0.06;
+ // Preview the complete committed state, then consider only legal classical replies.
+ choices.sort((a,b)=>b.score-a.score);choices.splice(60);for(const choice of choices){const a=cloneAction(choice.a);let loss=0;const variant=cloneGame(g);if(choice.type==='spell')applySpellCost(variant,a,choice.id);commitAction(variant,a,c,{text:'preview',type:choice.type,id:choice.id});
+  if(!a.bonus)for(const m of normalMoves(variant))for(const cap of m.action.captures||[])if(!cap.saved&&!cap.token)loss=Math.max(loss,material(cap.logical||cap.type)*.69);
+  choice.score-=loss;choice.score+=jitter()*0.06;
  }
  choices.sort((a,b)=>b.score-a.score);return choices[0]||null;
 }

@@ -22,6 +22,7 @@ for(const white of frames)for(const black of frames){
   assert.equal(pieces.filter(p=>p.type==='p'&&['1','8'].includes(p.square[1])).length,0);
   assert.equal(new Set(Object.values(g.ids)).size,pieces.length);
   assert.equal(Object.keys(g.ids).length,pieces.length);
+  for(const slots of Object.values(g.slots))for(const slot of Object.values(slots))assert.ok(slot.remaining>=0,'negative charge');
   for(const [id,x] of Object.entries(g.offboard||{})){assert.ok(!Object.values(g.ids).includes(id),'offboard id duplicated');assert.notEqual(x.p.type,'k');}
   actions++;if(spell)casts++;
  }

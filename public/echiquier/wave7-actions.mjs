@@ -36,6 +36,6 @@ export function wave7Actions(g,id,from,pos,make){
    }
   }return out;
  }
- if(id==='clash'&&stars.length>=2){const both=brothers.sirius&&brothers.orion,targets=both?segment(brothers.sirius,brothers.orion).filter(foe):[],mixed=stars.includes('sirius')&&stars.includes('orion'),kill=mixed?targets.filter(s=>['p','n','b','golem','venari','shadow'].includes(pieceKind(g,s,pos[s]))):[],base={team:[{color:c,stars:[]}],brotherPower:true,teleport:true,transfers:both?[{from:brothers.sirius,to:brothers.orion},{from:brothers.orion,to:brothers.sirius}]:[]};for(const s of kill.length?kill:['global'])add(s,s,{...base,destroy:s==='global'?[]:[s],freeze:targets.filter(t=>t!==s).map(freeze),directTargets:s==='global'?[]:[s]});return out;}
+ if(id==='clash'&&stars.length>=2&&brothers.sirius&&brothers.orion){const both=brothers.sirius&&brothers.orion,targets=both?segment(brothers.sirius,brothers.orion).filter(foe):[],mixed=stars.includes('sirius')&&stars.includes('orion'),kill=mixed?targets.filter(s=>['p','n','b','golem','venari','shadow'].includes(pieceKind(g,s,pos[s]))):[],base={team:[{color:c,stars:[]}],brotherPower:true,teleport:true,transfers:both?[{from:brothers.sirius,to:brothers.orion},{from:brothers.orion,to:brothers.sirius}]:[]};for(const s of kill.length?kill:['global'])add(s,s,{...base,destroy:s==='global'?[]:[s],freeze:targets.filter(t=>t!==s).map(freeze),directTargets:s==='global'?[]:[s]});return out;}
  return out;
 }

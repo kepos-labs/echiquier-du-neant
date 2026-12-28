@@ -513,17 +513,17 @@ Valeurs du roster fixées par la spécification alpha 0.9 ; équilibrage par par
 
 **Formation :** 0 Dame, Sirius d1 et Orion d3. Rangée : `RNBQKBNR`.
 
-**Passif :** Duel perpétuel : seul le frère actif est jouable. Après son coup ou un sort, l’autre fait un pas autonome sûr. Constellations : +1 étoile de couleur du frère, max 4, jamais trois identiques à la suite.
+**Passif :** Duel perpétuel : seul le frère actif est jouable. Après son coup ou un sort, l’autre fait un pas autonome sûr. Constellations : chaque pouvoir coloré, pas un coup classique, donne +1 étoile. Max 4, jamais trois identiques à la suite.
 
 - **Éjection coronale / Taillade gravitique | Coronal Ejection / Gravitic Slash** (3 charges, CD3, T2) : Sirius attire dans sa diagonale à portée 3 ; Orion repousse en ligne à portée 3 et retire les protections. Les deux peuvent déplacer leur trou noir de 2 cases et le prolonger.
 - **Sanctuaire de Lumière / Ergosphère | Sanctuary / Ergosphere** (2 charges, CD4, T5) : Sirius pose une lumière 3 tours : protection anti-pion centrale puis croix. Orion pose un trou noir 3 tours : attire un ennemi adjacent selon l’ordre déterministe.
-- **Clash Céleste | Celestial Clash** (1 charge, CD0, T11) : Au moins 2 Étoiles : les consomme, échange les frères si tous deux présents et immobilise les ennemis sur le segment. Si les deux couleurs ont été consommées, choisis un pion ou mineure sur la ligne à éliminer.
+- **Clash Céleste | Celestial Clash** (1 charge, CD0, T11) : Deux frères en jeu et au moins 2 Étoiles : les consomme sans en créer, échange les frères et immobilise les ennemis sur le segment. Le pas autonome habituel suit si légal. Si les deux couleurs ont été consommées, choisis un pion ou mineure sur la ligne à éliminer.
 
 ### 49. Grendel — Le Dévoreur
 
 **Formation :** Standard. Rangée : `RNBQKBNR`.
 
-**Passif :** Glouton : Ventre de deux ennemis max, états gelés pendant 3 tours personnels. Si rempli, tes non-royaux de ta moitié sont protégés des captures de pawn.
+**Passif :** Glouton : Ventre de deux ennemis max, états gelés pendant 3 tours personnels. Si rempli, tes non-royaux de ta moitié sont protégés des captures de pion.
 
 - **Festin | Feast** (3 charges, CD3, T2) : Un allié non royal avale un pion ou mineure ennemie adjacente orthogonalement, hors Faille/Pétrification. Deux pièces max.
 - **Nourrir | Nourish** (2 charges, CD4, T5) : Ventre non vide : CD des autres pouvoirs -2, T de Régurgitation -2 si verrouillé. Protège 1 ou 2 alliés hors Roi/Dame par une aura : leur preneur non royal est immobilisé.
@@ -535,7 +535,7 @@ Valeurs du roster fixées par la spécification alpha 0.9 ; équilibrage par par
 
 **Passif :** Dés du Destin : chaque pouvoir lance 3d6 seedés. Béni si somme ≥14 ou ≥2 six ; mauvais présage si ≥2 un (+1 CD). Défis et Décrets permanents uniques.
 
-- **Kumihimo | Kumihimo** (3 charges, CD3, T2) : Fil de 3 cases vides en ligne, 2 tours, un fil actif. 3–8 : entrave capture sur traversée ; 9–13 : stase à l’arrêt ; Béni : barrage, stoppe et immobilise. Disparaît au premier ennemi non royal touché.
+- **Kumihimo | Kumihimo** (3 charges, CD3, T2) : Fil de 3 cases vides en ligne, 2 tours, un fil actif. 3–8 : traversée autorisée, interdit de capturer au prochain tour adverse ; 9–13 : stase à l’arrêt ; Béni : barrage, stoppe et immobilise. Disparaît au premier ennemi non royal touché.
 - **Omikuji | Omikuji** (2 charges, CD5, T4) : Charme Omamori : allié hors Roi/Dame protégé des pions ; tire un défi de 4 tours personnels. Béni : réussi immédiatement. Décret de Fortune (-1 CD futurs min 2), Soie (mineures ancrées), Égide (centre protégé des pions).
 - **Bunraku | Bunraku** (1 charge, CD0, T11) : Zone 3×3 sans Roi, centre à portée 3 d’un allié. Immobilise les ennemis non royaux 1 tour ; 9–13 ou Béni repousse les pions, Béni donne aussi un Décret unique.
 
