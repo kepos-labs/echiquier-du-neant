@@ -1,0 +1,211 @@
+{
+  "project": "Échiquier du Néant",
+  "generator": "Gemini / Nano Banana, mode Images, 2K",
+  "generatedOn": "2026-12-28",
+  "status": "Sources candidates non intégrées ; contrôle visuel des 7 atlas et présence alpha WebP ; découpage, transparence résiduelle et lisibilité à petite taille à vérifier avant production. Les glyphes de règles restent CSS/SVG.",
+  "motifCount": 104,
+  "atlases": [
+    {
+      "file": "A-sols.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "columns": 4,
+      "rows": 4,
+      "cellSize": 512,
+      "alpha": true,
+      "sha256": "6031ef80d71c6fdd1bbfb53e0104b82d37926b2351baade25dc9f776fcd1a96e",
+      "cellIds": [
+        "ice",
+        "spring",
+        "fire",
+        "no_stop",
+        "flood",
+        "corrosion",
+        "mine",
+        "web",
+        "alchemical",
+        "thread_slow",
+        "thread_stasis",
+        "thread_barrage",
+        "blessed",
+        "infested",
+        "haste",
+        "vitality"
+      ]
+    },
+    {
+      "file": "B-structures.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "columns": 4,
+      "rows": 4,
+      "cellSize": 512,
+      "alpha": true,
+      "sha256": "cfbb1120cdb9f8008f5e1b89522f1873d66cfc39b0ea46ad1a0726cc97fc7782",
+      "cellIds": [
+        "wall",
+        "glass",
+        "anvil",
+        "pillar",
+        "portal",
+        "zipline",
+        "orb",
+        "photon",
+        "blackhole",
+        "bastille",
+        "cage",
+        "reap",
+        "lightwell",
+        "jadeWell",
+        "fire_pillar_decor",
+        "neutral_aura"
+      ]
+    },
+    {
+      "file": "C-unites.webp",
+      "dimensions": [
+        2336,
+        1752
+      ],
+      "columns": 4,
+      "rows": 3,
+      "cellSize": 584,
+      "alpha": true,
+      "sha256": "a0f73a2986efeea1e22436db4660ce188848ef7dc9496851788f84a94d38585a",
+      "cellIds": [
+        "golem",
+        "venari",
+        "laika",
+        "sentient",
+        "merulina",
+        "seraph",
+        "weaver",
+        "demon",
+        "twin",
+        "sirius",
+        "orion",
+        "shadow"
+      ]
+    },
+    {
+      "file": "D-jetons.webp",
+      "dimensions": [
+        2336,
+        1752
+      ],
+      "columns": 4,
+      "rows": 3,
+      "cellSize": 584,
+      "alpha": true,
+      "sha256": "be973f516201cf24a68495aea05a7ad0c96f1f4a520e50bee1c38bfec1f4df26",
+      "cellIds": [
+        "decoy",
+        "clone",
+        "molt",
+        "turret",
+        "effigy",
+        "oversphere",
+        "prism",
+        "mallet",
+        "mushroom_amanite",
+        "mushroom_dawn",
+        "nekros_shadow_halo",
+        "follie_balloon"
+      ]
+    },
+    {
+      "file": "E-statuts.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "columns": 4,
+      "rows": 4,
+      "cellSize": 512,
+      "alpha": true,
+      "sha256": "fcfb917dc9f41e55aad3df6b9fac055aba1c0efcc3a9b6056322d42bc908cd26",
+      "cellIds": [
+        "absorb",
+        "absolute",
+        "conditional",
+        "root_ice_chain",
+        "root_plant",
+        "range",
+        "rift",
+        "stone",
+        "smoke",
+        "burn",
+        "spores",
+        "ink",
+        "crystal_expose",
+        "mark_resonance",
+        "electric",
+        "aura_immune"
+      ]
+    },
+    {
+      "file": "F-impacts.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "columns": 4,
+      "rows": 4,
+      "cellSize": 512,
+      "alpha": true,
+      "sha256": "a4d74586408de3e8b0db74648030de580ee0cd3bb6ae4198c4f3b27f08e47a9f",
+      "cellIds": [
+        "move",
+        "capture",
+        "eliminated",
+        "shield_break",
+        "evade",
+        "effigy_break",
+        "summon",
+        "respawn",
+        "push",
+        "slide",
+        "teleport",
+        "intercept",
+        "wall_break",
+        "control_impact",
+        "resonance_chain",
+        "resource_reward"
+      ]
+    },
+    {
+      "file": "G-ressources.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "columns": 4,
+      "rows": 4,
+      "cellSize": 512,
+      "alpha": true,
+      "sha256": "d46dcce08277d87cd11c05e1270a97bfae3f54ad3363be909109fd2d4f79c95d",
+      "cellIds": [
+        "vestiges",
+        "flames",
+        "cadence",
+        "sulfur",
+        "ice",
+        "restraint",
+        "souls",
+        "pages",
+        "shards",
+        "lizzie",
+        "sirius_star",
+        "orion_star",
+        "dice_empty",
+        "challenge",
+        "decree",
+        "belly"
+      ]
+    }
+  ]
+}

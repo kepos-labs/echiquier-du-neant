@@ -1,16 +1,19 @@
 {
   "name": "echiquier-du-neant",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "node preview.mjs",
-    "test": "node qa/engine.test.mjs && node qa/terrain.test.mjs && node qa/wave2.test.mjs && node qa/special.test.mjs && node qa/audit.test.mjs && node qa/balance.test.mjs && node qa/wave3.test.mjs && node qa/wave4.test.mjs && node qa/wave5.test.mjs && node qa/wave6.test.mjs && node qa/wave7.test.mjs && node qa/wave8.test.mjs && node qa/wave9.test.mjs && node qa/review09.test.mjs && node qa/wave10.test.mjs && node qa/wave11.test.mjs && node qa/wave12.test.mjs && node qa/full-roster-interactions.test.mjs && node qa/presentation.test.mjs && node qa/progression.test.mjs && node qa/private-codec.test.mjs",
+    "test": "node qa/engine.test.mjs && node qa/terrain.test.mjs && node qa/wave2.test.mjs && node qa/special.test.mjs && node qa/audit.test.mjs && node qa/balance.test.mjs && node qa/wave3.test.mjs && node qa/wave4.test.mjs && node qa/wave5.test.mjs && node qa/wave6.test.mjs && node qa/wave7.test.mjs && node qa/wave8.test.mjs && node qa/wave9.test.mjs && node qa/review09.test.mjs && node qa/wave10.test.mjs && node qa/wave11.test.mjs && node qa/wave12.test.mjs && node qa/full-roster-interactions.test.mjs && node qa/presentation.test.mjs && node qa/progression.test.mjs && node qa/vfx.test.mjs && node qa/private-codec.test.mjs && node qa/private-server.test.mjs",
     "test:matrix": "node qa/matrix.test.mjs",
     "test:deep": "node qa/deep-smoke.test.mjs",
-    "test:browser": "node qa/browser.test.mjs && node qa/wave12-browser.test.mjs",
+    "test:browser": "node qa/browser.test.mjs && node qa/wave12-browser.test.mjs && node qa/art-browser.test.mjs",
     "test:kit-matrix": "node qa/kit-matrix.test.mjs",
-    "test:private-codec": "node qa/private-codec.test.mjs"
+    "test:private-codec": "node qa/private-codec.test.mjs",
+    "test:private-server": "node qa/private-server.test.mjs",
+    "test:private-browser": "node qa/private-browser.test.mjs",
+    "dev:private": "node server/private-server.mjs"
   },
   "engines": {
     "node": ">=24"

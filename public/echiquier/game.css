@@ -77,3 +77,31 @@ body.playing .player{margin:0}.player.active .hud-resources:not(:has(.hud-resour
 @media(max-width:760px){.profile-strip,.shop-head{display:flex;flex-direction:column;align-items:stretch;gap:.6rem}.profile-strip>button,.shop-head>button{width:100%}.shop{padding:.75rem}.contracts-list{grid-template-columns:1fr}.contract-section .power-head{align-items:flex-start;flex-wrap:wrap}.shop-filter>label:not(.lab-toggle){min-width:0;width:100%;flex:auto}.shop-cards{grid-template-columns:1fr}.shop-slot small{font-size:.62rem}.shop-head h2{font-size:1.45rem}}
 
 .preview-spell.preview-locked{opacity:.55;border-left:2px dashed #737a68;padding-left:.3rem}
+
+/* Alpha 0.15 art: purely decorative, never covers the legality/status badges. */
+.square .piece[data-art]{position:absolute;inset:1%;display:grid;place-items:center;isolation:isolate;line-height:1;z-index:2;}
+.square .piece.art-ready{color:transparent!important;text-shadow:none!important;}
+.square .piece .unit-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;visibility:hidden;filter:drop-shadow(0 1px 1px #1119);}
+.square .piece.art-ready .unit-art{visibility:visible;}
+/* The camp signal is independent of the art and does not rely on hue. */
+.square .piece.art-ready::after{content:'';position:absolute;bottom:2%;left:50%;width:43%;height:11%;min-width:12px;min-height:5px;border:1px solid #1d211e;border-radius:50%;background:#fff3d4;transform:translateX(-50%);box-shadow:0 0 1px #141711;}
+.square .piece.art-ready.b::after{background:#161b16;border:1px solid #fff3d4;border-radius:0;transform:translateX(-50%);width:43%;height:12%;clip-path:polygon(15% 0,85% 0,100% 50%,85% 100%,15% 100%,0 50%);}
+.square .terrain-art,.square .balloon-art{position:absolute;inset:2%;width:96%;height:96%;object-fit:contain;pointer-events:none;z-index:0;opacity:.72;}
+.square.occupied .terrain-art{opacity:.42;}
+.square .balloon-art{opacity:.84;inset:12%;width:76%;height:76%;}
+.square.balloon-reserved .piece{font-size:.75rem;align-self:start;justify-self:start;margin:5px;}
+.preview-unit{opacity:.65;pointer-events:none;filter:drop-shadow(0 0 .025px #fff3d4);}
+.preview-unit.black-ghost{filter:drop-shadow(0 0 .035px #151b17);}
+.hud-resource .resource-art,.stored-piece .stored-art{width:1.55rem;height:1.55rem;vertical-align:middle;object-fit:contain;float:left;margin-right:.25rem;pointer-events:none;}
+@media(forced-colors:active){.square .piece.art-ready::after{forced-color-adjust:none;}.square .terrain-art{opacity:.35;}}
+
+.status-layer .status-art{position:absolute;inset:5%;width:90%;height:90%;object-fit:contain;opacity:.38;pointer-events:none;}
+.status-layer .status-art-root{inset:auto 10% 5%;width:80%;height:28%;object-fit:contain;opacity:.72;}
+.status-layer .status-art-conditional,.status-layer .status-art-expose{inset:auto auto 2% 2%;width:32%;height:32%;opacity:.78;}
+.status-layer .status-art-stone,.status-layer .status-art-smoke,.status-layer .status-art-rift{opacity:.26;}
+
+/* Preserve the semantic outline, but avoid double-printing the legacy hatch underneath an actual texture. */
+.square:not(.corroded):has(.terrain-art.art-loaded)[data-terrain-visual]:not([data-terrain-visual=""]){background-image:none;}
+.square .terrain-art[hidden],.hud-resource .resource-art[hidden],.stored-piece .stored-art[hidden],.status-layer .status-art[hidden]{display:none;}
+.inspect-art{width:3.75rem;height:3.75rem;object-fit:contain;float:right;pointer-events:none;margin:.2rem 0 .3rem .5rem;}
+.inspect-art[hidden]{display:none;}
