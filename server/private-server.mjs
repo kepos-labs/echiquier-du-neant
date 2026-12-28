@@ -1,5 +1,6 @@
 // Local-only protocol prototype. Do not bind a public interface until the release gates pass.
 import {createServer} from 'node:http';
+import {isIP} from 'node:net';
 import {DatabaseSync} from 'node:sqlite';
 import {randomBytes,createHash,timingSafeEqual} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
@@ -45,7 +46,27 @@ function admission(room,seat,claim){
  if(!equalHash(sha(secret),room.seats[seat].tokenHash))fail(409,'ROOM_FULL');
  return {roomCode:room.code,seat,seatToken:secret,state:view(room,seat)};
 }
-export async function startPrivateServer({dbPath=':memory:',port=0,now=Date.now,maxRooms=MAX_ROOMS,maxCommands=MAX_COMMANDS}={}){
+export async function startPrivateServer({dbPath=':memory:',port=0,now=Date.now,maxRooms=MAX_ROOMS,maxCommands=MAX_COMMANDS,maxRequestsPerMinute=240,maxGlobalRequestsPerMinute=1200,publicOrigin='',proxyToken=''}={}){
+ // A configured edge is an explicit additional trust boundary; the service remains bound to loopback.
+ let proxyHash=null;
+ if(publicOrigin||proxyToken){
+  let parsed;try{parsed=new URL(publicOrigin);}catch{throw Error('An exact HTTPS origin is required for proxy mode');}
+  if(parsed.protocol!=='https:'||parsed.origin!==publicOrigin)throw Error('An exact HTTPS origin is required for proxy mode');
+  if(typeof proxyToken!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(proxyToken))throw Error('A 32-byte base64url proxy token is required');
+  proxyHash=sha(proxyToken);
+ }
+ if(!Number.isSafeInteger(maxRequestsPerMinute)||maxRequestsPerMinute<1||maxRequestsPerMinute>10000||!Number.isSafeInteger(maxGlobalRequestsPerMinute)||maxGlobalRequestsPerMinute<1||maxGlobalRequestsPerMinute>10000)throw Error('Invalid request limit');
+ if(!Number.isSafeInteger(maxRooms)||maxRooms<1||maxRooms>MAX_ROOMS)throw Error('Invalid room capacity');
+ function clientBoundary(req,hosts){
+  const origin=req.headers.origin;
+  if(!hosts.includes(req.headers.host))fail(403,'INVALID_HOST');
+  if(!proxyHash){if(origin&&!hosts.some(h=>origin==='http://'+h))fail(403,'INVALID_ORIGIN');return req.socket.remoteAddress||'unknown';}
+  const proof=req.headers['x-private-proxy-token'],client=req.headers['x-private-client-ip'];
+  if(req.socket.remoteAddress!=='127.0.0.1'||typeof proof!=='string'||!equalHash(sha(proof),proxyHash)||typeof client!=='string'||!isIP(client))fail(403,'INVALID_PROXY');
+  if((origin&&origin!==publicOrigin)||(req.method==='POST'&&origin!==publicOrigin))fail(403,'INVALID_ORIGIN');
+  return client;
+ }
+
  const db=new DatabaseSync(dbPath);db.exec('PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; CREATE TABLE IF NOT EXISTS rooms(code TEXT PRIMARY KEY, version INTEGER NOT NULL, expires INTEGER NOT NULL, body TEXT NOT NULL); CREATE TABLE IF NOT EXISTS receipts(code TEXT NOT NULL, seat TEXT NOT NULL, id TEXT NOT NULL, fingerprint TEXT NOT NULL, result TEXT NOT NULL, PRIMARY KEY(code,seat,id), FOREIGN KEY(code) REFERENCES rooms(code) ON DELETE CASCADE); CREATE TABLE IF NOT EXISTS journal(code TEXT NOT NULL, seq INTEGER NOT NULL, entry TEXT NOT NULL, PRIMARY KEY(code,seq), FOREIGN KEY(code) REFERENCES rooms(code) ON DELETE CASCADE);');
  const clean=db.prepare('DELETE FROM rooms WHERE expires <= ?');const load=db.prepare('SELECT body FROM rooms WHERE code=? AND expires>?');const count=db.prepare('SELECT count(*) n FROM rooms');const insert=db.prepare('INSERT INTO rooms(code,version,expires,body) VALUES(?,?,?,?)');const update=db.prepare('UPDATE rooms SET version=?,expires=?,body=? WHERE code=? AND version=?');const getReceipt=db.prepare('SELECT fingerprint,result FROM receipts WHERE code=? AND seat=? AND id=?');const putReceipt=db.prepare('INSERT INTO receipts(code,seat,id,fingerprint,result) VALUES(?,?,?,?,?)');const putJournal=db.prepare('INSERT INTO journal(code,seq,entry) VALUES(?,?,?)');const commandCount=db.prepare('SELECT count(*) n FROM receipts WHERE code=?');
  const byClaim=db.prepare("SELECT body FROM rooms WHERE json_extract(body,'$.creationHash')=?");
@@ -55,7 +76,8 @@ export async function startPrivateServer({dbPath=':memory:',port=0,now=Date.now,
  let tail=Promise.resolve(),pending=0,closed=false;
  function queue(fn){if(pending>=MAX_QUEUE)fail(429,'BUSY');pending++;const job=tail.then(fn);tail=job.catch(()=>{}).finally(()=>{pending--});return job;}
  // Local-only single-process prototype. Bound the number of requests over each peer/window; never trust forwarded IP headers.
- const limits=new Map();function rate(req){const ip=req.socket.remoteAddress||'unknown',t=now(),min=Math.floor(t/60000);const old=limits.get(ip);if(!old||old.min!==min)limits.set(ip,{min,count:1});else if(++old.count>240)fail(429,'RATE_LIMIT');if(limits.size>1000)for(const [k,v] of limits)if(v.min<min-1)limits.delete(k);}
+ const limits=new Map();let rateMinute=-1,totalRequests=0;
+ function rate(ip){const min=Math.floor(now()/60000);if(min!==rateMinute){rateMinute=min;totalRequests=0;limits.clear();}if(++totalRequests>maxGlobalRequestsPerMinute)fail(429,'RATE_LIMIT');if(!limits.has(ip)&&limits.size>=1024)fail(429,'RATE_LIMIT');const count=(limits.get(ip)||0)+1;limits.set(ip,count);if(count>maxRequestsPerMinute)fail(429,'RATE_LIMIT');}
  async function processCommand(room,seat,b){validateCommand(b);const fp=sha(canonicalJson(b));const receipt=getReceipt.get(room.code,seat,b.actionId);if(receipt){if(receipt.fingerprint!==fp)fail(409,'ACTION_ID_CONFLICT');return {...view(room,seat),...JSON.parse(receipt.result),duplicate:true};}if(b.expectedVersion!==room.version)fail(409,'STALE_STATE');const used=commandCount.get(room.code).n;
   if(used>=maxCommands&&b.type!=='RESIGN'&&!(b.type==='RESPOND_DRAW'&&b.accept===true))fail(429,'ROOM_COMMAND_LIMIT');const previous=room.version;let entry=null;
   if(b.type==='SET_CONFIG'){if(room.status!=='lobby')fail(409,'NOT_LOBBY');if(seat!=='w')fail(403,'HOST_ONLY');if(!Object.hasOwn(PRESETS,b.preset))fail(422,'PRESET_UNAVAILABLE');room.preset=b.preset;for(const c of ['w','b'])if(room.seats[c]){room.seats[c].ready=false;if(!allowed(room.preset,room.seats[c].frame))room.seats[c].frame=null;}}
@@ -75,8 +97,8 @@ export async function startPrivateServer({dbPath=':memory:',port=0,now=Date.now,
  const viewCache=new Map();const cachedView=(room,seat)=>{const key=room.code+':'+seat,cached=viewCache.get(key);if(cached?.version===room.version)return cached.value;const value=view(room,seat);viewCache.set(key,{version:room.version,value});if(viewCache.size>MAX_ROOMS*2)viewCache.delete(viewCache.keys().next().value);return value;};
  const metadata=Object.fromEntries(Object.entries(FRAMES).map(([id,f])=>[id,{name:f.name,role:f.role,color:f.color,sigil:f.sigil,desc:f.desc,tier:classifyFrame(id),spells:f.spells.map(sp=>({id:sp.id,name:sp.name,en:sp.en,desc:sp.desc,uses:sp.uses,unlock:sp.unlock||0,cd:sp.cd||0}))}]));
  const staticRoutes={'/': ['ui/private.html','text/html; charset=utf-8'],'/private.css':['ui/private.css','text/css; charset=utf-8'],'/private-client.mjs':['ui/private-client.mjs','text/javascript; charset=utf-8']};
- const server=createServer(async(req,res)=>{try{const port=server.address().port,hosts=['127.0.0.1:'+port,'localhost:'+port];if(!hosts.includes(req.headers.host))fail(403,'INVALID_HOST');if(req.headers.origin&&!hosts.some(h=>req.headers.origin==='http://'+h))fail(403,'INVALID_ORIGIN');const url=new URL(req.url,'http://localhost');if(req.method==='GET'&&Object.hasOwn(staticRoutes,url.pathname)){const [name,mime]=staticRoutes[url.pathname],data=await readFile(new URL(name,import.meta.url));res.writeHead(200,{'content-type':mime,'cache-control':'no-store','content-security-policy':"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'",'x-content-type-options':'nosniff'});res.end(data);return;}if(req.method==='GET'&&/^\/art\/unit\/[a-z_]+-(?:96|192)\.webp$/.test(url.pathname)){try{const data=await readFile(new URL('../public/echiquier'+url.pathname,import.meta.url));res.writeHead(200,{'content-type':'image/webp','cache-control':'public, max-age=3600','x-content-type-options':'nosniff'});res.end(data);return;}catch{fail(404,'ASSET_NOT_FOUND');}}if(req.method==='GET'&&url.pathname==='/roster'){reply(res,200,metadata);return;}
- rate(req);if(url.search)fail(400,'UNEXPECTED_QUERY');if(req.method==='POST'&&url.pathname==='/rooms'){
+ const server=createServer(async(req,res)=>{res.setHeader('referrer-policy','no-referrer');res.setHeader('x-frame-options','DENY');res.setHeader('permissions-policy','camera=(), microphone=(), geolocation=()');try{const port=server.address().port,hosts=['127.0.0.1:'+port,'localhost:'+port];const client=clientBoundary(req,hosts);rate(client);const url=new URL(req.url,'http://localhost');if(req.method==='GET'&&Object.hasOwn(staticRoutes,url.pathname)){const [name,mime]=staticRoutes[url.pathname],data=await readFile(new URL(name,import.meta.url));res.writeHead(200,{'content-type':mime,'cache-control':'no-store','content-security-policy':"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'",'x-content-type-options':'nosniff'});res.end(data);return;}if(req.method==='GET'&&/^\/art\/unit\/[a-z_]+-(?:96|192)\.webp$/.test(url.pathname)){try{const data=await readFile(new URL('../public/echiquier'+url.pathname,import.meta.url));res.writeHead(200,{'content-type':'image/webp','cache-control':'public, max-age=3600','x-content-type-options':'nosniff'});res.end(data);return;}catch{fail(404,'ASSET_NOT_FOUND');}}if(req.method==='GET'&&url.pathname==='/roster'){reply(res,200,metadata);return;}
+ if(url.search)fail(400,'UNEXPECTED_QUERY');if(req.method==='POST'&&url.pathname==='/rooms'){
   const body=await readBody(req);assertVersion(body);
   const claim=readClaim(body,['version','preset'],'BAD_CREATE');
   if(typeof body.preset!=='string'||!Object.hasOwn(PRESETS,body.preset))fail(422,'PRESET_UNAVAILABLE');
@@ -124,4 +146,4 @@ export async function startPrivateServer({dbPath=':memory:',port=0,now=Date.now,
  server.maxConnections=80;server.requestTimeout=10_000;server.headersTimeout=5_000;server.keepAliveTimeout=3000;server.maxHeadersCount=40;
  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',resolve)});const sweeper=setInterval(()=>{if(!closed)try{queue(()=>clean.run(now())).catch(()=>{});}catch{}},60_000);sweeper.unref();return {url:'http://127.0.0.1:'+server.address().port,close:async()=>{if(closed)return;closed=true;clearInterval(sweeper);await new Promise(r=>{server.close(r);server.closeAllConnections();});await tail;db.close();}};
 }
-if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){const app=await startPrivateServer({dbPath:process.env.PRIVATE_DB||'private-rooms.sqlite',port:Number(process.env.PRIVATE_PORT||8789)});console.log('Private duel prototype (loopback only): '+app.url);for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>app.close().then(()=>process.exit(0)));}
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){const app=await startPrivateServer({dbPath:process.env.PRIVATE_DB||'private-rooms.sqlite',port:Number(process.env.PRIVATE_PORT||8789),publicOrigin:process.env.PRIVATE_PUBLIC_ORIGIN||'',proxyToken:process.env.PRIVATE_PROXY_TOKEN||'',maxRooms:Number(process.env.PRIVATE_MAX_ROOMS||(process.env.PRIVATE_PUBLIC_ORIGIN?8:MAX_ROOMS))});console.log('Private duel prototype (loopback only): '+app.url);for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>app.close().then(()=>process.exit(0)));}
