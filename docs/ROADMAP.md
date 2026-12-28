@@ -26,6 +26,10 @@
 - 25 Warframes, 75 pouvoirs, tous jouables sans progression. Protea, Ivara, Wisp, Mesa, Gauss, Wukong.
 - Nouveaux effets de terrain, unités typées et actions gratuites validées.
 
+## Alpha 0.7 - Horizon continu
+- 32 Warframes, 96 pouvoirs, paliers 3/13/16 ; six nouveaux kits et Zephyr.
+- Topologie cylindrique asymétrique avec liseré et prévisualisation des passages a/h.
+
 ## Prochain : équilibrage
 - Tester les duels et retours joueurs, ajuster coûts et durées.
 - Équilibrer la vague 2, puis définir les augments.

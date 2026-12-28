@@ -12,6 +12,7 @@
 - Frost : glissade, Snow Globe et Avalanche.
 - Dagath, Loki, Rhino, Nova, Nekros, Limbo, Saryn, Vauban, Nidus, Equinox, Mirage, Khora, Atlas et Xaku jouables avec pouvoirs et passifs expérimentaux.
 - Protea, Ivara, Wisp, Mesa, Gauss et Wukong : six nouveaux kits, 25 Warframes et 75 pouvoirs au total.
+- Ash, Trinity, Sevagoth, Dante, Titania, Kullervo et Zephyr : 32 Warframes, 96 pouvoirs ; Zephyr change la topologie du plateau.
 - Tous les personnages sont sélectionnables sans compte ni progression ; les pouvoirs de certaines Warframes se débloquent en cours de partie, avec une option de disponibilité immédiate pour le laboratoire.
 
 ## Développement local
@@ -31,7 +32,9 @@ Ouvrir http://localhost:8788/echiquier/. Le test navigateur utilise Chrome/Chrom
 - `qa/` : tests du moteur et du navigateur sur une instance locale isolée.
 - [Règles et Warframes](docs/FRAMES.md).
 - [Roadmap](docs/ROADMAP.md).
-- [Roster alpha 0.6 : référence active](docs/ROSTER-0.6.md).
+- [Roster alpha 0.7 : référence active](docs/ROSTER-0.7.md).
+- [Alpha 0.7 : détails et vérification](docs/ALPHA-07.md).
+- [Roster alpha 0.6 : archive](docs/ROSTER-0.6.md).
 - [Alpha 0.6 : détails et vérification](docs/ALPHA-06.md).
 - [Roster alpha 0.5 : paliers, passifs, capacités, charges, CD et seuils](docs/ROSTER-0.5.md).
 - [Audit de stabilisation](docs/ALPHA-05-AUDIT.md).

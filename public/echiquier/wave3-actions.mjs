@@ -1,4 +1,4 @@
-import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,tokenAt,forceImmune,rayClear,attacked,allowedLanding,pieceKind} from './terrain.mjs?v=6';
+import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,tokenAt,forceImmune,rayClear,attacked,allowedLanding,pieceKind} from './terrain.mjs?v=7';
 const range=(a,b)=>Math.max(...delta(a,b).map(Math.abs));
 const minor=(g,s,p)=>['p','n','b','venari'].includes(pieceKind(g,s,p));
 export const WAVE3_SINGLE=new Set(['anchor','willo','solar','ballistic','peacemaker','kinetic','defy']);
