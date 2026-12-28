@@ -2,7 +2,7 @@
 
 **Le jeu des rois, réinventé par les Tenno.** Échecs tactiques asymétriques inspirés de Warframe : 67 Warframes, 201 pouvoirs principaux, cinq paliers. Chaque camp choisit sa formation, son passif et son arsenal. Une capacité remplace le coup du tour, sauf les actions gratuites ou bonus explicitement prévues par le kit.
 
-[**Jouer à l’alpha publique 0.16.1**](https://archimedean.pages.dev/echiquier/) · [Feuille de route](docs/ROADMAP.md) · [Roster complet](docs/ROSTER-0.12.md)
+[**Jouer à l’alpha publique 0.16.4**](https://archimedean.pages.dev/echiquier/) · [Feuille de route](docs/ROADMAP.md) · [Roster complet](docs/ROSTER-0.12.md)
 
 ## Jouer aujourd’hui
 
