@@ -28,3 +28,5 @@ Le moteur 0.12 ne fournit pas encore un journal d'événements exhaustif. La pr�
 ## Intégration de l’audit Hermès
 
 Fusion des corrections H15–H18 (`9a82f8f7433ab93aa58aa9bad28b0b51955c2474`) : voir [AUDIT-12.md](AUDIT-12.md). Le candidat intégré passe 536 tests moteur/interactions, les assertions de projection (121 options disponibles sur 67 Warframes, sans mutation), les deux parcours Chromium et 67 parties de simulation avec les tours de disponibilité normaux (2 144 actions, 792 pouvoirs, 11 actions bonus). L’archive statique contient 57 fichiers ; les 28 fichiers hors jeu ont été comparés octet pour octet avec le site public.
+
+Matrice intégrée : 4 489 confrontations ordonnées, 26 933 actions, 15 945 pouvoirs, aucune assertion en échec. Publication Cloudflare Pages réussie le 28/12/2026 : les 57 fichiers publics ont été récupérés et comparés octet pour octet à l’archive. Duel Hydroid–Caliban ouvert en production.
