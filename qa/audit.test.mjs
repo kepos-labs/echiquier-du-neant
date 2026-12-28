@@ -52,6 +52,3 @@ test('one slide followed by one portal, no chaining',()=>{let g=lab('volt','nova
 test('Dagath curse never immobilizes royal taker',()=>{let g=lab('dagath','volt','4k3/4N3/8/8/8/8/8/K6R b - - 0 1');mv(g,'e8','e7');mv(g,'h1','h2');assert.ok(E.normalMoves(g,'e7').length>0);});
 test('Mag swap of original rook permanently loses its castling right',()=>{let g=lab('mag','volt','4k3/8/8/8/8/8/8/RN2K2R w KQ - 0 1');sp(g,'polarize','a1','b1');assert.equal(g.chess.fen().split(' ')[2],'K');});
 console.log(n+' audit cases');
- 
- 
- 
