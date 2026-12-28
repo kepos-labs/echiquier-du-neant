@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import * as E from '../public/echiquier/engine.mjs';
+let n=0;function test(name,fn){try{fn();console.log('PASS '+name);n++}catch(e){console.error('FAIL '+name+': '+e.message);process.exitCode=1;}}
+const roster={
+mag:[[3,3,2],[2,4,4],[1,0,10]],volt:[[3,3,1],[2,4,5],[1,0,10]],excalibur:[[2,4,2],[2,4,5],[1,0,12]],ember:[[3,2,2],[8,0,1],[1,0,8]],frost:[[4,2,1],[2,4,4],[1,0,12]],loki:[[3,3,2],[2,5,5],[1,0,12]],nova:[[3,3,2],[2,5,6],[1,0,12]],limbo:[[3,3,2],[2,5,6],[1,0,12]],saryn:[[3,2,2],[2,4,5],[1,0,14]],dagath:[[2,3,3],[2,5,6],[1,0,12]],rhino:[[3,3,3],[2,5,5],[1,0,14]],nekros:[[3,3,4],[2,4,6],[2,6,14]],vauban:[[3,3,2],[2,4,6],[1,0,13]],nidus:[[3,3,2],[2,4,5],[1,0,11]],equinox:[[3,3,2],[2,5,5],[1,0,11]],mirage:[[3,3,2],[2,4,5],[1,0,10]],khora:[[3,3,2],[2,5,5],[1,0,12]],atlas:[[3,3,2],[2,4,5],[1,0,11]],xaku:[[3,3,3],[2,4,5],[1,0,11]]
+};
+const lab=(w,b,fen)=>E.newGame(w,b,fen,{rapid:true});
+const mv=(g,f,t,p)=>assert.ok(E.playMove(g,f,t,p),f+' '+t),sp=(g,id,f,t=f)=>assert.ok(E.playSpell(g,id,f,t),id+' '+f+' '+t),can=(g,f,t)=>E.normalMoves(g,f).some(m=>m.to===t),has=(g,id,f,t=f)=>E.spellActions(g,id,f).some(a=>a.to===t);
+for(const [f,expected] of Object.entries(roster))test(f+' charges, CD and unlock',()=>{assert.deepEqual(E.FRAMES[f].spells.map(s=>[s.uses,s.cd,s.unlock||1]),expected);const g=E.newGame(f,'mag');for(const s of E.FRAMES[f].spells)assert.equal(E.info(g,s).unlockWait,(s.unlock||1)-1);});
+test('Nekros g1/g8 empty and b-file knights retained',()=>{let g=E.newGame('nekros','nekros');for(const s of ['g1','g8'])assert.equal(g.chess.get(s),undefined);for(const s of ['b1','b8'])assert.equal(g.chess.get(s)?.type,'n');});
+test('Frost Avalanche lasts one personal turn each',()=>{let g=lab('frost','mag','k7/8/8/8/2np4/3P4/2B5/4K3 w - - 0 1');sp(g,'avalanche','d3');assert.equal(E.normalMoves(g,'c4').length,0);mv(g,'a8','a7');assert.equal(E.normalMoves(g,'c2').length,0);mv(g,'e1','f1');assert.ok(E.normalMoves(g,'c4').length>0);});
+test('Nova passive ignores capture of allied pawn',()=>{let g=lab('nova','volt','4k3/8/8/8/4r3/4P1P1/8/4K2R b - - 0 1');mv(g,'e4','e3');mv(g,'e1','f1');assert.ok(can(g,'e3','g3'));});
+test('Nova molecular durations two own opponent turns',()=>{let g=lab('nova','volt','r3k3/8/8/8/4P3/8/8/4K2R w - - 0 1');sp(g,'molecular','mode:slow');assert.equal(g.team.b.slow-g.turns.b,2);g=lab('nova','volt','4k3/8/8/8/4P3/8/8/4K2R w - - 0 1');sp(g,'molecular','mode:speed');assert.equal(g.team.w.speed-g.turns.w,2);});
+test('Limbo Exil lasts three target-own turns',()=>{let g=lab('limbo','volt','4k3/8/8/3r4/8/3P4/8/4K2R w - - 0 1');sp(g,'banish','d5');assert.equal(g.fx[g.ids.d5].rift,7);});
+test('Saryn spreads spores after first stationary enemy turn',()=>{let g=lab('saryn','volt','4k3/8/8/3pp3/8/8/8/4K2R w - - 0 1');sp(g,'spores','d5');mv(g,'e8','f8');assert.equal(g.fx[g.ids.e5]?.spores,1);});
+test('Rhino only one active Iron Skin shield',()=>{let g=lab('rhino','volt','4k3/8/8/8/8/8/PP6/4K3 w - - 0 1');sp(g,'ironskin','a2');mv(g,'e8','f8');g.slots.w.ironskin.readyAt=0;assert.equal(has(g,'ironskin','b2'),false);});
+test('Rhino Iron Skin expires at owner start after three rounds',()=>{let g=lab('rhino','volt','4k3/8/8/8/8/8/P7/4K2R w - - 0 1');sp(g,'ironskin','a2');mv(g,'e8','f8');mv(g,'h1','h2');mv(g,'f8','e8');mv(g,'h2','h1');mv(g,'e8','f8');assert.equal(g.fx[g.ids.a2].shield,undefined);});
+test('Nekros Soul Punch pushes two, both path squares must be free',()=>{let g=lab('nekros','volt','4k3/8/8/3n4/3P4/8/8/4K3 w - - 0 1');sp(g,'soulpunch','d4','d5');assert.equal(g.chess.get('d7')?.type,'n');g=lab('nekros','volt','4k3/8/3p4/3n4/3P4/8/8/4K3 w - - 0 1');assert.equal(has(g,'soulpunch','d4','d5'),false);});
+test('Nekros reduces ongoing shadow CD after unlock and nonpawn capture',()=>{let g=lab('nekros','volt','4k3/8/8/3n4/3R4/8/8/4K3 w - - 0 1');g.slots.w.shadows.remaining=1;g.slots.w.shadows.readyAt=6;mv(g,'d4','d5');assert.equal(g.slots.w.shadows.readyAt,5);});
+test('Vauban has at most two active mines',()=>{let g=lab('vauban','volt','4k3/8/8/8/8/8/P7/4K3 w - - 0 1');g.terrain.a4={kind:'mine',owner:'w',until:null};g.terrain.b4={kind:'mine',owner:'w',until:null};assert.equal(has(g,'mine','c4'),false);});
+test('Nidus Larva immobilizes an enemy pawn it pulls',()=>{let g=lab('nidus','volt','4k3/8/8/8/3p4/8/P7/4K3 w - - 0 1');sp(g,'larva','d3');assert.equal(g.chess.get('d3')?.color,'b');assert.equal(E.normalMoves(g,'d3').length,0);});
+test('Equinox Maim can eliminate opposing minor piece',()=>{let g=lab('equinox','volt','4k3/8/8/8/3n4/8/2N5/1R2K3 w - - 0 1');sp(g,'mend','d4');assert.equal(g.chess.get('d4'),undefined);});
+test('Equinox Mend protects night pieces from minor captures',()=>{let g=lab('equinox','volt','4k3/8/8/5n2/7R/8/8/4K3 w - - 0 1');sp(g,'mend','global');assert.equal(can(g,'f5','h4'),false);});
+console.log(n+' balance cases');

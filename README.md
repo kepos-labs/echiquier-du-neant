@@ -19,6 +19,7 @@ Prérequis : Node.js 24 (aucune dépendance à installer).
 ```sh
 npm run dev
 npm test
+npm run test:matrix
 npm run test:browser
 ```
 
@@ -29,7 +30,8 @@ Ouvrir http://localhost:8788/echiquier/. Le test navigateur utilise Chrome/Chrom
 - `qa/` : tests du moteur et du navigateur sur une instance locale isolée.
 - [Règles et Warframes](docs/FRAMES.md).
 - [Roadmap](docs/ROADMAP.md).
-- [Règles et passifs de la vague 2](docs/WAVE-2.md).
+- [Roster alpha 0.5 : paliers, passifs, capacités, charges, CD et seuils](docs/ROSTER-0.5.md).
+- [Audit de stabilisation](docs/ALPHA-05-AUDIT.md).
 
 Le déploiement du Relais demeure indépendant du dépôt. Les changements de jeu se testent d’abord localement puis s'intègrent à la route `/echiquier/` du site. Aucun pipeline payant n’est configuré.
 

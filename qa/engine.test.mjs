@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import {newGame,normalMoves,spellActions,playMove,playSpell,info,outcome,FRAMES,FORMATIONS,startFen,cpuChoice} from '../public/echiquier/engine.mjs';
+import {newGame as createGame,normalMoves,spellActions,playMove,playSpell,info,outcome,FRAMES,FORMATIONS,startFen,cpuChoice} from '../public/echiquier/engine.mjs';
+const newGame=(w,b,fen)=>createGame(w,b,fen,{rapid:true});
 let n=0;function test(name,fn){fn();n++;console.log('PASS '+name)}
 const move=(g,f,t,p)=>assert.ok(playMove(g,f,t,p),f+' '+t);
 const spell=(g,id,f,t)=>assert.ok(playSpell(g,id,f,t),id+' '+f+' '+t);

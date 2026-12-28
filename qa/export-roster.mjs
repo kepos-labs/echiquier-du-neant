@@ -1,0 +1,23 @@
+import {writeFileSync} from 'node:fs';
+import {FRAMES,FRAME_TIERS,FORMATIONS} from '../public/echiquier/engine.mjs';
+const details={
+ mag:'Standard.',volt:'Standard.',excalibur:'Standard.',ember:'Standard.',frost:'Standard.',loki:'Standard.',nova:'Standard.',limbo:'Standard.',saryn:'Standard.',
+ dagath:'4 Cavaliers, aucun Fou (c1/f1).',rhino:'0 Fou, troisième Tour c1, pion f3.',nekros:'Cavalier g1 retiré, pions avancés c3/f3.',vauban:'Cavaliers a1/h1, Tours b1/g1, sans roque.',
+ nidus:'0 Dame, troisième Tour d1, quatre pions supplémentaires b3/d3/e3/g3.',equinox:'a–d : Tour, Tour, Cavalier, Dame ; e–h : Roi, Fou, Fou, Fou. Sans roque.',mirage:'Standard + deux Clones c3/f3.',khora:'Cavaliers b1/c1, Fou f1, Venari d3, g1 vide.',atlas:'Cavaliers retirés b1/g1, deux Golems c3/f3.',xaku:'0 Tour, Cavalier d3, Fou e3, Pions a3/h3. Sans roque.'
+};
+let lines=['# Échiquier du Néant — Roster alpha 0.5','','19 Warframes jouables, formations décrites côté Blanc et adaptées côté Noir. Les trois paliers sont des classes de complexité : tout reste sélectionnable en laboratoire, sans compte ni progression.','','## Règles système','', 
+'- **Charges, CD, T** : charges par partie, CD en tours personnels, T = premier tour personnel de disponibilité. Le mode Test rapide ignore T, pas les charges ni CD. Un pouvoir consomme normalement un coup.',
+'- **Légalité** : coups classiques et pouvoirs passent par la même simulation (makeAction), déplacements automatiques compris ; le Roi du joueur qui agit doit rester en sécurité. Une action gratuite ne peut pas découvrir un échec au Roi adverse avant la fin du tour. Aucun pouvoir ne cible le Roi directement.',
+'- **Expirations** : obstacles, Ombres et Faille expirent au début du tour prévu (Exil : propriétaire de la pièce ; Cataclysme : Limbo). Si la disparition d’un effet au début du tour de son propriétaire mettrait le Roi du précédent joueur en échec, son retrait est exceptionnellement décalé à la fin de ce nouveau tour, avec nouvelle validation royale. La frappe de Vauban épargne un pion dont la disparition provoquerait un échec illégal.',
+'- **Carte d’attaques** : immobilisation et interdiction de capture conservent les menaces sur le Roi ; Faille, Pétrification, portée, Voracité et obstacles modifient la géométrie. Bouclier visible : un rebond qui ne pare pas l’échec est illégal. Xaku n’esquive pas la capture de sa propre pièce donnant échec.',
+'- **Pat** : aucun échec, aucun coup légal, aucun pouvoir légal. Rois seuls seulement si aucune résurrection pertinente reste possible.',
+'- **Roque** : aucun déplacement de Roi/Tour d’origine, cases libres et non attaquées, aucun mur ni mine adverse sur le trajet ; ni glissade ni portail déviant le roi ou la tour. Vauban, Equinox et Xaku sans roque.',
+'- **Promotion et en passant** : promotion par coup classique (Mutation facultative au rang 6) ; aucun pouvoir ni portail ne dépose un pion sur la première/dernière rangée. En passant seulement par double pas classique initial d’un pion non déplacé depuis sa rangée de départ. Le bonus Speedva hors de cette condition ne le déclenche jamais.',
+'- **Unités spéciales** : clone, decoy, molt, golem et venari ont une identité et un type logique spécifique. Le FEN interne réutilise le cavalier pour les représenter, sans leur attribuer sa géométrie. Les invocations ne déclenchent pas les passifs de capture de pièce sauf règle explicite (piège de Mirage, Mue, Gravats, Venari).',
+'- **Terrain** : une glissade maximum (hors cavaliers), puis une téléportation maximum. Les cases spéciales ne permettent pas de doubler une occupation.',
+'- **Mouvements collectifs** : Rakhali résout du bord adverse vers le centre ; Vortex et Larve choisissent un unique occupant admissible (Vortex N/S/E/O puis diagonal ; Larve orthogonal puis diagonal, ordre stable) ; un Clone cloué de Mirage reste sur place ; Venari revient à la fin du troisième tour personnel, ou plus tard si aucune case légale adjacente au Roi.',
+'','Valeurs du roster fixées par la spécification alpha 0.5 ; équilibrage par parties réelles à venir.'];
+let n=0;
+for(const tier of FRAME_TIERS){lines.push('','## '+tier.label);for(const id of tier.keys){const f=FRAMES[id];lines.push('','### '+(++n)+'. '+f.name+' — '+f.role,'','**Formation :** '+details[id]+' Rangée : `'+FORMATIONS[id]+'`.','','**Passif :** '+f.desc,'');for(const sp of f.spells)lines.push('- **'+sp.name+' | '+sp.en+'** ('+sp.uses+' charge'+(sp.uses===1?'':'s')+', CD'+sp.cd+', T'+(sp.unlock||1)+') : '+sp.desc);}}
+lines.push('','Tests : `npm test`, `npm run test:matrix`, `npm run test:browser`. La matrice est un smoke déterministe, non un test exhaustif des interactions ni une mesure d’équilibrage.','');
+writeFileSync('docs/ROSTER-0.5.md',lines.join('\n'),'utf8');

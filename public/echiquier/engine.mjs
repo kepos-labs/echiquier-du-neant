@@ -1,55 +1,62 @@
 import { Chess } from './chess.mjs';
-import {SQ,other,xy,delta,man,adjacent,at,boardMap as map,royal,allowedLanding,empty,activeTerrain,blocks,slippery,rayClear,attacked,kingInCheck,terrainPseudoMoves,fxAt,inRift,tokenAt,captureAllowed,pawnStop,pinnedPawn,forceImmune,day,cageAllows} from './terrain.mjs?v=4';
-import {WAVE2,WAVE_FORMATIONS} from './wave2-frames.mjs?v=4';
-import {waveActions,WAVE_SINGLE,GLOBAL,MODES,ORB_MOVE} from './wave2-actions.mjs?v=4';
+import {SQ,other,xy,delta,man,adjacent,at,boardMap as map,royal,allowedLanding,empty,activeTerrain,blocks,slippery,rayClear,attacked,kingInCheck,terrainPseudoMoves,fxAt,inRift,tokenAt,captureAllowed,pawnStop,pinnedPawn,forceImmune,day,cageAllows,pieceKind} from './terrain.mjs?v=5';
+import {WAVE2,WAVE_FORMATIONS} from './wave2-frames.mjs?v=5';
+import {waveActions,WAVE_SINGLE,GLOBAL,MODES,ORB_MOVE} from './wave2-actions.mjs?v=5';
 export {GLOBAL,MODES};
-export {SQ} from './terrain.mjs?v=4';
+export {SQ} from './terrain.mjs?v=5';
 export const FRAMES={
   mag:{name:'Mag',role:'Contrôle',color:'#82c9cc',sigil:'◉',desc:'Polarité : un pion ennemi adjacent orthogonalement à deux de tes pièces ne peut pas avancer (il peut capturer).',spells:[
-    {id:'pull',name:'Attraction',en:'Pull',cd:3,uses:3,desc:'Attire un pion adverse de deux cases vers ton camp, si les deux cases sont libres. Pas de promotion par pouvoir.'},
-    {id:'polarize',name:'Polarisation',en:'Polarize',cd:5,uses:2,desc:'Échange deux pièces alliées non royales voisines orthogonalement.'},
-    {id:'crush',name:'Écrasement',en:'Crush',cd:0,uses:1,desc:'Échange deux pièces adverses non royales voisines orthogonalement, l’une à portée 3 de tes pièces.'}
+    {id:'pull',name:'Attraction',en:'Pull',cd:3,uses:3,unlock:2,desc:'Attire un pion adverse de deux cases vers ton camp, si les deux cases sont libres. Pas de promotion par pouvoir.'},
+    {id:'polarize',name:'Polarisation',en:'Polarize',cd:4,uses:2,unlock:4,desc:'Échange deux pièces alliées non royales voisines orthogonalement.'},
+    {id:'crush',name:'Écrasement',en:'Crush',cd:0,uses:1,unlock:10,desc:'Échange deux pièces adverses non royales voisines orthogonalement, l’une à portée 3 de tes pièces.'}
   ]},
   volt:{name:'Volt',role:'Mobilité',color:'#e4c77c',sigil:'ϟ',desc:'Surcharge : une tour peut traverser un pion allié lors d’un déplacement sans capture.',spells:[
-    {id:'speed',name:'Vitesse',en:'Speed',cd:3,uses:3,desc:'Avance un pion d’une case libre, puis d’une case dans n’importe quelle direction. Pas de capture, d’en passant ni de promotion.'},
-    {id:'shield',name:'Bouclier électrique',en:'Electric Shield',cd:4,uses:2,desc:'Déplace une tour alliée d’une case diagonale vide. Le roque avec cette tour est perdu.'},
-    {id:'discharge',name:'Décharge',en:'Discharge',cd:0,uses:1,desc:'Déplace une pièce alliée non royale de deux cases orthogonales vers une case vide, même en sautant une pièce.'}
+    {id:'speed',name:'Vitesse',en:'Speed',cd:3,uses:3,unlock:1,desc:'Avance un pion d’une case libre, puis d’une case dans n’importe quelle direction. Pas de capture, d’en passant ni de promotion.'},
+    {id:'shield',name:'Bouclier électrique',en:'Electric Shield',cd:4,uses:2,unlock:5,desc:'Déplace une tour alliée d’une case diagonale vide. Le roque avec cette tour est perdu.'},
+    {id:'discharge',name:'Décharge',en:'Discharge',cd:0,uses:1,unlock:10,desc:'Déplace une pièce alliée non royale de deux cases orthogonales vers une case vide, même en sautant une pièce.'}
   ]},
   excalibur:{name:'Excalibur',role:'Offensive',color:'#c6b5ec',sigil:'✦',desc:'Parade : la pièce non royale ayant capturé est protégée des pions au prochain tour adverse.',spells:[
-    {id:'dash',name:'Élan tranchant',en:'Slash Dash',cd:4,uses:2,desc:'Un pion allié effectue un dash de trois cases en avant, toutes libres. Pas de capture, d’en passant ni de promotion.'},
-    {id:'blind',name:'Aveuglement radial',en:'Radial Blind',cd:5,uses:2,desc:'Immobilise une pièce adverse non royale à portée 2 pendant son prochain tour (elle contrôle toujours ses cases).'},
-    {id:'blade',name:'Lame exaltée',en:'Exalted Blade',cd:0,uses:1,desc:'Une pièce alliée non royale élimine à distance une pièce adverse non royale à 2 cases maximum, en ligne droite et sans obstacle.'}
+    {id:'dash',name:'Élan tranchant',en:'Slash Dash',cd:4,uses:2,unlock:2,desc:'Un pion allié effectue un dash de trois cases en avant, toutes libres. Pas de capture, d’en passant ni de promotion.'},
+    {id:'blind',name:'Aveuglement radial',en:'Radial Blind',cd:4,uses:2,unlock:5,desc:'Immobilise une pièce adverse non royale à portée 2 pendant son prochain tour (elle contrôle toujours ses cases).'},
+    {id:'blade',name:'Lame exaltée',en:'Exalted Blade',cd:0,uses:1,unlock:12,desc:'Une pièce alliée non royale élimine à distance une pièce adverse hors Roi et Dame à 2 cases maximum, en ligne droite et sans obstacle.'}
   ]},
   ember:{name:'Ember',role:'Feu · Ressources',color:'#f4a16d',sigil:'♨',desc:'Passif : ses pièces ignorent les cases en feu. Embrase les pièces pour alimenter Inferno.',spells:[
-    {id:'fireball',name:'Boule de feu',en:'Fireball',cd:2,uses:3,desc:'Clique une case vide : elle bloque les pièces et les lignes d’attaque jusqu’à ton prochain tour. Après 3 embrasements, un lancer bonus gratuit.'},
-    {id:'immolate',name:'Immolation',en:'Immolation',cd:0,uses:8,desc:'Embrase une pièce non royale (alliée ou ennemie) une seule fois : +1 flamme. Toutes les 3 nouvelles pièces, gagne un lancer bonus.'},
-    {id:'inferno',name:'Inferno',en:'Inferno',cd:0,uses:1,desc:'Ressuscite une pièce alliée capturée sur une case libre de ton camp. Pion 1, cavalier 2, fou 3, tour 4, reine 5 flammes.'}
+    {id:'fireball',name:'Boule de feu',en:'Fireball',cd:2,uses:3,unlock:2,desc:'Clique une case vide : elle bloque les pièces et les lignes d’attaque jusqu’à ton prochain tour. Tous les 3 embrasements distincts : 1 lancer bonus gratuit.'},
+    {id:'immolate',name:'Immolation',en:'Immolation',cd:0,uses:8,unlock:1,desc:'Embrase une pièce non royale (alliée ou ennemie) une seule fois : +1 flamme. Toutes les 3 nouvelles pièces, gagne un lancer bonus.'},
+    {id:'inferno',name:'Inferno',en:'Inferno',cd:0,uses:1,unlock:8,desc:'Ressuscite une pièce alliée capturée sur une case libre de ton camp. Pion 1, cavalier 2, fou 3, tour 4, reine 5 flammes.'}
   ]},
   frost:{name:'Frost',role:'Glace · Terrain',color:'#95d8f6',sigil:'❄',desc:'Passif : ses pièces ne glissent pas sur la glace. Les murs restent des obstacles physiques.',spells:[
-    {id:'freeze',name:'Gel',en:'Freeze',cd:2,uses:4,desc:'Clique une case vide : pendant 2 tours complets, toute pièce entrant dessus glisse d’une case dans sa direction si possible.'},
-    {id:'globe',name:'Boule de neige',en:'Snow Globe',cd:4,uses:3,desc:'Clique un pion allié : crée 3 cases de mur libres devant lui (gauche, centre, droite) pendant 2 tours complets.'},
-    {id:'avalanche',name:'Avalanche',en:'Avalanche',cd:0,uses:1,desc:'Clique une pièce alliée non royale : immobilise les pièces non royales, mêmes alliées, autour d’elle pendant leurs 2 prochains tours. Leurs attaques restent actives.'}
+    {id:'freeze',name:'Gel',en:'Freeze',cd:2,uses:4,unlock:1,desc:'Clique une case vide : pendant 2 tours complets, toute pièce hors cavalier entrant dessus glisse d’une case dans sa direction si possible.'},
+    {id:'globe',name:'Boule de neige',en:'Snow Globe',cd:4,uses:2,unlock:4,desc:'Clique un pion allié : crée 3 cases de mur libres devant lui (gauche, centre, droite) pendant 2 tours complets.'},
+    {id:'avalanche',name:'Avalanche',en:'Avalanche',cd:0,uses:1,unlock:12,desc:'Clique une pièce alliée non royale : immobilise les pièces non royales, même alliées, autour d’elle pendant leur prochain tour. Leurs attaques restent actives.'}
   ]},
   ...WAVE2
 };
+export const FRAME_TIERS=[
+ {label:'Palier 1 · Starters',keys:['mag','volt','excalibur']},
+ {label:'Palier 2 · Intermédiaires',keys:['ember','frost','loki','nova','limbo','saryn']},
+ {label:'Palier 3 · Asymétriques',keys:['dagath','rhino','nekros','vauban','nidus','equinox','mirage','khora','atlas','xaku']}
+];
 export const FORMATIONS={mag:'RNBQKBNR',volt:'RNBQKBNR',excalibur:'RNBQKBNR',ember:'RNBQKBNR',frost:'RNBQKBNR',...WAVE_FORMATIONS};
 export const RES_COST={p:1,n:2,b:3,r:4,q:5};
 const ONE=new Set(['fireball','immolate','freeze','globe','avalanche']);
 export const isSingleSpell=id=>ONE.has(id)||WAVE_SINGLE.has(id);
-const minDist=(pos,where,color)=>Math.min(Infinity,...Object.entries(pos).filter(([,p])=>p.color===color&&!royal(p)).map(([s])=>man(s,where)));
-export function startFen(w,b){const row=c=>FORMATIONS[c]||FORMATIONS.mag;const advanced=(f,c)=>{const a=f==='rhino'?'5P2':f==='nekros'?'2P2P2':f==='nidus'?'1P1PP1P1':(f==='mirage'||f==='atlas')?'2N2N2':f==='khora'?'3N4':f==='xaku'?'P2NB2P':'8';return c==='b'?a.toLowerCase():a;};const rights=(['vauban','xaku'].includes(w)?'':w==='equinox'?'Q':'KQ')+(['vauban','xaku'].includes(b)?'':b==='equinox'?'q':'kq');return row(b).toLowerCase()+'/pppppppp/'+advanced(b,'b')+'/8/8/'+advanced(w,'w')+'/PPPPPPPP/'+row(w)+' w '+(rights||'-')+' - 0 1';}
-export function newGame(w='mag',b='volt',fen){
+const minDist=(pos,where,color)=>Math.min(Infinity,...Object.entries(pos).filter(([,p])=>p.color===color&&!royal(p)).map(([s])=>Math.max(...delta(s,where).map(Math.abs))));
+export function startFen(w,b){const row=c=>FORMATIONS[c]||FORMATIONS.mag;const advanced=(f,c)=>{const a=f==='rhino'?'5P2':f==='nekros'?'2P2P2':f==='nidus'?'1P1PP1P1':(f==='mirage'||f==='atlas')?'2N2N2':f==='khora'?'3N4':f==='xaku'?'P2NB2P':'8';return c==='b'?a.toLowerCase():a;};const rights=(['vauban','xaku','equinox'].includes(w)?'':'KQ')+(['vauban','xaku','equinox'].includes(b)?'':'kq');return row(b).toLowerCase()+'/pppppppp/'+advanced(b,'b')+'/8/8/'+advanced(w,'w')+'/PPPPPPPP/'+row(w)+' w '+(rights||'-')+' - 0 1';}
+export function newGame(w='mag',b='volt',fen,{rapid=false}={}){
   if(!FRAMES[w]||!FRAMES[b])throw Error('Warframe inconnue');
   const chess=new Chess(fen||startFen(w,b)),pos=map(chess);
   const g={chess,frames:{w,b},turns:{w:0,b:0},slots:{},ply:0,terrain:{},fx:{},team:{w:{},b:{}},corrosion:{},frozen:{},ids:Object.fromEntries(Object.keys(pos).map(s=>[s,pos[s].color+':'+s])),grave:{w:[],b:[]},burned:{w:[],b:[]},flames:{w:0,b:0},bonus:{w:0,b:0},bonusAt:{w:-1,b:-1},stun:null,log:[],seen:new Map(),last:null};
-  for(const c of ['w','b'])g.slots[c]=Object.fromEntries(FRAMES[g.frames[c]].spells.map(sp=>[sp.id,{remaining:sp.uses,readyAt:(sp.unlock||1)-1,unlockAt:(sp.unlock||1)-1}]));
+  for(const c of ['w','b'])g.slots[c]=Object.fromEntries(FRAMES[g.frames[c]].spells.map(sp=>[sp.id,{remaining:sp.uses,readyAt:rapid?0:(sp.unlock||1)-1,unlockAt:rapid?0:(sp.unlock||1)-1}]));
   if(!fen)for(const c of ['w','b'])if(g.frames[c]==='mirage')for(const s of c==='w'?['c3','f3']:['c6','f6'])g.fx[g.ids[s]]={token:'clone'};
+  if(!fen)for(const [s,p] of Object.entries(pos))if(p.type==='p'&&s[1]!== (p.color==='w'?'2':'7'))g.fx[g.ids[s]]={hasMoved:true};
   if(!fen)for(const c of ['w','b']){
     if(g.frames[c]==='khora')g.fx[g.ids[c==='w'?'d3':'d6']]={venari:true};
     if(g.frames[c]==='atlas')for(const s of c==='w'?['c3','f3']:['c6','f6'])g.fx[g.ids[s]]={golem:true};
   }
   record(g);return g;
 }
+export function logicalPiece(g,s){const p=g.chess.get(s);return p?{...p,kind:pieceKind(g,s,p)}:null;}
 export function isCheck(g,c=g.chess.turn()){return kingInCheck(g,map(g.chess),c);}
 export function frozenAt(g,s){const id=g.ids[s],p=g.chess.get(s),f=g.frozen[id];return Boolean(p&&f&&f.until>g.turns[p.color]&&!(g.frames[p.color]==='equinox'&&day(s)));}
 export function burnedAt(g,s){const id=g.ids[s];return !!id&&(g.burned.w.includes(id)||g.burned.b.includes(id));}
@@ -75,40 +82,47 @@ function makeAction(g,desc){
  for(const x of desc.fx||[]){const {id,...rest}=x;fx[id]={...fx[id],...rest};}
  for(const x of desc.team||[]){const {color,...rest}=x;team[color]={...team[color],...rest};}
  for(const s of desc.removeTerrain||[])delete terrain[s];
- if(desc.kind==='normal'&&captureSquares.some(s=>fx[ids[s]]?.shield||before[s]&&g.frames[before[s].color]==='xaku'&&['n','b'].includes(before[s].type)&&!team[before[s].color].evadeUsed)){
-   for(const s of captureSquares){if(fx[ids[s]]?.shield)delete fx[ids[s]].shield;else if(before[s]&&g.frames[before[s].color]==='xaku')team[before[s].color].evadeUsed=true;}
+ const ownKing=Object.keys(before).find(s=>royal(before[s])&&before[s].color===c);
+ const dodge=s=>before[s]&&g.frames[before[s].color]==='xaku'&&['n','b'].includes(pieceKind(g,s,before[s]))&&!team[before[s].color].evadeUsed&&!attacked(g,before,ownKing,before[s].color,g.terrain,s);
+ if(desc.kind==='normal'&&captureSquares.some(s=>fx[ids[s]]?.shield||dodge(s))){
+   for(const s of captureSquares){if(fx[ids[s]]?.shield){delete fx[ids[s]].shield;delete fx[ids[s]].shieldUntil;}else if(dodge(s))team[before[s].color].evadeUsed=true;}
    transfers=[];captureSquares=[];ep='-';shieldHit=true;
  }
- // Mine intercepts a single ordinary movement before its requested capture.
- if(!shieldHit&&transfers.length===1&&!transfers[0].revive){
-   const t=transfers[0],p=before[t.from],[dx,dy]=delta(t.from,t.to),n=Math.max(Math.abs(dx),Math.abs(dy));
-   const path=p.type==='n'||!(dx===0||dy===0||Math.abs(dx)===Math.abs(dy))?[t.to]:Array.from({length:n},(_,i)=>at(t.from,(i+1)*Math.sign(dx),(i+1)*Math.sign(dy)));
-   const mine=path.find(s=>terrain[s]?.kind==='mine'&&terrain[s].owner!==c);
-   if(mine){if(mine!==t.to){captureSquares=[];t.to=mine;ep='-';}delete terrain[mine];}
+ // Mines intercept motion before any requested capture or downstream push.
+ if(!shieldHit)for(let i=0;i<transfers.length;i++){
+   const t=transfers[i],p=before[t.from];if(!p||t.revive)continue;
+   const [dx,dy]=delta(t.from,t.to),n=Math.max(Math.abs(dx),Math.abs(dy));
+   const jump=['n','venari'].includes(pieceKind(g,t.from,p))&&desc.kind==='normal'||['swap','transposition','pacify','prism'].includes(desc.kind)||!(dx===0||dy===0||Math.abs(dx)===Math.abs(dy));
+   const path=jump?[t.to]:Array.from({length:n},(_,j)=>at(t.from,(j+1)*Math.sign(dx),(j+1)*Math.sign(dy)));
+   const mine=path.find(s=>terrain[s]?.kind==='mine'&&terrain[s].owner!==p.color);
+   if(mine){
+     if(mine!==t.to){t.to=mine;ep='-';if(i===0){captureSquares=[];if(desc.kind==='rhinocharge')transfers.splice(1);if(desc.kind==='landslide')freeze.length=0;}}
+     delete terrain[mine];
+   }
  }
  const remove=(s,grave=false)=>{const p=pos[s];if(!p||royal(p))return false;const id=ids[s],f=fx[id]||{};if(grave)captures.push({...p,id,token:f.token,shadow:f.shadow,trap:f.trap,venari:f.venari,golem:f.golem});delete ids[s];delete pos[s];delete fx[id];affected.push(s);reset=true;return true;};
  for(const s of captureSquares)if(!remove(s,true))return null;
  for(const s of desc.destroy||[])if(!remove(s))return null;
  const moving=transfers.map(t=>({...t,p:before[t.from]||t.p,id:g.ids[t.from]||t.id}));
- for(const m of moving){if(!m.p||!m.id)return null;if((m.force||desc.power&&m.p.color!==c)&&forceImmune(g,m.p,m.from,c))return null;if(!m.revive&&!['swap','transposition','pacify','prism'].includes(desc.kind)){const [dx,dy]=delta(m.from,m.to),n=Math.max(Math.abs(dx),Math.abs(dy));if((dx===0||dy===0||Math.abs(dx)===Math.abs(dy))&&Array.from({length:n},(_,i)=>at(m.from,(i+1)*Math.sign(dx),(i+1)*Math.sign(dy))).some(t=>!cageAllows(g,m.from,t,m.p.color,terrain)))return null;}if(!m.revive&&m.p.type==='p'&&m.p.color===c&&!m.force&&pinnedPawn(g,before,m.from)&&delta(m.from,m.to)[1]*(c==='w'?1:-1)>0&&!(desc.captures||[]).length)return null;if(!m.revive){delete pos[m.from];delete ids[m.from];affected.push(m.from);}if(m.p.type==='p')reset=true;}
- for(const m of moving){if(pos[m.to]||blocks(g,m.to,m.p.color,terrain)||!cageAllows(g,m.from,m.to,m.p.color,terrain))return null;pos[m.to]={...m.p};ids[m.to]=m.id;affected.push(m.to);m.final=m.to;}
+ for(const m of moving){if(!m.p||!m.id)return null;if(!m.revive&&!m.force&&m.p.color===c&&stunned(g,m.from))return null;if((m.force||desc.power&&m.p.color!==c)&&forceImmune(g,m.p,m.from,c))return null;if(!m.revive&&!['swap','transposition','pacify','prism'].includes(desc.kind)){const [dx,dy]=delta(m.from,m.to),n=Math.max(Math.abs(dx),Math.abs(dy));if((dx===0||dy===0||Math.abs(dx)===Math.abs(dy))&&Array.from({length:n},(_,i)=>at(m.from,(i+1)*Math.sign(dx),(i+1)*Math.sign(dy))).some(t=>!cageAllows(g,m.from,t,m.p.color,terrain)))return null;}if(!m.revive&&m.p.type==='p'&&m.p.color===c&&!m.force&&pinnedPawn(g,before,m.from)&&delta(m.from,m.to)[1]*(c==='w'?1:-1)>0&&!(desc.captures||[]).length)return null;if(!m.revive){delete pos[m.from];delete ids[m.from];affected.push(m.from);}if(m.p.type==='p')reset=true;}
+ for(const m of moving){if(pos[m.to]||blocks(g,m.to,m.p.color,terrain)||!cageAllows(g,m.from,m.to,m.p.color,terrain))return null;pos[m.to]={...m.p};ids[m.to]=m.id;affected.push(m.to);m.final=m.to;if(['p','r','k'].includes(m.p.type))fx[m.id]={...fx[m.id],hasMoved:true};}
  let v={...g,ids,fx,team,corrosion};
  for(const m of moving)if(royal(m.p)&&attacked(v,pos,m.to,other(m.p.color),terrain))return null;
  const slips=[];
- if(!desc.castle)for(const m of moving)if(!m.revive&&slippery(g,m.to,m.p.color,terrain)&&!forceImmune(g,m.p,m.to,terrain[m.to].owner)){
+ if(!desc.castle)for(const m of moving)if(!m.revive&&!['n','venari'].includes(pieceKind(g,m.from,m.p))&&slippery(g,m.to,m.p.color,terrain)&&!forceImmune(g,m.p,m.to,terrain[m.to].owner)){
    const [dx,dy]=delta(m.from,m.to),s=at(m.to,Math.sign(dx),Math.sign(dy));
    if(empty(pos,s)&&!blocks(g,s,m.p.color,terrain)&&cageAllows(g,m.to,s,m.p.color,terrain)&&!(m.p.type==='p'&&desc.power&&!allowedLanding(m.p,s)))slips.push({m,s});
  }
  for(const {m,s} of slips)if(slips.filter(x=>x.s===s).length===1&&empty(pos,s)){delete pos[m.to];delete ids[m.to];pos[s]={...m.p};ids[s]=m.id;m.final=s;affected.push(s);ep='-';}
  for(const m of moving)if(!m.revive&&terrain[m.final]?.kind==='portal'){
    const t=terrain[m.final],exit=t.exit;
-   if(empty(pos,exit)&&!blocks(g,exit,m.p.color,terrain)&&cageAllows(g,m.final,exit,m.p.color,terrain)&&!forceImmune(g,m.p,m.final,t.owner)){
+   if(empty(pos,exit)&&allowedLanding(m.p,exit)&&!blocks(g,exit,m.p.color,terrain)&&cageAllows(g,m.final,exit,m.p.color,terrain)&&!forceImmune(g,m.p,m.final,t.owner)){
       delete pos[m.final];delete ids[m.final];pos[exit]={...m.p};ids[exit]=m.id;m.final=exit;affected.push(exit);ep='-';
    }
  }
  // Mirage clones follow a moved queen once, in the normalized direction; an exchanged clone is not moved twice.
  const queen=moving.find(m=>m.p.type==='q'&&m.p.color===c&&g.frames[c]==='mirage'&&!m.revive);
- if(queen&&queen.from!==queen.final){const [dx,dy]=delta(queen.from,queen.final),movedIds=new Set(moving.map(m=>m.id));for(const [s,id] of Object.entries(ids))if(fx[id]?.token==='clone'&&pos[s]?.color===c&&!movedIds.has(id)){const t=at(s,Math.sign(dx),Math.sign(dy));if(empty(pos,t)&&!blocks(g,t,c,terrain)){pos[t]=pos[s];ids[t]=id;delete pos[s];delete ids[s];affected.push(s,t);}}}
+ if(queen&&queen.from!==queen.final){const [dx,dy]=delta(queen.from,queen.final),movedIds=new Set(moving.map(m=>m.id));for(const [s,id] of Object.entries(ids))if(fx[id]?.token==='clone'&&pos[s]?.color===c&&!movedIds.has(id)){const t=at(s,Math.sign(dx),Math.sign(dy));if(empty(pos,t)&&!blocks(g,t,c,terrain)&&cageAllows(v,s,t,c,terrain)){const clone=pos[s];pos[t]=clone;ids[t]=id;delete pos[s];delete ids[s];if(kingInCheck(v,pos,c,terrain)){pos[s]=clone;ids[s]=id;delete pos[t];delete ids[t];}else{affected.push(s,t);if(fx[id]?.spores)fx[id].idle=0;}}}}
  for(const m of moving){
    if(pawnStop(v,m.final,m.p))return null;
    if(m.p.type==='p'&&!allowedLanding(m.p,m.final)){if(desc.power||!['q','r','b','n'].includes(desc.promotion))return null;pos[m.final]={...m.p,type:desc.promotion};}else if(!desc.power&&m.p.type==='p'&&g.frames[m.p.color]==='nidus'&&m.final[1]===(m.p.color==='w'?'6':'3')&&desc.promotion==='n')pos[m.final]={...m.p,type:'n'};
@@ -121,36 +135,60 @@ function makeAction(g,desc){
     if(cap.venari&&!team[cap.color].venariUsed){team[cap.color].venariUsed=true;team[cap.color].venariPending=g.turns[cap.color]+3;}
     if(!cap.token&&attacker&&fx[attacker]?.golem&&!fx[attacker].golemUsed){fx[attacker].golemUsed=true;fx[attacker].shield=true;}
     if(cap.token==='clone'&&cap.trap>g.ply&&attacker&&!royal(attackPiece))freeze.push({id:attacker,color:c,until:g.turns[c]+2});
-    if(cap.token==='mue'&&attacker){infect(attacker,cap.color);incoming.add(attacker);}
+    if(cap.token==='mue'&&attacker&&!royal(attackPiece)){infect(attacker,cap.color);incoming.add(attacker);}
     if(!cap.token&&attacker&&attackPiece&&!royal(attackPiece)){
       if(g.frames[cap.color]==='dagath'&&cap.type==='n')freeze.push({id:attacker,color:c,until:g.turns[c]+2});
-      if(g.frames[cap.color]==='nova')fx[attacker]={...fx[attacker],silence:Math.max(fx[attacker]?.silence||0,g.turns[c]+2)};
+      if(g.frames[cap.color]==='nova'&&cap.type!=='p'&&!cap.golem)fx[attacker]={...fx[attacker],silence:Math.max(fx[attacker]?.silence||0,g.turns[c]+2)};
     }
-    if(!cap.token&&g.frames[c]==='excalibur'&&attacker&&!royal(attackPiece))fx[attacker]={...fx[attacker],parade:g.turns[other(c)]+1};
-    if(!cap.token&&g.frames[c]==='rhino'&&attackPiece?.type==='r')for(const [s,p] of Object.entries(pos))if(p.type==='p'&&p.color!==c&&man(s,land)===1)freeze.push({id:ids[s],color:p.color,until:g.turns[p.color]+1});
-    if(!cap.token&&g.frames[c]==='saryn')corrosion[land]={owner:c,until:g.ply+4};
-    if(!cap.token&&cap.type!=='p'&&g.frames[c]==='nekros')profane++;
-    for(const [id,f] of Object.entries(fx))if(f.markOwner===c&&f.mark>g.ply&&id!==cap.id&&!cap.token){const s=Object.keys(ids).find(s=>ids[s]===id);if(s){fx[id]={...f,slow:g.turns[pos[s].color]+2};delete fx[id].mark;delete fx[id].markOwner;}}
+    if(!cap.token&&!cap.golem&&g.frames[c]==='excalibur'&&attacker&&!royal(attackPiece))fx[attacker]={...fx[attacker],parade:g.turns[other(c)]+1};
+    if(!cap.token&&!cap.golem&&g.frames[c]==='rhino'&&attackPiece?.type==='r')for(const [s,p] of Object.entries(pos))if(p.type==='p'&&p.color!==c&&man(s,land)===1)freeze.push({id:ids[s],color:p.color,until:g.turns[p.color]+1});
+    if(!cap.token&&!cap.golem&&g.frames[c]==='saryn')corrosion[land]={owner:c,until:g.ply+4};
+    if(!cap.token&&!cap.golem&&cap.type!=='p'&&g.frames[c]==='nekros')profane++;
+    for(const [id,f] of Object.entries(fx))if(f.markOwner===c&&f.mark>g.ply&&id!==cap.id&&!cap.token&&!cap.golem){const s=Object.keys(ids).find(s=>ids[s]===id);if(s){fx[id]={...f,slow:g.turns[pos[s].color]+2};delete fx[id].mark;delete fx[id].markOwner;}}
  }
  if(!bonus){
   const moved=new Set(moving.map(m=>m.id));
+  for(const id of moved)if(fx[id]?.spores)fx[id].idle=0;
   for(const [s,p] of Object.entries(pos)){const id=ids[s],f=fx[id];if(p.color!==c||!f?.spores||incoming.has(id))continue;
     if(moved.has(id)){f.idle=0;continue;}f.idle=(f.idle||0)+1;
-    if(f.idle>=2){f.idle=0;const t=Object.keys(pos).sort().find(t=>adjacent(s,t)&&pos[t].color===c&&!royal(pos[t])&&!tokenAt(v,t)&&(fx[ids[t]]?.spores||0)<2);if(t){infect(ids[t],f.sporeOwner);incoming.add(ids[t]);}}
+    if(f.idle>=1){f.idle=0;const t=Object.keys(pos).sort().find(t=>adjacent(s,t)&&pos[t].color===c&&!royal(pos[t])&&!tokenAt(v,t)&&(fx[ids[t]]?.spores||0)<2);if(t){infect(ids[t],f.sporeOwner);incoming.add(ids[t]);}}
   }
  }
  const nextPly=g.ply+(bonus?0:1),nextTurns={...g.turns};if(!bonus)nextTurns[c]++;
  // Check the acting king before terrain and temporary states expire, then simulate expiration and delayed events.
  v={...g,ids,fx,team,corrosion};
- if(kingInCheck(v,pos,c,terrain))return null;
+ if(kingInCheck(v,pos,c,terrain)||bonus&&kingInCheck(v,pos,other(c),terrain))return null;
  if(!bonus){
-  for(const [s,t] of Object.entries(terrain))if(t.kind==='photon'&&t.until<=nextPly&&pos[s]?.type==='p'&&pos[s].color!==t.owner)remove(s);
-  for(const [s,id] of Object.entries(ids)){const f=fx[id];if(f&&(f.expires&&f.expires<=nextPly||f.shadow&&f.shadow<=nextPly))remove(s);}
+  for(const f of Object.values(fx))if(f.shieldUntil!==undefined&&f.shieldUntil<=nextPly){delete f.shield;delete f.shieldUntil;}
+  for(const [s,t] of Object.entries(terrain))if(t.kind==='photon'&&t.until<=nextPly&&pos[s]?.type==='p'&&pos[s].color!==t.owner){const trial={...pos};delete trial[s];if(!kingInCheck(v,trial,c,terrain))remove(s);}
+  // Expiration is an automatic phase, never a way to leave the previous mover's king in check.
+  // Scheduled owner-start removal that would expose the non-active king is delayed one ply.
+  const due=Object.entries(terrain).filter(([,t])=>t.until!==null&&t.until<=nextPly&&t.owner===other(c)&&!['photon','orb'].includes(t.kind));
+  const kept=activeTerrain(terrain,nextPly);
+  const phase={...v,ply:nextPly,turns:nextTurns};
+  const dueRifts=new Set();for(const [id,f] of Object.entries(fx))if(f.rift&&f.rift<=nextPly){dueRifts.add(id);f.rift=nextPly+1;}
+  for(const [s,t] of due)kept[s]=t;
+  const groups=new Map();
+  for(const [s,t] of due){const k=t.kind+':'+t.owner+':'+t.until+':'+(t.group||'');if(!groups.has(k))groups.set(k,[]);groups.get(k).push([s,t]);}
+  for(const group of groups.values()){
+    const trial={...kept};for(const [s] of group)delete trial[s];
+    if(kingInCheck(phase,pos,c,trial)){for(const [s,t] of group)terrain[s]=kept[s]={...t,until:nextPly+1};}
+    else for(const [s] of group)delete kept[s];
+  }
+  for(const [s,id] of Object.entries(ids)){
+    const f=fx[id];if(!f)continue;
+    if(dueRifts.has(id)){
+      const owner=f.riftOwner||pos[s].color;delete f.rift;delete f.riftOwner;
+      if(owner===other(c)&&kingInCheck(phase,pos,c,kept)){f.rift=nextPly+1;f.riftOwner=owner;}
+    }
+    const timer=f.expires&&f.expires<=nextPly?'expires':f.shadow&&f.shadow<=nextPly?'shadow':null;
+    if(timer){const trial={...pos};delete trial[s];if(pos[s].color===other(c)&&kingInCheck(phase,trial,c,kept))f[timer]=nextPly+1;else remove(s);}
+  }
  }
  const next=activeTerrain(terrain,nextPly);corrosion=activeTerrain(corrosion,nextPly);
  const vv={...g,ids,fx,team,corrosion,ply:nextPly,turns:nextTurns};
  if(!bonus){
-   const o=other(c),pending=team[o].venariPending;
+   const o=c,pending=team[o].venariPending;
    if(pending!==undefined&&nextTurns[o]>=pending){
      const king=Object.keys(pos).find(s=>royal(pos[s])&&pos[s].color===o);
      for(const s of SQ.filter(s=>adjacent(s,king)&&!pos[s]&&!blocks(vv,s,o,next)&&cageAllows(vv,king,s,o,next))){
@@ -166,7 +204,7 @@ function makeAction(g,desc){
 function normalAction(g,m){
  const pos=map(g.chess),p=pos[m.from],c=g.chess.turn(),d=c==='w'?1:-1;let transfers=[{from:m.from,to:m.to}],captures=[],ep='-',castle=false;
  if(m.flags.includes('e'))captures.push(at(m.to,0,-d));else if(pos[m.to])captures.push(m.to);
- if(m.flags.includes('b')&&m.from[1]===(c==='w'?'2':'7'))ep=at(m.from,0,d);
+ if(m.flags.includes('b')&&m.from[1]===(c==='w'?'2':'7')&&!fxAt(g,m.from).hasMoved)ep=at(m.from,0,d);
  if(m.flags.includes('k')||m.flags.includes('q')){castle=true;const east=m.flags.includes('k'),rank=m.from[1];transfers.push({from:(east?'h':'a')+rank,to:(east?'f':'d')+rank});}
  return makeAction(g,{kind:'normal',from:m.from,to:m.to,transfers,captures,castle,ep,promotion:m.promotion});
 }
@@ -193,7 +231,7 @@ function oldSpell(g,id,from,to,pos){
  const mine=p.color===c,theirs=!mine,d=man(from,to),[dx,dy]=delta(from,to);
  if(mine&&stunned(g,from)||q?.color===c&&stunned(g,to))return null;
  const open=(s,color=p.color)=>empty(pos,s)&&!blocks(g,s,color);
- let kind,stun=null;
+ let kind,stun=null,freeze=[];
  switch(id){
   case 'pull': if(theirs&&p.type==='p'&&open(to)&&dx===0&&dy===(c==='w'?-2:2)&&open(at(from,0,Math.sign(dy))))kind='move';break;
   case 'polarize': if(mine&&q?.color===c&&d===1&&!blocks(g,to,p.color)&&!blocks(g,from,q.color))kind='swap';break;
@@ -202,15 +240,15 @@ function oldSpell(g,id,from,to,pos){
   case 'shield': if(mine&&p.type==='r'&&open(to)&&Math.abs(dx)===1&&Math.abs(dy)===1)kind='move';break;
   case 'discharge': if(mine&&open(to)&&d===2&&(dx===0||dy===0)&&!blocks(g,at(from,Math.sign(dx),Math.sign(dy)),c))kind='move';break;
   case 'dash': if(mine&&p.type==='p'&&open(to)&&dx===0&&dy===(c==='w'?3:-3)&&open(at(from,0,Math.sign(dy)))&&open(at(from,0,2*Math.sign(dy))))kind='move';break;
-  case 'blind': if(mine&&q?.color===other(c)&&d<=2) {kind='stun';stun={color:other(c),square:to};}break;
-  case 'blade': if(mine&&q?.color===other(c)&&captureAllowed(g,pos,from,to)&&Math.max(Math.abs(dx),Math.abs(dy))<=2&&rayClear(g,pos,from,to,c))kind='remote';break;
+  case 'blind': if(mine&&q?.color===other(c)&&Math.max(Math.abs(dx),Math.abs(dy))<=2) {kind='stun';freeze=[{id:g.ids[to],color:q.color,until:g.turns[q.color]+1}];}break;
+  case 'blade': if(mine&&q?.color===other(c)&&q.type!=='q'&&captureAllowed(g,pos,from,to)&&Math.max(Math.abs(dx),Math.abs(dy))<=2&&rayClear(g,pos,from,to,c))kind='remote';break;
  }
  if(!kind)return null;
  let transfers=[],captures=[];
  if(kind==='move'){if(!allowedLanding(p,to))return null;transfers=[{from,to}];}
  else if(kind==='swap'){if(!allowedLanding(p,to)||!allowedLanding(q,from))return null;transfers=[{from,to},{from:to,to:from}];}
  else if(kind==='remote')captures=[to];
- return makeAction(g,{kind,from,to,power:true,transfers,captures,stun});
+ return makeAction(g,{kind,from,to,power:true,transfers,captures,stun,freeze});
 }
 function singleSpell(g,id,s,pos,bonus){
  if(!SQ.includes(s))return null;
@@ -225,7 +263,7 @@ function singleSpell(g,id,s,pos,bonus){
  }else if(id==='immolate'){
     if(!p||royal(p)||g.burned[c].includes(g.ids[s]))return null;desc.burn=g.ids[s];
  }else if(id==='avalanche'){
-    if(!p||royal(p)||p.color!==c||stunned(g,s))return null;desc.freeze=Object.entries(pos).filter(([t,p])=>adjacent(s,t)&&!royal(p)).map(([t,p])=>({id:g.ids[t],color:p.color,until:g.turns[p.color]+(p.color===c?1:0)+2}));
+    if(!p||royal(p)||p.color!==c||stunned(g,s))return null;desc.freeze=Object.entries(pos).filter(([t,p])=>adjacent(s,t)&&!royal(p)).map(([t,p])=>({id:g.ids[t],color:p.color,until:g.turns[p.color]+(p.color===c?1:0)+1}));
     if(!desc.freeze.length)return null;
  }
  return makeAction(g,desc);
@@ -250,22 +288,22 @@ function positionKey(g){
  const state=g.chess.fen({forceEnpassantSquare:true}).split(' ').slice(0,4).join(' ');
  const powers=['w','b'].flatMap(c=>FRAMES[g.frames[c]].spells.map(sp=>{const s=g.slots[c][sp.id];return s.remaining+':'+Math.max(0,s.readyAt-g.turns[c]);})).join(',');
  const tiles=Object.entries(g.terrain).sort().map(([s,t])=>[s,t.kind,t.owner,t.until===null?null:t.until-g.ply,t.exit||null,t.ready===undefined?null:t.ready-g.turns[t.owner]]);
- const timers=['silence','slow','parade','rift','mark','shadow','expires','trap','eclipse','petrified'];
+ const timers=['silence','slow','parade','rift','mark','shadow','expires','trap','eclipse','petrified','shieldUntil'];
  const effects=Object.entries(g.ids).sort().flatMap(([s,id])=>{const f=g.fx[id];if(!f)return [];const p=g.chess.get(s),out={};for(const [k,v] of Object.entries(f).sort()){if(timers.includes(k)){const now=k==='silence'||k==='slow'||k==='petrified'?g.turns[p.color]:k==='parade'?g.turns[other(p.color)]:g.ply;if(v>now)out[k]=v-now;}else out[k]=v;}return Object.keys(out).length?[[s,out]]:[];});
  const teams=['w','b'].map(c=>Object.fromEntries(Object.entries(g.team[c]).flatMap(([k,v])=>typeof v==='boolean'?[[k,v]]:k==='venariPending'?[[k,Math.max(0,v-g.turns[c])]]:v>(k==='nightShield'?g.ply:g.turns[c])?[[k,v-(k==='nightShield'?g.ply:g.turns[c])]]:[])));
  const corrosion=Object.entries(g.corrosion).sort().map(([s,t])=>[s,t.owner,t.until-g.ply]);
- const f=Object.entries(g.frozen).sort().map(([id,f])=>[id,f.until-g.turns[f.color]]);
+ const f=Object.entries(g.frozen).filter(([id,f])=>Object.values(g.ids).includes(id)&&f.until>g.turns[f.color]).sort().map(([id,f])=>[id,f.until-g.turns[f.color]]);
  return state+'|'+powers+'|'+JSON.stringify([tiles,effects,teams,corrosion,f,g.stun,g.flames,g.bonus,bonusReady(g,'w'),bonusReady(g,'b'),g.burned,g.grave,['w','b'].some(c=>g.frames[c]==='ember')?Object.entries(g.ids).sort():[]]);
 }
 function record(g){const k=positionKey(g);g.seen.set(k,(g.seen.get(k)||0)+1);}
 function commitAction(g,a,c,entry){
  g.chess=a.ch;g.ids=a.ids;g.terrain=a.next;g.fx=a.fx;g.team=a.team;g.corrosion=a.corrosion;
- for(const p of a.captures){if(!p.token&&!p.shadow&&!p.venari)g.grave[p.color].push({color:p.color,type:p.type,id:p.id});delete g.frozen[p.id];}
+ for(const p of a.captures){if(!p.token&&!p.shadow&&!p.venari&&!p.golem)g.grave[p.color].push({color:p.color,type:p.type,id:p.id});delete g.frozen[p.id];}
  if(a.revive){g.grave[c]=g.grave[c].filter(p=>p.id!==a.revive.id);if(!a.shadow)g.flames[c]-=RES_COST[a.revive.type];}
  if(a.burn){g.burned[c].push(a.burn);g.flames[c]++;if(g.burned[c].length%3===0)g.bonus[c]++;}
  if(a.freeze)for(const f of a.freeze){const s=Object.keys(g.ids).find(s=>g.ids[s]===f.id);if(g.frames[f.color]==='equinox'&&day(s))continue;g.frozen[f.id]={color:f.color,until:Math.max(f.until,g.frozen[f.id]?.until||0)};}
  if(a.reduceCD)for(const slot of Object.values(g.slots[c]))if(slot.remaining>0)slot.readyAt=Math.max(slot.unlockAt,g.turns[c]+1,slot.readyAt-2);
- if(a.profane&&g.slots[c].shadows.remaining===3){const s=g.slots[c].shadows;s.unlockAt=Math.max(0,s.unlockAt-a.profane);s.readyAt=s.unlockAt;}
+ if(a.profane&&g.slots[c].shadows.remaining){const s=g.slots[c].shadows;if(g.turns[c]<s.unlockAt){s.unlockAt=Math.max(g.turns[c]+1,s.unlockAt-a.profane);s.readyAt=Math.max(s.unlockAt,s.readyAt-a.profane);}else s.readyAt=Math.max(g.turns[c]+1,s.readyAt-a.profane);}
  if(a.bonus){if(a.bonusKind!=='orb'){g.bonus[c]--;g.bonusAt[c]=g.turns[c];}}
  else{g.turns[c]++;g.ply++;g.stun=a.stun||null;for(const [id,f] of Object.entries(g.frozen))if(f.until<=g.turns[f.color])delete g.frozen[id];}
  g.log.push({color:c,...entry,bonus:a.bonus,ply:g.ply});g.last={from:a.from,to:a.land,spell:entry.type==='spell'?entry.id:undefined};
@@ -287,7 +325,7 @@ export function playSpell(g,id,from,to=from){
 }
 export function outcome(g){
  const c=g.chess.turn();
- if(Object.entries(map(g.chess)).filter(([s])=>!tokenAt(g,s)).every(([,p])=>royal(p))&&!['w','b'].some(x=>g.frames[x]==='ember'&&g.slots[x].inferno.remaining&&g.grave[x].some(p=>RES_COST[p.type]&&RES_COST[p.type]<=g.flames[x])))return {type:'draw',reason:'Rois seuls'};
+ if(Object.entries(map(g.chess)).filter(([s])=>!tokenAt(g,s)).every(([,p])=>royal(p))&&!['w','b'].some(x=>g.frames[x]==='ember'&&g.slots[x].inferno.remaining&&g.grave[x].some(p=>RES_COST[p.type]&&RES_COST[p.type]<=g.flames[x])||g.frames[x]==='nekros'&&g.slots[x].shadows.remaining&&g.grave[x].some(p=>!['q','k'].includes(p.type))))return {type:'draw',reason:'Rois seuls'};
  if(Number(g.chess.fen().split(' ')[4])>=100)return {type:'draw',reason:'50 coups sans prise ni déplacement de pion'};
  if((g.seen.get(positionKey(g))||0)>=3)return {type:'draw',reason:'Triple répétition, ressources et terrain inclus'};
  const has=normalMoves(g).length||availableSpells(g).some(s=>spellActions(g,s.id).length>0);

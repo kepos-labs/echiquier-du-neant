@@ -18,6 +18,10 @@
 ## Livré : Alpha 0.4
 - Dix-neuf Warframes ; unités spéciales Venari/Golems, Xaku et copie de déplacement. Correction du journal des déplacements de pouvoirs.
 
+## Alpha 0.5 — stabilisation
+- 19 Warframes conservées, 57 pouvoirs recalibrés, trois paliers de complexité et invariants moteur.
+- Régressions sur échec, terrain, invocations, temporisations et formations.
+
 ## Prochain : équilibrage
 - Tester les duels et retours joueurs, ajuster coûts et durées.
 - Équilibrer la vague 2, puis définir les augments.

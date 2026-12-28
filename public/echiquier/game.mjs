@@ -1,4 +1,4 @@
-import {FRAMES,FORMATIONS,SQ,newGame,info,normalMoves,spellActions,playMove,playSpell,outcome,cpuChoice,isCheck,stunnedAt,burnedAt,RES_COST,isSingleSpell,availableSpells,GLOBAL,MODES} from './engine.mjs?v=4';
+import {FRAMES,FORMATIONS,FRAME_TIERS,SQ,newGame,info,normalMoves,spellActions,playMove,playSpell,outcome,cpuChoice,isCheck,stunnedAt,burnedAt,RES_COST,isSingleSpell,availableSpells,GLOBAL,MODES} from './engine.mjs?v=5';
 const $=id=>document.getElementById(id);
 const pieces={p:'♟',n:'♞',b:'♝',r:'♜',q:'♛',k:'♚'};
 const titles={p:'pion',n:'cavalier',b:'fou',r:'tour',q:'dame',k:'roi'};
@@ -13,11 +13,15 @@ function preview(id,idOut){
  const title=make('div');title.append(make('h3','',frame.name),make('small','',frame.role));ident.append(symbol,title);
  const formationEl=make('div','formation');formationEl.setAttribute('aria-label','Formation de départ');formation(formationEl,id);
  const spells=make('div','preview-spells');for(const sp of frame.spells){let row=make('div','preview-spell');row.append(make('span','',sp.name),make('span','',powerMeta(sp)));spells.append(row);}
- if(!frame.spells.length)spells.append(make('p','','Pouvoirs non définis, formation jouable.'));out.append(ident,make('p','',frame.desc),formationEl);if(id==='rhino')out.append(make('p','','+ pion f3/f6 · 3 tours · 0 fou'));if(id==='nekros')out.append(make('p','','+ pions avancés c3/f3 (c6/f6)'));if(id==='vauban')out.append(make('p','','Tours b/g · cavaliers a/h · sans roque'));if(id==='nidus')out.append(make('p','','12 pions · 3 tours · aucune Dame'));if(id==='equinox')out.append(make('p','','Aile Jour a–d / Nuit e–h · roque côté Dame seulement'));if(id==='mirage')out.append(make('p','','2 clones en c3/f3 (c6/f6)'));if(id==='khora')out.append(make('p','','Venari en d3/d6 · trou en g1/g8'));if(id==='atlas')out.append(make('p','','2 Golems c3/f3 (c6/f6) · pas de cavalier'));if(id==='xaku')out.append(make('p','','Aucune tour · unités avancées en a3/d3/e3/h3 (rang 6 pour les noirs)'));out.append(spells);
+ if(!frame.spells.length)spells.append(make('p','','Pouvoirs non définis, formation jouable.'));out.append(ident,make('p','',frame.desc),formationEl);if(id==='rhino')out.append(make('p','','+ pion f3/f6 · 3 tours · 0 fou'));if(id==='nekros')out.append(make('p','','+ pions avancés c3/f3 (c6/f6)'));if(id==='vauban')out.append(make('p','','Tours b/g · cavaliers a/h · sans roque'));if(id==='nidus')out.append(make('p','','12 pions · 3 tours · aucune Dame'));if(id==='equinox')out.append(make('p','','Aile Jour a–d / Nuit e–h · sans roque'));if(id==='mirage')out.append(make('p','','2 clones en c3/f3 (c6/f6)'));if(id==='khora')out.append(make('p','','Venari en d3/d6 · trou en g1/g8'));if(id==='atlas')out.append(make('p','','2 Golems c3/f3 (c6/f6) · pas de cavalier'));if(id==='xaku')out.append(make('p','','Aucune tour · unités avancées en a3/d3/e3/h3 (rang 6 pour les noirs)'));out.append(spells);
 }
 function refreshDraft(){preview($('whiteFrame').value,'previewW');preview($('blackFrame').value,'previewB');}
 for(const id of ['whiteFrame','blackFrame'])$(id).addEventListener('change',refreshDraft);
-for(const id of ['whiteFrame','blackFrame'])for(const [key,f] of Object.entries(FRAMES)){const o=[...$(id).options].find(o=>o.value===key)||make('option');o.textContent=f.name+' · '+f.role;o.value=key;if(!o.parentElement)$(id).append(o);}
+for(const id of ['whiteFrame','blackFrame']){
+ const element=$(id),selected=element.value,groups=[];
+ for(const tier of FRAME_TIERS){const group=make('optgroup');group.label=tier.label;for(const key of tier.keys){const f=FRAMES[key],o=make('option','',f.name+' · '+f.role);o.value=key;group.append(o);}groups.push(group);}
+ element.replaceChildren(...groups);element.value=FRAMES[selected]?selected:(id==='whiteFrame'?'mag':'volt');
+}
 refreshDraft();formation($('dagathFormation'),'dagath');
 const isCpu=()=>game&&mode==='cpu'&&game.chess.turn()==='b';
 function focusOn(s){const prev=boardButtons.get(focusSquare);if(prev)prev.tabIndex=-1;focusSquare=s;const button=boardButtons.get(s);if(button){button.tabIndex=0;button.focus({preventScroll:true});button.scrollIntoView({block:'nearest',inline:'nearest'});}}
@@ -142,4 +146,4 @@ function back(){clearTimeout(timer);game=null;source=null;spell=null;document.bo
 $('restart').addEventListener('click',()=>{if(!game?.log.length||lastResult)back();else $('resetDialog').showModal();});
 $('noReset').addEventListener('click',()=>$('resetDialog').close());
 $('yesReset').addEventListener('click',()=>{$('resetDialog').close();back();});
-$('start').addEventListener('click',()=>{clearTimeout(timer);document.body.classList.add('playing');game=newGame($('whiteFrame').value,$('blackFrame').value);if($('labUnlock').checked)for(const c of ['w','b'])for(const slot of Object.values(game.slots[c])){slot.unlockAt=0;slot.readyAt=0;}mode=$('mode').value;flipped=false;source=null;spell=null;lastResult=null;focusSquare='e2';document.querySelector('.board-zone').classList.remove('flipped');$('setup').hidden=true;$('game').hidden=false;drawBoard();render(true);focusOn('e2');});
+$('start').addEventListener('click',()=>{clearTimeout(timer);document.body.classList.add('playing');game=newGame($('whiteFrame').value,$('blackFrame').value,undefined,{rapid:$('labUnlock').checked});mode=$('mode').value;flipped=false;source=null;spell=null;lastResult=null;focusSquare='e2';document.querySelector('.board-zone').classList.remove('flipped');$('setup').hidden=true;$('game').hidden=false;drawBoard();render(true);focusOn('e2');});
