@@ -196,3 +196,9 @@ Les événements E01–E18 sont 18 familles de feedback, pas une demande de GIF 
 5. Revue esthétique à vitesse réelle : les coups ordinaires restent rapides, l'animation d'une majeure ne gêne pas l'enchaînement. Mesurer poids et fluidité ; le chargement doit être paresseux (précharger les sprites des deux frames en duel, pas atlas complets si découpage disponible). Aucune dépendance WebGL obligatoire.
 
 **Ordre : C + D → A + B → E → F + G.** Le cœur fonctionnel reste CSS/SVG et le moteur l'unique autorité. Les illustrations ajoutent de la matière et de la personnalité, le langage graphique indique ce que la pièce peut effectivement faire.
+
+## 10. Première réception — 28 décembre 2026
+
+Les sept planches Gemini/Nano Banana (A–G, 104 motifs) ont été générées, récupérées et inspectées. WebP original avec canal alpha déclaré, 2 336 × 1 752 pour C/D (584 px par cellule) et 2 048 × 2 048 pour A/B/E/F/G (512 px par cellule). Ordres visuellement concordants ; [manifeste](VFX-ATLAS-MANIFEST.json) et SHA-256 des fichiers sources. Les fichiers sources restent dans le pack de production livré au propriétaire : pas de fichiers bruts lourds ni de liens d’accès privés dans Git. Ils ne sont pas déployés.
+
+Points QA à résoudre avant intégration : certains contours et dégradés comprennent des pixels alpha résiduels hors motif ; les sols les plus opaques devront être atténués, et les éléments de décor de zone ne doivent pas être interprétés comme des murs. Tester chaque cellule à 24/40/56 px et sur les deux couleurs de case avec le marqueur de camp ; conserver les badges de règles et périmètres vectoriels. Aucun changement de gameplay.
