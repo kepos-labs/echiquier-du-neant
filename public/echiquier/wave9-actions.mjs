@@ -1,4 +1,4 @@
-import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,tokenAt,forceImmune,inRift,rayClear,allowedLanding,pieceKind,cheb,noStop,cageAllows,protectionPurge,attacked,sourceCanAct,isolated,piercePath} from './terrain.mjs?v=10';
+import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,tokenAt,forceImmune,inRift,rayClear,allowedLanding,pieceKind,cheb,noStop,cageAllows,protectionPurge,attacked,sourceCanAct,isolated,piercePath} from './terrain.mjs?v=12';
 const ORTH=[[0,1],[0,-1],[1,0],[-1,0]],DIR=[...ORTH,[1,1],[-1,1],[1,-1],[-1,-1]];
 const minor=k=>['p','n','b','golem','venari','shadow','sentient','demon','laika'].includes(k);
 export const WAVE9_SINGLE=new Set(['resupply','spectral','thorns','effigy','rotor']);

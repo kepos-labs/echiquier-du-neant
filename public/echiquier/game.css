@@ -39,3 +39,5 @@ a{color:inherit;text-underline-offset:.2em} button,select{font:inherit;color:inh
 .seed-field[hidden]{display:none}.seed-field input{width:9rem;max-width:100%;margin-left:.5rem}
 
 .square.terrain-web{background-image:repeating-linear-gradient(45deg,transparent 0 7px,#b0a5ecaa 7px 9px);box-shadow:inset 0 0 0 2px #cbb8ff}.square.terrain-jadeWell{box-shadow:inset 0 0 0 2px #9ee3a8;background-image:radial-gradient(circle,#b2edbb77,transparent)}
+
+.square.terrain-flood{background-image:linear-gradient(140deg,#53bde79c,#60a9d05a);box-shadow:inset 0 0 0 2px #79d5fa}.terrain-flood .terrain-badge{background:#225773;color:#c5f7ff}.square.terrain-pillar{background-image:repeating-linear-gradient(45deg,#a5b38ba0 0 8px,#58694fa0 8px 13px);box-shadow:inset 0 0 0 3px #d2e0bd}.terrain-pillar .terrain-badge{background:#364d31;color:#edffda}.square.amp-zone{outline:2px solid #bb84e8;outline-offset:-3px}

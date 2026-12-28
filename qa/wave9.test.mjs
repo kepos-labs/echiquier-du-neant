@@ -5,7 +5,7 @@ let n=0;function test(name,fn){try{fn();console.log('PASS '+name);n++}catch(e){c
 const lab=(w,b,fen,seed=123)=>E.newGame(w,b,fen,{rapid:true,seed});
 const mv=(g,f,t,p)=>assert.ok(E.playMove(g,f,t,p),f+' '+t),sp=(g,id,f,t=f)=>assert.ok(E.playSpell(g,id,f,t),id+' '+f+' '+t),can=(g,f,t)=>E.normalMoves(g,f).some(m=>m.to===t),has=(g,id,f,t=f)=>E.spellActions(g,id,f).some(a=>a.to===t);
 for(const [f,v] of Object.entries({grendel:[[3,3,2],[2,4,5],[1,0,11]],koumei:[[3,3,2],[2,5,4],[1,0,11]]}))test(f+' metadata',()=>assert.deepEqual(E.FRAMES[f]?.spells.map(s=>[s.uses,s.cd,s.unlock||1]),v));
-test('61 frames tiers 3/14/18/21/5',()=>{assert.equal(Object.keys(E.FRAMES).length,61);assert.deepEqual(E.FRAME_TIERS.map(t=>t.keys.length),[3,14,18,21,5]);});
+test('67 frames tiers 3/14/24/21/5',()=>{assert.equal(Object.keys(E.FRAMES).length,67);assert.deepEqual(E.FRAME_TIERS.map(t=>t.keys.length),[3,14,24,21,5]);});
 test('Grendel Feast removes enemy without reserving the square',()=>{let g=lab('grendel','volt','4k3/8/8/3n4/3R4/8/8/K7 w - - 0 1');sp(g,'feast','d4','d5');assert.equal(g.chess.get('d5'),undefined);assert.equal(Object.values(g.offboard)[0].type,'belly');mv(g,'e8','f8');assert.ok(can(g,'d4','d5'));});
 test('Grendel Belly protects own half from enemy pawn',()=>{let g=lab('grendel','volt','4k3/8/8/3n1p2/3R2R1/8/8/K7 w - - 0 1');sp(g,'feast','d4','d5');assert.equal(can(g,'f5','g4'),false);});
 test('Grendel Nourish requires belly, reduces CD, protects two',()=>{let g=lab('grendel','volt','4k3/8/8/3n4/3R1R2/8/8/K7 w - - 0 1');assert.equal(E.spellActions(g,'nourish').length,0);sp(g,'feast','d4','d5');mv(g,'e8','e7');g.slots.w.feast.readyAt=8;sp(g,'nourish','d4','f4');assert.equal(g.slots.w.feast.readyAt,6);assert.ok(g.fx[g.ids.f4].riposte>g.ply);});
