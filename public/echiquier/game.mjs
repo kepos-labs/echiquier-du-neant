@@ -40,13 +40,35 @@ function refreshDraft(){preview($('whiteFrame').value,'previewW');preview($('bla
 for(const id of ['whiteFrame','blackFrame'])$(id).addEventListener('change',refreshDraft);
 function populateRoster(){const allow=$('allowAnomalies').checked,progress=$('playTrack').value==='progression';
  for(const id of ['whiteFrame','blackFrame']){const element=$(id),selected=element.value,groups=[];
-  for(const tier of FRAME_TIERS){const group=make('optgroup');group.label=tier.label;for(const key of tier.keys){if(!allow&&anomalyFlags(key).length||progress&&((id==='whiteFrame'&&!kitLevel(currentProfile(),key))||(anomalyFlags(key).length&&mastery(currentProfile())<3)))continue;const f=FRAMES[key],o=make('option','',f.name+' · '+f.role);o.value=key;if(progress&&id==='whiteFrame')o.textContent+=' · Kit '+kitLevel(currentProfile(),key)+'/3';group.append(o);}if(group.children.length)groups.push(group);}
+  for(const tier of FRAME_TIERS){const group=make('optgroup');group.label=tier.label;for(const key of tier.keys){if(!allow&&anomalyFlags(key).length||progress&&((id==='whiteFrame'&&!kitLevel(currentProfile(),key))||(anomalyFlags(key).length&&mastery(currentProfile())<3)))continue;const f=FRAMES[key],o=make('option','',f.name+' · '+f.role);o.value=key;o.style.setProperty('--option-color',f.color);if(progress&&id==='whiteFrame')o.textContent+=' · Kit '+kitLevel(currentProfile(),key)+'/3';group.append(o);}if(group.children.length)groups.push(group);}
   element.replaceChildren(...groups);element.value=FRAMES[selected]&&(allow||!anomalyFlags(selected).length)&&(!progress||((id!=='whiteFrame'||kitLevel(currentProfile(),selected))&&(!anomalyFlags(selected).length||mastery(currentProfile())>=3)))?selected:(id==='whiteFrame'?'mag':'volt');
  }refreshDraft();
 }
 function syncTrack(){const progress=$('playTrack').value==='progression';if(progress){$('mode').value='cpu';$('labUnlock').checked=false;}$('mode').disabled=progress;$('labUnlock').disabled=progress;$('start').disabled=progress&&!!storageError();$('trackHint').textContent=progress?'Progression solo · difficulté Normal · ton adversaire utilise le même nombre de pouvoirs débloqués. Aucun test rapide ni duel local ne rapporte de Vestiges.':'Découverte : toutes les Warframes et tous les pouvoirs accessibles, sans gain de Vestiges.';populateRoster();}
 $('playTrack').addEventListener('change',()=>{loadProfile();syncTrack();});$('allowAnomalies').addEventListener('change',populateRoster);bindShop({onClose:syncTrack});syncTrack();
-const rosterTiers=$('rosterTiers');for(const tier of FRAME_TIERS){const li=make('li','roster-tier');li.dataset.count=String(tier.keys.length);li.append(make('strong','',String(tier.keys.length)),make('span','',tier.label));rosterTiers.append(li);}
+const rosterTiers=$('rosterTiers'),tierRoster=$('tierRoster'),tierFrames=$('tierFrames');
+const tierButtons=[];let displayedTier=null,pinnedTier=null,focusTier=null;
+function showTier(index){
+ if(index===null){tierRoster.hidden=true;displayedTier=null;}
+ else if(displayedTier!==index||tierRoster.hidden){
+  const tier=FRAME_TIERS[index];$('tierRosterTitle').textContent=tier.label;$('tierRosterCount').textContent=tier.keys.length+' WARFRAMES // CODEX COMPLET';
+  tierFrames.replaceChildren(...tier.keys.map(key=>{const frame=FRAMES[key],li=make('li','tier-frame',frame.name);li.style.setProperty('--frame',frame.color);return li;}));
+  displayedTier=index;tierRoster.hidden=false;
+ }
+ tierButtons.forEach((b,i)=>{b.setAttribute('aria-expanded',String(displayedTier===i));b.classList.toggle('tier-pinned',pinnedTier===i);});
+}
+for(const [index,tier] of FRAME_TIERS.entries()){
+ const li=make('li','roster-tier');li.dataset.count=String(tier.keys.length);
+ const button=make('button','tier-trigger');button.type='button';button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls','tierRoster');
+ const count=make('strong','',String(tier.keys.length)),label=make('span','',tier.label),mark=make('span','tier-marker','⌄');mark.setAttribute('aria-hidden','true');button.append(count,label,mark);li.append(button);rosterTiers.append(li);tierButtons.push(button);
+ button.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')showTier(index);});
+ button.addEventListener('focus',()=>{focusTier=index;showTier(index);});
+ button.addEventListener('click',()=>{pinnedTier=pinnedTier===index?null:index;if(pinnedTier===null)focusTier=null;showTier(pinnedTier);});
+}
+const overview=rosterTiers.closest('.roster-overview');
+overview.addEventListener('pointerleave',()=>showTier(pinnedTier??focusTier));
+overview.addEventListener('focusout',e=>{if(!overview.contains(e.relatedTarget)){focusTier=null;showTier(pinnedTier);}});
+overview.addEventListener('keydown',e=>{if(e.key==='Escape'){pinnedTier=null;focusTier=null;showTier(null);e.preventDefault();}});
 $('rosterHeading').textContent=Object.keys(FRAMES).length+' Warframes · '+Object.values(FRAMES).reduce((n,f)=>n+f.spells.length,0)+' pouvoirs';
 let previousPieces=new Map(),turnKey=null,moveEffects=[];
 function dismissTurn(){$('turnTransmission').classList.add('dismissed');}
@@ -75,7 +97,7 @@ function drawBoard(){
  if(file===0){const coord=make('span','coordinate rank',s[1]);coord.setAttribute('aria-hidden','true');b.append(coord);}
  if(rank===7){const coord=make('span','coordinate file',s[0]);coord.setAttribute('aria-hidden','true');b.append(coord);}
  b.addEventListener('pointerdown',e=>{if(!isCpu())dismissTurn();touchCandidate=e.pointerType==='touch'?s:null;});b.addEventListener('click',()=>{if(!isCpu())dismissTurn();focusOn(s);const candidate=touchCandidate;touchCandidate=null;if(candidate===s&&previewOption(s)&&touchConfirmed!==s){touchConfirmed=s;hoverSquare(s);return;}touchConfirmed=null;squareClick(s);});b.addEventListener('focus',()=>{if(focusSquare!==s){boardButtons.get(focusSquare)?.setAttribute('tabindex','-1');focusSquare=s;b.tabIndex=0;}});
- b.addEventListener('pointerenter',()=>hoverSquare(s));b.addEventListener('pointerleave',()=>{if(touchConfirmed!==s)drawPreview(game,null,flipped);});b.addEventListener('focus',()=>hoverSquare(s));boardButtons.set(s,b);cell.append(b);row.append(cell);
+ b.addEventListener('pointerenter',()=>hoverSquare(s));b.addEventListener('pointerleave',()=>{if(game&&touchConfirmed!==s)drawPreview(game,null,flipped);});b.addEventListener('focus',()=>hoverSquare(s));boardButtons.set(s,b);cell.append(b);row.append(cell);
  }board.append(row);}
  board.setAttribute('aria-label','Échiquier, '+(flipped?'noirs':'blancs')+' en bas'+(Object.values(game.frames).includes('zephyr')?' · couture a/h pour Zephyr':''));
 }

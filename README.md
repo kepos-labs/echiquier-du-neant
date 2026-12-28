@@ -36,6 +36,8 @@ Le palier exprime la complexité, pas une hiérarchie de puissance.
 
 ## Dernières versions
 
+- **0.16.5 - Sélecteurs Orokin :** menus natifs personnalisables, choix regroupés par palier, codex interactif au survol, au clic et au clavier ; repli natif sans perte des filtres.
+
 - **0.16.4 - HUD harmonisé :** prises des deux camps alignées ; inspecteur et journal sous le plateau, commandes de fin de partie en dessous.
 
 - **0.16.3 - HUD face à face :** arsenaux Blancs/Noirs fixes, prises sous chaque camp, annonce flottante de tour et mouvements animés selon les identités réelles du moteur. Respect du mode Effets réduits.
