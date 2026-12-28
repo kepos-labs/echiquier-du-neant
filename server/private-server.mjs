@@ -31,9 +31,24 @@ function validateCommand(body){assertVersion(body);if(typeof body.type!=='string
  if(body.type==='SET_CONFIG'&&!scalar(body.preset,32)||body.type==='SELECT_FRAME'&&!scalar(body.frame,32)||body.type==='SET_READY'&&typeof body.ready!=='boolean'||body.type==='RESPOND_DRAW'&&typeof body.accept!=='boolean')fail(400,'BAD_COMMAND');
  if(body.type==='SUBMIT_ACTION'){const i=body.intent,keys=i?.kind==='move'?['kind','from','to',...(Object.hasOwn(i,'promotion')?['promotion']:[])]:i?.kind==='spell'?['kind','spellId','from','to']:[];if(!Number.isSafeInteger(body.expectedSeq)||body.expectedSeq<0||!keys.length||!exact(i,keys)||!scalar(i.from)||!scalar(i.to)||i.kind==='spell'&&!scalar(i.spellId,64)||Object.hasOwn(i,'promotion')&&!scalar(i.promotion,1))fail(400,'BAD_INTENT');}}
 
-export async function startPrivateServer({dbPath=':memory:',port=0,now=Date.now,maxRooms=MAX_ROOMS}={}){
+// Optional, single-attempt secret persisted by the browser before admission.
+function readClaim(body,keys,error){
+ if(exact(body,keys))return null;
+ if(!exact(body,[...keys,'claim'])||typeof body.claim!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(body.claim))fail(400,error);
+ return body.claim;
+}
+function seatSecret(claim,roomCode,seat){
+ return claim?createHash('sha256').update('private-seat-v1:'+roomCode+':'+seat+':'+claim).digest('base64url'):token();
+}
+function admission(room,seat,claim){
+ const secret=seatSecret(claim,room.code,seat);
+ if(!equalHash(sha(secret),room.seats[seat].tokenHash))fail(409,'ROOM_FULL');
+ return {roomCode:room.code,seat,seatToken:secret,state:view(room,seat)};
+}
+export async function startPrivateServer({dbPath=':memory:',port=0,now=Date.now,maxRooms=MAX_ROOMS,maxCommands=MAX_COMMANDS}={}){
  const db=new DatabaseSync(dbPath);db.exec('PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; CREATE TABLE IF NOT EXISTS rooms(code TEXT PRIMARY KEY, version INTEGER NOT NULL, expires INTEGER NOT NULL, body TEXT NOT NULL); CREATE TABLE IF NOT EXISTS receipts(code TEXT NOT NULL, seat TEXT NOT NULL, id TEXT NOT NULL, fingerprint TEXT NOT NULL, result TEXT NOT NULL, PRIMARY KEY(code,seat,id), FOREIGN KEY(code) REFERENCES rooms(code) ON DELETE CASCADE); CREATE TABLE IF NOT EXISTS journal(code TEXT NOT NULL, seq INTEGER NOT NULL, entry TEXT NOT NULL, PRIMARY KEY(code,seq), FOREIGN KEY(code) REFERENCES rooms(code) ON DELETE CASCADE);');
  const clean=db.prepare('DELETE FROM rooms WHERE expires <= ?');const load=db.prepare('SELECT body FROM rooms WHERE code=? AND expires>?');const count=db.prepare('SELECT count(*) n FROM rooms');const insert=db.prepare('INSERT INTO rooms(code,version,expires,body) VALUES(?,?,?,?)');const update=db.prepare('UPDATE rooms SET version=?,expires=?,body=? WHERE code=? AND version=?');const getReceipt=db.prepare('SELECT fingerprint,result FROM receipts WHERE code=? AND seat=? AND id=?');const putReceipt=db.prepare('INSERT INTO receipts(code,seat,id,fingerprint,result) VALUES(?,?,?,?,?)');const putJournal=db.prepare('INSERT INTO journal(code,seq,entry) VALUES(?,?,?)');const commandCount=db.prepare('SELECT count(*) n FROM receipts WHERE code=?');
+ const byClaim=db.prepare("SELECT body FROM rooms WHERE json_extract(body,'$.creationHash')=?");
  const expiry=room=>now()+(room.status==='lobby'?TTL_LOBBY:TTL_GAME);
  const fetchRoom=roomCode=>{const row=load.get(roomCode,now());if(!row)fail(404,'ROOM_NOT_FOUND');return JSON.parse(row.body);};
  function persist(room,previous,receipt=null,journal=null){db.exec('BEGIN IMMEDIATE');try{if(update.run(room.version,expiry(room),JSON.stringify(room),room.code,previous).changes!==1)fail(409,'STALE_STATE');if(receipt)putReceipt.run(room.code,receipt.seat,receipt.id,receipt.fingerprint,JSON.stringify(receipt.result));if(journal)putJournal.run(room.code,receipt.result.acceptedSeq,JSON.stringify(journal));db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}}
@@ -41,7 +56,8 @@ export async function startPrivateServer({dbPath=':memory:',port=0,now=Date.now,
  function queue(fn){if(pending>=MAX_QUEUE)fail(429,'BUSY');pending++;const job=tail.then(fn);tail=job.catch(()=>{}).finally(()=>{pending--});return job;}
  // Local-only single-process prototype. Bound the number of requests over each peer/window; never trust forwarded IP headers.
  const limits=new Map();function rate(req){const ip=req.socket.remoteAddress||'unknown',t=now(),min=Math.floor(t/60000);const old=limits.get(ip);if(!old||old.min!==min)limits.set(ip,{min,count:1});else if(++old.count>240)fail(429,'RATE_LIMIT');if(limits.size>1000)for(const [k,v] of limits)if(v.min<min-1)limits.delete(k);}
- async function processCommand(room,seat,b){validateCommand(b);const fp=sha(canonicalJson(b));const receipt=getReceipt.get(room.code,seat,b.actionId);if(receipt){if(receipt.fingerprint!==fp)fail(409,'ACTION_ID_CONFLICT');return {...view(room,seat),...JSON.parse(receipt.result),duplicate:true};}if(b.expectedVersion!==room.version)fail(409,'STALE_STATE');if(commandCount.get(room.code).n>=MAX_COMMANDS)fail(429,'ROOM_COMMAND_LIMIT');const previous=room.version;let entry=null;
+ async function processCommand(room,seat,b){validateCommand(b);const fp=sha(canonicalJson(b));const receipt=getReceipt.get(room.code,seat,b.actionId);if(receipt){if(receipt.fingerprint!==fp)fail(409,'ACTION_ID_CONFLICT');return {...view(room,seat),...JSON.parse(receipt.result),duplicate:true};}if(b.expectedVersion!==room.version)fail(409,'STALE_STATE');const used=commandCount.get(room.code).n;
+  if(used>=maxCommands&&b.type!=='RESIGN'&&!(b.type==='RESPOND_DRAW'&&b.accept===true))fail(429,'ROOM_COMMAND_LIMIT');const previous=room.version;let entry=null;
   if(b.type==='SET_CONFIG'){if(room.status!=='lobby')fail(409,'NOT_LOBBY');if(seat!=='w')fail(403,'HOST_ONLY');if(!Object.hasOwn(PRESETS,b.preset))fail(422,'PRESET_UNAVAILABLE');room.preset=b.preset;for(const c of ['w','b'])if(room.seats[c]){room.seats[c].ready=false;if(!allowed(room.preset,room.seats[c].frame))room.seats[c].frame=null;}}
   else if(b.type==='SELECT_FRAME'){if(room.status!=='lobby')fail(409,'NOT_LOBBY');if(typeof b.frame!=='string'||!allowed(room.preset,b.frame))fail(422,'FRAME_UNAVAILABLE');room.seats[seat].frame=b.frame;room.seats[seat].ready=false;}
   else if(b.type==='SET_READY'){if(room.status!=='lobby')fail(409,'NOT_LOBBY');if(typeof b.ready!=='boolean'||b.ready&&!room.seats[seat].frame)fail(422,'FRAME_REQUIRED');room.seats[seat].ready=b.ready;if(room.seats.w?.ready&&room.seats.b?.ready){const {w, b:op}=room.seats;const g=newGame(w.frame,op.frame,undefined,{seed:randomBytes(4).readUInt32LE(0),kitLevels:{w:3,b:3}});room.canonical=encodeCanonical(g);room.initialCanonical=room.canonical;room.status='playing';}}
@@ -51,15 +67,57 @@ export async function startPrivateServer({dbPath=':memory:',port=0,now=Date.now,
    else if(b.type==='OFFER_DRAW'){if(room.drawOffer)fail(409,'DRAW_PENDING');room.drawOffer=seat;}
    else if(b.type==='RESPOND_DRAW'){if(!room.drawOffer||room.drawOffer===seat)fail(403,'NO_OPPONENT_OFFER');if(typeof b.accept!=='boolean')fail(400,'BAD_DRAW_RESPONSE');room.drawOffer=null;if(b.accept){room.status='finished';room.result={type:'draw',reason:'Accord'};}}
   }
+  if(used+1>=maxCommands&&room.status==='playing'){
+   room.status='finished';room.drawOffer=null;room.result={type:'draw',reason:'Limite technique des commandes'};
+  }
   room.version++;const result=view(room,seat),ack={acceptedSeq:result.seq,acceptedVersion:room.version};persist(room,previous,{seat,id:b.actionId,fingerprint:fp,result:ack},entry);return {...result,...ack};
  }
  const viewCache=new Map();const cachedView=(room,seat)=>{const key=room.code+':'+seat,cached=viewCache.get(key);if(cached?.version===room.version)return cached.value;const value=view(room,seat);viewCache.set(key,{version:room.version,value});if(viewCache.size>MAX_ROOMS*2)viewCache.delete(viewCache.keys().next().value);return value;};
  const metadata=Object.fromEntries(Object.entries(FRAMES).map(([id,f])=>[id,{name:f.name,role:f.role,spells:f.spells.map(sp=>({id:sp.id,name:sp.name,desc:sp.desc}))}]));
  const staticRoutes={'/': ['ui/private.html','text/html; charset=utf-8'],'/private.css':['ui/private.css','text/css; charset=utf-8'],'/private-client.mjs':['ui/private-client.mjs','text/javascript; charset=utf-8']};
  const server=createServer(async(req,res)=>{try{const port=server.address().port,hosts=['127.0.0.1:'+port,'localhost:'+port];if(!hosts.includes(req.headers.host))fail(403,'INVALID_HOST');if(req.headers.origin&&!hosts.some(h=>req.headers.origin==='http://'+h))fail(403,'INVALID_ORIGIN');const url=new URL(req.url,'http://localhost');if(req.method==='GET'&&Object.hasOwn(staticRoutes,url.pathname)){const [name,mime]=staticRoutes[url.pathname],data=await readFile(new URL(name,import.meta.url));res.writeHead(200,{'content-type':mime,'cache-control':'no-store','content-security-policy':"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'",'x-content-type-options':'nosniff'});res.end(data);return;}if(req.method==='GET'&&/^\/art\/unit\/[a-z_]+-(?:96|192)\.webp$/.test(url.pathname)){try{const data=await readFile(new URL('../public/echiquier'+url.pathname,import.meta.url));res.writeHead(200,{'content-type':'image/webp','cache-control':'public, max-age=3600','x-content-type-options':'nosniff'});res.end(data);return;}catch{fail(404,'ASSET_NOT_FOUND');}}if(req.method==='GET'&&url.pathname==='/roster'){reply(res,200,metadata);return;}
- rate(req);if(url.search)fail(400,'UNEXPECTED_QUERY');if(req.method==='POST'&&url.pathname==='/rooms'){const body=await readBody(req);assertVersion(body);if(!exact(body,['version','preset']))fail(400,'BAD_CREATE');if(typeof body.preset!=='string'||!Object.hasOwn(PRESETS,body.preset))fail(422,'PRESET_UNAVAILABLE');const result=await queue(()=>{clean.run(now());if(count.get().n>=maxRooms)fail(429,'ROOM_CAPACITY');const secret=token();let room;for(let i=0;i<5;i++){const roomCode=code();room={code:roomCode,version:0,status:'lobby',preset:body.preset,seats:{w:{tokenHash:sha(secret),frame:null,ready:false},b:null},drawOffer:null,result:null,canonical:null,initialCanonical:null};try{insert.run(room.code,0,expiry(room),JSON.stringify(room));return {roomCode,seat:'w',seatToken:secret,state:view(room,'w')};}catch(e){if(!String(e.message).includes('UNIQUE'))throw e;}}fail(503,'ROOM_CODE_UNAVAILABLE');});reply(res,201,result);return;}
+ rate(req);if(url.search)fail(400,'UNEXPECTED_QUERY');if(req.method==='POST'&&url.pathname==='/rooms'){
+  const body=await readBody(req);assertVersion(body);
+  const claim=readClaim(body,['version','preset'],'BAD_CREATE');
+  if(typeof body.preset!=='string'||!Object.hasOwn(PRESETS,body.preset))fail(422,'PRESET_UNAVAILABLE');
+  const result=await queue(()=>{
+   clean.run(now());
+   if(claim){
+    const row=byClaim.get(sha(claim));
+    if(row){
+     const existing=JSON.parse(row.body);
+     if(existing.initialPreset!==body.preset)fail(409,'CLAIM_CONFLICT');
+     return admission(existing,'w',claim);
+    }
+   }
+   if(count.get().n>=maxRooms)fail(429,'ROOM_CAPACITY');
+   for(let i=0;i<5;i++){
+    const roomCode=code(),secret=seatSecret(claim,roomCode,'w');
+    const room={code:roomCode,version:0,status:'lobby',preset:body.preset,seats:{w:{tokenHash:sha(secret),frame:null,ready:false},b:null},drawOffer:null,result:null,canonical:null,initialCanonical:null};
+    if(claim){room.creationHash=sha(claim);room.initialPreset=body.preset;}
+    try{insert.run(room.code,0,expiry(room),JSON.stringify(room));}
+    catch(e){if(String(e.message).includes('UNIQUE'))continue;throw e;}
+    return {roomCode,seat:'w',seatToken:secret,state:view(room,'w')};
+   }
+   fail(503,'ROOM_CODE_UNAVAILABLE');
+  });
+  reply(res,201,result);return;
+ }
  const match=/^\/rooms\/([A-F0-9]{16})(?:\/(join|commands))?$/.exec(url.pathname);if(!match)fail(404,'NOT_FOUND');const [,roomCode,op]=match;
- if(req.method==='POST'&&op==='join'){const body=await readBody(req);assertVersion(body);if(!exact(body,['version']))fail(400,'BAD_JOIN');const result=await queue(()=>{const room=fetchRoom(roomCode);if(room.status!=='lobby'||room.seats.b)fail(409,'ROOM_FULL');const secret=token();const previous=room.version;room.version++;room.seats.b={tokenHash:sha(secret),frame:null,ready:false};persist(room,previous);return {roomCode,seat:'b',seatToken:secret,state:view(room,'b')};});reply(res,201,result);return;}
+ if(req.method==='POST'&&op==='join'){
+  const body=await readBody(req);assertVersion(body);
+  const claim=readClaim(body,['version'],'BAD_JOIN');
+  const result=await queue(()=>{
+   const room=fetchRoom(roomCode);
+   if(claim&&room.seats.b)return admission(room,'b',claim);
+   if(room.status!=='lobby'||room.seats.b)fail(409,'ROOM_FULL');
+   const secret=seatSecret(claim,roomCode,'b'),previous=room.version;
+   room.version++;room.seats.b={tokenHash:sha(secret),frame:null,ready:false};
+   persist(room,previous);
+   return {roomCode,seat:'b',seatToken:secret,state:view(room,'b')};
+  });
+  reply(res,201,result);return;
+ }
  if(req.method==='GET'&&!op){const result=await queue(()=>{const room=fetchRoom(roomCode);return cachedView(room,seatFor(room,req.headers.authorization));});reply(res,200,result);return;}
  if(req.method==='POST'&&op==='commands'){const body=await readBody(req);const result=await queue(()=>{const room=fetchRoom(roomCode);return processCommand(room,seatFor(room,req.headers.authorization),body);});reply(res,200,result);return;}fail(405,'METHOD_NOT_ALLOWED');
  }catch(e){if(res.headersSent){res.end();return;}if(e instanceof Fault)reply(res,e.status,{error:e.code});else{console.error('Private rooms internal error:',e.name,e.code||'');reply(res,500,{error:'INTERNAL_ERROR'});}}});

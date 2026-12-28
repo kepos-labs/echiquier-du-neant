@@ -9,13 +9,52 @@ function restore(){try{const s=JSON.parse(sessionStorage.getItem(key));if(s&&gam
 const route=()=>'/rooms/'+session.code;const frameName=id=>meta[id]?.name||id||'Non choisie';const actionName=id=>{for(const f of Object.values(meta)){const sp=f.spells.find(s=>s.id===id);if(sp)return sp.name;}return id;};
 function forget(){saveSession(null);state=null;busy=false;ability=null;source=null;chosen=null;history.replaceState(null,'','/');render();}
 function accept(next){if(!session||next.roomCode!==session.code||next.localSeat!==session.seat||state&&next.roomVersion<state.roomVersion)return;if(!state||next.roomVersion!==state.roomVersion){state=next;ability=null;source=null;chosen=null;$('resignConfirm').hidden=true;render();}}
-const errors={ROOM_FULL:'La salle est complète.',ROOM_NOT_FOUND:'Cette salle a expiré ou n’existe plus.',UNAUTHENTICATED:'Ce siège n’est plus disponible.',STALE_STATE:'La salle a changé, synchronisation en cours.',STALE_SEQUENCE:'Le dernier coup a déjà changé.',ILLEGAL_ACTION:'Cette action n’est pas légale.',NOT_YOUR_TURN:'Ce n’est pas ton tour.',FRAME_UNAVAILABLE:'Warframe indisponible dans ce roster.',RATE_LIMIT:'Trop de requêtes. Réessaie dans un instant.'};
+const errors={ROOM_COMMAND_LIMIT:'Limite de commandes atteinte. Crée une nouvelle salle.',ROOM_FULL:'La salle est complète.',ROOM_NOT_FOUND:'Cette salle a expiré ou n’existe plus.',UNAUTHENTICATED:'Ce siège n’est plus disponible.',STALE_STATE:'La salle a changé, synchronisation en cours.',STALE_SEQUENCE:'Le dernier coup a déjà changé.',ILLEGAL_ACTION:'Cette action n’est pas légale.',NOT_YOUR_TURN:'Ce n’est pas ton tour.',FRAME_UNAVAILABLE:'Warframe indisponible dans ce roster.',RATE_LIMIT:'Trop de requêtes. Réessaie dans un instant.'};
 function showError(e){message(errors[e.message]||'Action non appliquée : '+e.message);}
 async function sync(force=false){if(!session||polling||busy&&!force)return;polling=true;try{const next=await request(route());connectivity(true);accept(next);}catch(e){if(e.status===401||e.status===404){showError(e);forget();}else{connectivity(false);if(force)showError(e);}}finally{polling=false;}}
-async function enter(create){if(busy)return;busy=true;render();message('');try{const userCode=$('code').value.trim().toUpperCase();const reply=await request(create?'/rooms':'/rooms/'+userCode+'/join',create?{version:1,preset:$('preset').value}:{version:1},false);saveSession({code:reply.roomCode,seat:reply.seat,token:reply.seatToken});history.replaceState(null,'','/?room='+encodeURIComponent(reply.roomCode));state=null;connectivity(true);accept(reply.state);}catch(e){showError(e);}finally{busy=false;render();}}
+const pendingKey=key+'.pending';
+const invite=new URL(location.href).searchParams.get('room')?.toUpperCase()||'';
+let rosterReady=false,starting=false,pending=null;
+function storePending(value){
+ pending=value;
+ try{
+  if(value)sessionStorage.setItem(pendingKey,JSON.stringify(value));
+  else sessionStorage.removeItem(pendingKey);
+ }catch{if(value)message('Reprise limitée à cette page. Ne la ferme pas.');}
+}
+function restorePending(){
+ try{
+  const v=JSON.parse(sessionStorage.getItem(pendingKey));
+  if(v&&v.until<=Date.now()){storePending(null);return null;}
+  if(v&&v.invite===invite&&Number.isFinite(v.until)&&tokenPattern.test(v.claim)&&
+     (v.code===null||gameCode.test(v.code)))return v;
+ }catch{}
+ return null;
+}
+async function enter(create){
+ if(busy||!rosterReady||session)return;
+ message('');
+ if(!pending){
+  const claim=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))))
+    .replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
+  storePending({claim,invite,until:Date.now()+300000,code:create?null:$('code').value.trim().toUpperCase(),preset:$('preset').value});
+ }
+ const {code,claim,preset}=pending;
+ busy=true;render();
+ try{
+  const reply=await request(code?'/rooms/'+code+'/join':'/rooms',code?{version:1,claim}:{version:1,claim,preset},false);
+  message('');saveSession({code:reply.roomCode,seat:reply.seat,token:reply.seatToken});
+  storePending(null);history.replaceState(null,'','/?room='+encodeURIComponent(reply.roomCode));
+  state=null;connectivity(true);accept(reply.state);
+
+ }catch(e){
+  if(e instanceof HttpError&&e.status<500&&e.status!==429){storePending(null);showError(e);}
+  else{connectivity(false);message('Attribution du siège en attente. Reprise automatique pendant cinq minutes.');}
+ }finally{busy=false;render();}
+}
 async function command(type,payload={}){if(!session||!state||busy||!online)return;busy=true;render();message('');const body={version:1,actionId:crypto.randomUUID(),expectedVersion:state.roomVersion,type,...payload};try{let next;try{next=await request(route()+'/commands',body);}catch(e){if(e instanceof HttpError)throw e; // retry once with the ORIGINAL actionId, never generate a second request id
  next=await request(route()+'/commands',body);}connectivity(true);accept(next);}catch(e){showError(e);if(!(e instanceof HttpError))connectivity(false);await sync(true);}finally{busy=false;render();}}
-function render(){const entered=!!state;document.body.classList.toggle('playing',entered&&state.status!=='lobby');$('entry').hidden=entered;$('lobby').hidden=!entered||state.status!=='lobby';$('match').hidden=!entered||state.status==='lobby';$('create').disabled=busy;$('join').disabled=busy;if(!entered)return;if(state.status==='lobby')renderLobby();else renderMatch();}
+function render(){const entered=!!state;document.body.classList.toggle('playing',entered&&state.status!=='lobby');$('entry').hidden=entered;$('lobby').hidden=!entered||state.status!=='lobby';$('match').hidden=!entered||state.status==='lobby';$('create').disabled=$('join').disabled=busy||!rosterReady||!!pending||!!session;if(!entered)return;if(state.status==='lobby')renderLobby();else renderMatch();}
 function renderLobby(){$('roomCode').textContent=state.roomCode;$('localSeat').textContent=names[session.seat];$('invite').value=location.origin+'/?room='+state.roomCode;$('lobbyHint').textContent=state.seats.b?'Les deux places sont occupées. Choisissez puis confirmez.':'En attente de ton adversaire.';$('seats').replaceChildren(...seats.map(c=>{const s=state.seats[c],card=el('section');card.append(el('strong',names[c]),el('p',s?frameName(s.frame)+(s.ready?' · Prêt':' · En préparation'):'Place libre'));return card}));const select=$('frame');const mine=state.seats[session.seat];select.replaceChildren(new Option('Choisir une Warframe',''),...state.roster.map(id=>new Option(frameName(id),id)));select.value=mine.frame||'';select.disabled=busy||!online;$('ready').textContent=mine.ready?'Annuler Prêt':'Prêt';$('ready').disabled=busy||!online||!mine.frame;}
 function allowedActions(){return (state?.legal||[]).filter(i=>ability?i.kind==='spell'&&i.spellId===ability:i.kind==='move');}
 function currentChoice(){const all=allowedActions();return chosen!==null?all.find(i=>JSON.stringify(i)===chosen):null;}
@@ -32,4 +71,26 @@ $('createForm').onsubmit=e=>{e.preventDefault();enter(true);};$('joinForm').onsu
 $('frame').onchange=()=>command('SELECT_FRAME',{frame:$('frame').value});$('ready').onclick=()=>command('SET_READY',{ready:!state.seats[session.seat].ready});$('leaveLobby').onclick=()=>{if(confirm('Oublier le jeton de ce siège ? La place restera réservée jusqu’à expiration.'))forget();};$('leaveMatch').onclick=forget;
 let copyTimer;async function copy(){clearTimeout(copyTimer);try{await navigator.clipboard.writeText($('invite').value);$('copyStatus').textContent='Lien copié.';}catch{$('invite').select();$('copyStatus').textContent='Copie manuelle : sélection prête.';}copyTimer=setTimeout(()=>$('copyStatus').textContent='',3000);}if('CommandEvent' in window)document.addEventListener('command',e=>{if(e.command==='--copy'&&e.target===$('invite'))copy();},true);else $('copy').onclick=copy;
 $('intents').onchange=()=>{chosen=$('intents').value||null;$('submitIntent').disabled=!currentChoice()||busy;};$('submitIntent').onclick=()=>submit(currentChoice());$('offerDraw').onclick=()=>command('OFFER_DRAW');$('acceptDraw').onclick=()=>command('RESPOND_DRAW',{accept:true});$('rejectDraw').onclick=()=>command('RESPOND_DRAW',{accept:false});$('resign').onclick=()=>$('resignConfirm').hidden=false;$('noResign').onclick=()=>$('resignConfirm').hidden=true;$('yesResign').onclick=()=>command('RESIGN');
-try{meta=await request('/roster',undefined,false);connectivity(true);const invite=new URL(location.href).searchParams.get('room')?.toUpperCase();if(invite&&gameCode.test(invite))$('code').value=invite;const cached=restore();if(cached&&(!invite||cached.code===invite)){session=cached;await sync();}render();}catch(e){connectivity(false);showError(e);}setInterval(()=>sync(),1250);
+async function startOrSync(){
+ if(starting||busy)return;
+ starting=true;
+ try{
+  if(!rosterReady){
+   meta=await request('/roster',undefined,false);
+   rosterReady=true;message('');connectivity(true);render();
+  }
+  if(pending){
+   if(Date.now()>=pending.until){
+    storePending(null);message('Reprise expirée. Vérifie la salle avant de recommencer.');render();
+   }else await enter(!pending.code);
+  }else await sync();
+ }catch(e){connectivity(false);showError(e);}
+ finally{starting=false;}
+}
+if(gameCode.test(invite))$('code').value=invite;
+pending=restorePending();
+const cached=restore();
+if(!pending&&cached&&(!invite||cached.code===invite))session=cached;
+render();
+await startOrSync();
+setInterval(startOrSync,1250);
