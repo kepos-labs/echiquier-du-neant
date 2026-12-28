@@ -3,7 +3,7 @@ import {pieceKind} from './terrain.mjs?v=14';
 import {pieceLabel} from './presentation.mjs?v=15';
 import {beginMatch,settleMatch,kitLevel,mastery} from './progression.mjs?v=14';
 import {bindShop,loadProfile,currentProfile,storageError,profileTransaction} from './shop.mjs?v=14';
-import {decorateSquare,drawPreview,inspect,addPlayerWidgets,updateRail,resetInspector,inspectAbility} from './hud.mjs?v=15';
+import {decorateSquare,drawPreview,inspect,addPlayerWidgets,updateRail,resetInspector,inspectAbility,drawOpponentArsenal} from './hud.mjs?v=16.1';
 import {FRAMES,FORMATIONS,FRAME_TIERS,anomalyFlags,SQ,newGame,info,normalMoves,spellActions,playMove,playSpell,outcome,cpuChoice,isCheck,stunnedAt,burnedAt,RES_COST,isSingleSpell,availableSpells,GLOBAL,MODES} from './engine.mjs?v=14';
 const $=id=>document.getElementById(id);
 const pieces={p:'♟',n:'♞',b:'♝',r:'♜',q:'♛',k:'♚'};
@@ -44,7 +44,9 @@ function populateRoster(){const allow=$('allowAnomalies').checked,progress=$('pl
  }refreshDraft();
 }
 function syncTrack(){const progress=$('playTrack').value==='progression';if(progress){$('mode').value='cpu';$('labUnlock').checked=false;}$('mode').disabled=progress;$('labUnlock').disabled=progress;$('start').disabled=progress&&!!storageError();$('trackHint').textContent=progress?'Progression solo · difficulté Normal · ton adversaire utilise le même nombre de pouvoirs débloqués. Aucun test rapide ni duel local ne rapporte de Vestiges.':'Découverte : toutes les Warframes et tous les pouvoirs accessibles, sans gain de Vestiges.';populateRoster();}
-$('playTrack').addEventListener('change',()=>{loadProfile();syncTrack();});$('allowAnomalies').addEventListener('change',populateRoster);bindShop({onClose:syncTrack});syncTrack();formation($('dagathFormation'),'dagath');
+$('playTrack').addEventListener('change',()=>{loadProfile();syncTrack();});$('allowAnomalies').addEventListener('change',populateRoster);bindShop({onClose:syncTrack});syncTrack();
+const rosterTiers=$('rosterTiers');for(const tier of FRAME_TIERS){const li=make('li','roster-tier');li.dataset.count=String(tier.keys.length);li.append(make('strong','',String(tier.keys.length)),make('span','',tier.label));rosterTiers.append(li);}
+$('rosterHeading').textContent=Object.keys(FRAMES).length+' Warframes · '+Object.values(FRAMES).reduce((n,f)=>n+f.spells.length,0)+' pouvoirs';
 const isCpu=()=>game&&mode==='cpu'&&game.chess.turn()==='b';
 function focusOn(s){const prev=boardButtons.get(focusSquare);if(prev)prev.tabIndex=-1;focusSquare=s;const button=boardButtons.get(s);if(button){button.tabIndex=0;button.focus({preventScroll:true});button.scrollIntoView({block:'nearest',inline:'nearest'});}}
 function drawBoard(){
@@ -82,7 +84,7 @@ function createPower(sp){
  const num=make('span','number',s.bonus?'↺':String(FRAMES[game.frames[game.chess.turn()]].spells.indexOf(sp)+1).padStart(2,'0'));num.setAttribute('aria-hidden','true');
  const text=make('span');text.append(make('strong','',sp.name),make('small','',sp.en),make('span','details',sp.desc));
  const charge=make('span','charges');charge.append(make('span','charge-line',s.remaining+'/'+sp.uses+' charge'+(sp.uses>1?'s':'')),make('span','',sp.id==='fireball'&&s.bonus?'Bonus gratuit':powerState(s,opts)));
- btn.append(num,text,charge);btn.title=sp.desc;const inspectPower=()=>inspectAbility(sp,powerState(s,opts));btn.addEventListener('focus',inspectPower);btn.addEventListener('pointerenter',inspectPower);btn.addEventListener('click',()=>setMode(spell===sp.id?null:sp.id));return btn;
+ btn.append(num,text,charge);const inspectPower=()=>inspectAbility(sp,powerState(s,opts));btn.addEventListener('focus',inspectPower);btn.addEventListener('pointerenter',inspectPower);btn.addEventListener('click',()=>setMode(spell===sp.id?null:sp.id));return btn;
 }
 function drawPowers(){
  const c=game.chess.turn(),frame=FRAMES[game.frames[c]];
@@ -146,7 +148,7 @@ function render(changed=true){
  touchConfirmed=null;drawPreview(game,null,flipped);
  if(changed){
   normalAvailable=normalMoves(game);available=new Map();for(const sp of availableSpells(game))available.set(sp.id,spellActions(game,sp.id));
-  lastResult=outcome(game);if(lastResult&&progressMatch)settleProgress('finished');$('abandon').hidden=!progressMatch||!!lastResult;document.querySelector('.board-zone').classList.toggle('local-black',mode==='local'&&game.chess.turn()==='b');player('playerB','b');player('playerW','w');drawHistory();updateRail(game);inspect(game,null);
+  lastResult=outcome(game);if(lastResult&&progressMatch)settleProgress('finished');$('abandon').hidden=!progressMatch||!!lastResult;document.querySelector('.board-zone').classList.toggle('local-black',mode==='local'&&game.chess.turn()==='b');player('playerB','b');player('playerW','w');drawHistory();updateRail(game);drawOpponentArsenal(game,mode==='cpu'?'b':game.chess.turn()==='w'?'b':'w');inspect(game,null);
  }
  drawSquares();drawPowers();drawStatus();drawGrave();
  if(changed&&!lastResult&&isCpu()){

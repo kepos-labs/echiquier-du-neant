@@ -1,58 +1,79 @@
 # Échiquier du Néant
 
-**Un jeu d’échecs asymétrique inspiré de Warframe.** Chaque joueur choisit une Warframe, une formation et des pouvoirs. Un pouvoir remplace normalement un coup d’échecs, avec des charges et des temps de recharge en tours personnels.
+**Le jeu des rois, réinventé par les Tenno.** Échecs tactiques asymétriques inspirés de Warframe : 67 Warframes, 201 pouvoirs principaux, cinq paliers. Chaque camp choisit sa formation, son passif et son arsenal. Une capacité remplace le coup du tour, sauf les actions gratuites ou bonus explicitement prévues par le kit.
 
-[Jouer à l’alpha publique](https://archimedean.pages.dev/echiquier/).
+[**Jouer à l’alpha publique 0.16.1**](https://archimedean.pages.dev/echiquier/) · [Feuille de route](docs/ROADMAP.md) · [Roster complet](docs/ROSTER-0.12.md)
 
-## Alpha 0.4 — laboratoire ouvert
-- Mag, Volt et Excalibur : trois pouvoirs par personnage.
-- Duel local à deux ou entraînement contre un Céphalon heuristique.
-- Coups classiques, pouvoirs, échec et mat, pat, cooldowns et charges.
-- Ember : feu, Immolation et flammes, lancer bonus et Inferno (résurrection).
-- Frost : glissade, Snow Globe et Avalanche.
-- Dagath, Loki, Rhino, Nova, Nekros, Limbo, Saryn, Vauban, Nidus, Equinox, Mirage, Khora, Atlas et Xaku jouables avec pouvoirs et passifs expérimentaux.
-- Protea, Ivara, Wisp, Mesa, Gauss et Wukong : six nouveaux kits, 25 Warframes et 75 pouvoirs au total.
-- Ash, Trinity, Sevagoth, Dante, Titania, Kullervo et Zephyr : 32 Warframes, 96 pouvoirs ; Zephyr change la topologie du plateau.
-- Valkyr et Oberon ajoutés ; Ash et Trinity révisés : 34 Warframes et 102 pouvoirs en quatre paliers (3/2/13/16).
-- Banshee, Harrow, Lavos, Gara, Nezha, Baruuk, Styanax, Nyx, Garuda, Hildryn, Revenant, Inaros : 46 Warframes, 138 pouvoirs, quatre paliers 3/10/17/16.
-- Follie, Sirius & Orion, Grendel et Koumei : 50 Warframes, 150 capacités principales, cinq paliers (3/10/17/15/5). Anomalies désactivables en préparation de duel.
-- Cyte-09, Chroma, Gyre et Voruna : 54 Warframes, 162 capacités principales, cinq paliers (3/14/17/15/5).
-- Caliban, Yareli, Jade, Oraxia, Uriel, Brysko et Narin : 61 Warframes, 183 capacités principales, cinq paliers (3/14/18/21/5).
-- Citrine, Hydroid, Octavia, Qorvex, Temple et Nokko complètent le roster : 67 Warframes, 201 capacités principales, cinq paliers (3/14/24/21/5).
-- Le mode Découverte reste ouvert aux 67 Warframes, à leurs 201 pouvoirs, au duel local et au test rapide, sans récompenses. En progression solo, un profil local au navigateur conserve les Vestiges, les contrats et les kits achetés. Aucun compte distant ni synchronisation.
+## Jouer aujourd’hui
+
+| Mode | Accès | Récompenses |
+|---|---|---|
+| Découverte | Tous les kits ; duel sur le même appareil ou contre le Céphalon | Aucune |
+| Progression | Solo contre le Céphalon Normal, qui utilise autant de pouvoirs que le joueur | Vestiges, contrats et maîtrise |
+
+Le mode Découverte permet de désactiver les Anomalies et de tester les pouvoirs dès le premier tour sans supprimer leurs charges ni leurs CD. En Progression, les trois Starters sont offerts avec leur Mineure ; la boutique permet d’acquérir les châssis, l’Intermédiaire puis la Majeure. Trois kits complets ouvrent les Anomalies. Le profil est stocké localement dans le navigateur, sans compte ni synchronisation. Les parties en cours ne sont pas sauvegardées.
+
+### Roster et complexité
+
+| Palier | Effectif | Principe |
+|---|---:|---|
+| P1 · Starters | 3 | Mag, Volt, Excalibur |
+| P2 · Directes | 14 | Formation standard, capacités directes |
+| P3 · Spécialistes | 24 | Terrains, états persistants, ressources ou invocations |
+| P4 · Asymétriques | 21 | Formations de départ ou unités modifiées |
+| P5 · Anomalies | 5 | Topologie, stockage hors-plateau, autonomie ou hasard |
+| **Total** | **67** | **201 pouvoirs principaux** |
+
+Le palier exprime la complexité, pas une hiérarchie de puissance.
+
+### Règles essentielles
+
+- Une action valide ne laisse jamais son Roi en échec. Un pouvoir peut parer l’échec ; mat et pat prennent en compte tous les coups et pouvoirs légaux.
+- Charges par partie, CD en tours personnels, seuil de disponibilité initiale T. Certains passifs et ressources peuvent modifier ces paramètres.
+- Les formations atypiques, pièges, portails, protections, changements de plan et réductions de portée modifient les règles classiques. Les règles et descriptions de chaque kit sont accessibles depuis les archives Orokin.
+- Promotion et en passant réservés aux coups classiques, dont la Mutation de Nidus. La triple répétition prend en compte les ressources et le terrain ; les nulles classiques adaptées restent gérées par le moteur.
+- Chaque action est simulée par le moteur ; l’interface montre les conséquences et états, les pièces, terrains, ressources et invocations. Les cartes des deux arsenaux affichent leur description, charges, CD et seuils ; celles de l’adversaire servent uniquement à l’inspection.
+
+## Dernières versions
+
+- **0.16.1 — Codex et arsenal :** guide du joueur à jour, tableau des cinq paliers, cartes de pouvoir lisibles pour les deux camps et inspection adverse épinglable ; suppression des infobulles natives sur ces cartes.
+- **0.16 — Archives Orokin :** sélection à deux terminaux animés, passifs, formations et pouvoirs issus du roster ; animation désactivable et respect des préférences de mouvement réduit.
+- **0.15 — Illustrations tactiques :** 22 types d’unités et invocations, terrains, statuts et ressources représentés visuellement ; formes et badges préservés pour la lisibilité.
+- **0.14 — Progression locale :** boutique, trois contrats persistants, Vestiges, maîtrise et kits progressifs, sans dépenses réelles.
+- **0.13 — HUD tactique :** inspecteur, prévisualisations, ressources, dock hors-plateau et interface responsive.
+- **0.12 — Roster complet :** 67 Warframes, 201 pouvoirs et cinq paliers.
+
+## Suite du projet
+
+1. Duels privés par invitation et reprise de connexion : prototype serveur testé localement sur la [branche dédiée](https://github.com/kepos-labs/echiquier-du-neant/tree/feature/private-02-server), **pas encore disponible en ligne**. La validation de sécurité et l’hébergement restent à terminer ; Koumei demande également une sécurisation spécifique de son hasard en réseau.
+2. Matchmaking aléatoire après les salons privés, puis progression équitable en ligne.
+3. Équilibrage en playtest, augments, animations d’impact et amélioration du Céphalon.
+4. Comptes et intégration Twitch ultérieure, sans microtransactions.
 
 ## Développement local
-Prérequis : Node.js 24 (aucune dépendance à installer).
+
+Prérequis : Node.js 24 ou supérieur ; aucune dépendance npm à installer.
 
 ```sh
 npm run dev
 npm test
-npm run test:matrix
 npm run test:browser
+npm run test:matrix
+npm run test:deep
+npm run test:kit-matrix
 ```
 
-Ouvrir http://localhost:8788/echiquier/. Le test navigateur utilise Chrome/Chromium installé (si nécessaire, définir `CHROME_PATH` vers l’exécutable). Les tests n’accèdent à aucun compte, service d’administration ni donnée privée.
+Ouvrir http://localhost:8788/echiquier/. Le test navigateur utilise Chrome/Chromium installé ; définir `CHROME_PATH` si nécessaire. Les tests s'exécutent sur une instance locale isolée, sans compte ni données privées.
 
-## Structure
-- `public/echiquier/` : fichiers autonomes, moteur et interface tels que publiés dans Le Relais.
-- `qa/` : tests du moteur et du navigateur sur une instance locale isolée.
-- [Règles et Warframes](docs/FRAMES.md).
-- [Roadmap](docs/ROADMAP.md).
-- [Roster alpha 0.12 : référence active](docs/ROSTER-0.12.md).
-- [Alpha 0.14 : boutique et progression locale](docs/ALPHA-14-PROGRESSION.md).
-- [Alpha 0.13 : HUD tactique et prévisualisations](docs/ALPHA-13-HUD.md).
-- [Roster alpha 0.9 : archive](docs/ROSTER-0.9.md).
-- [Alpha 0.9 : intégration et vérification](docs/ALPHA-09.md).
-- [Roster alpha 0.8 : archive](docs/ROSTER-0.8.md).
-- [Alpha 0.8 : intégration et vérification](docs/ALPHA-08.md).
-- [Roster alpha 0.7 : archive](docs/ROSTER-0.7.md).
-- [Alpha 0.7 : détails et vérification](docs/ALPHA-07.md).
-- [Roster alpha 0.6 : archive](docs/ROSTER-0.6.md).
-- [Alpha 0.6 : détails et vérification](docs/ALPHA-06.md).
-- [Roster alpha 0.5 : paliers, passifs, capacités, charges, CD et seuils](docs/ROSTER-0.5.md).
-- [Audit de stabilisation](docs/ALPHA-05-AUDIT.md).
+## Documentation
 
-Le déploiement du Relais demeure indépendant du dépôt. Les changements de jeu se testent d’abord localement puis s'intègrent à la route `/echiquier/` du site. Aucun pipeline payant n’est configuré.
+- [Roster actuel et règles](docs/ROSTER-0.12.md), [audit initial des invariants](docs/ALPHA-05-AUDIT.md).
+- [HUD et prévisualisations](docs/ALPHA-13-HUD.md), [progression locale et économie](docs/ALPHA-14-PROGRESSION.md).
+- [Direction artistique](docs/VFX-DIRECTION.md), [intégration des illustrations](docs/VFX-INTEGRATION.md), [archives Orokin](docs/superpowers/specs/2026-12-28-orokin-draft-design.md).
+- [Feuille de route](docs/ROADMAP.md) ; les versions historiques sont conservées dans `docs/`.
+- `public/echiquier/` : moteur et interface autonomes ; `qa/` : tests moteur et navigateur.
+
+Le déploiement du Relais est indépendant du dépôt. Les changements sont vérifiés en local avant intégration à la route `/echiquier/`. Aucun pipeline payant n'est configuré.
 
 ## Contributions et licences
 Projet communautaire non officiel, sans affiliation à Digital Extremes. Warframe et ses personnages appartiennent à leurs ayants droit. Aucun asset propriétaire du jeu n’est inclus.
