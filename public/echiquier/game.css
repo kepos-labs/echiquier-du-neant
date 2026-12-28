@@ -224,3 +224,19 @@ body.playing .board-zone{grid-template-areas:'opponent' 'hint' 'tray' 'board' 'w
 .roster-tier{padding:0;display:block;background:transparent;border:0;border-radius:0}.tier-trigger{position:relative;display:grid;grid-template-columns:1fr auto;grid-template-areas:'count mark' 'label label';align-items:center;gap:.16rem .4rem;width:100%;min-height:65px;text-align:left;padding:.55rem .65rem;background:linear-gradient(145deg,#252c21,#151b14);border:1px solid #555341;border-radius:3px 9px 3px 9px;min-width:0}.tier-trigger strong{grid-area:count;font:700 1.15rem var(--mono);color:var(--gold)}.tier-trigger span:not(.tier-marker){grid-area:label;font-size:.73rem;color:var(--dim);line-height:1.35}.tier-trigger .tier-marker{grid-area:mark;font:700 1rem var(--mono);color:var(--gold)}.tier-trigger[aria-expanded=true]{border-color:#bca16c;background:#343a29}.tier-trigger[aria-expanded=true] .tier-marker{rotate:180deg}.tier-trigger.tier-pinned{box-shadow:inset 0 2px #e2c18180}.tier-trigger:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .tier-roster{border:1px solid #8e7851;border-left:3px solid var(--gold);background:linear-gradient(150deg,#22291f,#141a13);border-radius:3px 10px 3px 10px;padding:.72rem .8rem;margin:.5rem 0 .8rem}.tier-roster-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;border-bottom:1px solid #8e785140;margin-bottom:.6rem;padding-bottom:.45rem}.tier-roster h4{margin:0;color:var(--gold);font:700 .83rem var(--mono)}.tier-roster-head .code{font-size:.64rem;color:var(--dim)}.tier-frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6rem),1fr));gap:.35rem;list-style:none;padding:0;margin:0}.tier-frame{display:flex;align-items:center;gap:.35rem;min-width:0;overflow-wrap:anywhere;border:1px solid #414a3a;background:#20261c;border-left:2px solid var(--frame,var(--gold));padding:.35rem .5rem;font:600 .78rem/1.3 system-ui,sans-serif;border-radius:3px;color:var(--ink)}.tier-frame::before{content:'◇';font-size:.7rem;color:var(--frame,var(--gold))}
 @media(max-width:580px){.tier-trigger{min-height:52px;padding:.42rem .5rem}.tier-frames{grid-template-columns:repeat(2,minmax(0,1fr))}.orokin-select::picker(select){max-block-size:42dvh}}
+
+/* Mode routing: offline game stays independent of network duel credentials. */
+.mode-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:0 0 1rem}
+.mode-tile{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:.7rem;padding:.75rem .85rem;border:1px solid #525649;border-radius:6px;background:#1b2019;text-decoration:none}
+.mode-tile>div{min-width:0}.mode-tile .eyebrow{font-size:.65rem;margin:0 0 .25rem}
+.mode-tile strong{display:block;color:var(--ink);font-size:1rem;line-height:1.35}
+.mode-tile small{display:block;color:var(--dim);font-size:.77rem;line-height:1.4;margin-top:.25rem;text-wrap:pretty}
+.mode-current{border-color:#9c895c;background:#292d23;box-shadow:inset 3px 0 var(--gold)}
+.mode-link{border-color:#6f654a}.mode-link:hover{border-color:var(--gold);background:#292d23}
+.mode-link:focus-visible{outline:3px solid #fbe0a4;outline-offset:3px}
+.mode-indicator,.mode-arrow{flex:none;color:var(--gold);font:700 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.mode-arrow{font-size:1.3rem}
+.private-closed{max-width:51rem;margin:2rem auto}.private-closed .setup{padding:clamp(1rem,3vw,2rem)}
+.private-closed .setup h2{margin:0 0 .5rem}.private-closed .setup p:not(.eyebrow){color:var(--dim)}
+.private-closed .back-link{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;margin-top:1rem}
+@media(max-width:620px){.mode-switch{grid-template-columns:1fr;gap:.45rem}.mode-tile{padding:.7rem}}

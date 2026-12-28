@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#161813"><meta name="description" content="Échecs tactiques inspirés de Warframe : choisissez une Warframe, jouez ses pouvoirs à la place d’un coup. Prototype communautaire.">
 <meta property="og:title" content="Échiquier du Néant · Le Relais"><meta property="og:description" content="67 Warframes en laboratoire : pouvoirs, terrain, résurrection et formations."><meta property="og:url" content="https://archimedean.pages.dev/echiquier/"><meta property="og:image" content="https://archimedean.pages.dev/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
-<title>Échiquier du Néant · Le Relais</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./game.css?v=16.5">
+<title>Échiquier du Néant · Le Relais</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./game.css?v=16.5-private-entry1">
 <script type="module" src="./game.mjs?v=16.5"></script>
 </head>
 <body>
@@ -14,6 +14,10 @@
 <main id="main">
 <div class="mast"><div><p class="eyebrow">CONCLAVE / LABORATOIRE TACTIQUE</p><h1>Échiquier du Néant</h1><p>Le jeu des rois, réinventé par les Tenno.</p></div><span class="badge">LABORATOIRE · NON CLASSÉ</span></div>
 <section id="setup" class="setup">
+ <nav class="mode-switch" aria-label="Modes de l’Échiquier">
+   <div class="mode-tile mode-current" aria-current="page"><div><p class="eyebrow">01 // SIMULATION</p><strong>Solo &amp; duel local</strong><small>Entraînement contre le Céphalon ou à deux sur cet écran.</small></div><span class="mode-indicator">Actif</span></div>
+   <a id="openPrivateDuel" class="mode-tile mode-link" href="./duels-prives/" data-private-preview-link><div><p class="eyebrow">02 // CONCLAVE</p><strong>Duels privés en ligne</strong><small data-private-preview-status>Préproduction fermée · accès invités en préparation.</small></div><span class="mode-arrow" aria-hidden="true">↗</span></a>
+ </nav>
  <div class="profile-strip"><div><p class="eyebrow">VESTIGES DU NÉANT / PROFIL LOCAL</p><strong><span id="profileBalance">0</span> Vestiges</strong><p id="profileWarning" role="alert" hidden></p></div><label class="track-label">Mode de jeu<select id="playTrack" name="playTrack" class="orokin-select"><option value="discovery">Découverte · Arsenal complet, libre</option><option value="progression">Progression · CÉPHALON Normal</option></select></label><button id="openShop" type="button" class="primary">Boutique &amp; maîtrise ↗</button></div><p id="trackHint" class="track-hint">Découverte : toutes les Warframes et tous les pouvoirs accessibles, sans gain de Vestiges.</p>
   <div class="setup-intro"><div><h2>Choisir ses Warframes</h2><p>Les pouvoirs coûtent un tour entier, sauf les actions bonus explicitement indiquées. Les pouvoirs de certaines Warframes s’activent selon les tours personnels ; le test rapide supprime ce délai initial. À toi de construire le tempo.</p></div><label class="mode-label" for="mode">Mode de duel<select id="mode" name="mode" class="orokin-select"><option value="cpu">Entraînement solo · contre le Céphalon</option><option value="local">Duel local · deux joueurs</option></select></label></div>
   <div class="draft-controls"><p class="eyebrow">TRANSFERT // ARCHIVES DES WARFRAMES</p><button id="draftMotion" class="draft-motion" type="button">Pause des animations</button></div><div class="draft-grid" data-motion="on">
