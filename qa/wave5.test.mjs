@@ -3,7 +3,7 @@ import * as E from '../public/echiquier/engine.mjs';
 let n=0;function test(name,fn){try{fn();console.log('PASS '+name);n++}catch(e){console.error('FAIL '+name+': '+e.message);process.exitCode=1;}}
 const lab=(w,b,fen)=>E.newGame(w,b,fen,{rapid:true});
 const mv=(g,f,t,p)=>assert.ok(E.playMove(g,f,t,p),f+' '+t),sp=(g,id,f,t=f)=>assert.ok(E.playSpell(g,id,f,t),id+' '+f+' '+t),can=(g,f,t)=>E.normalMoves(g,f).some(m=>m.to===t),has=(g,id,f,t=f)=>E.spellActions(g,id,f).some(a=>a.to===t);
-test('54 roster four tiers 3/14/17/15/5',()=>{assert.equal(Object.keys(E.FRAMES).length,54);assert.deepEqual(E.FRAME_TIERS.map(t=>t.keys.length),[3,14,17,15,5]);});
+test('61 roster four tiers 3/14/18/21/5',()=>{assert.equal(Object.keys(E.FRAMES).length,61);assert.deepEqual(E.FRAME_TIERS.map(t=>t.keys.length),[3,14,18,21,5]);});
 for(const [f,v] of Object.entries({valkyr:[[3,3,2],[2,4,5],[1,0,12]],oberon:[[3,3,2],[3,3,4],[1,0,12]],trinity:[[3,3,2],[2,4,5],[1,0,11]],ash:[[3,3,2],[2,5,5],[1,0,12]]}))test(f+' metadata',()=>assert.deepEqual(E.FRAMES[f]?.spells.map(s=>[s.uses,s.cd,s.unlock||1]),v));
 test('Ash shuriken blocks advance but not capture',()=>{let g=lab('ash','volt','4k3/8/3p4/4P3/3R4/8/8/K7 w - - 0 1');sp(g,'shuriken','d4','d6');assert.equal(can(g,'d6','d5'),false);assert.ok(can(g,'d6','e5'));});
 test('Ash hemorrhage triggers after threatened enemy stays one turn',()=>{let g=lab('ash','volt','k7/8/3n4/8/3R4/8/8/7K b - - 0 1');mv(g,'a8','b8');assert.ok(g.fx[g.ids.d6].silence>g.turns.b);});

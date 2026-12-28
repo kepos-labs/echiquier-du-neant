@@ -3,7 +3,7 @@ export const WAVE4_SINGLE=new Set(['smoke','well','warcry','smite','hallowed','r
 export const WAVE4_GLOBAL=new Set(['blessing']);
 export const WAVE4_MODES={tornado:['left','right']};
 export function wave4Actions(g,id,from,pos,make){
- const c=g.chess.turn(),enemy=other(c),out=[],own=s=>pos[s]?.color===c&&!tokenAt(g,s),foe=s=>pos[s]?.color===enemy&&!royal(pos[s])&&!tokenAt(g,s),nonQueen=s=>!['k','q'].includes(pieceKind(g,s,pos[s])),clear=(s,color=c)=>empty(pos,s)&&!blocks(g,s,color),open=(s,color=c)=>clear(s,color)&&!noStop(g,s,color),free=s=>open(s)&&!g.terrain[s],patch=(s,data)=>({id:g.ids[s],...data}),near=(s,n,filter=own)=>Object.keys(pos).some(a=>filter(a)&&cheb(a,s)<=n),minor=s=>['n','b','venari'].includes(pieceKind(g,s,pos[s]));
+ const c=g.chess.turn(),enemy=other(c),out=[],own=s=>pos[s]?.color===c&&!tokenAt(g,s),foe=s=>pos[s]?.color===enemy&&!royal(pos[s])&&!tokenAt(g,s),nonQueen=s=>!['k','q'].includes(pieceKind(g,s,pos[s])),clear=(s,color=c)=>empty(pos,s)&&!blocks(g,s,color),open=(s,color=c)=>clear(s,color)&&!noStop(g,s,color),free=s=>open(s)&&!g.terrain[s],patch=(s,data)=>({id:g.ids[s],...data}),near=(s,n,filter=own)=>Object.keys(pos).some(a=>filter(a)&&cheb(a,s)<=n),minor=s=>['n','b','venari','sentient','demon','laika'].includes(pieceKind(g,s,pos[s]));
  const freeze=(s,n=1)=>({id:g.ids[s],color:pos[s].color,until:g.turns[pos[s].color]+n}),add=(a,b,d)=>{if(from&&from!==a)return;const x=make(g,{kind:id,from:a,to:b,power:true,...d});if(x)out.push(x);};
  if(id==='reckoning'){
   const zone=SQ.filter(s=>g.terrain[s]?.kind==='blessed'&&g.terrain[s].owner===c);

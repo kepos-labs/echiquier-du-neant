@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#161813"><meta name="description" content="Échecs tactiques inspirés de Warframe : choisissez une Warframe, jouez ses pouvoirs à la place d’un coup. Prototype communautaire.">
-<meta property="og:title" content="Échiquier du Néant · Le Relais"><meta property="og:description" content="54 Warframes en laboratoire : pouvoirs, terrain, résurrection et formations."><meta property="og:url" content="https://archimedean.pages.dev/echiquier/"><meta property="og:image" content="https://archimedean.pages.dev/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Échiquier du Néant · Le Relais"><meta property="og:description" content="61 Warframes en laboratoire : pouvoirs, terrain, résurrection et formations."><meta property="og:url" content="https://archimedean.pages.dev/echiquier/"><meta property="og:image" content="https://archimedean.pages.dev/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
 <title>Échiquier du Néant · Le Relais</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./game.css?v=10">
 <script type="module" src="./game.mjs?v=10"></script>
 </head>
 <body>
 <a class="skip" href="#main">Aller au jeu</a>
 <div class="shell">
-<header class="top"><a href="/" class="brand"><span aria-hidden="true">◆</span> TAU // LE RELAIS</a><span class="code">SIMULATION 01 · ALPHA 0.10</span></header>
+<header class="top"><a href="/" class="brand"><span aria-hidden="true">◆</span> TAU // LE RELAIS</a><span class="code">SIMULATION 01 · ALPHA 0.11</span></header>
 <main id="main">
 <div class="mast"><div><p class="eyebrow">CONCLAVE / LABORATOIRE TACTIQUE</p><h1>Échiquier du Néant</h1><p>Le jeu des rois, réinventé par les Tenno.</p></div><span class="badge">LABORATOIRE · NON CLASSÉ</span></div>
 <section id="setup" class="setup">
@@ -20,7 +20,7 @@
     <article class="draft"><label for="blackFrame"><span class="side-dot black-dot"></span> Joueur noir</label><select id="blackFrame"><option value="volt">Volt · Mobilité</option><option value="mag">Mag · Contrôle</option><option value="excalibur">Excalibur · Offensive</option><option value="ember">Ember · Feu / Ressources</option><option value="frost">Frost · Glace / Terrain</option><option value="dagath">Dagath · Formation seule</option></select><div id="previewB"></div></article>
   </div>
   <div class="locked"><div class="locked-symbol" aria-hidden="true">♞</div><div><div class="eyebrow">FORMATION · EXPÉRIMENTALE</div><h3>Dagath // Les quatre cavaliers</h3><div class="formation" id="dagathFormation" aria-label="Tour, cavalier, cavalier, dame, roi, cavalier, cavalier, tour"></div><p>Quatre cavaliers et trois pouvoirs de contrôle, avec Destinée funeste.</p></div><span class="badge lock">TEST LIBRE</span></div>
-  <div class="start-row"><div><strong>54 Warframes accessibles, cinq paliers, sans déblocage du roster.</strong><p>La progression, les augments et les points Twitch viendront après les tests d'équilibrage.</p></div><label class="lab-toggle seed-field" id="seedField" hidden>Graine (Koumei)<input type="number" id="gameSeed" min="0" max="4294967295" step="1" placeholder="Aléatoire"></label><label class="lab-toggle"><input type="checkbox" id="allowAnomalies" checked> Autoriser les Anomalies</label><label class="lab-toggle"><input type="checkbox" id="labUnlock"> Test rapide : tous les pouvoirs disponibles dès le tour 1</label><button id="start" class="primary">Lancer le duel <span aria-hidden="true">↗</span></button></div>
+  <div class="start-row"><div><strong>61 Warframes accessibles, cinq paliers, sans déblocage du roster.</strong><p>La progression, les augments et les points Twitch viendront après les tests d'équilibrage.</p></div><label class="lab-toggle seed-field" id="seedField" hidden>Graine (Koumei)<input type="number" id="gameSeed" min="0" max="4294967295" step="1" placeholder="Aléatoire"></label><label class="lab-toggle"><input type="checkbox" id="allowAnomalies" checked> Autoriser les Anomalies</label><label class="lab-toggle"><input type="checkbox" id="labUnlock"> Test rapide : tous les pouvoirs disponibles dès le tour 1</label><button id="start" class="primary">Lancer le duel <span aria-hidden="true">↗</span></button></div>
 </section>
 <section id="game" hidden aria-label="Partie d’échecs">
  <div class="arena">

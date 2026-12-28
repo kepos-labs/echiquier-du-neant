@@ -1,4 +1,4 @@
-import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,inRift,tokenAt,forceImmune,day,rayClear,allowedLanding,pieceKind} from './terrain.mjs?v=10';
+import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,inRift,tokenAt,forceImmune,day,rayClear,allowedLanding,pieceKind,specialLimit} from './terrain.mjs?v=10';
 export const WAVE_SINGLE=new Set(['wyrd','doom','decoy','disarm','ironskin','stomp','banish','stasis','cataclysm','spores','miasma','mine','photon','larva','ravenous','rest','mend','sleight','eclipse','ensnare','strangledome','petrify','vast']);
 export const GLOBAL=new Set(['disarm','stasis','miasma','vast']);
 export const MODES={molecular:['slow','speed'],bastille:['bastille','vortex'],lost:['silence','retreat']};
@@ -40,7 +40,7 @@ export function waveActions(g,id,from,pos,make){
    const q=pos[model],golem=fxAt(g,model).golem;
    for(const to of SQ)if(open(to,c)){
       const [dx,dy]=delta(a,to),x=Math.abs(dx),y=Math.abs(dy);
-      const brother=fxAt(g,model).brother;let ok=brother?((brother==='sirius'?(x===y||x+y===1):(x*y===0||x===1&&y===1))&&rayClear(g,pos,a,to,c)):fxAt(g,model).razor>g.ply?(Math.max(x,y)===1||x*y===2):fxAt(g,model).twin?((x*y===0&&Math.max(x,y)<=3||x===y&&x<=2)&&rayClear(g,pos,a,to,c)):golem?Math.max(x,y)===1:q.type==='n'?x*y===2:q.type==='p'?dx===0&&dy===(c==='w'?1:-1):((q.type==='q'&&(x===y||x*y===0)||q.type==='r'&&x*y===0||q.type==='b'&&x===y)&&rayClear(g,pos,a,to,c));
+      const brother=fxAt(g,model).brother;const special=fxAt(g,model).special;let ok=special&&special!=='laika'?(Math.max(x,y)<=specialLimit(special,dx,dy)&&rayClear(g,pos,a,to,c)):brother?((brother==='sirius'?(x===y||x+y===1):(x*y===0||x===1&&y===1))&&rayClear(g,pos,a,to,c)):fxAt(g,model).razor>g.ply?(Math.max(x,y)===1||x*y===2):fxAt(g,model).twin?((x*y===0&&Math.max(x,y)<=3||x===y&&x<=2)&&rayClear(g,pos,a,to,c)):golem?Math.max(x,y)===1:q.type==='n'?x*y===2:q.type==='p'?dx===0&&dy===(c==='w'?1:-1):((q.type==='q'&&(x===y||x*y===0)||q.type==='r'&&x*y===0||q.type==='b'&&x===y)&&rayClear(g,pos,a,to,c));
       if(ok&&Math.max(x,y)<=3&&allowedLanding(pos[a],to))add(key,to,{transfers:[{from:a,to}]});
    }
   }return out;
@@ -77,7 +77,7 @@ export function waveActions(g,id,from,pos,make){
     if(eligible.length){const t=eligible[0];d={transfers:[{from:t,to:s,force:true}],freeze:pos[t].color===enemy?[frozen(g,t,enemy)]:[]};}
    }else if(id==='ravenous'){const z=zone(s,1);if(z.length===9&&z.every(t=>!royal(pos[t])&&!g.terrain[t]))d={terrain:Object.fromEntries(z.map(t=>[t,{kind:'infested',owner:c,until:g.ply+4}]))};}
    else if(id==='rest'&&foe(s)){if(!day(s))d={freeze:[frozen(g,s,enemy)]};else if(p.type==='p'&&!anchor(g,p,c,s)){const t=at(s,0,p.color==='w'?1:-1);if(open(t,enemy))d={transfers:[{from:s,to:t,force:true}]};}}
-   else if(id==='mend'&&foe(s)&&['p','n','b','venari'].includes(pieceKind(g,s,p))&&min(pos,s,c)<=2)d={destroy:[s]};
+   else if(id==='mend'&&foe(s)&&['p','n','b','venari','sentient','demon','laika'].includes(pieceKind(g,s,p))&&min(pos,s,c)<=2)d={destroy:[s]};
    else if(id==='ensnare'&&foe(s)){const t=Object.keys(pos).sort().find(t=>foe(t)&&man(s,t)===1);d={freeze:[frozen(g,s,enemy),...(t?[frozen(g,t,enemy)]:[])]};}
    else if(id==='strangledome'&&free(s)&&!zone(s,1).some(t=>royal(pos[t]))){const z=[at(s,0,1),at(s,0,-1),at(s,1,0),at(s,-1,0)];if(z.every(t=>t&&!g.terrain[t]))d={terrain:Object.fromEntries(z.map(t=>[t,{kind:'cage',owner:c,until:g.ply+4,group:s}]))};}
    else if(id==='petrify'&&foe(s)&&min(pos,s,c)<=2)d={fx:[patch(g,s,{petrified:g.turns[enemy]+2})],freeze:[{...frozen(g,s,enemy),until:g.turns[enemy]+2}]};
@@ -91,7 +91,7 @@ export function waveActions(g,id,from,pos,make){
   if(id==='rakhali'&&own(a)&&p.type==='n'&&(a[0]===b[0]||a[1]===b[1])){
    const line=SQ.filter(s=>a[0]===b[0]?s[0]===a[0]:s[1]===a[1]);if(line.some(s=>pos[s]?.color===enemy&&royal(pos[s])))continue;const transfers=[],freeze=[];
    const occupied={...pos};line.sort((a,b)=>(enemy==='w'?1:-1)*(Number(a[1])-Number(b[1]))||a.localeCompare(b));
-   for(const s of line)if(foe(s)&&['p','n','b'].includes(pieceKind(g,s,pos[s]))){const p=pos[s],t=retreat(s,p);if(empty(occupied,t)&&!blocks(g,t,enemy)&&allowedLanding(p,t)&&!anchor(g,p,c,s)){transfers.push({from:s,to:t,force:true});delete occupied[s];occupied[t]=p;}else freeze.push(frozen(g,s,enemy));}
+   for(const s of line)if(foe(s)&&['p','n','b','sentient','demon','laika'].includes(pieceKind(g,s,pos[s]))){const p=pos[s],t=retreat(s,p);if(empty(occupied,t)&&!blocks(g,t,enemy)&&allowedLanding(p,t)&&!anchor(g,p,c,s)){transfers.push({from:s,to:t,force:true});delete occupied[s];occupied[t]=p;}else freeze.push(frozen(g,s,enemy));}
    if(transfers.length||freeze.length)d={transfers,freeze};
   }else if(id==='transposition'&&own(a)&&own(b)&&canMove(g,a,c)&&canMove(g,b,c)&&!royal(p)&&!royal(q))d={transfers:[{from:a,to:b},{from:b,to:a}]};
   else if(id==='rhinocharge'&&own(a)&&['p','n'].includes(p.type)&&canMove(g,a,c)&&man(a,b)<=3&&(a[0]===b[0]||a[1]===b[1])){

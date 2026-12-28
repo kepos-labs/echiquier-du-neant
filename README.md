@@ -17,6 +17,7 @@
 - Banshee, Harrow, Lavos, Gara, Nezha, Baruuk, Styanax, Nyx, Garuda, Hildryn, Revenant, Inaros : 46 Warframes, 138 pouvoirs, quatre paliers 3/10/17/16.
 - Follie, Sirius & Orion, Grendel et Koumei : 50 Warframes, 150 capacités principales, cinq paliers (3/10/17/15/5). Anomalies désactivables en préparation de duel.
 - Cyte-09, Chroma, Gyre et Voruna : 54 Warframes, 162 capacités principales, cinq paliers (3/14/17/15/5).
+- Caliban, Yareli, Jade, Oraxia, Uriel, Brysko et Narin : 61 Warframes, 183 capacités principales, cinq paliers (3/14/18/21/5).
 - Tous les personnages sont sélectionnables sans compte ni progression ; les pouvoirs de certaines Warframes se débloquent en cours de partie, avec une option de disponibilité immédiate pour le laboratoire.
 
 ## Développement local
