@@ -493,6 +493,8 @@ function positionKey(g){
  const f=Object.entries(g.frozen).filter(([id,f])=>Object.values(g.ids).includes(id)&&f.until>g.turns[f.color]).sort().map(([id,f])=>[id,f.until-g.turns[f.color]]);
  return state+'|'+powers+'|'+JSON.stringify([tiles,effects,teams,corrosion,f,Object.values(g.offboard||{}).map(x=>[x.id,x.square,x.p,x.owner,x.type,x.until-g.ply,x.fx,x.frozen,x.storedPly,x.storedTurns]),Object.values(g.frames).includes('koumei')?[g.rngSeed,g.rollIndex]:null,g.stun,g.flames,g.bonus,bonusReady(g,'w'),bonusReady(g,'b'),g.burned,g.grave,['w','b'].some(c=>g.frames[c]==='ember')?Object.entries(g.ids).sort():[]]);
 }
+// Private codec invariant: current repetition key must exist in the persisted Map.
+export const privateRepetitionKey=g=>positionKey(g);
 function record(g){const k=positionKey(g);g.seen.set(k,(g.seen.get(k)||0)+1);}
 function commitAction(g,a,c,entry){
  g.chess=a.ch;g.ids=a.ids;g.offboard=a.offboard||{};for(const id of a.storedIds||[])delete g.frozen[id];g.terrain=a.next;g.fx=a.fx;g.team=a.team;g.corrosion=a.corrosion;
