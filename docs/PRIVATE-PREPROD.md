@@ -75,3 +75,7 @@ Les plafonds 192 Mio et 50 % sont des limites **candidates**, pas une consommati
 | G4 — invitation publique | HOLD | Approbation du propriétaire, deux clients hors réseau privé, contrôle indépendant de la frontière, politique de quotas/capacité, procédure d’arrêt ; Koumei exclue |
 
 Le dernier état de l’arbitre reste la seule source des actions légales. Le rendu des cartes, captures et déplacements utilise uniquement la projection publique (identités visibles et état confirmé). Aucun moteur de simulation clandestin ni code RNG ne doit être servi par l’arbitre. Pas de récompense en mode réseau.
+
+## Mesure de charge exploratoire indépendante
+
+`npm run test:private-load` : sur le PC Windows, 8 salles Mag/Volt simultanées, 16 sièges, un coup légal par salle et 3 vagues de lectures concurrentes (104 requêtes, 48 lectures mesurées). Premier passage : pic RSS observé 113 Mio, p95 235 ms sur cette rafale locale. SQLite en mémoire, processus de test unique, pas de réseau distant, pas de charge prolongée ni de preuve de capacité VPS. Cette mesure justifie seulement de tenter la recette G2 avec plafond candidat et de mesurer de nouveau sur l’hôte.

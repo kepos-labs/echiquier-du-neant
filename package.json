@@ -13,6 +13,7 @@
     "test:private-codec": "node qa/private-codec.test.mjs",
     "test:private-server": "node qa/private-server.test.mjs",
     "test:private-proxy": "node qa/private-proxy.test.mjs",
+    "test:private-load": "node qa/private-load.test.mjs",
     "test:private-browser": "node qa/private-browser.test.mjs",
     "dev:private": "node server/private-server.mjs"
   },
