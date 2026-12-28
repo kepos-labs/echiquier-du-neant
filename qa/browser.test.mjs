@@ -23,6 +23,24 @@ try{
  await cdp('Page.enable');await cdp('Runtime.enable');
  await cdp('Page.navigate',{url:origin+'/echiquier/'});await until("document.getElementById('previewW')?.textContent.includes('Attraction')");assert.equal(await ev("document.querySelectorAll('#dagathFormation span').length"),8);assert.equal(await ev("document.querySelectorAll('#dagathFormation span').length && [...document.querySelectorAll('#dagathFormation span')].filter(s=>s.textContent==='♞').length"),4);await screen('draft-desktop.png');
  assert.deepEqual(await ev("[...document.querySelectorAll('#whiteFrame optgroup')].map(g=>g.children.length)"),[3,14,24,21,5]);
+ // Orokin setup: every roster entry displays authoritative readable kit data, without blocking selection.
+ assert.equal(await ev("document.querySelectorAll('.archive-terminal').length"),2);
+ assert.ok(await ev("document.querySelector('#previewW .archive-passive').textContent.includes('Polarité')"));
+ assert.ok(await ev("document.querySelector('#previewW .archive-stream').getAttribute('aria-hidden')==='true'"));
+ const archiveCoverage=await ev(`(async()=>{const {FRAMES}=await import('./engine.mjs?v=14');let select=document.getElementById('whiteFrame');for(const [id,f] of Object.entries(FRAMES)){select.value=id;select.dispatchEvent(new Event('change',{bubbles:true}));let p=document.getElementById('previewW');if(p.querySelector('h3')?.textContent!==f.name||!p.querySelector('.archive-passive')?.textContent.includes(f.desc)||[...p.querySelectorAll('.archive-spell-description')].map(e=>e.textContent).join('|')!==f.spells.map(x=>x.desc).join('|'))return id;}select.value='mag';select.dispatchEvent(new Event('change',{bubbles:true}));return '67 OK';})()`);
+ assert.equal(archiveCoverage,'67 OK');
+ await click('draftMotion');assert.equal(await ev("document.querySelector('.draft-grid').dataset.motion"),'off');
+ assert.ok(await ev("[...document.querySelectorAll('.archive-reveal,.archive-stream-line')].every(e=>getComputedStyle(e).animationName==='none')"));
+ await select('whiteFrame','frost');assert.ok(await ev("document.querySelector('#previewW .archive-spell-description').textContent.includes('glisse')"));
+ assert.ok(await ev("!document.getElementById('start').disabled"));
+ await click('draftMotion');
+ await cdp('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+ assert.ok(await ev("[...document.querySelectorAll('.archive-reveal,.archive-stream-line')].every(e=>getComputedStyle(e).animationName==='none')"));
+ await cdp('Emulation.setEmulatedMedia',{features:[]});
+ await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await wait(150);
+ assert.equal(await ev("document.documentElement.scrollWidth <= innerWidth"),true);await ev("document.querySelector('.draft').scrollIntoView({block:'start'})");await wait(1250);await screen('draft-orokin-mobile.png');
+ await cdp('Emulation.setDeviceMetricsOverride',{width:1280,height:920,deviceScaleFactor:1,mobile:false});await select('whiteFrame','mag');await ev("document.querySelector('.draft-grid').scrollIntoView({block:'start'})");await wait(1250);await screen('draft-orokin-desktop.png');
+
  await select('mode','local');await click('start');assert.ok(await ev("document.querySelector('[data-spell=pull]').disabled && document.querySelector('[data-spell=pull]').textContent.includes('T2')"));await click('restart');await click('yesReset');await ev("document.getElementById('labUnlock').checked=true");await click('start');await until("document.querySelectorAll('.square').length===64");assert.ok(await ev("document.getElementById('status').textContent.includes('Blancs')"));
  await power('pull');assert.ok(await ev("document.querySelector('[data-square=e7]').classList.contains('source')"));await square('e7');assert.ok(await ev("document.querySelector('[data-square=e5]').classList.contains('spell-target')"));await square('e5');assert.ok(await ev("document.querySelector('[data-square=e5] .piece.b').textContent==='♟'"));assert.ok(await ev("document.getElementById('status').textContent.includes('Noirs')"));
  await power('speed');await square('g7');await square('h5');assert.ok(await ev("document.querySelector('[data-square=h5] .piece.b').textContent==='♟'"));assert.ok(await ev("document.getElementById('status').textContent.includes('Blancs')"));assert.ok(await ev("document.querySelector('[data-spell=pull]').disabled"));assert.ok(await ev("document.querySelector('[data-spell=pull]').textContent.includes('CD 3')"));assert.equal(await ev("document.querySelectorAll('#history li').length"),2);
