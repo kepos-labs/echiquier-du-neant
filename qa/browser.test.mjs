@@ -103,6 +103,8 @@ try{
  await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'1',code:'Digit1'});await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'1',code:'Digit1'});assert.ok(await ev("document.querySelector('[data-spell=speed]').getAttribute('aria-pressed')==='true'"));
  await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape'});await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape'});assert.ok(await ev("document.querySelector('[data-spell=speed]').getAttribute('aria-pressed')==='false'"));
  await cdp('Emulation.setDeviceMetricsOverride',{width:1280,height:920,deviceScaleFactor:1,mobile:false});await ev('window.scrollTo(0,0)');await wait(100);await screen('hud-desktop.png');
+ await cdp('Emulation.setDeviceMetricsOverride',{width:1280,height:720,deviceScaleFactor:1,mobile:false});await ev('window.scrollTo(0,0)');await wait(100);assert.ok(await ev("document.querySelector('#powers').getBoundingClientRect().bottom<=innerHeight+8"));await screen('hud-720p.png');
+ await cdp('Emulation.setDeviceMetricsOverride',{width:1920,height:1080,deviceScaleFactor:1,mobile:false});await ev('window.scrollTo(0,0)');await wait(100);assert.ok(await ev("document.querySelector('#powers').getBoundingClientRect().bottom<=innerHeight"));await screen('hud-1080p.png');
  await square('e7');await ev("document.querySelector('[data-square=e5]').focus()");await screen('hud-preview.png');
  await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await ev('window.scrollTo(0,0)');await wait(100);assert.ok(await ev('document.documentElement.scrollWidth <= innerWidth'));await screen('hud-mobile.png');
  console.log('PASS HUD preview, touch confirmation, keyboard shortcuts and responsive layout');

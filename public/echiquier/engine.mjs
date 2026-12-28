@@ -543,6 +543,14 @@ export function outcome(g){
 export function snapshot(g){const {chess,seen,...rest}=g;return structuredClone({fen:chess.fen({forceEnpassantSquare:true}),...rest,seen:[...seen]});}
 function cloneGame(g){const {chess,...rest}=g;return {...structuredClone(rest),chess:new Chess(chess.fen({forceEnpassantSquare:true}))};}
 function cloneAction(a){const {ch,...rest}=a;return {...structuredClone(rest),ch:new Chess(ch.fen({forceEnpassantSquare:true}))};}
+// Observational simulation only: accept an already generated legal option and commit on independent copies.
+// A spell ID is explicit because several powers share a descriptor kind (e.g. "move").
+export function simulateLegalOption(g,option,spellId=option?.spellId||option?.id){
+ const action=option?.action||option;if(!action?.ch||!action.ids)return null;
+ const a=cloneAction(action),variant=cloneGame(g),c=g.chess.turn(),normal=a.kind==='normal';
+ const id=normal?undefined:spellId;if(!normal&&(!id||!applySpellCost(variant,a,id)))return null;
+ commitAction(variant,a,c,{text:'preview',type:normal?'move':'spell',id});return variant;
+}
 function evaluate(ch,c,a={}){const values={p:1,n:3.1,b:3.3,r:5,q:9,k:0};let score=0;for(const p of ch.board().flat().filter(Boolean)){const [x,y]=xy(p.square),sign=p.color===c?1:-1;const f=a.fx?.[a.ids?.[p.square]]||{};const value=f.token?0.5:(f.twin||f.brother)?5:values[p.type];score+=sign*(value+(p.type==='k'?0:(3.5-Math.abs(x-3.5)+3.5-Math.abs(y-4.5))*0.025)+(p.type==='p'?(p.color==='w'?y-2:7-y)*0.09:0));}return score;}
 export function cpuChoice(g,random){
  const c=g.chess.turn(),choices=[];let salt=0;const jitter=random||(()=>randomAt(g.rngSeed,100000+g.ply*128+salt++)/4294967296);

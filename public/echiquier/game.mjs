@@ -119,7 +119,7 @@ function drawGrave(){
  if(!items.length)list.append(make('span','','Aucune pièce capturée.'));
 
 }
-function previewOption(s){const actions=spell?spellOptions(spell):normalAvailable;const options=source?actions.filter(x=>x.from===source&&x.to===s):spell?actions.filter(x=>x.from===s&&x.to===s):[];return options.length===1?options[0]:null;}
+function previewOption(s){const actions=spell?spellOptions(spell):normalAvailable;const options=source?actions.filter(x=>x.from===source&&x.to===s):spell?actions.filter(x=>x.from===s&&x.to===s):[];return options.length===1?(spell?{action:options[0],spellId:spell,to:options[0].to}:options[0]):null;}
 function hoverSquare(s){if(!game)return;inspect(game,s);drawPreview(game,previewOption(s),flipped);}
 function render(changed=true){
  touchConfirmed=null;drawPreview(game,null,flipped);
