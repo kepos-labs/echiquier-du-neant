@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node preview.mjs",
-    "test": "node qa/engine.test.mjs && node qa/terrain.test.mjs && node qa/wave2.test.mjs && node qa/special.test.mjs && node qa/audit.test.mjs && node qa/balance.test.mjs && node qa/wave3.test.mjs && node qa/wave4.test.mjs",
+    "test": "node qa/engine.test.mjs && node qa/terrain.test.mjs && node qa/wave2.test.mjs && node qa/special.test.mjs && node qa/audit.test.mjs && node qa/balance.test.mjs && node qa/wave3.test.mjs && node qa/wave4.test.mjs && node qa/wave5.test.mjs",
     "test:matrix": "node qa/matrix.test.mjs",
     "test:browser": "node qa/browser.test.mjs"
   },

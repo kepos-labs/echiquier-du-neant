@@ -1,5 +1,5 @@
 import { Chess } from './chess.mjs';
-import {SQ,other,xy,delta,man,adjacent,at,boardMap as map,royal,allowedLanding,empty,activeTerrain,blocks,slippery,rayClear,attacked,kingInCheck,terrainPseudoMoves,fxAt,inRift,tokenAt,captureAllowed,pawnStop,pinnedPawn,forceImmune,day,cageAllows,pieceKind,noStop,cheb,wrapAt,moveAt,moveDelta,trinityLinked,material,lanternAllows,enemyHalf} from './terrain.mjs?v=7';
+import {SQ,other,xy,delta,man,adjacent,at,boardMap as map,royal,allowedLanding,empty,activeTerrain,blocks,slippery,rayClear,attacked,kingInCheck,terrainPseudoMoves,fxAt,inRift,tokenAt,captureAllowed,pawnStop,pinnedPawn,forceImmune,day,cageAllows,pieceKind,noStop,cheb,wrapAt,moveAt,moveDelta,trinityLinked,material,lanternAllows,enemyHalf,blessedAt} from './terrain.mjs?v=7';
 import {WAVE2,WAVE_FORMATIONS} from './wave2-frames.mjs?v=7';
 import {waveActions,WAVE_SINGLE,GLOBAL as WAVE2_GLOBAL,MODES as WAVE2_MODES,ORB_MOVE} from './wave2-actions.mjs?v=7';
 import {WAVE3,WAVE3_FORMATIONS} from './wave3-frames.mjs?v=7';
@@ -39,8 +39,9 @@ export const FRAMES={
 };
 export const FRAME_TIERS=[
  {label:'Palier 1 · Starters',keys:['mag','volt','excalibur']},
- {label:'Palier 2 · Intermédiaires',keys:['ember','frost','loki','nova','limbo','saryn','protea','ivara','wisp','ash','trinity','sevagoth','dante']},
- {label:'Palier 3 · Asymétriques',keys:['dagath','rhino','nekros','vauban','nidus','equinox','mirage','khora','atlas','xaku','mesa','gauss','wukong','titania','kullervo','zephyr']}
+ {label:'Palier 2 · Directes',keys:['valkyr','trinity']},
+ {label:'Palier 3 · Spécialistes',keys:['ember','frost','loki','nova','limbo','saryn','protea','ivara','wisp','ash','oberon','sevagoth','dante']},
+ {label:'Palier 4 · Asymétriques',keys:['dagath','rhino','nekros','vauban','nidus','equinox','mirage','khora','atlas','xaku','mesa','gauss','wukong','titania','kullervo','zephyr']}
 ];
 export const FORMATIONS={mag:'RNBQKBNR',volt:'RNBQKBNR',excalibur:'RNBQKBNR',ember:'RNBQKBNR',frost:'RNBQKBNR',...WAVE_FORMATIONS,...WAVE3_FORMATIONS,...WAVE4_FORMATIONS};
 export const RES_COST={p:1,n:2,b:3,r:4,q:5};
@@ -60,14 +61,14 @@ export function newGame(w='mag',b='volt',fen,{rapid=false}={}){
     if(g.frames[c]==='atlas')for(const s of c==='w'?['c3','f3']:['c6','f6'])g.fx[g.ids[s]]={golem:true};
     if(g.frames[c]==='wukong')for(const s of c==='w'?['d1','d3']:['d8','d6'])g.fx[g.ids[s]]={twin:true};
   }
-  const start=chess.turn();if(g.frames[start]==='ash')for(const [s,p] of Object.entries(pos))if(p.color!==start&&!royal(p)&&attacked(g,pos,s,start)){const id=g.ids[s];g.fx[id]={...g.fx[id],threatenedTurns:1};}
+  const start=chess.turn(),enemy=other(start);if(g.frames[enemy]==='ash')for(const [s,p] of Object.entries(pos))if(p.color===start&&!royal(p)&&attacked(g,pos,s,enemy)){const id=g.ids[s];g.fx[id]={...g.fx[id],ashThreatTurn:g.turns[start]};}
   record(g);return g;
 }
 export function logicalPiece(g,s){const p=g.chess.get(s);return p?{...p,kind:pieceKind(g,s,p)}:null;}
 export function isCheck(g,c=g.chess.turn()){return kingInCheck(g,map(g.chess),c);}
-export function frozenAt(g,s){const id=g.ids[s],p=g.chess.get(s),f=g.frozen[id];return Boolean(p&&f&&f.until>g.turns[p.color]&&!(g.frames[p.color]==='equinox'&&day(s))&&!trinityLinked(g,p,s));}
+export function frozenAt(g,s){const id=g.ids[s],p=g.chess.get(s),f=g.frozen[id];return Boolean(p&&f&&f.until>g.turns[p.color]&&!(g.frames[p.color]==='equinox'&&day(s))&&!trinityLinked(g,p,s)&&!blessedAt(g,s,p.color)&&!(fxAt(g,s).furyUntil>g.ply));}
 export function burnedAt(g,s){const id=g.ids[s];return !!id&&(g.burned.w.includes(id)||g.burned.b.includes(id));}
-export const stunnedAt=(g,s)=>frozenAt(g,s)||g.stun?.square===s&&!(g.frames[g.chess.get(s)?.color]==='equinox'&&day(s))&&!trinityLinked(g,g.chess.get(s),s)||!!tokenAt(g,s)&&tokenAt(g,s)!=='clone';
+export const stunnedAt=(g,s)=>frozenAt(g,s)||g.stun?.square===s&&!(g.frames[g.chess.get(s)?.color]==='equinox'&&day(s))&&!trinityLinked(g,g.chess.get(s),s)&&!blessedAt(g,s,g.chess.get(s)?.color)&&!(fxAt(g,s).furyUntil>g.ply)||!!tokenAt(g,s)&&tokenAt(g,s)!=='clone';
 const stunned=(g,s)=>stunnedAt(g,s)&&g.chess.get(s)?.color===g.chess.turn();
 const bonusReady=(g,c)=>g.frames[c]==='ember'&&g.bonus[c]>0&&g.bonusAt[c]!==g.turns[c];
 export function availableSpells(g){const c=g.chess.turn(),a=[...FRAMES[g.frames[c]].spells,...wave3BonusSpells(g)];if(Object.values(g.terrain).some(t=>t.kind==='orb'&&t.owner===c&&t.ready===g.turns[c]))a.push(ORB_MOVE);return a;}
@@ -90,6 +91,7 @@ function makeAction(g,desc){
  for(const x of desc.team||[]){const {color,...rest}=x;team[color]={...team[color],...rest};}
  for(const x of desc.clearFx||[])for(const key of x.keys)if(fx[x.id])delete fx[x.id][key];
  for(const s of desc.removeTerrain||[])delete terrain[s];
+ for(const s of desc.removeCorrosion||[])delete corrosion[s];
  const ownKing=Object.keys(before).find(s=>royal(before[s])&&before[s].color===c);
  const dodge=s=>before[s]&&g.frames[before[s].color]==='xaku'&&['n','b'].includes(pieceKind(g,s,before[s]))&&!team[before[s].color].evadeUsed&&!attacked(g,before,ownKing,before[s].color,g.terrain,s);
  if(desc.kind==='normal'&&captureSquares.some(s=>fx[ids[s]]?.shield||dodge(s))){
@@ -113,7 +115,7 @@ function makeAction(g,desc){
  for(const s of captureSquares)if(!remove(s,true))return null;
  for(const s of desc.destroy||[])if(!remove(s))return null;
  const moving=transfers.map(t=>({...t,p:before[t.from]||t.p,id:g.ids[t.from]||t.id}));
- for(const m of moving){if(!m.p||!m.id)return null;if(!m.revive&&!m.force&&m.p.color===c&&stunned(g,m.from)&&!desc.purgeIds?.includes(m.id))return null;if((m.force||desc.power&&m.p.color!==c)&&forceImmune(g,m.p,m.from,c))return null;if(!m.revive&&!desc.teleport&&!desc.jumpPath&&!['swap','transposition','pacify','prism'].includes(desc.kind)){const [dx,dy]=delta(m.from,m.to),n=Math.max(Math.abs(dx),Math.abs(dy));if((m.path||((dx===0||dy===0||Math.abs(dx)===Math.abs(dy))?Array.from({length:n},(_,i)=>at(m.from,(i+1)*Math.sign(dx),(i+1)*Math.sign(dy))):[])).some(t=>!cageAllows(g,m.from,t,m.p.color,terrain)))return null;}if(!m.revive&&m.p.type==='p'&&m.p.color===c&&!m.force&&pinnedPawn(g,before,m.from)&&delta(m.from,m.to)[1]*(c==='w'?1:-1)>0&&!(desc.captures||[]).length)return null;if(!m.revive){delete pos[m.from];delete ids[m.from];affected.push(m.from);}if(m.p.type==='p')reset=true;}
+ for(const m of moving){if(!m.p||!m.id)return null;if(!m.revive&&!m.force&&m.p.color===c&&stunned(g,m.from)&&!desc.purgeIds?.includes(m.id))return null;if((m.force||desc.power&&m.p.color!==c)&&forceImmune(g,m.p,m.from,c))return null;if(!m.revive&&!desc.teleport&&!desc.jumpPath&&!['swap','transposition','pacify','prism'].includes(desc.kind)){const [dx,dy]=delta(m.from,m.to),n=Math.max(Math.abs(dx),Math.abs(dy));if((m.path||((dx===0||dy===0||Math.abs(dx)===Math.abs(dy))?Array.from({length:n},(_,i)=>at(m.from,(i+1)*Math.sign(dx),(i+1)*Math.sign(dy))):[])).some(t=>!cageAllows(g,m.from,t,m.p.color,terrain)))return null;}if(!m.revive&&m.p.type==='p'&&m.p.color===c&&!m.force&&(pinnedPawn(g,before,m.from)||fxAt(g,m.from).noAdvanceUntil>g.turns[c])&&delta(m.from,m.to)[1]*(c==='w'?1:-1)>0&&!(desc.captures||[]).length)return null;if(!m.revive){delete pos[m.from];delete ids[m.from];affected.push(m.from);}if(m.p.type==='p')reset=true;}
  for(const m of moving){if(pos[m.to]||blocks(g,m.to,m.p.color,terrain)||!cageAllows(g,m.from,m.to,m.p.color,terrain))return null;pos[m.to]={...m.p};ids[m.to]=m.id;affected.push(m.to);m.final=m.to;if(['p','r','k'].includes(m.p.type))fx[m.id]={...fx[m.id],hasMoved:true};}
  let v={...g,ids,fx,team,corrosion};
  for(const m of moving)if(royal(m.p)&&attacked(v,pos,m.to,other(m.p.color),terrain))return null;
@@ -154,6 +156,7 @@ function makeAction(g,desc){
     const actual=!cap.saved&&!cap.token&&!cap.shadow&&!cap.golem&&!cap.venari&&!fx[attacker]?.sevaShadow;
     if(actual&&cap.type!=='p')for(const side of ['w','b'])if(g.frames[side]==='sevagoth')team[side].souls=Math.min(4,(team[side].souls||0)+1);
     if(actual&&cap.vampireOwner===c&&cap.vampire>g.ply)energyRefund++;
+    if(actual&&desc.kind==='normal'&&g.frames[c]==='valkyr'&&['n','b','venari'].includes(pieceKind(g,desc.from,attackPiece)))fx[attacker]={...fx[attacker],furyUntil:g.ply+2};
     if(actual&&desc.kind==='normal'&&g.frames[c]==='dante'&&attackPiece?.type==='p')dantePages++;
     if(actual&&desc.kind==='normal'&&g.frames[c]==='kullervo'&&cap.type!=='p'&&['n','b','venari'].includes(pieceKind(g,desc.from,attackPiece)))kullervoCD++;
     if(actual&&desc.kind==='normal'&&cap.curseOwner===c&&cap.curseUntil>g.ply){const s=Object.keys(ids).find(s=>ids[s]===cap.curseId);if(s&&pos[s]&&!royal(pos[s])){if(material(pieceKind(v,s,pos[s]))<=material(cap.logical))remove(s);else freeze.push({id:ids[s],color:pos[s].color,until:g.turns[pos[s].color]+2});}}
@@ -161,36 +164,31 @@ function makeAction(g,desc){
     if(!cap.token&&attacker&&fx[attacker]?.golem&&!fx[attacker].golemUsed){fx[attacker].golemUsed=true;fx[attacker].shield=true;}
     if(cap.token==='clone'&&cap.trap>g.ply&&attacker&&!royal(attackPiece))freeze.push({id:attacker,color:c,until:g.turns[c]+2});
     if(cap.token==='mue'&&attacker&&!royal(attackPiece)){infect(attacker,cap.color);incoming.add(attacker);}
-    if(!cap.token&&attacker&&attackPiece&&!royal(attackPiece)){
+    if(!cap.token&&attacker&&attackPiece&&!royal(attackPiece)&&!fx[attacker]?.sevaShadow){
       if(g.frames[cap.color]==='dagath'&&cap.type==='n')freeze.push({id:attacker,color:c,until:g.turns[c]+2});
       if(g.frames[cap.color]==='nova'&&cap.type!=='p'&&!cap.golem)fx[attacker]={...fx[attacker],silence:Math.max(fx[attacker]?.silence||0,g.turns[c]+2)};
     }
     if(!cap.token&&!cap.golem&&g.frames[c]==='excalibur'&&attacker&&!royal(attackPiece))fx[attacker]={...fx[attacker],parade:g.turns[other(c)]+1};
     if(!cap.token&&!cap.golem&&g.frames[c]==='rhino'&&attackPiece?.type==='r')for(const [s,p] of Object.entries(pos))if(p.type==='p'&&p.color!==c&&man(s,land)===1)freeze.push({id:ids[s],color:p.color,until:g.turns[p.color]+1});
-    if(!cap.token&&!cap.golem&&g.frames[c]==='saryn')corrosion[land]={owner:c,until:g.ply+4};
+    if(!cap.token&&!cap.golem&&g.frames[c]==='saryn'&&!(terrain[land]?.kind==='blessed'&&terrain[land].owner!==c))corrosion[land]={owner:c,until:g.ply+4};
     if(!cap.token&&!cap.golem&&cap.type!=='p'&&g.frames[c]==='nekros')profane++;
     for(const [id,f] of Object.entries(fx))if(f.markOwner===c&&f.mark>g.ply&&id!==cap.id&&!cap.token&&!cap.golem){const s=Object.keys(ids).find(s=>ids[s]===id);if(s){fx[id]={...f,slow:g.turns[pos[s].color]+2};delete fx[id].mark;delete fx[id].markOwner;}}
  }
  if(!bonus){
-  const moved=new Set(Object.entries(ids).filter(([s,id])=>g.ids[s]!==id).map(([,id])=>id));
+  const moved=new Set([...moving.filter(m=>!m.revive&&m.from!==m.to).map(m=>m.id),...Object.entries(ids).filter(([s,id])=>g.ids[s]!==id).map(([,id])=>id)]);
   // Artillery is a typed inert blocker that fires at a moved enemy pawn before royal validation.
   for(const m of moving)if(pos[m.final]?.type==='p'&&ids[m.final]===m.id&&pos[m.final].color===c){
    const turret=SQ.find(s=>pos[s]?.color!==c&&fx[ids[s]]?.token==='turret'&&(s[0]===m.final[0]||s[1]===m.final[1])&&cheb(s,m.final)<=3&&rayClear(v,pos,s,m.final,pos[s].color,terrain));
    if(turret){remove(m.final);remove(turret);}
   }
   const enemy=other(c);
-  // Blade Storm: only stationary marks resolve after enemy's action, and a forced retreat cannot expose that king.
-  for(const [s,id] of Object.entries(ids)){const p=pos[s],f=fx[id];if(!p||p.color!==c||f?.bladeOwner!==enemy||f.bladeStorm!==g.ply+1)continue;
-   delete f.bladeStorm;delete f.bladeOwner;if(moved.has(id))continue;
-   freeze.push({id,color:c,until:g.turns[c]+2});const dst=at(s,0,c==='w'?-1:1);
-   if(!dst||pos[dst]||!allowedLanding(p,dst)||blocks(v,dst,c,terrain)||noStop(v,dst,c,terrain)||!cageAllows(v,s,dst,c,terrain)||inRift(v,s)||forceImmune(v,p,s,enemy)||terrain[dst]?.kind==='mine'&&terrain[dst].owner!==c)continue;
-   delete pos[s];delete ids[s];pos[dst]=p;ids[dst]=id;
-   if(kingInCheck(v,pos,c,terrain)){delete pos[dst];delete ids[dst];pos[s]=p;ids[s]=id;}else{affected.push(s,dst);moved.add(id);if(['p','r'].includes(p.type))f.hasMoved=true;if(p.type==='p')reset=true;}
-  }
+  // Hémorragie is sampled at enemy turn start and resolves only if that piece did not move.
+  if(g.frames[enemy]==='ash')for(const [s,id] of Object.entries(ids)){const p=pos[s],f=fx[id];if(p?.color===c&&f?.ashThreatTurn===g.turns[c]){delete f.ashThreatTurn;if(!moved.has(id))f.silence=Math.max(f.silence||0,g.turns[c]+2);}}
+  if(desc.kind==='smite')for(const m of moving){const s=Object.keys(ids).find(s=>ids[s]===m.id);if(!s)continue;for(const [t,p] of Object.entries(pos))if(p.color!==c&&p.type==='p'&&man(s,t)===1)fx[ids[t]]={...fx[ids[t]],silence:Math.max(fx[ids[t]]?.silence||0,g.turns[p.color]+1)};}
   // Reap marks trigger once on a nonroyal enemy's final arrival.
   for(const m of moving){const s=Object.keys(ids).find(s=>ids[s]===m.id),p=pos[s],t=terrain[s];if(p?.color===c&&!royal(p)&&t?.kind==='reap'&&t.owner!==c){fx[m.id]={...fx[m.id],silence:Math.max(fx[m.id]?.silence||0,g.turns[c]+2)};delete terrain[s];}}
   // Identity-based counters reset for all movement, including forced motion.
-  for(const id of moved){const f=fx[id];if(f){delete f.threatenedTurns;delete f.stillTurns;}}
+  for(const id of moved){const f=fx[id];if(f){delete f.ashThreatTurn;delete f.stillTurns;}}
   if(['w','b'].some(side=>g.frames[side]==='dante'))for(const [s,p] of Object.entries(pos))if(p.color===c&&!royal(p)&&!tokenAt(v,s)&&!moved.has(ids[s])){const f=fx[ids[s]]||{};fx[ids[s]]={...f,stillTurns:Math.min(2,(f.stillTurns||0)+1)};}
   if(team[enemy].solarUntil===g.turns[enemy]&&team[enemy].solarFile){for(const [s,p] of Object.entries(pos))if(p.color===c&&!royal(p)&&!tokenAt(v,s)&&s[0]===team[enemy].solarFile)freeze.push({id:ids[s],color:c,until:g.turns[c]+2});delete team[enemy].solarFile;delete team[enemy].solarUntil;}
   if(team[enemy].peaceUntil===g.turns[enemy]&&team[enemy].peaceId){
@@ -206,8 +204,10 @@ function makeAction(g,desc){
     if(f.idle>=1){f.idle=0;const t=Object.keys(pos).sort().find(t=>adjacent(s,t)&&pos[t].color===c&&!royal(pos[t])&&!tokenAt(v,t)&&(fx[ids[t]]?.spores||0)<2);if(t){infect(ids[t],f.sporeOwner);incoming.add(ids[t]);}}
   }
  }
- if(bonus)for(const [s,id] of Object.entries(ids))if(g.ids[s]!==id&&fx[id]){delete fx[id].threatenedTurns;delete fx[id].stillTurns;}
- for(const [s,id] of Object.entries(ids)){const f=fx[id];if(f?.wellId){const t=Object.keys(ids).find(t=>ids[t]===f.wellId);if(!t||!adjacent(s,t)){delete f.wellId;delete f.wellUntil;}}}
+ if(bonus)for(const [s,id] of Object.entries(ids))if(g.ids[s]!==id&&fx[id]){delete fx[id].ashThreatTurn;delete fx[id].stillTurns;}
+ // Renewal purges only after a normal action actually lands on allied Hallowed Ground.
+ if(desc.kind==='normal'&&g.frames[c]==='oberon')for(const m of moving){const s=Object.keys(ids).find(s=>ids[s]===m.id);if(!s||!blessedAt(g,s,c,terrain))continue;const f=fx[m.id]||{};for(const k of ['silence','slow','darkVerse','noAdvanceUntil','spores','sporeOwner','idle','mark','markOwner','ashThreatTurn','vampire','vampireOwner','curseId','curseOwner','curseUntil','rift','riftOwner','petrified'])delete f[k];fx[m.id]=f;desc.purgeIds=[...(desc.purgeIds||[]),m.id];}
+ for(const [s,id] of Object.entries(ids)){const f=fx[id];if(f?.furyUntil>g.ply)delete f.silence;}
  const nextPly=g.ply+(bonus?0:1),nextTurns={...g.turns};if(!bonus)nextTurns[c]++;
  // Check the acting king before terrain and temporary states expire, then simulate expiration and delayed events.
  v={...g,ids,fx,team,corrosion};
@@ -244,9 +244,7 @@ function makeAction(g,desc){
  if(!bonus){
   // At owner's start, a timed geometry transition cannot check the previous mover before their opponent acts.
   for(const [s,id] of Object.entries(ids)){const f=fx[id];if(!f)continue;for(const key of ['gloom','lantern','razor'])if(f[key]===nextPly&&kingInCheck(vv,pos,c,next))f[key]=nextPly+1;}
-  const nextColor=other(c);if(g.frames[nextColor]==='ash')for(const [s,p] of Object.entries(pos))if(p.color===c&&!royal(p)&&!tokenAt(vv,s)){
-   const f=fx[ids[s]]||{};if(attacked(vv,pos,s,nextColor,next)){f.threatenedTurns=Math.min(2,(f.threatenedTurns||0)+1);if(f.threatenedTurns===2)f.silence=Math.max(f.silence||0,nextTurns[c]+1);}else delete f.threatenedTurns;fx[ids[s]]=f;
-  }
+  const nextColor=other(c);if(g.frames[c]==='ash')for(const [s,p] of Object.entries(pos))if(p.color===nextColor&&!royal(p)&&!tokenAt(vv,s)){const f=fx[ids[s]]||{};if(attacked(vv,pos,s,c,next))f.ashThreatTurn=nextTurns[nextColor];else delete f.ashThreatTurn;fx[ids[s]]=f;}
  }
 
  if(!bonus){const nextColor=other(c);for(const [s,p] of Object.entries(pos))if(p.color===nextColor){const id=ids[s],tile=next[s];if(tile?.kind==='reservoir'&&tile.owner===nextColor&&tile.mode==='haste')fx[id]={...fx[id],hasteAt:nextTurns[nextColor]};else if(fx[id])delete fx[id].hasteAt;}for(const [s,id] of Object.entries(ids)){const f=fx[id],p=pos[s];if(!f)continue;if(f.anchorUntil!==undefined&&f.anchorUntil<=nextTurns[p.color]){delete f.anchor;delete f.anchorUntil;}if(f.willoAt!==undefined&&f.willoAt<nextTurns[p.color]){delete f.willoAt;delete f.willoDest;}}}
@@ -353,8 +351,8 @@ function positionKey(g){
  const state=g.chess.fen({forceEnpassantSquare:true}).split(' ').slice(0,4).join(' ');
  const powers=['w','b'].flatMap(c=>FRAMES[g.frames[c]].spells.map(sp=>{const s=g.slots[c][sp.id];return s.remaining+':'+Math.max(0,s.readyAt-g.turns[c]);})).join(',');
  const tiles=Object.entries(g.terrain).sort().map(([s,t])=>[s,t.kind,t.owner,t.until===null?null:t.until-g.ply,t.exit||null,t.ready===undefined?null:t.ready-g.turns[t.owner],t.mode||null,t.placed??null,t.group||null]);
- const timers=['silence','slow','parade','rift','mark','shadow','expires','trap','eclipse','petrified','shieldUntil','defy','kinetic','smoke','wellUntil','vampire','gloom','guard','triumph','darkVerse','lantern','razor','curseUntil','bladeStorm','anchorUntil','willoAt','hasteAt'];
- const effects=Object.entries(g.ids).sort().flatMap(([s,id])=>{const f=g.fx[id];if(!f)return [];const p=g.chess.get(s),out={};for(const [k,v] of Object.entries(f).sort()){if(timers.includes(k)){const now=['silence','slow','petrified','darkVerse','anchorUntil','willoAt','hasteAt'].includes(k)?g.turns[p.color]:k==='parade'?g.turns[other(p.color)]:g.ply;if(v>now||['hasteAt','willoAt'].includes(k)&&v===now)out[k]=v-now;}else out[k]=v;}return Object.keys(out).length?[[s,out]]:[];});
+ const timers=['silence','slow','parade','rift','mark','shadow','expires','trap','eclipse','petrified','shieldUntil','defy','kinetic','smoke','wellGuard','furyUntil','noAdvanceUntil','ashThreatTurn','vampire','gloom','guard','triumph','darkVerse','lantern','razor','curseUntil','anchorUntil','willoAt','hasteAt'];
+ const effects=Object.entries(g.ids).sort().flatMap(([s,id])=>{const f=g.fx[id];if(!f)return [];const p=g.chess.get(s),out={};for(const [k,v] of Object.entries(f).sort()){if(timers.includes(k)){const now=['silence','slow','petrified','noAdvanceUntil','ashThreatTurn','darkVerse','anchorUntil','willoAt','hasteAt'].includes(k)?g.turns[p.color]:k==='parade'?g.turns[other(p.color)]:g.ply;if(v>now||['hasteAt','willoAt','ashThreatTurn'].includes(k)&&v===now)out[k]=v-now;}else out[k]=v;}return Object.keys(out).length?[[s,out]]:[];});
  const teams=['w','b'].map(c=>Object.fromEntries(Object.entries(g.team[c]).flatMap(([k,v])=>typeof v==='boolean'||['cadenceCount','peaceId','solarFile','souls','pages','lastVerse'].includes(k)?[[k,v]]:k==='venariPending'?[[k,Math.max(0,v-g.turns[c])]]:v>(['nightShield','blessing'].includes(k)?g.ply:g.turns[c])?[[k,v-(['nightShield','blessing'].includes(k)?g.ply:g.turns[c])]]:[])));
  const corrosion=Object.entries(g.corrosion).sort().map(([s,t])=>[s,t.owner,t.until-g.ply]);
  const f=Object.entries(g.frozen).filter(([id,f])=>Object.values(g.ids).includes(id)&&f.until>g.turns[f.color]).sort().map(([id,f])=>[id,f.until-g.turns[f.color]]);
@@ -367,7 +365,7 @@ function commitAction(g,a,c,entry){
  if(a.revive){g.grave[c]=g.grave[c].filter(p=>p.id!==a.revive.id);if(!a.shadow)g.flames[c]-=RES_COST[a.revive.type];}
  if(a.burn){g.burned[c].push(a.burn);g.flames[c]++;if(g.burned[c].length%3===0)g.bonus[c]++;}
  for(const id of a.purgeIds||[])delete g.frozen[id];
- if(a.freeze)for(const f of a.freeze){const s=Object.keys(g.ids).find(s=>g.ids[s]===f.id);if(!s||g.frames[f.color]==='equinox'&&day(s)||trinityLinked(g,g.chess.get(s),s))continue;g.frozen[f.id]={color:f.color,until:Math.max(f.until,g.frozen[f.id]?.until||0)};}
+ if(a.freeze)for(const f of a.freeze){const s=Object.keys(g.ids).find(s=>g.ids[s]===f.id);if(!s||g.frames[f.color]==='equinox'&&day(s)||trinityLinked(g,g.chess.get(s),s)||blessedAt(g,s,f.color)||fxAt(g,s).furyUntil>g.ply)continue;g.frozen[f.id]={color:f.color,until:Math.max(f.until,g.frozen[f.id]?.until||0)};}
  if(a.energyRefund){g.slots[c].well.remaining=Math.min(3,g.slots[c].well.remaining+a.energyRefund);for(const slot of Object.values(g.slots[c]))slot.readyAt=Math.max(slot.unlockAt,g.turns[c]+1,slot.readyAt-2*a.energyRefund);}
  if(a.kullervoCD)for(const slot of Object.values(g.slots[c]))slot.readyAt=Math.max(slot.unlockAt,g.turns[c]+1,slot.readyAt-a.kullervoCD);
  if(a.dantePages){g.team[c].pages=(g.team[c].pages||0)+a.dantePages;if(g.team[c].pages>=2){g.team[c].pages%=2;const light=g.slots[c].lightverse,dark=g.slots[c].darkverse,slot=light.remaining<=dark.remaining?light:dark,max=slot===light?3:2;slot.remaining=Math.min(max,slot.remaining+1);}}

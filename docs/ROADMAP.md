@@ -27,7 +27,7 @@
 - Nouveaux effets de terrain, unités typées et actions gratuites validées.
 
 ## Alpha 0.7 - Horizon continu
-- 32 Warframes, 96 pouvoirs, paliers 3/13/16 ; six nouveaux kits et Zephyr.
+- 34 Warframes, 102 pouvoirs, quatre paliers 3/2/13/16 ; neuf nouveaux kits dont Zephyr, remaniement Ash et Trinity.
 - Topologie cylindrique asymétrique avec liseré et prévisualisation des passages a/h.
 
 ## Prochain : équilibrage

@@ -13,6 +13,7 @@
 - Dagath, Loki, Rhino, Nova, Nekros, Limbo, Saryn, Vauban, Nidus, Equinox, Mirage, Khora, Atlas et Xaku jouables avec pouvoirs et passifs expérimentaux.
 - Protea, Ivara, Wisp, Mesa, Gauss et Wukong : six nouveaux kits, 25 Warframes et 75 pouvoirs au total.
 - Ash, Trinity, Sevagoth, Dante, Titania, Kullervo et Zephyr : 32 Warframes, 96 pouvoirs ; Zephyr change la topologie du plateau.
+- Valkyr et Oberon ajoutés ; Ash et Trinity révisés : 34 Warframes et 102 pouvoirs en quatre paliers (3/2/13/16).
 - Tous les personnages sont sélectionnables sans compte ni progression ; les pouvoirs de certaines Warframes se débloquent en cours de partie, avec une option de disponibilité immédiate pour le laboratoire.
 
 ## Développement local

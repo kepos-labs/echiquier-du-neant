@@ -1,6 +1,6 @@
 # Échiquier du Néant — Roster alpha 0.7
 
-32 Warframes jouables, formations décrites côté Blanc et adaptées côté Noir. Les trois paliers sont des classes de complexité : tout reste sélectionnable en laboratoire, sans compte ni progression.
+34 Warframes jouables, formations décrites côté Blanc et adaptées côté Noir. Les quatre paliers sont des classes de complexité : tout reste sélectionnable en laboratoire, sans compte ni progression.
 
 ## Règles système
 
@@ -9,15 +9,16 @@
 - **Expirations** : obstacles, Ombres et Faille expirent au début du tour prévu (Exil : propriétaire de la pièce ; Cataclysme : Limbo). Si la disparition d’un effet au début du tour de son propriétaire mettrait le Roi du précédent joueur en échec, son retrait est exceptionnellement décalé à la fin de ce nouveau tour, avec nouvelle validation royale. La frappe de Vauban épargne un pion dont la disparition provoquerait un échec illégal.
 - **Carte d’attaques** : immobilisation et interdiction de capture conservent les menaces sur le Roi ; Faille, Pétrification, portée, Voracité et obstacles modifient la géométrie. Bouclier visible : un rebond qui ne pare pas l’échec est illégal. Xaku n’esquive pas la capture de sa propre pièce donnant échec.
 - **Pat** : aucun échec, aucun coup légal, aucun pouvoir légal. Rois seuls seulement si aucune résurrection pertinente reste possible.
-- **Roque** : aucun déplacement de Roi/Tour d’origine, cases libres et non attaquées, aucun mur ni mine adverse sur le trajet ; ni glissade ni portail déviant le roi ou la tour. Vauban, Equinox et Xaku sans roque.
+- **Roque** : aucun déplacement de Roi/Tour d’origine, cases libres et non attaquées, aucun mur ni mine adverse sur le trajet ; ni glissade ni portail déviant le roi ou la tour. Vauban, Equinox, Xaku et Titania sans roque.
 - **Promotion et en passant** : promotion par coup classique (Mutation facultative au rang 6) ; aucun pouvoir ni portail ne dépose un pion sur la première/dernière rangée. En passant seulement par double pas classique initial d’un pion non déplacé depuis sa rangée de départ. Le bonus Speedva hors de cette condition ne le déclenche jamais.
 - **Unités spéciales** : clone, decoy, molt, golem, venari, turret et twin ont une identité et un type logique spécifique. Le FEN interne réutilise le cavalier ou la dame comme support pour les représenter, sans leur attribuer sa géométrie. Les invocations ne déclenchent pas les passifs de capture de pièce sauf règle explicite (piège de Mirage, Mue, Gravats, Venari).
 - **Terrain** : une glissade maximum (hors cavaliers), puis une téléportation maximum. Les cases spéciales ne permettent pas de doubler une occupation.
 - **Mouvements collectifs** : Rakhali résout du bord adverse vers le centre ; Vortex et Larve choisissent un unique occupant admissible (Vortex N/S/E/O puis diagonal ; Larve orthogonal puis diagonal, ordre stable) ; un Clone cloué de Mirage reste sur place ; Venari revient à la fin du troisième tour personnel, ou plus tard si aucune case légale adjacente au Roi.
 - **Nouvelles primitives** : Cadence compte uniquement les lancers payants, la Majeure ne consomme jamais le bonus ; le lancer gratuit en charge consomme son tour et applique son CD. Les rappels Protea/Wisp sont gratuits en temps et ne peuvent donner échec prématurément. Tyrolienne : deux tours personnels jouables après déploiement. Jumeaux : Tour de portée 3 ou Fou de portée 2.
 - **Échiquier cylindrique Zephyr** : seuls les mouvements et attaques de ses pièces franchissent la couture a/h. Une ligne horizontale s’arrête au plus tard après sept étapes ; chaque chemin est simulé jusqu’à sa destination, inclut les mines et conserve le roque classique. La rotation parcourt uniquement le cycle des cases mobiles.
-- **Sélection double** : pour Tempête de lames et Triomphe, choisir deux pièces, ou recliquer la première pour une seule. Le lien Kullervo requiert deux ennemis distincts.
+- **Sélection double** : pour Triomphe, choisir deux pièces, ou recliquer la première pour une seule. Le lien Kullervo requiert deux ennemis distincts.
 - **Ombre de Sevagoth** : unité typée mobile, exclue des récompenses de capture ; T13 ou 4 Âmes.
+- **Quatre paliers** : 3 Starters, 2 Directes (Valkyr/Trinity), 13 Spécialistes (dont Sevagoth/Dante), 16 Asymétriques (dont Titania/Kullervo). Aucun retrait de personnage. Ash, Trinity révisés selon la dernière fiche ; Sol béni remplace un seul ensemble de trois cases et protège les alliés ; Furie ignore les malus de capture appliqués durant la fenêtre.
 
 Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par parties réelles à venir.
 
@@ -53,9 +54,31 @@ Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par par
 - **Aveuglement radial | Radial Blind** (2 charges, CD4, T5) : Immobilise une pièce adverse non royale à portée 2 pendant son prochain tour (elle contrôle toujours ses cases).
 - **Lame exaltée | Exalted Blade** (1 charge, CD0, T12) : Une pièce alliée non royale élimine à distance une pièce adverse hors Roi et Dame à 2 cases maximum, en ligne droite et sans obstacle.
 
-## Palier 2 · Intermédiaires
+## Palier 2 · Directes
 
-### 4. Ember — Feu · Ressources
+### 4. Valkyr — Fureur sauvage
+
+**Formation :** Standard. Rangée : `RNBQKBNR`.
+
+**Passif :** Furie : un Cavalier/Fou qui vient de capturer ignore les immobilisations et interdictions de capture jusqu’à ton prochain tour.
+
+- **Ligne de déchirure | Rip Line** (3 charges, CD3, T2) : Propulse un allié non royal en ligne droite, sur la dernière case libre avant la première pièce rencontrée, à 3 cases libres maximum.
+- **Cri de guerre | Warcry** (2 charges, CD4, T5) : Autour d’un allié non royal, limite à 1 la portée des ennemis non royaux orthogonalement adjacents à leur prochain tour.
+- **Hystérie | Hysteria** (1 charge, CD0, T12) : Un allié hors Roi/Dame fait un pas libre, puis devient incapturable jusqu’à ton prochain tour.
+
+### 5. Trinity — Bastion vivant
+
+**Formation :** Standard. Rangée : `RNBQKBNR`.
+
+**Passif :** Lien vital : tes pions sur les huit cases autour du Roi ignorent les immobilisations et déplacements forcés adverses.
+
+- **Puits de vie | Well of Life** (3 charges, CD3, T2) : Protège un pion allié des captures par pion jusqu’à ton prochain tour.
+- **Vampire d’énergie | Energy Vampire** (2 charges, CD4, T5) : Marque un ennemi 2 tours personnels : sa capture réduit les CD de 2 et rend une charge de Puits de vie (max 3).
+- **Bénédiction | Blessing** (1 charge, CD0, T11) : Jusqu’à ton prochain tour, tes pièces dans ta moitié du plateau ne peuvent pas être capturées par les pions ou pièces mineures.
+
+## Palier 3 · Spécialistes
+
+### 6. Ember — Feu · Ressources
 
 **Formation :** Standard. Rangée : `RNBQKBNR`.
 
@@ -65,7 +88,7 @@ Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par par
 - **Immolation | Immolation** (8 charges, CD0, T1) : Embrase une pièce non royale (alliée ou ennemie) une seule fois : +1 flamme. Toutes les 3 nouvelles pièces, gagne un lancer bonus.
 - **Inferno | Inferno** (1 charge, CD0, T8) : Ressuscite une pièce alliée capturée sur une case libre de ton camp. Pion 1, cavalier 2, fou 3, tour 4, reine 5 flammes.
 
-### 5. Frost — Glace · Terrain
+### 7. Frost — Glace · Terrain
 
 **Formation :** Standard. Rangée : `RNBQKBNR`.
 
@@ -75,7 +98,7 @@ Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par par
 - **Boule de neige | Snow Globe** (2 charges, CD4, T4) : Clique un pion allié : crée 3 cases de mur libres devant lui (gauche, centre, droite) pendant 2 tours complets.
 - **Avalanche | Avalanche** (1 charge, CD0, T12) : Clique une pièce alliée non royale : immobilise les pièces non royales, même alliées, autour d’elle pendant leur prochain tour. Leurs attaques restent actives.
 
-### 6. Loki — Tromperie · Tempo
+### 8. Loki — Tromperie · Tempo
 
 **Formation :** Standard. Rangée : `RNBQKBNR`.
 
@@ -85,7 +108,7 @@ Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par par
 - **Transposition | Switch Teleport** (2 charges, CD5, T5) : Échange deux pièces alliées non royales ; aucun pion en première ou dernière rangée.
 - **Désarmement radial | Radial Disarm** (1 charge, CD0, T12) : Portée des dames, tours et fous ennemis plafonnée à 2 cases durant leurs 2 prochains tours.
 
-### 7. Nova — Géométrie instable
+### 9. Nova — Géométrie instable
 
 **Formation :** Standard. Rangée : `RNBQKBNR`.
 
@@ -95,7 +118,7 @@ Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par par
 - **Lâcher d’antimatière | Antimatter Drop** (2 charges, CD5, T6) : Place un orbe adjacent à une pièce alliée. Au prochain tour, déplace-le gratuitement d’une case ; un pion ennemi percuté disparaît avec lui.
 - **Amorce moléculaire | Molecular Prime** (1 charge, CD0, T12) : Pendant deux tours : Slowva réduit la portée maximale adverse d’une case (hors roi/cavaliers), Speedva permet les doubles pas de pion.
 
-### 8. Limbo — Plans · Faille
+### 10. Limbo — Plans · Faille
 
 **Formation :** Standard. Rangée : `RNBQKBNR`.
 
@@ -105,7 +128,7 @@ Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par par
 - **Stase | Stasis** (2 charges, CD5, T6) : Immobilise les pièces adverses de la Faille pendant 2 tours.
 - **Cataclysme | Cataclysm** (1 charge, CD0, T12) : Zone 3×3 sans roi : les pièces présentes passent dans la Faille pendant 3 tours.
 
-### 9. Saryn — Pression toxique
+### 11. Saryn — Pression toxique
 
 **Formation :** Standard. Rangée : `RNBQKBNR`.
 
@@ -115,7 +138,7 @@ Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par par
 - **Mue | Molt** (2 charges, CD4, T5) : Décale une pièce alliée d’une case orthogonale vide et laisse une mue capturable 2 tours, contaminant son preneur.
 - **Miasme | Miasma** (1 charge, CD0, T14) : Immobilise les ennemis infectés non royaux 1 tour ; les pions à 2 spores sont détruits.
 
-### 10. Protea — Horlogère tactique
+### 12. Protea — Horlogère tactique
 
 **Formation :** Standard. Rangée : `RNBQKBNR`.
 
@@ -125,7 +148,7 @@ Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par par
 - **Artillerie incendiaire | Blaze Artillery** (2 charges, CD4, T5) : Tourelle capturable adjacente à un allié, 2 tours. Élimine le premier pion adverse terminant son coup sur sa ligne orthogonale dégagée à portée 3, puis disparaît.
 - **Ancre temporelle | Temporal Anchor** (1 charge, CD0, T11) : Mémorise la case d’un allié non royal. Rappel gratuit vers cette case vide durant tes 3 prochains tours, purge des malus ; sécurité des deux Rois.
 
-### 11. Ivara — Chasseresse furtive
+### 13. Ivara — Chasseresse furtive
 
 **Formation :** Standard. Rangée : `RNBQKBNR`.
 
@@ -135,7 +158,7 @@ Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par par
 - **Fil de tyrolienne | Dashwire Arrow** (2 charges, CD4, T5) : Relie deux cases vides sur une ligne ou colonne à portée 4. Pendant tes deux prochains tours, un pion allié peut rejoindre l’autre entrée libre par un coup classique sans capture ni en passant.
 - **Arc d’Artémis | Artemis Bow** (1 charge, CD0, T12) : Élimine un pion ou une pièce mineure adverse, diagonale dégagée à portée 3 d’un allié non royal.
 
-### 12. Wisp — Architecte de zones
+### 14. Wisp — Architecte de zones
 
 **Formation :** Standard. Rangée : `RNBQKBNR`.
 
@@ -145,27 +168,27 @@ Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par par
 - **Feu follet | Wil-O-Wisp** (2 charges, CD4, T5) : Projette un marqueur intangible deux cases devant un allié non royal. Au prochain tour, téléportation gratuite si la case est libre et les Rois en sécurité.
 - **Porte solaire | Sol Gate** (1 charge, CD0, T12) : Marque la colonne d’un allié non royal, sans Roi adverse ; les ennemis non royaux restant sur cette colonne à la fin de leur tour sont immobilisés pour leur prochain tour.
 
-### 13. Ash — Ombre chirurgicale
+### 15. Ash — Ombre chirurgicale
 
 **Formation :** Standard. Rangée : `RNBQKBNR`.
 
-**Passif :** Hémorragie : si un ennemi non royal commence deux de tes tours sur une case attaquée sans bouger, il ne peut pas capturer à son prochain tour.
+**Passif :** Hémorragie : un ennemi non royal qui commence son tour attaqué et reste immobile ne peut pas capturer à son tour suivant.
 
-- **Shuriken | Shuriken** (3 charges, CD3, T2) : Immobilise un pion adverse pendant 2 tours, en ligne dégagée à 3 cases max d’un allié.
+- **Shuriken | Shuriken** (3 charges, CD3, T2) : Pion adverse à portée 3 en ligne dégagée : ne peut pas avancer pendant 2 tours, mais peut capturer.
 - **Écran de fumée | Smoke Screen** (2 charges, CD5, T5) : Allié hors Roi et Dame : ne peut être capturé que par une pièce adjacente jusqu’à ton prochain tour.
-- **Tempête de lames | Blade Storm** (1 charge, CD0, T12) : Marque 1 ou 2 ennemis hors Roi/Dame à portée 2 du même allié non royal. S’ils restent sur place, recul sûr et immobilisation. Clique deux fois sur la même case pour une seule cible.
+- **Téléportation fatale | Fatal Teleport** (1 charge, CD0, T12) : Téléporte un allié hors Roi/Dame sur la case libre derrière un ennemi non royal à portée 3 et immobilise cet ennemi 1 tour.
 
-### 14. Trinity — Forteresse vivante
+### 16. Oberon — Gardien du bosquet
 
 **Formation :** Standard. Rangée : `RNBQKBNR`.
 
-**Passif :** Lien : tes pions orthogonalement adjacents au Roi ignorent les immobilisations et déplacements forcés adverses.
+**Passif :** Renouveau : un allié qui termine un coup classique sur Sol béni purge immédiatement ses malus.
 
-- **Puits de vie | Well of Life** (3 charges, CD3, T2) : Lie un pion allié à un ennemi adjacent 2 tours. Cet ennemi ne peut pas capturer le pion tant que le lien reste intact.
-- **Vampire d’énergie | Energy Vampire** (2 charges, CD4, T5) : Marque un ennemi 2 tours personnels : sa capture réduit les CD de 2 et rend une charge de Puits de vie (max 3).
-- **Bénédiction | Blessing** (1 charge, CD0, T12) : Jusqu’à ton prochain tour, tes pièces dans ta moitié du plateau ne peuvent pas être capturées par les pions ou pièces mineures.
+- **Châtiment | Smite** (3 charges, CD3, T2) : Repousse un ennemi non royal à portée 2 d’un allié d’une case libre vers son camp. Les pions adverses orthogonalement adjacents à son arrivée ne peuvent plus capturer au prochain tour.
+- **Sol béni | Hallowed Ground** (3 charges, CD3, T4) : Consacre 3 cases horizontales consécutives sans Roi adverse, 3 tours, une zone maximum. Supprime et bloque feu, glace, corrosion et mine adverses ; alliés immunisés contre immobilisation et déplacement forcé.
+- **Jugement | Reckoning** (1 charge, CD0, T12) : Immobilise les ennemis non royaux sur Sol béni ou voisins orthogonaux d’un allié sur Sol béni. Sans zone active, choisis un allié pour immobiliser ses voisins ennemis orthogonaux.
 
-### 15. Sevagoth — Dualité spectrale
+### 17. Sevagoth — Dualité spectrale
 
 **Formation :** Standard. Rangée : `RNBQKBNR`.
 
@@ -175,7 +198,7 @@ Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par par
 - **Linceul | Gloom** (2 charges, CD5, T5) : Aura mobile 2 tours autour d’un allié non royal : portée ennemie non royale sur les huit cases voisines limitée à 2.
 - **Ombre de Sevagoth | Exalted Shadow** (1 charge, CD0, T13) : Invoque une Ombre (cavalier non royal) adjacente au Roi, durant 4 tours personnels. Disponible T13 ou à 4 Âmes.
 
-### 16. Dante — Chroniqueur du Néant
+### 18. Dante — Chroniqueur du Néant
 
 **Formation :** Standard. Rangée : `RNBQKBNR`.
 
@@ -185,9 +208,9 @@ Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par par
 - **Verset sombre | Dark Verse** (2 charges, CD4, T5) : Ennemi hors Roi/Dame à portée 3 : portée limitée à 2 pendant ses 2 prochains tours, hors Cavaliers.
 - **Verset final | Final Verse** (1 charge, CD0, T11) : Dépend du dernier Verset : Triomphe protège 1/2 alliés hors Roi/Dame contre pions et mineures ; Tragédie immobilise ennemis sous Verset sombre ou immobiles depuis 2 tours.
 
-## Palier 3 · Asymétriques
+## Palier 4 · Asymétriques
 
-### 17. Dagath — Escadron maudit
+### 19. Dagath — Escadron maudit
 
 **Formation :** 4 Cavaliers, aucun Fou (c1/f1). Rangée : `RNNQKNNR`.
 
@@ -197,7 +220,7 @@ Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par par
 - **Destin | Doom** (2 charges, CD5, T6) : Marque une pièce ennemie non royale 3 tours. Une autre capture ennemie limite la cible à 1 case pendant 2 tours.
 - **Cavalerie de Rakhali | Rakhali’s Cavalry** (1 charge, CD0, T12) : Choisis un cavalier puis une case de sa rangée ou colonne. Repousse les pions et pièces mineures ennemis de cette ligne ; les bloqués sont immobilisés.
 
-### 18. Rhino — Structure lourde
+### 20. Rhino — Structure lourde
 
 **Formation :** 0 Fou, troisième Tour c1, pion f3. Rangée : `RNRQK1NR`.
 
@@ -207,7 +230,7 @@ Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par par
 - **Peau de fer | Iron Skin** (2 charges, CD5, T5) : Protège une pièce alliée hors Roi et Dame pendant 3 tours, un seul bouclier actif. La prochaine capture échoue et consomme le tour adverse si légal.
 - **Piétinement Rhino | Rhino Stomp** (1 charge, CD0, T14) : Fige les pièces adverses non royales dans un rayon de 2 cases d’une pièce alliée pour leur prochain tour.
 
-### 19. Nekros — Nécromancie
+### 21. Nekros — Nécromancie
 
 **Formation :** Cavalier g1 retiré, pions avancés c3/f3. Rangée : `RNBQKB1R`.
 
@@ -217,7 +240,7 @@ Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par par
 - **Poing de l’âme | Soul Punch** (2 charges, CD4, T6) : Sacrifie un de tes pions non cloué pour repousser de deux cases un ennemi non royal de sa colonne à 3 cases ou moins, chemin libre.
 - **Ombres des morts | Shadows of the Dead** (2 charges, CD6, T14) : Ressuscite la dernière pièce alliée capturée hors reine sur les deux premières rangées ; disparaît après 4 tours.
 
-### 20. Vauban — Ingénieur positionnel
+### 22. Vauban — Ingénieur positionnel
 
 **Formation :** Cavaliers a1/h1, Tours b1/g1, sans roque. Rangée : `NRBQKBRN`.
 
@@ -227,7 +250,7 @@ Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par par
 - **Frappe à photons | Photon Strike** (2 charges, CD4, T6) : Cible une case : au début de ton prochain tour, détruit le pion ennemi qui y demeure, sauf si sa disparition met son Roi en échec.
 - **Bastille / Vortex | Bastille / Vortex** (1 charge, CD0, T13) : Zone 3×3 sans roi. Bastille interdit l’entrée adverse 2 tours ; Vortex attire vers le centre la première pièce éligible : Nord, Sud, Est, Ouest puis diagonales.
 
-### 21. Nidus — Muraille infestée
+### 23. Nidus — Muraille infestée
 
 **Formation :** 0 Dame, troisième Tour d1, quatre pions supplémentaires b3/d3/e3/g3. Rangée : `RNBRKBNR`.
 
@@ -237,7 +260,7 @@ Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par par
 - **Larve | Larva** (2 charges, CD4, T5) : Cible une case vide : attire un pion adjacent libre de se déplacer, priorité orthogonale puis diagonale ; immobilise un pion adverse attiré 1 tour.
 - **Voracité | Ravenous** (1 charge, CD0, T11) : Infeste une zone 3×3 sans Roi pendant deux tours : les pions alliés à l’intérieur peuvent capturer droit devant eux.
 
-### 22. Equinox — Dualité Jour / Nuit
+### 24. Equinox — Dualité Jour / Nuit
 
 **Formation :** a–d : Tour, Tour, Cavalier, Dame ; e–h : Roi, Fou, Fou, Fou. Sans roque. Rangée : `RRNQKBBB`.
 
@@ -247,7 +270,7 @@ Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par par
 - **Pacification & Provocation | Pacify & Provoke** (2 charges, CD5, T5) : Échange deux pièces alliées non royales, l’une de Jour et l’autre de Nuit.
 - **Réparation & Mutilation | Mend & Maim** (1 charge, CD0, T11) : Si davantage d’alliés en Jour, détruis un pion ou une pièce mineure adverse à portée 2 ; sinon protège les pièces en Nuit des captures par pions et pièces mineures jusqu’au prochain tour.
 
-### 23. Mirage — Palais des glaces
+### 25. Mirage — Palais des glaces
 
 **Formation :** Standard + deux Clones c3/f3. Rangée : `RNBQKBNR`.
 
@@ -257,7 +280,7 @@ Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par par
 - **Éclipse | Eclipse** (2 charges, CD4, T5) : Un clone ne peut plus être capturé jusqu’à ton prochain tour.
 - **Prisme | Prism** (1 charge, CD0, T10) : Échange ta Dame avec un de tes clones en jeu.
 
-### 24. Khora — Familier · Chaînes
+### 26. Khora — Familier · Chaînes
 
 **Formation :** Cavaliers b1/c1, Fou f1, Venari d3, g1 vide. Rangée : `RNNQKB1R`.
 
@@ -267,7 +290,7 @@ Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par par
 - **Rets | Ensnare** (2 charges, CD5, T5) : Immobilise un ennemi non royal et un voisin adverse orthogonal, un tour.
 - **Cage de Strangledôme | Strangledome** (1 charge, CD0, T12) : Sur une case vide sans Roi adjacent, crée une cage de quatre cases orthogonales : les ennemis ne peuvent y entrer ni en sortir pendant 2 tours.
 
-### 25. Atlas — Colosse tellurique
+### 27. Atlas — Colosse tellurique
 
 **Formation :** Cavaliers retirés b1/g1, deux Golems c3/f3. Rangée : `R1BQKB1R`.
 
@@ -277,7 +300,7 @@ Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par par
 - **Tectonique | Tectonics** (2 charges, CD4, T5) : Mur de pierre sur deux cases vides orthogonales adjacentes, pendant deux tours.
 - **Pétrification | Petrify** (1 charge, CD0, T11) : Ennemi non royal à portée 2 d’une pièce alliée : immobilisé et incapturable pour ses deux prochains tours.
 
-### 26. Xaku — Assemblage du Néant
+### 28. Xaku — Assemblage du Néant
 
 **Formation :** 0 Tour, Cavalier d3, Fou e3, Pions a3/h3. Sans roque. Rangée : `1NBQKBN1`.
 
@@ -287,7 +310,7 @@ Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par par
 - **Les Égarés | The Lost** (2 charges, CD4, T5) : Ennemi non royal à portée 2 d’une pièce alliée : choisis capture interdite au prochain tour ou recul d’une case libre.
 - **Le Vaste Temps Intemporel | The Vast Untime** (1 charge, CD0, T11) : Réduit la portée ennemie non royale (hors pions) d’une case pendant deux de ses tours et tes CD en cours de 2 tours.
 
-### 27. Mesa — Verrou de lignes
+### 29. Mesa — Verrou de lignes
 
 **Formation :** 4 Fous, aucun Cavalier (b1/g1 remplacés). Rangée : `RBBQKBBR`.
 
@@ -297,7 +320,7 @@ Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par par
 - **Salle de tir | Shooting Gallery** (2 charges, CD5, T5) : Une pièce adverse sous le contrôle d’un de tes Fous ou de ta Dame ne peut pas capturer à son prochain tour.
 - **Pacificateurs | Peacemaker** (1 charge, CD0, T13) : Marque un Fou ou la Dame : les ennemis non royaux terminant leur coup sur une de ses cases attaquées sont immobilisés pour leur prochain tour.
 
-### 28. Gauss — Batterie cinétique
+### 30. Gauss — Batterie cinétique
 
 **Formation :** Pions d2/e2 déployés d3/e3 sans double pas. Rangée : `RNBQKBNR`.
 
@@ -307,7 +330,7 @@ Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par par
 - **Blindage cinétique | Kinetic Plating** (2 charges, CD4, T5) : Protège un allié hors Roi/Dame des captures à distance Chebyshev > 2 jusqu’au prochain tour (Cavaliers exclus).
 - **Hors-limites | Redline** (1 charge, CD0, T11) : Deux prochains tours : double pas libre des pions, sans en passant ni promotion ; déviation diagonale finale des Tours sans capture.
 
-### 29. Wukong — Double céleste
+### 31. Wukong — Double céleste
 
 **Formation :** 0 Dame, deux Jumeaux d1/d3. Rangée : `RNBQKBNR`.
 
@@ -317,7 +340,7 @@ Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par par
 - **Défi | Defy** (2 charges, CD5, T5) : Un Jumeau est incapturable jusqu’au prochain tour, puis ne peut pas capturer durant ce tour. Il conserve son contrôle des cases.
 - **Bâton de fer | Primal Fury** (1 charge, CD0, T12) : Élimine un pion ou une pièce mineure adverse à exactement 2 cases d’un Jumeau, en ligne dégagée.
 
-### 30. Titania — Essaim aérien
+### 32. Titania — Essaim aérien
 
 **Formation :** Fous a/h, Tours c/f, roque désactivé. Rangée : `BNRQKRNB`.
 
@@ -327,7 +350,7 @@ Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par par
 - **Lanterne | Lantern** (2 charges, CD5, T5) : Transforme un pion adverse en Lanterne immobile 2 tours : ses voisins ennemis non royaux doivent terminer leurs coups dans la zone, portée d’attaque incluse.
 - **Ailes rasoirs | Razorwing** (1 charge, CD0, T12) : Ta Dame devient hybride Roi/Cavalier pendant 2 tours personnels et ne peut pas être capturée par des pions.
 
-### 31. Kullervo — Lame maudite
+### 33. Kullervo — Lame maudite
 
 **Formation :** 0 Dame, Cavalier d1, Fous c3/f3. Rangée : `RNBNKBNR`.
 
@@ -337,7 +360,7 @@ Valeurs du roster fixées par la spécification alpha 0.7 ; équilibrage par par
 - **Récompense | Recompense** (2 charges, CD5, T5) : Sacrifie un pion pour protéger un Cavalier/Fou par un bouclier 3 tours (un actif maximum).
 - **Malédiction collective | Collective Curse** (1 charge, CD0, T12) : Lie deux ennemis hors Roi/Dame distants de 2 max. Pendant 3 tours personnels, capturer l’un détruit l’autre si sa valeur est inférieure ou égale, sinon l’immobilise 2 tours.
 
-### 32. Zephyr — Horizon continu
+### 34. Zephyr — Horizon continu
 
 **Formation :** Pions a/h avancés en a3/h3, couture cylindrique. Rangée : `RNBQKBNR`.
 
