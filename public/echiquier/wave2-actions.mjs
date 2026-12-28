@@ -1,4 +1,4 @@
-import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,inRift,tokenAt,forceImmune,day,rayClear,allowedLanding,pieceKind} from './terrain.mjs?v=5';
+import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,inRift,tokenAt,forceImmune,day,rayClear,allowedLanding,pieceKind} from './terrain.mjs?v=6';
 export const WAVE_SINGLE=new Set(['wyrd','doom','decoy','disarm','ironskin','stomp','banish','stasis','cataclysm','spores','miasma','mine','photon','larva','ravenous','rest','mend','sleight','eclipse','ensnare','strangledome','petrify','vast']);
 export const GLOBAL=new Set(['disarm','stasis','miasma','vast']);
 export const MODES={molecular:['slow','speed'],bastille:['bastille','vortex'],lost:['silence','retreat']};
@@ -40,7 +40,7 @@ export function waveActions(g,id,from,pos,make){
    const q=pos[model],golem=fxAt(g,model).golem;
    for(const to of SQ)if(open(to,c)){
       const [dx,dy]=delta(a,to),x=Math.abs(dx),y=Math.abs(dy);
-      let ok=golem?Math.max(x,y)===1:q.type==='n'?x*y===2:q.type==='p'?dx===0&&dy===(c==='w'?1:-1):((q.type==='q'&&(x===y||x*y===0)||q.type==='r'&&x*y===0||q.type==='b'&&x===y)&&rayClear(g,pos,a,to,c));
+      let ok=fxAt(g,model).twin?((x*y===0&&Math.max(x,y)<=3||x===y&&x<=2)&&rayClear(g,pos,a,to,c)):golem?Math.max(x,y)===1:q.type==='n'?x*y===2:q.type==='p'?dx===0&&dy===(c==='w'?1:-1):((q.type==='q'&&(x===y||x*y===0)||q.type==='r'&&x*y===0||q.type==='b'&&x===y)&&rayClear(g,pos,a,to,c));
       if(ok&&Math.max(x,y)<=3&&allowedLanding(pos[a],to))add(key,to,{transfers:[{from:a,to}]});
    }
   }return out;

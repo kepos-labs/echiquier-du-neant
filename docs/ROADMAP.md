@@ -22,6 +22,10 @@
 - 19 Warframes conservées, 57 pouvoirs recalibrés, trois paliers de complexité et invariants moteur.
 - Régressions sur échec, terrain, invocations, temporisations et formations.
 
+## Alpha 0.6 - six nouveaux kits
+- 25 Warframes, 75 pouvoirs, tous jouables sans progression. Protea, Ivara, Wisp, Mesa, Gauss, Wukong.
+- Nouveaux effets de terrain, unités typées et actions gratuites validées.
+
 ## Prochain : équilibrage
 - Tester les duels et retours joueurs, ajuster coûts et durées.
 - Équilibrer la vague 2, puis définir les augments.
