@@ -14,4 +14,4 @@ Base : alpha 0.10 `505a24f` (54 Warframes, QA verte). Candidat intermédiaire 61
 
 ## Vérification
 
-486 tests ciblés réussis (34 nouveaux, 20 régressions Hermès conservées). Chrome : 61 sélections, 56 hors Anomalies, les sept nouveaux kits testés en interface, aucune exception JS. Matrice intermédiaire en cours ; la matrice finale 67 doit couvrir tous les appariements.
+486 tests ciblés réussis (34 nouveaux, 20 régressions Hermès conservées). Chrome : 61 sélections, 56 hors Anomalies, les sept nouveaux kits testés en interface, aucune exception JS. Matrice intermédiaire réussie : 3 721 appariements, 22 326 actions, 13 036 lancers et 2 actions bonus. La matrice finale 67 doit couvrir tous les appariements.

@@ -21,6 +21,9 @@ Les règles transversales sont partagées entre les deux lots : rayons et obstac
 
 - Suite de 527 tests ciblés : 424 (dont 20 régressions Hermès), 28 (0.10), 34 (0.11), 32 (0.12), 9 interactions finales transversales ; ce total est vérifié sur le candidat.
 - Chrome PC/mobile + six recettes Spécialistes : roster, filtres, unités, terrains, compteurs, sélections et effets ; aucune exception JavaScript.
-- Matrice complète des 67 × 67 appariements ordonnés : résultat à consigner après exécution.
+- Simulation longue sans laboratoire : 67 parties, 32 actions chacune, 2 144 actions, 791 capacités, 11 actions bonus, aucune violation et aucune partie terminée. Reproductible avec `npm run test:deep`.
+- Matrice complète des 67 × 67 appariements ordonnés : réussie : 4 489 appariements, 26 933 actions (une de moins que le maximum de six par duel), 15 945 capacités, 0 action bonus et aucune violation.
 
 Le modèle de partie est une alpha de laboratoire sans progression ni boutique, sans garantie d'équilibrage. Préserver les tests de régression et privilégier ensuite les parties réelles et les scénarios tardifs, avant publication.
+
+Candidat statique local : 55 fichiers publics ; 31 fichiers hors modifications conservés à l’identique. Archive SHA-256 b7a229a24f344a537168a0e3c9e457ae9ee028a5cb7634f370833ff1d87df071. Aucun déploiement.
