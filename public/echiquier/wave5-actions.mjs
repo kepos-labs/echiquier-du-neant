@@ -1,11 +1,11 @@
-import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,tokenAt,forceImmune,rayClear,allowedLanding,pieceKind,cheb,noStop,cageAllows,blessedAt,trinityLinked,boardMap} from './terrain.mjs?v=8';
+import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,tokenAt,forceImmune,rayClear,allowedLanding,pieceKind,cheb,noStop,cageAllows,blessedAt,trinityLinked,boardMap} from './terrain.mjs?v=9';
 const ORTH=[[0,1],[0,-1],[1,0],[-1,0]],DIR=[...ORTH,[1,1],[1,-1],[-1,1],[-1,-1]];
 export const WAVE5_SINGLE=new Set(['sonar','penance','splinter','halo','elude','lull']);
 export const WAVE5_GLOBAL=new Set(['silence']);
 export const WAVE5_MODES={probe:['file','rank']};
 // Only directly selected enemy units count, not incidental area effects or a model that is merely copied.
 const directFrom=new Set(['pull','immolate','wyrd','doom','banish','spores','rest','mend','ensnare','petrify','reap','vampire','darkverse','lantern','enchant','smite','sonar','tharros','mindcontrol','thrall']);
-const directTo=new Set(['blind','blade','terror','soulpunch','whip','sleep','artemis','gallery','staff','lost','shuriken','fatalteleport','condemn','ophidian','shatter','axios','balefire','pillage','devour']);
+const directTo=new Set(['blind','blade','terror','soulpunch','whip','sleep','artemis','gallery','staff','lost','shuriken','fatalteleport','condemn','ophidian','shatter','axios','balefire','pillage','devour','feast']);
 export function bansheeTax(g,id,a){const c=g.chess.turn(),enemy=other(c);if(g.frames[enemy]!=='banshee')return 0;const pos=boardMap(g.chess),targets=[...(a.directTargets||[])];if(directFrom.has(id))targets.push(a.from);if(directTo.has(id))targets.push(a.to);if(['crush','curse','bolts','talons'].includes(id))targets.push(a.from,a.to);if(id==='chakram')targets.push(a.from.split(':')[2]);return targets.some(s=>pos[s]?.color===enemy&&Object.keys(pos).some(t=>pos[t].color===enemy&&['b','q'].includes(pieceKind(g,t,pos[t]))&&cheb(s,t)<=1))?1:0;}
 export function wave5Actions(g,id,from,pos,make){
  const c=g.chess.turn(),enemy=other(c),out=[],own=s=>pos[s]?.color===c&&!tokenAt(g,s),foe=s=>pos[s]?.color===enemy&&!royal(pos[s])&&!tokenAt(g,s),nonQueen=s=>!['k','q'].includes(pieceKind(g,s,pos[s])),open=(s,color=c,board=pos)=>empty(board,s)&&!blocks(g,s,color)&&!noStop(g,s,color),free=s=>open(s)&&!g.terrain[s],patch=(s,data)=>({id:g.ids[s],...data}),freeze=(s,n=1)=>({id:g.ids[s],color:pos[s].color,until:g.turns[pos[s].color]+n}),add=(a,b,d)=>{if(from&&from!==a)return;const x=make(g,{kind:id,from:a,to:b,power:true,...d});if(x)out.push(x);};

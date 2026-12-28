@@ -5,7 +5,7 @@ const lab=(w,b,fen)=>E.newGame(w,b,fen,{rapid:true});
 const mv=(g,f,t,p)=>assert.ok(E.playMove(g,f,t,p),f+' '+t),sp=(g,id,f,t=f)=>assert.ok(E.playSpell(g,id,f,t),id+' '+f+' '+t),can=(g,f,t)=>E.normalMoves(g,f).some(m=>m.to===t),has=(g,id,f,t=f)=>E.spellActions(g,id,f).some(a=>a.to===t);
 const specs={styanax:[[3,3,2],[2,4,5],[1,0,11]],nyx:[[3,3,2],[2,4,5],[1,0,12]],garuda:[[3,3,2],[2,5,5],[1,0,12]],hildryn:[[3,3,2],[2,5,5],[1,0,12]],revenant:[[3,3,2],[2,4,5],[1,0,12]],inaros:[[3,3,2],[2,5,5],[1,0,11]]};
 for(const [f,v] of Object.entries(specs))test(f+' metadata',()=>assert.deepEqual(E.FRAMES[f]?.spells.map(s=>[s.uses,s.cd,s.unlock||1]),v));
-test('46 frames four tiers 3/10/17/16',()=>assert.deepEqual(E.FRAME_TIERS.map(t=>t.keys.length),[3,10,17,16]));
+test('50 frames four tiers 3/10/17/15/5',()=>assert.deepEqual(E.FRAME_TIERS.map(t=>t.keys.length),[3,10,17,15,5]));
 test('Styanax Phalanx blocks enemy forced displacement',()=>{let g=lab('mag','styanax','4k3/3pp3/8/8/8/8/8/K7 w - - 0 1');assert.equal(has(g,'pull','d7','d5'),false);});
 test('Styanax Axios pushes enemy',()=>{let g=lab('styanax','volt','4k3/8/3n4/8/3R4/8/8/K7 w - - 0 1');sp(g,'axios','d4','d6');assert.equal(g.chess.get('d7')?.type,'n');});
 test('Styanax Axios freezes blocked enemy',()=>{let g=lab('styanax','volt','4k3/3p4/3n4/8/3R4/8/8/K7 w - - 0 1');sp(g,'axios','d4','d6');assert.equal(E.normalMoves(g,'d6').length,0);});

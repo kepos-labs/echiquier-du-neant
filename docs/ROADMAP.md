@@ -34,6 +34,11 @@
 - 46 Warframes, 138 pouvoirs, quatre paliers 3/10/17/16.
 - Silence, purge active, murs de verre, cases Alchimiques, Retenue, chaînes et rotations locales.
 
+## Alpha 0.9 - Anomalies
+- 50 Warframes, 150 capacités principales, cinq paliers 3/10/17/15/5.
+- Ventre/ballons hors-plateau, duo autonome, dés déterministes et défis, filtre Anomalies.
+- Audit indépendant Hermès avant publication.
+
 ## Prochain : équilibrage
 - Tester les duels et retours joueurs, ajuster coûts et durées.
 - Équilibrer la vague 2, puis définir les augments.

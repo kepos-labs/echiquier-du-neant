@@ -4,7 +4,7 @@ let seed=0x5EED,duels=0,actions=0,casts=0,bonuses=0;
 const rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n;};
 const frames=Object.keys(E.FRAMES);
 for(const white of frames)for(const black of frames){
- const g=E.newGame(white,black,undefined,{rapid:true});
+ const g=E.newGame(white,black,undefined,{rapid:true,seed:0x507EED});
  for(let i=0;i<6;i++){
   const c=g.chess.turn(),other=c==='w'?'b':'w';
   const before=JSON.stringify({...g,chess:g.chess.fen({forceEnpassantSquare:true}),seen:[...g.seen]});
@@ -22,6 +22,7 @@ for(const white of frames)for(const black of frames){
   assert.equal(pieces.filter(p=>p.type==='p'&&['1','8'].includes(p.square[1])).length,0);
   assert.equal(new Set(Object.values(g.ids)).size,pieces.length);
   assert.equal(Object.keys(g.ids).length,pieces.length);
+  for(const [id,x] of Object.entries(g.offboard||{})){assert.ok(!Object.values(g.ids).includes(id),'offboard id duplicated');assert.notEqual(x.p.type,'k');}
   actions++;if(spell)casts++;
  }
  duels++;

@@ -5,7 +5,7 @@ const lab=(w,b,fen)=>E.newGame(w,b,fen,{rapid:true});
 const mv=(g,f,t,p)=>assert.ok(E.playMove(g,f,t,p),f+' '+t),sp=(g,id,f,t=f)=>assert.ok(E.playSpell(g,id,f,t),id+' '+f+' '+t),can=(g,f,t)=>E.normalMoves(g,f).some(m=>m.to===t),has=(g,id,f,t=f)=>E.spellActions(g,id,f).some(a=>a.to===t);
 const specs={ash:[[3,3,2],[2,5,5],[1,0,12]],trinity:[[3,3,2],[2,4,5],[1,0,11]],sevagoth:[[3,3,2],[2,5,5],[1,0,13]],dante:[[3,3,2],[2,4,5],[1,0,11]],titania:[[3,3,2],[2,5,5],[1,0,12]],kullervo:[[3,3,2],[2,5,5],[1,0,12]],zephyr:[[3,3,2],[2,4,5],[1,0,11]]};
 for(const [f,v] of Object.entries(specs))test(f+' metadata',()=>{assert.deepEqual(E.FRAMES[f]?.spells.map(s=>[s.uses,s.cd,s.unlock||1]),v);});
-test('46 frames grouped 3/10/17/16',()=>assert.deepEqual(E.FRAME_TIERS.map(t=>t.keys.length),[3,10,17,16]));
+test('50 frames grouped 3/10/17/15/5',()=>assert.deepEqual(E.FRAME_TIERS.map(t=>t.keys.length),[3,10,17,15,5]));
 test('Zephyr a/h pawns advanced without extra material',()=>{let g=lab('zephyr','zephyr');assert.equal(g.chess.get('a2'),undefined);assert.equal(g.chess.get('h7'),undefined);assert.equal(g.chess.get('a3')?.type,'p');assert.equal(g.chess.get('h6')?.type,'p');assert.equal(g.chess.board().flat().filter(p=>p?.color==='w'&&p.type==='p').length,8);});
 test('Zephyr rook reaches across seam, takes wrap path past blocker',()=>{let g=lab('zephyr','volt','4k3/8/8/8/RP5n/8/8/4K3 w - - 0 1');assert.ok(can(g,'a4','h4'));mv(g,'a4','h4');assert.equal(g.chess.get('h4')?.color,'w');});
 test('Zephyr seam pawn capture and royal threat',()=>{let g=lab('zephyr','volt','4k3/8/7n/P7/8/8/8/4K3 w - - 0 1');assert.ok(can(g,'a5','h6'));mv(g,'a5','h6');g=lab('zephyr','volt','8/8/7k/P7/8/8/8/4K3 b - - 0 1');assert.equal(E.isCheck(g,'b'),true);});
