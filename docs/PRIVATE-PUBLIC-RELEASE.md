@@ -1,0 +1,12 @@
+# Relais : ouverture du Conclave permanent
+
+28/12/2026. Origine publique dédiée `ancienne origine Worker (désactivée, adresse non publiée)`, validée sur deux profils Chrome isolés : création anonyme, invitation, choix de deux Warframes, coup classique, pouvoir, reconnexion et nulle. Aucune progression privée. Worker VPC dédié, arbitre loopback, quatre salons maximum, compte non requis.
+
+La navigation HTML versionnée vise exclusivement cette origine fixe. `npm run dev` garde une recette fermée par défaut (éviter de créer un vrai salon dans les tests); `PRIVATE_PREVIEW_URL` autorise uniquement un hôte loopback avec port explicite. La page `duels-prives/index.html` de recette fermée n'est pas à publier sur Pages. Ne jamais distribuer les scripts serveur/Worker, tests, jetons ou variables d'environnement sur Pages.
+
+La base Pages actuelle a été identifiée dans l'archive `Le Relais - V4.16 Echiquier Alpha 0.16.5.zip`, SHA256 `C94D10980ECFEC6DFD61F6850FF8CFD9546C3A08B3C16F43137AABD51D119D34`. 28 fichiers hors `echiquier/` (racine, Atelier, builds, galerie, assets, liaison administration) tous comparés SHA256 au site en ligne, identiques. Une publication doit repartir de cette archive complète et écraser seulement l'arbre du jeu explicitement testé; ne jamais publier `public/` seul. Preview Pages avant promotion, comparer les hashes hors jeu à la base, vérification publique après déploiement. Préserver toute partie en cours; la mise à jour des ressources UI privées (CSS/JS) peut être atomique sans redémarrage de l'arbitre. 
+## Publication 0.16.6 (28 décembre 2026)
+- Prévisualisation Pages : https://44bb7331.archimedean.pages.dev ; production : https://63ac5af1.archimedean.pages.dev / https://archimedean.pages.dev/echiquier/ ; version précédente d6ae232a-d3c7-4dca-b763-7b9efa36e8f3 conservée côté Pages.
+- Archive originale 269 fichiers, candidat 275 fichiers (25 modifiés ou nouveaux sous echiquier/ uniquement, 28 hors jeu inchangés, aucune suppression). Manifest SHA256 1C49A5D1B4324FFF42E0539575EB7EE0458B20CCB13D5E2D93A24239788ACFE5. Preview et production : 66/66 ressources vérifiées par hash ; test navigateur réel HTTPS preview, archives, tiers, shop et coup local.
+- Assets CSS/JS privés A06+A09 remplacés atomiquement, ancien hash vérifié, retour arrière local root-only, arbitre et tunnel restés actifs; HTTP 200 et nouveaux hashes confirmés. Aucun redémarrage ni DB touchée. 
+- Npm test, tests A05/A07/A08, régression navigateur local/privé, A06/H2/H3 (10/10) et présence/Worker (12/12) validés. OAuth CLI retirée après publication. 

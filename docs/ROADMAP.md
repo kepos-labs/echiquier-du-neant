@@ -67,8 +67,22 @@
 ## Alpha 0.16.1 – guide du joueur et arsenaux
 - Guide actualisé, répartition des paliers issue du roster, véritables cartes des deux camps, lecture et inspection adverse sans lancer de pouvoir.
 
+## Livré : Alpha 0.16.6 — Conclave permanent et panneaux contextuels
+- PvP privé sans compte, création anonyme de salon et lien d'invitation ; arbitre serveur, reprise, nettoyage des salons vides et plafonnement. Liaison Cloudflare Worker/VPC vers le VPS, sans nouvelle ouverture de port.
+- Panneaux flottants boutique, archives, paliers, arsenaux et statuts ; interactions souris, clavier et tactile. Journal IA local et vérificateur de rejeu ; synchronisation réseau adaptative.
+- Déploiement Pages et assets privés validés le 28/12/2026. Aucune progression PvP ni identité persistante.
+
+## Livré : Alpha 0.16.7 — lisibilité et corrections du moteur
+- Atlas Gemini sur terrains/statuts/ressources PvP, fiches Codex interactives, premiers impacts démontrables y compris couture Zephyr. 
+- Moteur révision 0.14.1 : corrections Venari et répétition EP, compatibilité export des journaux historiques, outil d'audit local de lots. 
+- Recette d'endurance 4 salons/8 sièges, nouvelles protections de maintenance, aucune interruption des parties pendant publication.
+
+## Alpha 0.20 - candidat local vérifié
+- Audit individuel de 201 pouvoirs sur 67 Warframes, interactions et relectures canoniques. Moteur 0.14.7, 839 tests d'audit verts.
+- Refonte des pièces et journal ; choix des camps et revanche dans le même lobby ; six arbitrages R4 détaillés dans [les règles](AUDIT-020-R4-ARBITRAGES.md).
+- Le live reste en 0.19 ; la reconstruction du relais et la recette de déploiement restent distinctes.
+
 ## Prochain : multijoueur distant
-- Priorité : parties privées par invitation, lien ou code, avec validation serveur du moteur et reprise de connexion. Prototype local testé sur branche dédiée, non déployé ; audit et sécurisation du serveur avant ouverture.
 - Après stabilisation des matchs privés : matchmaking aléatoire ; étude des modes de progression et des règles équitables avant toute récompense en ligne.
 
 ## En parallèle : équilibrage
@@ -81,3 +95,10 @@
 - Points de chaîne Twitch : examiner les possibilités officielles avant intégration ; pas de conversion d'argent.
 - Multijoueur distant, invitations, matchmaking, tournois, journal des parties. Le moteur devra être validé côté serveur, pas seulement dans le navigateur.
 - Modération, protection contre la triche, sauvegarde et reprise.
+
+## Plus tard : compétitif classé — draft Pick & Ban (décisions Alex, 28/12/2026)
+- Avant d'entrer en matchmaking compétitif, chaque joueur présélectionne **3 ou 5 Warframes** (taille exacte de la réserve à décider).
+- La phase de pick & ban commence avec le joueur **le moins bien classé**. Si les deux joueurs affichent le même rang, tirer le premier joueur au sort.
+- Le joueur ayant le **MMR le plus faible choisit la couleur** (Blancs ou Noirs). L'égalité exacte du MMR reste à définir séparément de l'égalité de rang.
+- Non tranchés : nombre et ordre de bans/picks, disponibilité simultanée d'une même Warframe, cas de réserves identiques ou insuffisantes, délais/reconnexion et sanctions éventuelles. À spécifier et tester avant l'implémentation.
+- Ce mécanisme concerne seulement le futur classé ; ne rien imposer aux duels privés anonymes ni au mode solo. Dépend d'un classement et d'un MMR fiables, d'une phase de draft arbitrée serveur et des futures règles du matchmaking.

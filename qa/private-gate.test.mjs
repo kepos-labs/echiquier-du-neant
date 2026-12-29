@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict';
+import {randomBytes,randomUUID} from 'node:crypto';
+import {request} from 'node:http';
+import {startPrivateServer} from '../server/private-server.mjs';
+import {startPrivateGate} from '../server/private-gate.mjs';
+const token=()=>randomBytes(32).toString('base64url');
+const origin='https://duel.example.test',proof=token(),a=token(),b=token();
+let now=Date.now(),arbiter,gate;
+try{
+ arbiter=await startPrivateServer({publicOrigin:origin,proxyToken:proof,maxRooms:1});
+ gate=await startPrivateGate({publicOrigin:origin,upstream:arbiter.url,proxyToken:proof,invites:[a,b],deadline:now+10_000,admitUntil:now+5_000,clock:()=>now});
+ const call=(route,{method='GET',body,cookie,ip='192.0.2.1',headers={}}={})=>new Promise((resolve,reject)=>{
+  const u=new URL(gate.url),req=request({hostname:u.hostname,port:u.port,path:route,method,headers:{host:new URL(origin).host,'x-forwarded-proto':'https','cf-connecting-ip':ip,...(method==='POST'?{origin}:{}),...(cookie?{cookie}:{}),...(body?{'content-length':Buffer.byteLength(body)}:{}),...headers}},res=>{let text='';res.setEncoding('utf8');res.on('data',d=>text+=d);res.on('end',()=>resolve({status:res.statusCode,headers:res.headers,text}));});req.on('error',reject);req.end(body);
+ });
+ const login=(code,ip='192.0.2.1',headers={})=>call('/__access',{method:'POST',body:new URLSearchParams({code}).toString(),ip,headers:{'content-type':'application/x-www-form-urlencoded',...headers}});
+ assert.equal((await call('/roster')).status,401,'Missing admission denied');
+ assert.equal((await call('/',{headers:{host:'evil.invalid'}})).status,403);
+ assert.equal((await call('/roster',{headers:{'x-private-proxy-token':proof,'x-private-client-ip':'192.0.2.1'}})).status,401,'Forged upstream proof never grants admission');
+ const page=await call('/');assert.equal(page.status,200);assert.match(page.text,/Invitation privée/);assert.doesNotMatch(page.text,new RegExp(a));
+ assert.equal((await login(a,'192.0.2.1',{origin:'https://evil.invalid'})).status,403);
+ assert.equal((await login(token())).status,403);
+ const w=await login(a),bl=await login(b,'192.0.2.2');assert.equal(w.status,303);assert.equal(bl.status,303);
+ const cookie=r=>{const h=r.headers['set-cookie'][0];assert.match(h,/^__Host-void_duel_test=[\w-]{43}; Path=\/; Secure; HttpOnly; SameSite=Lax/);assert.match(h,/Max-Age=/);return h.split(';')[0];};
+ const cw=cookie(w),cb=cookie(bl);assert.notEqual(cw,cb);
+ assert.equal((await login(a)).status,403,'Code is single use');
+ assert.equal((await login(token(),'192.0.2.3')).status,403,'Third admission denied');
+ assert.equal((await call('/roster',{cookie:cw})).status,200);
+ assert.equal((await call('/roster',{cookie:cb,ip:'192.0.2.2'})).status,200);
+ assert.equal((await call('/engine.mjs',{cookie:cw})).status,404);
+ for(const path of ['/private-art-catalog.mjs','/art/ground/fire-96.webp','/art/structure/jadeWell-192.webp','/art/status/smoke-96.webp','/art/resource/flames-192.webp','/art/unit/pawn-96.webp','/art/unit/king-192.webp']){assert.equal((await call(path)).status,401);const response=await call(path,{cookie:cw});assert.equal(response.status,200);assert.equal(response.headers['cache-control'],'no-store');}
+ for(const path of ['/art/unit/nonexistent-96.webp','/art/status/disarm-96.webp','/art/structure/neutral_aura-96.webp','/art/ground/fire-96.webp?x=1','/art/status/../ground/fire-96.webp','/private-art-catalog.mjs?x=1'])assert.ok((await call(path,{cookie:cw})).status>=400);
+ assert.equal((await call('/roster',{cookie:cw,headers:{'x-forwarded-proto':'http'}})).status,403);
+ const create=await call('/rooms',{method:'POST',cookie:cw,body:JSON.stringify({version:1,preset:'intro'}),headers:{'content-type':'application/json','x-private-proxy-token':'bad','x-private-client-ip':'garbage'}});
+ assert.equal(create.status,201);const room=JSON.parse(create.text);
+ assert.equal((await call('/rooms/'+room.roomCode,{cookie:cb,ip:'192.0.2.2'})).status,401);
+ const join=await call('/rooms/'+room.roomCode+'/join',{method:'POST',cookie:cb,ip:'192.0.2.2',body:JSON.stringify({version:1}),headers:{'content-type':'application/json'}});
+ assert.equal(join.status,201);
+ const guest=JSON.parse(join.text);assert.notEqual(room.seatToken,guest.seatToken);
+ const view=await call('/rooms/'+room.roomCode,{cookie:cw,headers:{authorization:'Bearer '+room.seatToken}});
+ assert.equal(view.status,200);assert.equal(view.headers['cache-control'],'no-store');assert.equal(view.headers['cross-origin-resource-policy'],'same-origin');
+ assert.equal(view.headers['x-private-arbiter'],'1');
+ const hist='/rooms/'+room.roomCode+'/history/1/list';
+ assert.equal((await call(hist)).status,401,'Missing gate cookie cannot read history');
+ assert.equal((await call(hist,{cookie:cw})).status,401,'Gate cookie does not grant seat');
+ const lobbyHistory=await call(hist,{cookie:cw,headers:{authorization:'Bearer '+room.seatToken}});
+ assert.equal(lobbyHistory.status,409);assert.equal(JSON.parse(lobbyHistory.text).error,'HISTORY_NOT_STARTED');
+ assert.equal((await call(hist+'?x=1',{cookie:cw})).status,400);
+ assert.equal((await call(hist,{method:'POST',cookie:cw})).status,404);
+ const cross=await call('/rooms/'+room.roomCode+'/commands',{method:'POST',cookie:cw,body:JSON.stringify({version:1,actionId:randomUUID(),expectedVersion:1,type:'SELECT_FRAME',frame:'mag'}),headers:{'content-type':'application/json',authorization:'Bearer '+room.seatToken,origin:'https://evil.invalid'}});
+ assert.equal(cross.status,403);
+ now+=11_000;
+ assert.equal((await call('/roster',{cookie:cw})).status,410);
+ assert.equal((await login(a)).status,410);
+ console.log('PASS private gate: two single-use admissions, no email, headers/auth/origin isolation, room join, secure cookie, no shared cache, expiry');
+}finally{await gate?.close();await arbiter?.close();}

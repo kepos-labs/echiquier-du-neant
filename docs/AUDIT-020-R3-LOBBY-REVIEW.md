@@ -1,0 +1,16 @@
+# Audit indépendant du choix de camp et revanche au même salon
+
+Base `c2db504` (fonctionnalité `02b1fe2`, récupération navigateur `c2db504`). Aucun accès live, aucune mutation moteur/SQL du schéma.
+
+## Deux refus client à rétablir
+
+1. Une réponse de création cohérente en JSON, mais dont l'enveloppe annonce le siège b et la projection le siège w, était devenue acceptable dès lors que `hostSeat` est présent. Le client enregistrait le token/siege, effaçait le claim et ouvrait le salon alors que les deux réponses atomiques sont contradictoires. Désormais l'enveloppe et la projection doivent désigner le même siège ; le rôle attendu (créateur ou invité) et le format du claim de création (legacy/moderne) sont vérifiés. Un claim récupéré après un véritable échange peut toujours changer de couleur ; le nouveau contrôle ne le bloque pas. Le claim en attente reste intact en cas de réponse incohérente et est récupérable lors du tick suivant.
+2. Après une projection valide, un JSON arbitre correspondant à une version plus récente mais changeant seulement `localSeat` (hôte blanc devenu invité noir alors que `hostSeat=w` inchangé) était accepté ; le navigateur perdait ses contrôles hôte et stockait une couleur incohérente. Désormais le format et le rôle du participant sont invariants dans les vues successives d'une même salle. Les deux couleurs peuvent varier ensemble, y compris si plusieurs échanges sont passés sans poll. Le client conserve la dernière vue valide et le token ; il récupère sur un échange légitime. Les deux tests RED sont devenus GREEN.
+
+## Recette indépendante
+
+7 nouveaux scénarios dans `qa/audit-020-r3-lobby-review.test.mjs` : hôtes blanc/noir, swap avant join, redémarrage SQLite, réadmission claim initial et conflit de paramètres, token stable, collision d'un actionId d'un participant refusée mais même valeur possible dans l'identité de l'autre participant, contrôle HOST_ONLY et race dernier prêt/échange (un seul commit). Ancien format de salle persisté rechargé : hôte blanc, pas de swap, revanche directe, mêmes tokens. Nouvelle revanche en salon puis échange et redémarrage : ancien historique refusé, historique neuf vide, vieille commande obsolète, deux receipts consentement conservés, nouveau match avec une autre Warframe. Deux régressions VM sur les projections ci-dessus.
+
+Une vérification supplémentaire via `qa/private-neutral-pages.test.mjs` fait création noire, join blanc, échange, projection invitée avec son vrai bearer à travers les deux relais (service binding Pages puis Worker). Aucun secret d'accès ne fuit dans l'état ou les en-têtes en sortie.
+
+49/49 sous-tests de régressions des suites private-lobby-color, rematch, lobby-presence, server, hardening-client, sync, neutral-pages, vpc-worker, proxy TLS, session-race et history-race ; neutral-pages 7/7 après ajout et nouvelle suite 7/7. Le vieux format de salle reste volontairement compatible avec le client historique (pas de changement de camp, revanche directe). Pour tout retour arrière serveur vers 0.19 : considérer les salles modernes actives ou terminées encore réouvrables comme non compatibles avec l'ancien serveur, donc les laisser expirer/drainer avant substitution ; ne pas supposer que le support legacy récent est symétrique.

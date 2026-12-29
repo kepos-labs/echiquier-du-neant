@@ -8,7 +8,8 @@ const special=['golem','venari','laika','sentient','merulina','seraph','weaver',
 const seen=new Set();
 const checkAsset=async a=>{assert.ok(a);for(const n of [96,192]){const data=await readFile(new URL('../public/echiquier/art/'+a+'-'+n+'.webp',import.meta.url));assert.equal(data.toString('ascii',8,12),'WEBP');assert.ok(data.length<120000);}};
 for(const k of special){const a=pieceArt(k);assert.equal(a,'unit/'+k);await checkAsset(a);}
-for(const k of ['p','n','b','r','q','k','unknown',null])assert.equal(pieceArt(k),null);
+for(const [k,name] of Object.entries({p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'})){assert.equal(pieceArt(k),'unit/'+name);await checkAsset(pieceArt(k));}
+for(const k of ['unknown',null])assert.equal(pieceArt(k),null);
 for(const id of Object.keys(FRAMES))for(const g of [newGame(id,'mag'),newGame('mag',id)])for(const s of Object.keys(g.ids)){const p=g.chess.get(s),k=pieceKind(g,s,p);if(special.includes(k)){seen.add(k);assert.equal(pieceArt(k),'unit/'+k);}}
 assert.ok(seen.size>=11);
 assert.equal(detachedKind({p:{type:'n'},fx:{venari:true}}),'venari');assert.equal(detachedKind({p:{type:'q'},fx:{special:'seraph'}}),'seraph');assert.equal(detachedKind({p:{type:'p'},fx:{token:'mue'}}),'molt');

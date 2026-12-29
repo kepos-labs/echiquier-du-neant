@@ -1,4 +1,4 @@
-import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,inRift,tokenAt,forceImmune,day,rayClear,allowedLanding,pieceKind,specialLimit} from './terrain.mjs?v=14';
+import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,inRift,tokenAt,forceImmune,day,rayClear,allowedLanding,pieceKind,specialLimit,cageAllows} from './terrain.mjs?v=20.0';
 export const WAVE_SINGLE=new Set(['wyrd','doom','decoy','disarm','ironskin','stomp','banish','stasis','cataclysm','spores','miasma','mine','photon','larva','ravenous','rest','mend','sleight','eclipse','ensnare','strangledome','petrify','vast']);
 export const GLOBAL=new Set(['disarm','stasis','miasma','vast']);
 export const MODES={molecular:['slow','speed'],bastille:['bastille','vortex'],lost:['silence','retreat']};
@@ -27,7 +27,7 @@ export function waveActions(g,id,from,pos,make){
  if(id==='bastille'){
   for(const s of SQ){const z=zone(s,1);if(z.length!==9||z.some(t=>royal(pos[t])))continue;
    if(z.every(t=>!g.terrain[t]))add('mode:bastille',s,{terrain:Object.fromEntries(z.map(t=>[t,{kind:'bastille',owner:c,until:g.ply+4}]))});
-   const moves=[];for(const t of z){const p=pos[t];if(!p||royal(p)||tokenAt(g,t)||anchor(g,p,c,t)||s===t)continue;const [dx,dy]=delta(t,s),to=at(t,Math.sign(dx),Math.sign(dy));if(open(to,p.color))moves.push({from:t,to,force:true});}
+   const moves=[];for(const t of z){const p=pos[t];if(!p||royal(p)||tokenAt(g,t)||anchor(g,p,c,t)||s===t)continue;const [dx,dy]=delta(t,s),to=at(t,Math.sign(dx),Math.sign(dy));if(open(to,p.color)&&cageAllows(g,t,to,p.color))moves.push({from:t,to,force:true});}
    // Center is a single square: N/S/E/W then diagonals, first eligible only.
    const priority=[[0,1],[0,-1],[1,0],[-1,0],[1,1],[-1,1],[1,-1],[-1,-1]].map(([x,y])=>at(s,x,y));
    moves.sort((a,b)=>priority.indexOf(a.from)-priority.indexOf(b.from));const first=moves.find(m=>allowedLanding(pos[m.from],m.to));if(first)add('mode:vortex',s,{transfers:[first]});
@@ -73,7 +73,7 @@ export function waveActions(g,id,from,pos,make){
    else if(id==='mine'&&free(s)&&Object.values(g.terrain).filter(t=>t.kind==='mine'&&t.owner===c).length<2)d={terrain:{[s]:{kind:'mine',owner:c,until:null}}};
    else if(id==='photon'&&!g.terrain[s])d={terrain:{[s]:{kind:'photon',owner:c,until:g.ply+2}}};
    else if(id==='larva'&&free(s)){
-    const eligible=Object.keys(pos).filter(t=>adjacent(s,t)&&pos[t].type==='p'&&!tokenAt(g,t)&&!anchor(g,pos[t],c,t)&&!blocks(g,s,pos[t].color)).sort((a,b)=>man(a,s)-man(b,s)||a.localeCompare(b));
+    const eligible=Object.keys(pos).filter(t=>adjacent(s,t)&&pos[t].type==='p'&&!tokenAt(g,t)&&!anchor(g,pos[t],c,t)&&!blocks(g,s,pos[t].color)&&cageAllows(g,t,s,pos[t].color)).sort((a,b)=>man(a,s)-man(b,s)||a.localeCompare(b));
     if(eligible.length){const t=eligible[0];d={transfers:[{from:t,to:s,force:true}],freeze:pos[t].color===enemy?[frozen(g,t,enemy)]:[]};}
    }else if(id==='ravenous'){const z=zone(s,1);if(z.length===9&&z.every(t=>!royal(pos[t])&&!g.terrain[t]))d={terrain:Object.fromEntries(z.map(t=>[t,{kind:'infested',owner:c,until:g.ply+4}]))};}
    else if(id==='rest'&&foe(s)){if(!day(s))d={freeze:[frozen(g,s,enemy)]};else if(p.type==='p'&&!anchor(g,p,c,s)){const t=at(s,0,p.color==='w'?1:-1);if(open(t,enemy))d={transfers:[{from:s,to:t,force:true}]};}}
@@ -81,7 +81,7 @@ export function waveActions(g,id,from,pos,make){
    else if(id==='ensnare'&&foe(s)){const t=Object.keys(pos).sort().find(t=>foe(t)&&man(s,t)===1);d={freeze:[frozen(g,s,enemy),...(t?[frozen(g,t,enemy)]:[])]};}
    else if(id==='strangledome'&&free(s)&&!zone(s,1).some(t=>royal(pos[t]))){const z=[at(s,0,1),at(s,0,-1),at(s,1,0),at(s,-1,0)];if(z.every(t=>t&&!g.terrain[t]))d={terrain:Object.fromEntries(z.map(t=>[t,{kind:'cage',owner:c,until:g.ply+4,group:s}]))};}
    else if(id==='petrify'&&foe(s)&&min(pos,s,c)<=2)d={fx:[patch(g,s,{petrified:g.turns[enemy]+2})],freeze:[{...frozen(g,s,enemy),until:g.turns[enemy]+2}]};
-   else if((id==='sleight'||id==='eclipse')&&p?.color===c&&tokenAt(g,s)==='clone')d={fx:[patch(g,s,id==='sleight'?{trap:g.ply+4}:{eclipse:g.ply+2})]};
+   else if((id==='sleight'||id==='eclipse')&&p?.color===c&&tokenAt(g,s)==='clone')d={fx:[patch(g,s,id==='sleight'?{trap:g.ply+4}:{eclipse:g.ply+4})]};
 
    if(d)add(s,s,d);
   }return out;
@@ -93,7 +93,7 @@ export function waveActions(g,id,from,pos,make){
    const occupied={...pos};line.sort((a,b)=>(enemy==='w'?1:-1)*(Number(a[1])-Number(b[1]))||a.localeCompare(b));
    for(const s of line)if(foe(s)&&['p','n','b','sentient','demon','laika'].includes(pieceKind(g,s,pos[s]))){const p=pos[s],t=retreat(s,p);if(empty(occupied,t)&&!blocks(g,t,enemy)&&allowedLanding(p,t)&&!anchor(g,p,c,s)){transfers.push({from:s,to:t,force:true});delete occupied[s];occupied[t]=p;}else freeze.push(frozen(g,s,enemy));}
    if(transfers.length||freeze.length)d={transfers,freeze};
-  }else if(id==='transposition'&&own(a)&&own(b)&&canMove(g,a,c)&&canMove(g,b,c)&&!royal(p)&&!royal(q))d={transfers:[{from:a,to:b},{from:b,to:a}]};
+  }else if(id==='transposition'&&own(a)&&own(b)&&canMove(g,a,c)&&canMove(g,b,c)&&!royal(p)&&!royal(q))d={teleport:true,transfers:[{from:a,to:b},{from:b,to:a}]};
   else if(id==='rhinocharge'&&own(a)&&['p','n'].includes(p.type)&&canMove(g,a,c)&&man(a,b)<=3&&(a[0]===b[0]||a[1]===b[1])){
    const [dx,dy]=delta(a,b),n=man(a,b),clean=Array.from({length:n-1},(_,i)=>at(a,(i+1)*Math.sign(dx),(i+1)*Math.sign(dy))).every(t=>open(t,c));if(!clean||blocks(g,b,c))continue;
    if(!q)d={transfers:[{from:a,to:b}]};

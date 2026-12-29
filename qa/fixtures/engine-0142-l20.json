@@ -1,0 +1,2916 @@
+{
+  "sourceCommit": "29a1bb9592340816ec02daf9338b1f12bc29ffa1",
+  "appVersion": "0.19.0",
+  "engineRevision": "0.14.2",
+  "codecVersion": 1,
+  "cases": [
+    {
+      "id": "ember",
+      "initial": {
+        "canonical": "[\"echiquier.private-state\",1,\"0.14.2\",[\"o\",[[\"fen\",\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\"],[\"rapid\",true],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",42],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"ember\"],[\"b\",\"volt\"]]]],[\"turns\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"fireball\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"immolate\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"inferno\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]],[\"b\",[\"o\",[[\"speed\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"shield\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"discharge\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]]]]],[\"ply\",0],[\"terrain\",[\"o\",[]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[]]],[\"team\",[\"o\",[[\"w\",[\"o\",[]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"a8\",\"b:a8\"],[\"b8\",\"b:b8\"],[\"c8\",\"b:c8\"],[\"d8\",\"b:d8\"],[\"e8\",\"b:e8\"],[\"f8\",\"b:f8\"],[\"g8\",\"b:g8\"],[\"h8\",\"b:h8\"],[\"a7\",\"b:a7\"],[\"b7\",\"b:b7\"],[\"c7\",\"b:c7\"],[\"d7\",\"b:d7\"],[\"e7\",\"b:e7\"],[\"f7\",\"b:f7\"],[\"g7\",\"b:g7\"],[\"h7\",\"b:h7\"],[\"a2\",\"w:a2\"],[\"b2\",\"w:b2\"],[\"c2\",\"w:c2\"],[\"d2\",\"w:d2\"],[\"e2\",\"w:e2\"],[\"f2\",\"w:f2\"],[\"g2\",\"w:g2\"],[\"h2\",\"w:h2\"],[\"a1\",\"w:a1\"],[\"b1\",\"w:b1\"],[\"c1\",\"w:c1\"],[\"d1\",\"w:d1\"],[\"e1\",\"w:e1\"],[\"f1\",\"w:f1\"],[\"g1\",\"w:g1\"],[\"h1\",\"w:h1\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",-1],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[]]],[\"last\",null],[\"seen\",[\"a\",[[\"a\",[\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -|3:0,3:0,1:0,3:0,2:0,1:0|[[],[],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[[\\\"a1\\\",\\\"w:a1\\\"],[\\\"a2\\\",\\\"w:a2\\\"],[\\\"a7\\\",\\\"b:a7\\\"],[\\\"a8\\\",\\\"b:a8\\\"],[\\\"b1\\\",\\\"w:b1\\\"],[\\\"b2\\\",\\\"w:b2\\\"],[\\\"b7\\\",\\\"b:b7\\\"],[\\\"b8\\\",\\\"b:b8\\\"],[\\\"c1\\\",\\\"w:c1\\\"],[\\\"c2\\\",\\\"w:c2\\\"],[\\\"c7\\\",\\\"b:c7\\\"],[\\\"c8\\\",\\\"b:c8\\\"],[\\\"d1\\\",\\\"w:d1\\\"],[\\\"d2\\\",\\\"w:d2\\\"],[\\\"d7\\\",\\\"b:d7\\\"],[\\\"d8\\\",\\\"b:d8\\\"],[\\\"e1\\\",\\\"w:e1\\\"],[\\\"e2\\\",\\\"w:e2\\\"],[\\\"e7\\\",\\\"b:e7\\\"],[\\\"e8\\\",\\\"b:e8\\\"],[\\\"f1\\\",\\\"w:f1\\\"],[\\\"f2\\\",\\\"w:f2\\\"],[\\\"f7\\\",\\\"b:f7\\\"],[\\\"f8\\\",\\\"b:f8\\\"],[\\\"g1\\\",\\\"w:g1\\\"],[\\\"g2\\\",\\\"w:g2\\\"],[\\\"g7\\\",\\\"b:g7\\\"],[\\\"g8\\\",\\\"b:g8\\\"],[\\\"h1\\\",\\\"w:h1\\\"],[\\\"h2\\\",\\\"w:h2\\\"],[\\\"h7\\\",\\\"b:h7\\\"],[\\\"h8\\\",\\\"b:h8\\\"]]]\",1]]]]]]]]",
+        "digest": "d2bf24beb630f04755a8c955d0009a000b8ceadfacabd09563d2678a3cc9296a"
+      },
+      "afterFirst": {
+        "canonical": "[\"echiquier.private-state\",1,\"0.14.2\",[\"o\",[[\"fen\",\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 1 1\"],[\"rapid\",true],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",42],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"ember\"],[\"b\",\"volt\"]]]],[\"turns\",[\"o\",[[\"w\",1],[\"b\",0]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"fireball\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"immolate\",[\"o\",[[\"remaining\",2],[\"readyAt\",1],[\"unlockAt\",0]]]],[\"inferno\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]],[\"b\",[\"o\",[[\"speed\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"shield\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"discharge\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]]]]],[\"ply\",1],[\"terrain\",[\"o\",[]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[]]],[\"team\",[\"o\",[[\"w\",[\"o\",[[\"immolationId\",\"w:a2\"],[\"flameRemainder\",1]]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"a8\",\"b:a8\"],[\"b8\",\"b:b8\"],[\"c8\",\"b:c8\"],[\"d8\",\"b:d8\"],[\"e8\",\"b:e8\"],[\"f8\",\"b:f8\"],[\"g8\",\"b:g8\"],[\"h8\",\"b:h8\"],[\"a7\",\"b:a7\"],[\"b7\",\"b:b7\"],[\"c7\",\"b:c7\"],[\"d7\",\"b:d7\"],[\"e7\",\"b:e7\"],[\"f7\",\"b:f7\"],[\"g7\",\"b:g7\"],[\"h7\",\"b:h7\"],[\"a2\",\"w:a2\"],[\"b2\",\"w:b2\"],[\"c2\",\"w:c2\"],[\"d2\",\"w:d2\"],[\"e2\",\"w:e2\"],[\"f2\",\"w:f2\"],[\"g2\",\"w:g2\"],[\"h2\",\"w:h2\"],[\"a1\",\"w:a1\"],[\"b1\",\"w:b1\"],[\"c1\",\"w:c1\"],[\"d1\",\"w:d1\"],[\"e1\",\"w:e1\"],[\"f1\",\"w:f1\"],[\"g1\",\"w:g1\"],[\"h1\",\"w:h1\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",1],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",-1],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[[\"o\",[[\"color\",\"w\"],[\"text\",\"Immolation · a2\"],[\"type\",\"spell\"],[\"id\",\"immolate\"],[\"bonus\",false],[\"ply\",1]]]]]],[\"last\",[\"o\",[[\"from\",\"a2\"],[\"to\",\"a2\"],[\"spell\",\"immolate\"]]]],[\"seen\",[\"a\",[[\"a\",[\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -|3:0,3:0,1:0,3:0,2:0,1:0|[[],[],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[[\\\"a1\\\",\\\"w:a1\\\"],[\\\"a2\\\",\\\"w:a2\\\"],[\\\"a7\\\",\\\"b:a7\\\"],[\\\"a8\\\",\\\"b:a8\\\"],[\\\"b1\\\",\\\"w:b1\\\"],[\\\"b2\\\",\\\"w:b2\\\"],[\\\"b7\\\",\\\"b:b7\\\"],[\\\"b8\\\",\\\"b:b8\\\"],[\\\"c1\\\",\\\"w:c1\\\"],[\\\"c2\\\",\\\"w:c2\\\"],[\\\"c7\\\",\\\"b:c7\\\"],[\\\"c8\\\",\\\"b:c8\\\"],[\\\"d1\\\",\\\"w:d1\\\"],[\\\"d2\\\",\\\"w:d2\\\"],[\\\"d7\\\",\\\"b:d7\\\"],[\\\"d8\\\",\\\"b:d8\\\"],[\\\"e1\\\",\\\"w:e1\\\"],[\\\"e2\\\",\\\"w:e2\\\"],[\\\"e7\\\",\\\"b:e7\\\"],[\\\"e8\\\",\\\"b:e8\\\"],[\\\"f1\\\",\\\"w:f1\\\"],[\\\"f2\\\",\\\"w:f2\\\"],[\\\"f7\\\",\\\"b:f7\\\"],[\\\"f8\\\",\\\"b:f8\\\"],[\\\"g1\\\",\\\"w:g1\\\"],[\\\"g2\\\",\\\"w:g2\\\"],[\\\"g7\\\",\\\"b:g7\\\"],[\\\"g8\\\",\\\"b:g8\\\"],[\\\"h1\\\",\\\"w:h1\\\"],[\\\"h2\\\",\\\"w:h2\\\"],[\\\"h7\\\",\\\"b:h7\\\"],[\\\"h8\\\",\\\"b:h8\\\"]]]\",1]],[\"a\",[\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[],[{\\\"immolationId\\\":\\\"w:a2\\\",\\\"flameRemainder\\\":1},{}],[],[],[],null,null,{\\\"w\\\":1,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[[\\\"a1\\\",\\\"w:a1\\\"],[\\\"a2\\\",\\\"w:a2\\\"],[\\\"a7\\\",\\\"b:a7\\\"],[\\\"a8\\\",\\\"b:a8\\\"],[\\\"b1\\\",\\\"w:b1\\\"],[\\\"b2\\\",\\\"w:b2\\\"],[\\\"b7\\\",\\\"b:b7\\\"],[\\\"b8\\\",\\\"b:b8\\\"],[\\\"c1\\\",\\\"w:c1\\\"],[\\\"c2\\\",\\\"w:c2\\\"],[\\\"c7\\\",\\\"b:c7\\\"],[\\\"c8\\\",\\\"b:c8\\\"],[\\\"d1\\\",\\\"w:d1\\\"],[\\\"d2\\\",\\\"w:d2\\\"],[\\\"d7\\\",\\\"b:d7\\\"],[\\\"d8\\\",\\\"b:d8\\\"],[\\\"e1\\\",\\\"w:e1\\\"],[\\\"e2\\\",\\\"w:e2\\\"],[\\\"e7\\\",\\\"b:e7\\\"],[\\\"e8\\\",\\\"b:e8\\\"],[\\\"f1\\\",\\\"w:f1\\\"],[\\\"f2\\\",\\\"w:f2\\\"],[\\\"f7\\\",\\\"b:f7\\\"],[\\\"f8\\\",\\\"b:f8\\\"],[\\\"g1\\\",\\\"w:g1\\\"],[\\\"g2\\\",\\\"w:g2\\\"],[\\\"g7\\\",\\\"b:g7\\\"],[\\\"g8\\\",\\\"b:g8\\\"],[\\\"h1\\\",\\\"w:h1\\\"],[\\\"h2\\\",\\\"w:h2\\\"],[\\\"h7\\\",\\\"b:h7\\\"],[\\\"h8\\\",\\\"b:h8\\\"]]]\",1]]]]]]]]",
+        "digest": "ef35a41f21d546772a2af62d689c8964d599c4efad2160415d4a47754038cf5a"
+      },
+      "final": {
+        "canonical": "[\"echiquier.private-state\",1,\"0.14.2\",[\"o\",[[\"fen\",\"rnbqkbnr/pppppp2/6p1/7p/8/3P4/PPP1PPPP/RNBQKBNR b KQkq - 0 4\"],[\"rapid\",true],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",42],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"ember\"],[\"b\",\"volt\"]]]],[\"turns\",[\"o\",[[\"w\",4],[\"b\",3]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"fireball\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"immolate\",[\"o\",[[\"remaining\",0],[\"readyAt\",3],[\"unlockAt\",0]]]],[\"inferno\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]],[\"b\",[\"o\",[[\"speed\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"shield\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"discharge\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]]]]],[\"ply\",7],[\"terrain\",[\"o\",[[\"d4\",[\"o\",[[\"kind\",\"fire\"],[\"owner\",\"w\"],[\"until\",10]]]]]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[[\"b:h7\",[\"o\",[[\"hasMoved\",true]]]],[\"b:g7\",[\"o\",[[\"hasMoved\",true]]]],[\"w:d2\",[\"o\",[[\"hasMoved\",true]]]]]]],[\"team\",[\"o\",[[\"w\",[\"o\",[[\"immolationId\",\"w:c2\"],[\"flameRemainder\",1]]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"a8\",\"b:a8\"],[\"b8\",\"b:b8\"],[\"c8\",\"b:c8\"],[\"d8\",\"b:d8\"],[\"e8\",\"b:e8\"],[\"f8\",\"b:f8\"],[\"g8\",\"b:g8\"],[\"h8\",\"b:h8\"],[\"a7\",\"b:a7\"],[\"b7\",\"b:b7\"],[\"c7\",\"b:c7\"],[\"d7\",\"b:d7\"],[\"e7\",\"b:e7\"],[\"f7\",\"b:f7\"],[\"a2\",\"w:a2\"],[\"b2\",\"w:b2\"],[\"c2\",\"w:c2\"],[\"e2\",\"w:e2\"],[\"f2\",\"w:f2\"],[\"g2\",\"w:g2\"],[\"h2\",\"w:h2\"],[\"a1\",\"w:a1\"],[\"b1\",\"w:b1\"],[\"c1\",\"w:c1\"],[\"d1\",\"w:d1\"],[\"e1\",\"w:e1\"],[\"f1\",\"w:f1\"],[\"g1\",\"w:g1\"],[\"h1\",\"w:h1\"],[\"h5\",\"b:h7\"],[\"g6\",\"b:g7\"],[\"d3\",\"w:d2\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",4],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",3],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[[\"o\",[[\"color\",\"w\"],[\"text\",\"Immolation · a2\"],[\"type\",\"spell\"],[\"id\",\"immolate\"],[\"bonus\",false],[\"ply\",1]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"h7→h6\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",2]]],[\"o\",[[\"color\",\"w\"],[\"text\",\"Immolation · b2\"],[\"type\",\"spell\"],[\"id\",\"immolate\"],[\"bonus\",false],[\"ply\",3]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"h6→h5\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",4]]],[\"o\",[[\"color\",\"w\"],[\"text\",\"Immolation · c2\"],[\"type\",\"spell\"],[\"id\",\"immolate\"],[\"bonus\",false],[\"ply\",5]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"g7→g6\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",6]]],[\"o\",[[\"color\",\"w\"],[\"text\",\"Boule de feu (bonus) · d4\"],[\"type\",\"spell\"],[\"id\",\"fireball\"],[\"bonus\",true],[\"ply\",6]]],[\"o\",[[\"color\",\"w\"],[\"text\",\"d2→d3\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",7]]]]]],[\"last\",[\"o\",[[\"from\",\"d2\"],[\"to\",\"d3\"],[\"spell\",[\"u\"]]]]],[\"seen\",[\"a\",[[\"a\",[\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -|3:0,3:0,1:0,3:0,2:0,1:0|[[],[],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[[\\\"a1\\\",\\\"w:a1\\\"],[\\\"a2\\\",\\\"w:a2\\\"],[\\\"a7\\\",\\\"b:a7\\\"],[\\\"a8\\\",\\\"b:a8\\\"],[\\\"b1\\\",\\\"w:b1\\\"],[\\\"b2\\\",\\\"w:b2\\\"],[\\\"b7\\\",\\\"b:b7\\\"],[\\\"b8\\\",\\\"b:b8\\\"],[\\\"c1\\\",\\\"w:c1\\\"],[\\\"c2\\\",\\\"w:c2\\\"],[\\\"c7\\\",\\\"b:c7\\\"],[\\\"c8\\\",\\\"b:c8\\\"],[\\\"d1\\\",\\\"w:d1\\\"],[\\\"d2\\\",\\\"w:d2\\\"],[\\\"d7\\\",\\\"b:d7\\\"],[\\\"d8\\\",\\\"b:d8\\\"],[\\\"e1\\\",\\\"w:e1\\\"],[\\\"e2\\\",\\\"w:e2\\\"],[\\\"e7\\\",\\\"b:e7\\\"],[\\\"e8\\\",\\\"b:e8\\\"],[\\\"f1\\\",\\\"w:f1\\\"],[\\\"f2\\\",\\\"w:f2\\\"],[\\\"f7\\\",\\\"b:f7\\\"],[\\\"f8\\\",\\\"b:f8\\\"],[\\\"g1\\\",\\\"w:g1\\\"],[\\\"g2\\\",\\\"w:g2\\\"],[\\\"g7\\\",\\\"b:g7\\\"],[\\\"g8\\\",\\\"b:g8\\\"],[\\\"h1\\\",\\\"w:h1\\\"],[\\\"h2\\\",\\\"w:h2\\\"],[\\\"h7\\\",\\\"b:h7\\\"],[\\\"h8\\\",\\\"b:h8\\\"]]]\",1]],[\"a\",[\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[],[{\\\"immolationId\\\":\\\"w:a2\\\",\\\"flameRemainder\\\":1},{}],[],[],[],null,null,{\\\"w\\\":1,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[[\\\"a1\\\",\\\"w:a1\\\"],[\\\"a2\\\",\\\"w:a2\\\"],[\\\"a7\\\",\\\"b:a7\\\"],[\\\"a8\\\",\\\"b:a8\\\"],[\\\"b1\\\",\\\"w:b1\\\"],[\\\"b2\\\",\\\"w:b2\\\"],[\\\"b7\\\",\\\"b:b7\\\"],[\\\"b8\\\",\\\"b:b8\\\"],[\\\"c1\\\",\\\"w:c1\\\"],[\\\"c2\\\",\\\"w:c2\\\"],[\\\"c7\\\",\\\"b:c7\\\"],[\\\"c8\\\",\\\"b:c8\\\"],[\\\"d1\\\",\\\"w:d1\\\"],[\\\"d2\\\",\\\"w:d2\\\"],[\\\"d7\\\",\\\"b:d7\\\"],[\\\"d8\\\",\\\"b:d8\\\"],[\\\"e1\\\",\\\"w:e1\\\"],[\\\"e2\\\",\\\"w:e2\\\"],[\\\"e7\\\",\\\"b:e7\\\"],[\\\"e8\\\",\\\"b:e8\\\"],[\\\"f1\\\",\\\"w:f1\\\"],[\\\"f2\\\",\\\"w:f2\\\"],[\\\"f7\\\",\\\"b:f7\\\"],[\\\"f8\\\",\\\"b:f8\\\"],[\\\"g1\\\",\\\"w:g1\\\"],[\\\"g2\\\",\\\"w:g2\\\"],[\\\"g7\\\",\\\"b:g7\\\"],[\\\"g8\\\",\\\"b:g8\\\"],[\\\"h1\\\",\\\"w:h1\\\"],[\\\"h2\\\",\\\"w:h2\\\"],[\\\"h7\\\",\\\"b:h7\\\"],[\\\"h8\\\",\\\"b:h8\\\"]]]\",1]],[\"a\",[\"rnbqkbnr/ppppppp1/7p/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[[\\\"h6\\\",{\\\"hasMoved\\\":true}]],[{\\\"immolationId\\\":\\\"w:a2\\\",\\\"flameRemainder\\\":1},{}],[],[],[],null,null,{\\\"w\\\":1,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[[\\\"a1\\\",\\\"w:a1\\\"],[\\\"a2\\\",\\\"w:a2\\\"],[\\\"a7\\\",\\\"b:a7\\\"],[\\\"a8\\\",\\\"b:a8\\\"],[\\\"b1\\\",\\\"w:b1\\\"],[\\\"b2\\\",\\\"w:b2\\\"],[\\\"b7\\\",\\\"b:b7\\\"],[\\\"b8\\\",\\\"b:b8\\\"],[\\\"c1\\\",\\\"w:c1\\\"],[\\\"c2\\\",\\\"w:c2\\\"],[\\\"c7\\\",\\\"b:c7\\\"],[\\\"c8\\\",\\\"b:c8\\\"],[\\\"d1\\\",\\\"w:d1\\\"],[\\\"d2\\\",\\\"w:d2\\\"],[\\\"d7\\\",\\\"b:d7\\\"],[\\\"d8\\\",\\\"b:d8\\\"],[\\\"e1\\\",\\\"w:e1\\\"],[\\\"e2\\\",\\\"w:e2\\\"],[\\\"e7\\\",\\\"b:e7\\\"],[\\\"e8\\\",\\\"b:e8\\\"],[\\\"f1\\\",\\\"w:f1\\\"],[\\\"f2\\\",\\\"w:f2\\\"],[\\\"f7\\\",\\\"b:f7\\\"],[\\\"f8\\\",\\\"b:f8\\\"],[\\\"g1\\\",\\\"w:g1\\\"],[\\\"g2\\\",\\\"w:g2\\\"],[\\\"g7\\\",\\\"b:g7\\\"],[\\\"g8\\\",\\\"b:g8\\\"],[\\\"h1\\\",\\\"w:h1\\\"],[\\\"h2\\\",\\\"w:h2\\\"],[\\\"h6\\\",\\\"b:h7\\\"],[\\\"h8\\\",\\\"b:h8\\\"]]]\",1]],[\"a\",[\"rnbqkbnr/ppppppp1/7p/8/8/8/PPPPPPPP/RNBQKBNR b KQkq -|3:0,1:0,1:0,3:0,2:0,1:0|[[],[[\\\"h6\\\",{\\\"hasMoved\\\":true}]],[{\\\"immolationId\\\":\\\"w:b2\\\",\\\"flameRemainder\\\":2},{}],[],[],[],null,null,{\\\"w\\\":2,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[[\\\"a1\\\",\\\"w:a1\\\"],[\\\"a2\\\",\\\"w:a2\\\"],[\\\"a7\\\",\\\"b:a7\\\"],[\\\"a8\\\",\\\"b:a8\\\"],[\\\"b1\\\",\\\"w:b1\\\"],[\\\"b2\\\",\\\"w:b2\\\"],[\\\"b7\\\",\\\"b:b7\\\"],[\\\"b8\\\",\\\"b:b8\\\"],[\\\"c1\\\",\\\"w:c1\\\"],[\\\"c2\\\",\\\"w:c2\\\"],[\\\"c7\\\",\\\"b:c7\\\"],[\\\"c8\\\",\\\"b:c8\\\"],[\\\"d1\\\",\\\"w:d1\\\"],[\\\"d2\\\",\\\"w:d2\\\"],[\\\"d7\\\",\\\"b:d7\\\"],[\\\"d8\\\",\\\"b:d8\\\"],[\\\"e1\\\",\\\"w:e1\\\"],[\\\"e2\\\",\\\"w:e2\\\"],[\\\"e7\\\",\\\"b:e7\\\"],[\\\"e8\\\",\\\"b:e8\\\"],[\\\"f1\\\",\\\"w:f1\\\"],[\\\"f2\\\",\\\"w:f2\\\"],[\\\"f7\\\",\\\"b:f7\\\"],[\\\"f8\\\",\\\"b:f8\\\"],[\\\"g1\\\",\\\"w:g1\\\"],[\\\"g2\\\",\\\"w:g2\\\"],[\\\"g7\\\",\\\"b:g7\\\"],[\\\"g8\\\",\\\"b:g8\\\"],[\\\"h1\\\",\\\"w:h1\\\"],[\\\"h2\\\",\\\"w:h2\\\"],[\\\"h6\\\",\\\"b:h7\\\"],[\\\"h8\\\",\\\"b:h8\\\"]]]\",1]],[\"a\",[\"rnbqkbnr/ppppppp1/8/7p/8/8/PPPPPPPP/RNBQKBNR w KQkq -|3:0,1:0,1:0,3:0,2:0,1:0|[[],[[\\\"h5\\\",{\\\"hasMoved\\\":true}]],[{\\\"immolationId\\\":\\\"w:b2\\\",\\\"flameRemainder\\\":2},{}],[],[],[],null,null,{\\\"w\\\":2,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[[\\\"a1\\\",\\\"w:a1\\\"],[\\\"a2\\\",\\\"w:a2\\\"],[\\\"a7\\\",\\\"b:a7\\\"],[\\\"a8\\\",\\\"b:a8\\\"],[\\\"b1\\\",\\\"w:b1\\\"],[\\\"b2\\\",\\\"w:b2\\\"],[\\\"b7\\\",\\\"b:b7\\\"],[\\\"b8\\\",\\\"b:b8\\\"],[\\\"c1\\\",\\\"w:c1\\\"],[\\\"c2\\\",\\\"w:c2\\\"],[\\\"c7\\\",\\\"b:c7\\\"],[\\\"c8\\\",\\\"b:c8\\\"],[\\\"d1\\\",\\\"w:d1\\\"],[\\\"d2\\\",\\\"w:d2\\\"],[\\\"d7\\\",\\\"b:d7\\\"],[\\\"d8\\\",\\\"b:d8\\\"],[\\\"e1\\\",\\\"w:e1\\\"],[\\\"e2\\\",\\\"w:e2\\\"],[\\\"e7\\\",\\\"b:e7\\\"],[\\\"e8\\\",\\\"b:e8\\\"],[\\\"f1\\\",\\\"w:f1\\\"],[\\\"f2\\\",\\\"w:f2\\\"],[\\\"f7\\\",\\\"b:f7\\\"],[\\\"f8\\\",\\\"b:f8\\\"],[\\\"g1\\\",\\\"w:g1\\\"],[\\\"g2\\\",\\\"w:g2\\\"],[\\\"g7\\\",\\\"b:g7\\\"],[\\\"g8\\\",\\\"b:g8\\\"],[\\\"h1\\\",\\\"w:h1\\\"],[\\\"h2\\\",\\\"w:h2\\\"],[\\\"h5\\\",\\\"b:h7\\\"],[\\\"h8\\\",\\\"b:h8\\\"]]]\",1]],[\"a\",[\"rnbqkbnr/ppppppp1/8/7p/8/8/PPPPPPPP/RNBQKBNR b KQkq -|3:0,0:0,1:0,3:0,2:0,1:0|[[],[[\\\"h5\\\",{\\\"hasMoved\\\":true}]],[{\\\"immolationId\\\":\\\"w:c2\\\"},{}],[],[],[],null,null,{\\\"w\\\":3,\\\"b\\\":0},{\\\"w\\\":1,\\\"b\\\":0},true,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[[\\\"a1\\\",\\\"w:a1\\\"],[\\\"a2\\\",\\\"w:a2\\\"],[\\\"a7\\\",\\\"b:a7\\\"],[\\\"a8\\\",\\\"b:a8\\\"],[\\\"b1\\\",\\\"w:b1\\\"],[\\\"b2\\\",\\\"w:b2\\\"],[\\\"b7\\\",\\\"b:b7\\\"],[\\\"b8\\\",\\\"b:b8\\\"],[\\\"c1\\\",\\\"w:c1\\\"],[\\\"c2\\\",\\\"w:c2\\\"],[\\\"c7\\\",\\\"b:c7\\\"],[\\\"c8\\\",\\\"b:c8\\\"],[\\\"d1\\\",\\\"w:d1\\\"],[\\\"d2\\\",\\\"w:d2\\\"],[\\\"d7\\\",\\\"b:d7\\\"],[\\\"d8\\\",\\\"b:d8\\\"],[\\\"e1\\\",\\\"w:e1\\\"],[\\\"e2\\\",\\\"w:e2\\\"],[\\\"e7\\\",\\\"b:e7\\\"],[\\\"e8\\\",\\\"b:e8\\\"],[\\\"f1\\\",\\\"w:f1\\\"],[\\\"f2\\\",\\\"w:f2\\\"],[\\\"f7\\\",\\\"b:f7\\\"],[\\\"f8\\\",\\\"b:f8\\\"],[\\\"g1\\\",\\\"w:g1\\\"],[\\\"g2\\\",\\\"w:g2\\\"],[\\\"g7\\\",\\\"b:g7\\\"],[\\\"g8\\\",\\\"b:g8\\\"],[\\\"h1\\\",\\\"w:h1\\\"],[\\\"h2\\\",\\\"w:h2\\\"],[\\\"h5\\\",\\\"b:h7\\\"],[\\\"h8\\\",\\\"b:h8\\\"]]]\",1]],[\"a\",[\"rnbqkbnr/pppppp2/6p1/7p/8/8/PPPPPPPP/RNBQKBNR w KQkq -|3:0,0:0,1:0,3:0,2:0,1:0|[[],[[\\\"g6\\\",{\\\"hasMoved\\\":true}],[\\\"h5\\\",{\\\"hasMoved\\\":true}]],[{\\\"immolationId\\\":\\\"w:c2\\\"},{}],[],[],[],null,null,{\\\"w\\\":3,\\\"b\\\":0},{\\\"w\\\":1,\\\"b\\\":0},true,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[[\\\"a1\\\",\\\"w:a1\\\"],[\\\"a2\\\",\\\"w:a2\\\"],[\\\"a7\\\",\\\"b:a7\\\"],[\\\"a8\\\",\\\"b:a8\\\"],[\\\"b1\\\",\\\"w:b1\\\"],[\\\"b2\\\",\\\"w:b2\\\"],[\\\"b7\\\",\\\"b:b7\\\"],[\\\"b8\\\",\\\"b:b8\\\"],[\\\"c1\\\",\\\"w:c1\\\"],[\\\"c2\\\",\\\"w:c2\\\"],[\\\"c7\\\",\\\"b:c7\\\"],[\\\"c8\\\",\\\"b:c8\\\"],[\\\"d1\\\",\\\"w:d1\\\"],[\\\"d2\\\",\\\"w:d2\\\"],[\\\"d7\\\",\\\"b:d7\\\"],[\\\"d8\\\",\\\"b:d8\\\"],[\\\"e1\\\",\\\"w:e1\\\"],[\\\"e2\\\",\\\"w:e2\\\"],[\\\"e7\\\",\\\"b:e7\\\"],[\\\"e8\\\",\\\"b:e8\\\"],[\\\"f1\\\",\\\"w:f1\\\"],[\\\"f2\\\",\\\"w:f2\\\"],[\\\"f7\\\",\\\"b:f7\\\"],[\\\"f8\\\",\\\"b:f8\\\"],[\\\"g1\\\",\\\"w:g1\\\"],[\\\"g2\\\",\\\"w:g2\\\"],[\\\"g6\\\",\\\"b:g7\\\"],[\\\"g8\\\",\\\"b:g8\\\"],[\\\"h1\\\",\\\"w:h1\\\"],[\\\"h2\\\",\\\"w:h2\\\"],[\\\"h5\\\",\\\"b:h7\\\"],[\\\"h8\\\",\\\"b:h8\\\"]]]\",1]],[\"a\",[\"rnbqkbnr/pppppp2/6p1/7p/8/8/PPPPPPPP/RNBQKBNR w KQkq -|3:0,0:0,1:0,3:0,2:0,1:0|[[[\\\"d4\\\",\\\"fire\\\",\\\"w\\\",4,null,null,null,null,null]],[[\\\"g6\\\",{\\\"hasMoved\\\":true}],[\\\"h5\\\",{\\\"hasMoved\\\":true}]],[{\\\"immolationId\\\":\\\"w:c2\\\"},{}],[],[],[],null,null,{\\\"w\\\":3,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[[\\\"a1\\\",\\\"w:a1\\\"],[\\\"a2\\\",\\\"w:a2\\\"],[\\\"a7\\\",\\\"b:a7\\\"],[\\\"a8\\\",\\\"b:a8\\\"],[\\\"b1\\\",\\\"w:b1\\\"],[\\\"b2\\\",\\\"w:b2\\\"],[\\\"b7\\\",\\\"b:b7\\\"],[\\\"b8\\\",\\\"b:b8\\\"],[\\\"c1\\\",\\\"w:c1\\\"],[\\\"c2\\\",\\\"w:c2\\\"],[\\\"c7\\\",\\\"b:c7\\\"],[\\\"c8\\\",\\\"b:c8\\\"],[\\\"d1\\\",\\\"w:d1\\\"],[\\\"d2\\\",\\\"w:d2\\\"],[\\\"d7\\\",\\\"b:d7\\\"],[\\\"d8\\\",\\\"b:d8\\\"],[\\\"e1\\\",\\\"w:e1\\\"],[\\\"e2\\\",\\\"w:e2\\\"],[\\\"e7\\\",\\\"b:e7\\\"],[\\\"e8\\\",\\\"b:e8\\\"],[\\\"f1\\\",\\\"w:f1\\\"],[\\\"f2\\\",\\\"w:f2\\\"],[\\\"f7\\\",\\\"b:f7\\\"],[\\\"f8\\\",\\\"b:f8\\\"],[\\\"g1\\\",\\\"w:g1\\\"],[\\\"g2\\\",\\\"w:g2\\\"],[\\\"g6\\\",\\\"b:g7\\\"],[\\\"g8\\\",\\\"b:g8\\\"],[\\\"h1\\\",\\\"w:h1\\\"],[\\\"h2\\\",\\\"w:h2\\\"],[\\\"h5\\\",\\\"b:h7\\\"],[\\\"h8\\\",\\\"b:h8\\\"]]]\",1]],[\"a\",[\"rnbqkbnr/pppppp2/6p1/7p/8/3P4/PPP1PPPP/RNBQKBNR b KQkq -|3:0,0:0,1:0,3:0,2:0,1:0|[[[\\\"d4\\\",\\\"fire\\\",\\\"w\\\",3,null,null,null,null,null]],[[\\\"d3\\\",{\\\"hasMoved\\\":true}],[\\\"g6\\\",{\\\"hasMoved\\\":true}],[\\\"h5\\\",{\\\"hasMoved\\\":true}]],[{\\\"immolationId\\\":\\\"w:c2\\\",\\\"flameRemainder\\\":1},{}],[],[],[],null,null,{\\\"w\\\":4,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[[\\\"a1\\\",\\\"w:a1\\\"],[\\\"a2\\\",\\\"w:a2\\\"],[\\\"a7\\\",\\\"b:a7\\\"],[\\\"a8\\\",\\\"b:a8\\\"],[\\\"b1\\\",\\\"w:b1\\\"],[\\\"b2\\\",\\\"w:b2\\\"],[\\\"b7\\\",\\\"b:b7\\\"],[\\\"b8\\\",\\\"b:b8\\\"],[\\\"c1\\\",\\\"w:c1\\\"],[\\\"c2\\\",\\\"w:c2\\\"],[\\\"c7\\\",\\\"b:c7\\\"],[\\\"c8\\\",\\\"b:c8\\\"],[\\\"d1\\\",\\\"w:d1\\\"],[\\\"d3\\\",\\\"w:d2\\\"],[\\\"d7\\\",\\\"b:d7\\\"],[\\\"d8\\\",\\\"b:d8\\\"],[\\\"e1\\\",\\\"w:e1\\\"],[\\\"e2\\\",\\\"w:e2\\\"],[\\\"e7\\\",\\\"b:e7\\\"],[\\\"e8\\\",\\\"b:e8\\\"],[\\\"f1\\\",\\\"w:f1\\\"],[\\\"f2\\\",\\\"w:f2\\\"],[\\\"f7\\\",\\\"b:f7\\\"],[\\\"f8\\\",\\\"b:f8\\\"],[\\\"g1\\\",\\\"w:g1\\\"],[\\\"g2\\\",\\\"w:g2\\\"],[\\\"g6\\\",\\\"b:g7\\\"],[\\\"g8\\\",\\\"b:g8\\\"],[\\\"h1\\\",\\\"w:h1\\\"],[\\\"h2\\\",\\\"w:h2\\\"],[\\\"h5\\\",\\\"b:h7\\\"],[\\\"h8\\\",\\\"b:h8\\\"]]]\",1]]]]]]]]",
+        "digest": "6fa25b8699cef67497f7afc7ec56db2ff9d90bbc9f533bc2026f8db87bc9ba51"
+      },
+      "entries": [
+        {
+          "version": 1,
+          "engineVersion": "0.14.2",
+          "seq": 1,
+          "seat": "w",
+          "actionId": "fixture-ember-0",
+          "intent": {
+            "kind": "spell",
+            "spellId": "immolate",
+            "from": "a2",
+            "to": "a2"
+          },
+          "beforeDigest": "d2bf24beb630f04755a8c955d0009a000b8ceadfacabd09563d2678a3cc9296a",
+          "afterDigest": "ef35a41f21d546772a2af62d689c8964d599c4efad2160415d4a47754038cf5a",
+          "bonus": false,
+          "visible": {
+            "seq": 1,
+            "seat": "w",
+            "kind": "spell",
+            "spellId": "immolate",
+            "bonus": false,
+            "ply": 1
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "a2",
+                  "id": "w:a2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "a2",
+                  "id": "w:a2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": [
+                    {
+                      "kind": "mark",
+                      "icon": "♨",
+                      "label": "Immolation",
+                      "turns": null,
+                      "count": null,
+                      "rule": "Produit 1 Flamme à la fin de ton tour. Ignore immobilisation, capture interdite, réduction de portée et déplacement forcé adverse ; reste capturable."
+                    }
+                  ]
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "w",
+                  "frame": "ember",
+                  "turn": 1,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "fireball",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "immolate",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "inferno",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [
+                    {
+                      "kind": "pill",
+                      "label": "Flammes",
+                      "value": 0
+                    },
+                    {
+                      "kind": "segments",
+                      "label": "Prochain bonus feu",
+                      "current": 0,
+                      "max": 3
+                    }
+                  ],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "w",
+                  "frame": "ember",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "fireball",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "immolate",
+                      "remaining": 2,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "inferno",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [
+                    {
+                      "kind": "pill",
+                      "label": "Flammes",
+                      "value": 1
+                    },
+                    {
+                      "kind": "segments",
+                      "label": "Prochain bonus feu",
+                      "current": 1,
+                      "max": 3
+                    }
+                  ],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.2",
+          "seq": 2,
+          "seat": "b",
+          "actionId": "fixture-ember-1",
+          "intent": {
+            "kind": "move",
+            "from": "h7",
+            "to": "h6"
+          },
+          "beforeDigest": "ef35a41f21d546772a2af62d689c8964d599c4efad2160415d4a47754038cf5a",
+          "afterDigest": "9cfafe2a5e3eff630ca0d98d4866ab22aef7e14eb1184e9adef70e84a0b0f977",
+          "bonus": false,
+          "visible": {
+            "seq": 2,
+            "seat": "b",
+            "kind": "move",
+            "bonus": false,
+            "ply": 2
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "h7",
+                  "id": "b:h7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "h6",
+                  "id": "b:h7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "b",
+                  "frame": "volt",
+                  "turn": 1,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "speed",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "shield",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "discharge",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "b",
+                  "frame": "volt",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "speed",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "shield",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "discharge",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.2",
+          "seq": 3,
+          "seat": "w",
+          "actionId": "fixture-ember-2",
+          "intent": {
+            "kind": "spell",
+            "spellId": "immolate",
+            "from": "b2",
+            "to": "b2"
+          },
+          "beforeDigest": "9cfafe2a5e3eff630ca0d98d4866ab22aef7e14eb1184e9adef70e84a0b0f977",
+          "afterDigest": "67ae7804c294d55235f0c183339be83932a727e36ef68026fd7b934169f85f08",
+          "bonus": false,
+          "visible": {
+            "seq": 3,
+            "seat": "w",
+            "kind": "spell",
+            "spellId": "immolate",
+            "bonus": false,
+            "ply": 3
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "a2",
+                  "id": "w:a2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": [
+                    {
+                      "kind": "mark",
+                      "icon": "♨",
+                      "label": "Immolation",
+                      "turns": null,
+                      "count": null,
+                      "rule": "Produit 1 Flamme à la fin de ton tour. Ignore immobilisation, capture interdite, réduction de portée et déplacement forcé adverse ; reste capturable."
+                    }
+                  ]
+                },
+                "after": {
+                  "square": "a2",
+                  "id": "w:a2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              },
+              {
+                "before": {
+                  "square": "b2",
+                  "id": "w:b2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "b2",
+                  "id": "w:b2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": [
+                    {
+                      "kind": "mark",
+                      "icon": "♨",
+                      "label": "Immolation",
+                      "turns": null,
+                      "count": null,
+                      "rule": "Produit 1 Flamme à la fin de ton tour. Ignore immobilisation, capture interdite, réduction de portée et déplacement forcé adverse ; reste capturable."
+                    }
+                  ]
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "w",
+                  "frame": "ember",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "fireball",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "immolate",
+                      "remaining": 2,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "inferno",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [
+                    {
+                      "kind": "pill",
+                      "label": "Flammes",
+                      "value": 1
+                    },
+                    {
+                      "kind": "segments",
+                      "label": "Prochain bonus feu",
+                      "current": 1,
+                      "max": 3
+                    }
+                  ],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "w",
+                  "frame": "ember",
+                  "turn": 3,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "fireball",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "immolate",
+                      "remaining": 1,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "inferno",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [
+                    {
+                      "kind": "pill",
+                      "label": "Flammes",
+                      "value": 2
+                    },
+                    {
+                      "kind": "segments",
+                      "label": "Prochain bonus feu",
+                      "current": 2,
+                      "max": 3
+                    }
+                  ],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.2",
+          "seq": 4,
+          "seat": "b",
+          "actionId": "fixture-ember-3",
+          "intent": {
+            "kind": "move",
+            "from": "h6",
+            "to": "h5"
+          },
+          "beforeDigest": "67ae7804c294d55235f0c183339be83932a727e36ef68026fd7b934169f85f08",
+          "afterDigest": "cf14dd494554f44875ebdc2691b6d45aa794d6c9ae80b28f7f540a0bc4bda258",
+          "bonus": false,
+          "visible": {
+            "seq": 4,
+            "seat": "b",
+            "kind": "move",
+            "bonus": false,
+            "ply": 4
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "h6",
+                  "id": "b:h7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "h5",
+                  "id": "b:h7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "b",
+                  "frame": "volt",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "speed",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "shield",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "discharge",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "b",
+                  "frame": "volt",
+                  "turn": 3,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "speed",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "shield",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "discharge",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.2",
+          "seq": 5,
+          "seat": "w",
+          "actionId": "fixture-ember-4",
+          "intent": {
+            "kind": "spell",
+            "spellId": "immolate",
+            "from": "c2",
+            "to": "c2"
+          },
+          "beforeDigest": "cf14dd494554f44875ebdc2691b6d45aa794d6c9ae80b28f7f540a0bc4bda258",
+          "afterDigest": "bd30bad5ad119981e47ea8008caef68b7a26ffb5a02f84187abe639a1a6d0dcb",
+          "bonus": false,
+          "visible": {
+            "seq": 5,
+            "seat": "w",
+            "kind": "spell",
+            "spellId": "immolate",
+            "bonus": false,
+            "ply": 5
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "b2",
+                  "id": "w:b2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": [
+                    {
+                      "kind": "mark",
+                      "icon": "♨",
+                      "label": "Immolation",
+                      "turns": null,
+                      "count": null,
+                      "rule": "Produit 1 Flamme à la fin de ton tour. Ignore immobilisation, capture interdite, réduction de portée et déplacement forcé adverse ; reste capturable."
+                    }
+                  ]
+                },
+                "after": {
+                  "square": "b2",
+                  "id": "w:b2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              },
+              {
+                "before": {
+                  "square": "c2",
+                  "id": "w:c2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "c2",
+                  "id": "w:c2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": [
+                    {
+                      "kind": "mark",
+                      "icon": "♨",
+                      "label": "Immolation",
+                      "turns": null,
+                      "count": null,
+                      "rule": "Produit 1 Flamme à la fin de ton tour. Ignore immobilisation, capture interdite, réduction de portée et déplacement forcé adverse ; reste capturable."
+                    }
+                  ]
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "w",
+                  "frame": "ember",
+                  "turn": 3,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "fireball",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "immolate",
+                      "remaining": 1,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "inferno",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [
+                    {
+                      "kind": "pill",
+                      "label": "Flammes",
+                      "value": 2
+                    },
+                    {
+                      "kind": "segments",
+                      "label": "Prochain bonus feu",
+                      "current": 2,
+                      "max": 3
+                    }
+                  ],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "w",
+                  "frame": "ember",
+                  "turn": 4,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "fireball",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": true,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "immolate",
+                      "remaining": 0,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "inferno",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [
+                    {
+                      "kind": "pill",
+                      "label": "Flammes",
+                      "value": 3
+                    },
+                    {
+                      "kind": "segments",
+                      "label": "Prochain bonus feu",
+                      "current": 0,
+                      "max": 3
+                    }
+                  ],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.2",
+          "seq": 6,
+          "seat": "b",
+          "actionId": "fixture-ember-5",
+          "intent": {
+            "kind": "move",
+            "from": "g7",
+            "to": "g6"
+          },
+          "beforeDigest": "bd30bad5ad119981e47ea8008caef68b7a26ffb5a02f84187abe639a1a6d0dcb",
+          "afterDigest": "1bb67fee7caacd457a7ac7f29c390c8e3ed1e981c1247815d9501b3e4026fabd",
+          "bonus": false,
+          "visible": {
+            "seq": 6,
+            "seat": "b",
+            "kind": "move",
+            "bonus": false,
+            "ply": 6
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "g7",
+                  "id": "b:g7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "g6",
+                  "id": "b:g7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "b",
+                  "frame": "volt",
+                  "turn": 3,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "speed",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "shield",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "discharge",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "b",
+                  "frame": "volt",
+                  "turn": 4,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "speed",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "shield",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "discharge",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.2",
+          "seq": 7,
+          "seat": "w",
+          "actionId": "fixture-ember-6",
+          "intent": {
+            "kind": "spell",
+            "spellId": "fireball",
+            "from": "d4",
+            "to": "d4"
+          },
+          "beforeDigest": "1bb67fee7caacd457a7ac7f29c390c8e3ed1e981c1247815d9501b3e4026fabd",
+          "afterDigest": "cc69c8ffbaa0369dbf603a04960b3cd2bf46507cb71c256ac2949ab2ad73d862",
+          "bonus": true,
+          "visible": {
+            "seq": 7,
+            "seat": "w",
+            "kind": "spell",
+            "spellId": "fireball",
+            "bonus": true,
+            "ply": 6
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [],
+            "terrain": [
+              {
+                "before": null,
+                "after": {
+                  "square": "d4",
+                  "terrainKind": "fire",
+                  "mode": null,
+                  "group": null,
+                  "kind": "hazard",
+                  "icon": "▲",
+                  "label": "Feu",
+                  "rule": "Empêche l’occupation et la traversée sauf immunité au feu (Ember, Nezha, Temple, Démons et feu allié d’Uriel).",
+                  "owner": "w",
+                  "turns": 2,
+                  "exit": null
+                }
+              }
+            ],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "w",
+                  "frame": "ember",
+                  "turn": 4,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "fireball",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": true,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "immolate",
+                      "remaining": 0,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "inferno",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [
+                    {
+                      "kind": "pill",
+                      "label": "Flammes",
+                      "value": 3
+                    },
+                    {
+                      "kind": "segments",
+                      "label": "Prochain bonus feu",
+                      "current": 0,
+                      "max": 3
+                    }
+                  ],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "w",
+                  "frame": "ember",
+                  "turn": 4,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "fireball",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "immolate",
+                      "remaining": 0,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "inferno",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [
+                    {
+                      "kind": "pill",
+                      "label": "Flammes",
+                      "value": 3
+                    },
+                    {
+                      "kind": "segments",
+                      "label": "Prochain bonus feu",
+                      "current": 0,
+                      "max": 3
+                    }
+                  ],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.2",
+          "seq": 8,
+          "seat": "w",
+          "actionId": "fixture-ember-7",
+          "intent": {
+            "kind": "move",
+            "from": "d2",
+            "to": "d3"
+          },
+          "beforeDigest": "cc69c8ffbaa0369dbf603a04960b3cd2bf46507cb71c256ac2949ab2ad73d862",
+          "afterDigest": "6fa25b8699cef67497f7afc7ec56db2ff9d90bbc9f533bc2026f8db87bc9ba51",
+          "bonus": false,
+          "visible": {
+            "seq": 8,
+            "seat": "w",
+            "kind": "move",
+            "bonus": false,
+            "ply": 7
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "d2",
+                  "id": "w:d2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "d3",
+                  "id": "w:d2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "w",
+                  "frame": "ember",
+                  "turn": 4,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "fireball",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "immolate",
+                      "remaining": 0,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "inferno",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [
+                    {
+                      "kind": "pill",
+                      "label": "Flammes",
+                      "value": 3
+                    },
+                    {
+                      "kind": "segments",
+                      "label": "Prochain bonus feu",
+                      "current": 0,
+                      "max": 3
+                    }
+                  ],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "w",
+                  "frame": "ember",
+                  "turn": 5,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "fireball",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "immolate",
+                      "remaining": 0,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "inferno",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [
+                    {
+                      "kind": "pill",
+                      "label": "Flammes",
+                      "value": 4
+                    },
+                    {
+                      "kind": "segments",
+                      "label": "Prochain bonus feu",
+                      "current": 1,
+                      "max": 3
+                    }
+                  ],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "match": {
+        "schema": "echiquier.ai-replay.match",
+        "schemaVersion": 1,
+        "engineVersion": "0.14.2",
+        "codecVersion": 1,
+        "matchId": "archive-0142-ember",
+        "mode": "cpu",
+        "track": "discovery",
+        "status": "interrupted",
+        "startedAt": "2026-12-28T20:00:00.000Z",
+        "updatedAt": "2026-12-28T20:00:00.000Z",
+        "initial": {
+          "frames": {
+            "w": "ember",
+            "b": "volt"
+          },
+          "rapid": true,
+          "kitLevels": {
+            "w": 3,
+            "b": 3
+          },
+          "rngSeed": 42,
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "customFen": false,
+          "stateHash": "d2bf24beb630f04755a8c955d0009a000b8ceadfacabd09563d2678a3cc9296a"
+        },
+        "actions": [
+          {
+            "seq": 1,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "spell",
+              "spellId": "immolate",
+              "from": "a2",
+              "to": "a2"
+            },
+            "bonus": false,
+            "ply": 1,
+            "turns": {
+              "w": 1,
+              "b": 0
+            },
+            "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 1 1",
+            "rollIndex": 0,
+            "stateHash": "ef35a41f21d546772a2af62d689c8964d599c4efad2160415d4a47754038cf5a"
+          },
+          {
+            "seq": 2,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "h7",
+              "to": "h6"
+            },
+            "bonus": false,
+            "ply": 2,
+            "turns": {
+              "w": 1,
+              "b": 1
+            },
+            "fen": "rnbqkbnr/ppppppp1/7p/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 2",
+            "rollIndex": 0,
+            "stateHash": "9cfafe2a5e3eff630ca0d98d4866ab22aef7e14eb1184e9adef70e84a0b0f977"
+          },
+          {
+            "seq": 3,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "spell",
+              "spellId": "immolate",
+              "from": "b2",
+              "to": "b2"
+            },
+            "bonus": false,
+            "ply": 3,
+            "turns": {
+              "w": 2,
+              "b": 1
+            },
+            "fen": "rnbqkbnr/ppppppp1/7p/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 1 2",
+            "rollIndex": 0,
+            "stateHash": "67ae7804c294d55235f0c183339be83932a727e36ef68026fd7b934169f85f08"
+          },
+          {
+            "seq": 4,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "h6",
+              "to": "h5"
+            },
+            "bonus": false,
+            "ply": 4,
+            "turns": {
+              "w": 2,
+              "b": 2
+            },
+            "fen": "rnbqkbnr/ppppppp1/8/7p/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 3",
+            "rollIndex": 0,
+            "stateHash": "cf14dd494554f44875ebdc2691b6d45aa794d6c9ae80b28f7f540a0bc4bda258"
+          },
+          {
+            "seq": 5,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "spell",
+              "spellId": "immolate",
+              "from": "c2",
+              "to": "c2"
+            },
+            "bonus": false,
+            "ply": 5,
+            "turns": {
+              "w": 3,
+              "b": 2
+            },
+            "fen": "rnbqkbnr/ppppppp1/8/7p/8/8/PPPPPPPP/RNBQKBNR b KQkq - 1 3",
+            "rollIndex": 0,
+            "stateHash": "bd30bad5ad119981e47ea8008caef68b7a26ffb5a02f84187abe639a1a6d0dcb"
+          },
+          {
+            "seq": 6,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "g7",
+              "to": "g6"
+            },
+            "bonus": false,
+            "ply": 6,
+            "turns": {
+              "w": 3,
+              "b": 3
+            },
+            "fen": "rnbqkbnr/pppppp2/6p1/7p/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 4",
+            "rollIndex": 0,
+            "stateHash": "1bb67fee7caacd457a7ac7f29c390c8e3ed1e981c1247815d9501b3e4026fabd"
+          },
+          {
+            "seq": 7,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "spell",
+              "spellId": "fireball",
+              "from": "d4",
+              "to": "d4"
+            },
+            "bonus": true,
+            "ply": 6,
+            "turns": {
+              "w": 3,
+              "b": 3
+            },
+            "fen": "rnbqkbnr/pppppp2/6p1/7p/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 4",
+            "rollIndex": 0,
+            "stateHash": "cc69c8ffbaa0369dbf603a04960b3cd2bf46507cb71c256ac2949ab2ad73d862"
+          },
+          {
+            "seq": 8,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "d2",
+              "to": "d3"
+            },
+            "bonus": false,
+            "ply": 7,
+            "turns": {
+              "w": 4,
+              "b": 3
+            },
+            "fen": "rnbqkbnr/pppppp2/6p1/7p/8/3P4/PPP1PPPP/RNBQKBNR b KQkq - 0 4",
+            "rollIndex": 0,
+            "stateHash": "6fa25b8699cef67497f7afc7ec56db2ff9d90bbc9f533bc2026f8db87bc9ba51"
+          }
+        ],
+        "result": null
+      }
+    },
+    {
+      "id": "trinity",
+      "initial": {
+        "canonical": "[\"echiquier.private-state\",1,\"0.14.2\",[\"o\",[[\"fen\",\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\"],[\"rapid\",true],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",42],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"trinity\"],[\"b\",\"volt\"]]]],[\"turns\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"well\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"vampire\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"blessing\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]],[\"b\",[\"o\",[[\"speed\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"shield\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"discharge\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]]]]],[\"ply\",0],[\"terrain\",[\"o\",[]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[]]],[\"team\",[\"o\",[[\"w\",[\"o\",[]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"a8\",\"b:a8\"],[\"b8\",\"b:b8\"],[\"c8\",\"b:c8\"],[\"d8\",\"b:d8\"],[\"e8\",\"b:e8\"],[\"f8\",\"b:f8\"],[\"g8\",\"b:g8\"],[\"h8\",\"b:h8\"],[\"a7\",\"b:a7\"],[\"b7\",\"b:b7\"],[\"c7\",\"b:c7\"],[\"d7\",\"b:d7\"],[\"e7\",\"b:e7\"],[\"f7\",\"b:f7\"],[\"g7\",\"b:g7\"],[\"h7\",\"b:h7\"],[\"a2\",\"w:a2\"],[\"b2\",\"w:b2\"],[\"c2\",\"w:c2\"],[\"d2\",\"w:d2\"],[\"e2\",\"w:e2\"],[\"f2\",\"w:f2\"],[\"g2\",\"w:g2\"],[\"h2\",\"w:h2\"],[\"a1\",\"w:a1\"],[\"b1\",\"w:b1\"],[\"c1\",\"w:c1\"],[\"d1\",\"w:d1\"],[\"e1\",\"w:e1\"],[\"f1\",\"w:f1\"],[\"g1\",\"w:g1\"],[\"h1\",\"w:h1\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",-1],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[]]],[\"last\",null],[\"seen\",[\"a\",[[\"a\",[\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]]]]]]]]",
+        "digest": "f6b9c39c58ee8c98f54e7e5e21a152d59be3e290288187645b32468029a20985"
+      },
+      "afterFirst": {
+        "canonical": "[\"echiquier.private-state\",1,\"0.14.2\",[\"o\",[[\"fen\",\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 1 1\"],[\"rapid\",true],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",42],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"trinity\"],[\"b\",\"volt\"]]]],[\"turns\",[\"o\",[[\"w\",1],[\"b\",0]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"well\",[\"o\",[[\"remaining\",2],[\"readyAt\",4],[\"unlockAt\",0]]]],[\"vampire\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"blessing\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]],[\"b\",[\"o\",[[\"speed\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"shield\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"discharge\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]]]]],[\"ply\",1],[\"terrain\",[\"o\",[]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[[\"w:a2\",[\"o\",[[\"wellGuard\",2]]]]]]],[\"team\",[\"o\",[[\"w\",[\"o\",[]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"a8\",\"b:a8\"],[\"b8\",\"b:b8\"],[\"c8\",\"b:c8\"],[\"d8\",\"b:d8\"],[\"e8\",\"b:e8\"],[\"f8\",\"b:f8\"],[\"g8\",\"b:g8\"],[\"h8\",\"b:h8\"],[\"a7\",\"b:a7\"],[\"b7\",\"b:b7\"],[\"c7\",\"b:c7\"],[\"d7\",\"b:d7\"],[\"e7\",\"b:e7\"],[\"f7\",\"b:f7\"],[\"g7\",\"b:g7\"],[\"h7\",\"b:h7\"],[\"a2\",\"w:a2\"],[\"b2\",\"w:b2\"],[\"c2\",\"w:c2\"],[\"d2\",\"w:d2\"],[\"e2\",\"w:e2\"],[\"f2\",\"w:f2\"],[\"g2\",\"w:g2\"],[\"h2\",\"w:h2\"],[\"a1\",\"w:a1\"],[\"b1\",\"w:b1\"],[\"c1\",\"w:c1\"],[\"d1\",\"w:d1\"],[\"e1\",\"w:e1\"],[\"f1\",\"w:f1\"],[\"g1\",\"w:g1\"],[\"h1\",\"w:h1\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",-1],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[[\"o\",[[\"color\",\"w\"],[\"text\",\"Puits de vie · a2\"],[\"type\",\"spell\"],[\"id\",\"well\"],[\"bonus\",[\"u\"]],[\"ply\",1]]]]]],[\"last\",[\"o\",[[\"from\",\"a2\"],[\"to\",\"a2\"],[\"spell\",\"well\"]]]],[\"seen\",[\"a\",[[\"a\",[\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq -|2:3,2:0,1:0,3:0,2:0,1:0|[[],[[\\\"a2\\\",{\\\"wellGuard\\\":1}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]]]]]]]]",
+        "digest": "86502493bfd2fdc51115e204c9afd392f155557f993c1df9d52c78ee9c776590"
+      },
+      "final": {
+        "canonical": "[\"echiquier.private-state\",1,\"0.14.2\",[\"o\",[[\"fen\",\"rnbqkbnr/ppppppp1/8/7p/8/P7/1PPPPPPP/RNBQKBNR w KQkq - 0 3\"],[\"rapid\",true],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",42],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"trinity\"],[\"b\",\"volt\"]]]],[\"turns\",[\"o\",[[\"w\",2],[\"b\",2]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"well\",[\"o\",[[\"remaining\",2],[\"readyAt\",4],[\"unlockAt\",0]]]],[\"vampire\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"blessing\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]],[\"b\",[\"o\",[[\"speed\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"shield\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"discharge\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]]]]],[\"ply\",4],[\"terrain\",[\"o\",[]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[[\"w:a2\",[\"o\",[[\"wellGuard\",2],[\"hasMoved\",true]]]],[\"b:h7\",[\"o\",[[\"hasMoved\",true]]]]]]],[\"team\",[\"o\",[[\"w\",[\"o\",[]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"a8\",\"b:a8\"],[\"b8\",\"b:b8\"],[\"c8\",\"b:c8\"],[\"d8\",\"b:d8\"],[\"e8\",\"b:e8\"],[\"f8\",\"b:f8\"],[\"g8\",\"b:g8\"],[\"h8\",\"b:h8\"],[\"a7\",\"b:a7\"],[\"b7\",\"b:b7\"],[\"c7\",\"b:c7\"],[\"d7\",\"b:d7\"],[\"e7\",\"b:e7\"],[\"f7\",\"b:f7\"],[\"g7\",\"b:g7\"],[\"b2\",\"w:b2\"],[\"c2\",\"w:c2\"],[\"d2\",\"w:d2\"],[\"e2\",\"w:e2\"],[\"f2\",\"w:f2\"],[\"g2\",\"w:g2\"],[\"h2\",\"w:h2\"],[\"a1\",\"w:a1\"],[\"b1\",\"w:b1\"],[\"c1\",\"w:c1\"],[\"d1\",\"w:d1\"],[\"e1\",\"w:e1\"],[\"f1\",\"w:f1\"],[\"g1\",\"w:g1\"],[\"h1\",\"w:h1\"],[\"a3\",\"w:a2\"],[\"h5\",\"b:h7\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",-1],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[[\"o\",[[\"color\",\"w\"],[\"text\",\"Puits de vie · a2\"],[\"type\",\"spell\"],[\"id\",\"well\"],[\"bonus\",[\"u\"]],[\"ply\",1]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"h7→h6\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",2]]],[\"o\",[[\"color\",\"w\"],[\"text\",\"a2→a3\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",3]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"h6→h5\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",4]]]]]],[\"last\",[\"o\",[[\"from\",\"h6\"],[\"to\",\"h5\"],[\"spell\",[\"u\"]]]]],[\"seen\",[\"a\",[[\"a\",[\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq -|2:3,2:0,1:0,3:0,2:0,1:0|[[],[[\\\"a2\\\",{\\\"wellGuard\\\":1}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/ppppppp1/7p/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -|2:3,2:0,1:0,3:0,2:0,1:0|[[],[[\\\"h6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/ppppppp1/7p/8/8/P7/1PPPPPPP/RNBQKBNR b KQkq -|2:2,2:0,1:0,3:0,2:0,1:0|[[],[[\\\"a3\\\",{\\\"hasMoved\\\":true}],[\\\"h6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/ppppppp1/8/7p/8/P7/1PPPPPPP/RNBQKBNR w KQkq -|2:2,2:0,1:0,3:0,2:0,1:0|[[],[[\\\"a3\\\",{\\\"hasMoved\\\":true}],[\\\"h5\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]]]]]]]]",
+        "digest": "32c8c5421300d59ffe64fdbc0a28c6ddfe7c39f3548a2bbfb93ecff16b91a063"
+      },
+      "entries": [
+        {
+          "version": 1,
+          "engineVersion": "0.14.2",
+          "seq": 1,
+          "seat": "w",
+          "actionId": "fixture-trinity-0",
+          "intent": {
+            "kind": "spell",
+            "spellId": "well",
+            "from": "a2",
+            "to": "a2"
+          },
+          "beforeDigest": "f6b9c39c58ee8c98f54e7e5e21a152d59be3e290288187645b32468029a20985",
+          "afterDigest": "86502493bfd2fdc51115e204c9afd392f155557f993c1df9d52c78ee9c776590",
+          "bonus": false,
+          "visible": {
+            "seq": 1,
+            "seat": "w",
+            "kind": "spell",
+            "spellId": "well",
+            "bonus": false,
+            "ply": 1
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "w",
+                  "frame": "trinity",
+                  "turn": 1,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "well",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "vampire",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "blessing",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "w",
+                  "frame": "trinity",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "well",
+                      "remaining": 2,
+                      "maxCharges": 3,
+                      "wait": 3,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "vampire",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "blessing",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.2",
+          "seq": 2,
+          "seat": "b",
+          "actionId": "fixture-trinity-1",
+          "intent": {
+            "kind": "move",
+            "from": "h7",
+            "to": "h6"
+          },
+          "beforeDigest": "86502493bfd2fdc51115e204c9afd392f155557f993c1df9d52c78ee9c776590",
+          "afterDigest": "545bb90cdba1fdc39e760134ae07dd57a7b291949332f30d8307f65423a39dfc",
+          "bonus": false,
+          "visible": {
+            "seq": 2,
+            "seat": "b",
+            "kind": "move",
+            "bonus": false,
+            "ply": 2
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "h7",
+                  "id": "b:h7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "h6",
+                  "id": "b:h7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "b",
+                  "frame": "volt",
+                  "turn": 1,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "speed",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "shield",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "discharge",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "b",
+                  "frame": "volt",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "speed",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "shield",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "discharge",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.2",
+          "seq": 3,
+          "seat": "w",
+          "actionId": "fixture-trinity-2",
+          "intent": {
+            "kind": "move",
+            "from": "a2",
+            "to": "a3"
+          },
+          "beforeDigest": "545bb90cdba1fdc39e760134ae07dd57a7b291949332f30d8307f65423a39dfc",
+          "afterDigest": "7ccc23391b507427c8b8ecde8f2f78e5d5abcb2afc1104136737fd1df602ae24",
+          "bonus": false,
+          "visible": {
+            "seq": 3,
+            "seat": "w",
+            "kind": "move",
+            "bonus": false,
+            "ply": 3
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "a2",
+                  "id": "w:a2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "a3",
+                  "id": "w:a2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "w",
+                  "frame": "trinity",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "well",
+                      "remaining": 2,
+                      "maxCharges": 3,
+                      "wait": 3,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "vampire",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "blessing",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "w",
+                  "frame": "trinity",
+                  "turn": 3,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "well",
+                      "remaining": 2,
+                      "maxCharges": 3,
+                      "wait": 2,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "vampire",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "blessing",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.2",
+          "seq": 4,
+          "seat": "b",
+          "actionId": "fixture-trinity-3",
+          "intent": {
+            "kind": "move",
+            "from": "h6",
+            "to": "h5"
+          },
+          "beforeDigest": "7ccc23391b507427c8b8ecde8f2f78e5d5abcb2afc1104136737fd1df602ae24",
+          "afterDigest": "32c8c5421300d59ffe64fdbc0a28c6ddfe7c39f3548a2bbfb93ecff16b91a063",
+          "bonus": false,
+          "visible": {
+            "seq": 4,
+            "seat": "b",
+            "kind": "move",
+            "bonus": false,
+            "ply": 4
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "h6",
+                  "id": "b:h7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "h5",
+                  "id": "b:h7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "b",
+                  "frame": "volt",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "speed",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "shield",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "discharge",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "b",
+                  "frame": "volt",
+                  "turn": 3,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "speed",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "shield",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "discharge",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "match": {
+        "schema": "echiquier.ai-replay.match",
+        "schemaVersion": 1,
+        "engineVersion": "0.14.2",
+        "codecVersion": 1,
+        "matchId": "archive-0142-trinity",
+        "mode": "cpu",
+        "track": "discovery",
+        "status": "interrupted",
+        "startedAt": "2026-12-28T20:00:00.000Z",
+        "updatedAt": "2026-12-28T20:00:00.000Z",
+        "initial": {
+          "frames": {
+            "w": "trinity",
+            "b": "volt"
+          },
+          "rapid": true,
+          "kitLevels": {
+            "w": 3,
+            "b": 3
+          },
+          "rngSeed": 42,
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "customFen": false,
+          "stateHash": "f6b9c39c58ee8c98f54e7e5e21a152d59be3e290288187645b32468029a20985"
+        },
+        "actions": [
+          {
+            "seq": 1,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "spell",
+              "spellId": "well",
+              "from": "a2",
+              "to": "a2"
+            },
+            "bonus": false,
+            "ply": 1,
+            "turns": {
+              "w": 1,
+              "b": 0
+            },
+            "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 1 1",
+            "rollIndex": 0,
+            "stateHash": "86502493bfd2fdc51115e204c9afd392f155557f993c1df9d52c78ee9c776590"
+          },
+          {
+            "seq": 2,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "h7",
+              "to": "h6"
+            },
+            "bonus": false,
+            "ply": 2,
+            "turns": {
+              "w": 1,
+              "b": 1
+            },
+            "fen": "rnbqkbnr/ppppppp1/7p/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 2",
+            "rollIndex": 0,
+            "stateHash": "545bb90cdba1fdc39e760134ae07dd57a7b291949332f30d8307f65423a39dfc"
+          },
+          {
+            "seq": 3,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "a2",
+              "to": "a3"
+            },
+            "bonus": false,
+            "ply": 3,
+            "turns": {
+              "w": 2,
+              "b": 1
+            },
+            "fen": "rnbqkbnr/ppppppp1/7p/8/8/P7/1PPPPPPP/RNBQKBNR b KQkq - 0 2",
+            "rollIndex": 0,
+            "stateHash": "7ccc23391b507427c8b8ecde8f2f78e5d5abcb2afc1104136737fd1df602ae24"
+          },
+          {
+            "seq": 4,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "h6",
+              "to": "h5"
+            },
+            "bonus": false,
+            "ply": 4,
+            "turns": {
+              "w": 2,
+              "b": 2
+            },
+            "fen": "rnbqkbnr/ppppppp1/8/7p/8/P7/1PPPPPPP/RNBQKBNR w KQkq - 0 3",
+            "rollIndex": 0,
+            "stateHash": "32c8c5421300d59ffe64fdbc0a28c6ddfe7c39f3548a2bbfb93ecff16b91a063"
+          }
+        ],
+        "result": null
+      }
+    }
+  ],
+  "aiStore": {
+    "schema": "echiquier.ai-replay.store",
+    "schemaVersion": 1,
+    "matches": [
+      {
+        "schema": "echiquier.ai-replay.match",
+        "schemaVersion": 1,
+        "engineVersion": "0.14.2",
+        "codecVersion": 1,
+        "matchId": "archive-0142-trinity",
+        "mode": "cpu",
+        "track": "discovery",
+        "status": "interrupted",
+        "startedAt": "2026-12-28T20:00:00.000Z",
+        "updatedAt": "2026-12-28T20:00:00.000Z",
+        "initial": {
+          "frames": {
+            "w": "trinity",
+            "b": "volt"
+          },
+          "rapid": true,
+          "kitLevels": {
+            "w": 3,
+            "b": 3
+          },
+          "rngSeed": 42,
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "customFen": false,
+          "stateHash": "f6b9c39c58ee8c98f54e7e5e21a152d59be3e290288187645b32468029a20985"
+        },
+        "actions": [
+          {
+            "seq": 1,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "spell",
+              "spellId": "well",
+              "from": "a2",
+              "to": "a2"
+            },
+            "bonus": false,
+            "ply": 1,
+            "turns": {
+              "w": 1,
+              "b": 0
+            },
+            "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 1 1",
+            "rollIndex": 0,
+            "stateHash": "86502493bfd2fdc51115e204c9afd392f155557f993c1df9d52c78ee9c776590"
+          },
+          {
+            "seq": 2,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "h7",
+              "to": "h6"
+            },
+            "bonus": false,
+            "ply": 2,
+            "turns": {
+              "w": 1,
+              "b": 1
+            },
+            "fen": "rnbqkbnr/ppppppp1/7p/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 2",
+            "rollIndex": 0,
+            "stateHash": "545bb90cdba1fdc39e760134ae07dd57a7b291949332f30d8307f65423a39dfc"
+          },
+          {
+            "seq": 3,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "a2",
+              "to": "a3"
+            },
+            "bonus": false,
+            "ply": 3,
+            "turns": {
+              "w": 2,
+              "b": 1
+            },
+            "fen": "rnbqkbnr/ppppppp1/7p/8/8/P7/1PPPPPPP/RNBQKBNR b KQkq - 0 2",
+            "rollIndex": 0,
+            "stateHash": "7ccc23391b507427c8b8ecde8f2f78e5d5abcb2afc1104136737fd1df602ae24"
+          },
+          {
+            "seq": 4,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "h6",
+              "to": "h5"
+            },
+            "bonus": false,
+            "ply": 4,
+            "turns": {
+              "w": 2,
+              "b": 2
+            },
+            "fen": "rnbqkbnr/ppppppp1/8/7p/8/P7/1PPPPPPP/RNBQKBNR w KQkq - 0 3",
+            "rollIndex": 0,
+            "stateHash": "32c8c5421300d59ffe64fdbc0a28c6ddfe7c39f3548a2bbfb93ecff16b91a063"
+          }
+        ],
+        "result": null
+      },
+      {
+        "schema": "echiquier.ai-replay.match",
+        "schemaVersion": 1,
+        "engineVersion": "0.14.2",
+        "codecVersion": 1,
+        "matchId": "archive-0142-ember",
+        "mode": "cpu",
+        "track": "discovery",
+        "status": "interrupted",
+        "startedAt": "2026-12-28T20:00:00.000Z",
+        "updatedAt": "2026-12-28T20:00:00.000Z",
+        "initial": {
+          "frames": {
+            "w": "ember",
+            "b": "volt"
+          },
+          "rapid": true,
+          "kitLevels": {
+            "w": 3,
+            "b": 3
+          },
+          "rngSeed": 42,
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "customFen": false,
+          "stateHash": "d2bf24beb630f04755a8c955d0009a000b8ceadfacabd09563d2678a3cc9296a"
+        },
+        "actions": [
+          {
+            "seq": 1,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "spell",
+              "spellId": "immolate",
+              "from": "a2",
+              "to": "a2"
+            },
+            "bonus": false,
+            "ply": 1,
+            "turns": {
+              "w": 1,
+              "b": 0
+            },
+            "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 1 1",
+            "rollIndex": 0,
+            "stateHash": "ef35a41f21d546772a2af62d689c8964d599c4efad2160415d4a47754038cf5a"
+          },
+          {
+            "seq": 2,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "h7",
+              "to": "h6"
+            },
+            "bonus": false,
+            "ply": 2,
+            "turns": {
+              "w": 1,
+              "b": 1
+            },
+            "fen": "rnbqkbnr/ppppppp1/7p/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 2",
+            "rollIndex": 0,
+            "stateHash": "9cfafe2a5e3eff630ca0d98d4866ab22aef7e14eb1184e9adef70e84a0b0f977"
+          },
+          {
+            "seq": 3,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "spell",
+              "spellId": "immolate",
+              "from": "b2",
+              "to": "b2"
+            },
+            "bonus": false,
+            "ply": 3,
+            "turns": {
+              "w": 2,
+              "b": 1
+            },
+            "fen": "rnbqkbnr/ppppppp1/7p/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 1 2",
+            "rollIndex": 0,
+            "stateHash": "67ae7804c294d55235f0c183339be83932a727e36ef68026fd7b934169f85f08"
+          },
+          {
+            "seq": 4,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "h6",
+              "to": "h5"
+            },
+            "bonus": false,
+            "ply": 4,
+            "turns": {
+              "w": 2,
+              "b": 2
+            },
+            "fen": "rnbqkbnr/ppppppp1/8/7p/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 3",
+            "rollIndex": 0,
+            "stateHash": "cf14dd494554f44875ebdc2691b6d45aa794d6c9ae80b28f7f540a0bc4bda258"
+          },
+          {
+            "seq": 5,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "spell",
+              "spellId": "immolate",
+              "from": "c2",
+              "to": "c2"
+            },
+            "bonus": false,
+            "ply": 5,
+            "turns": {
+              "w": 3,
+              "b": 2
+            },
+            "fen": "rnbqkbnr/ppppppp1/8/7p/8/8/PPPPPPPP/RNBQKBNR b KQkq - 1 3",
+            "rollIndex": 0,
+            "stateHash": "bd30bad5ad119981e47ea8008caef68b7a26ffb5a02f84187abe639a1a6d0dcb"
+          },
+          {
+            "seq": 6,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "g7",
+              "to": "g6"
+            },
+            "bonus": false,
+            "ply": 6,
+            "turns": {
+              "w": 3,
+              "b": 3
+            },
+            "fen": "rnbqkbnr/pppppp2/6p1/7p/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 4",
+            "rollIndex": 0,
+            "stateHash": "1bb67fee7caacd457a7ac7f29c390c8e3ed1e981c1247815d9501b3e4026fabd"
+          },
+          {
+            "seq": 7,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "spell",
+              "spellId": "fireball",
+              "from": "d4",
+              "to": "d4"
+            },
+            "bonus": true,
+            "ply": 6,
+            "turns": {
+              "w": 3,
+              "b": 3
+            },
+            "fen": "rnbqkbnr/pppppp2/6p1/7p/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 4",
+            "rollIndex": 0,
+            "stateHash": "cc69c8ffbaa0369dbf603a04960b3cd2bf46507cb71c256ac2949ab2ad73d862"
+          },
+          {
+            "seq": 8,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "d2",
+              "to": "d3"
+            },
+            "bonus": false,
+            "ply": 7,
+            "turns": {
+              "w": 4,
+              "b": 3
+            },
+            "fen": "rnbqkbnr/pppppp2/6p1/7p/8/3P4/PPP1PPPP/RNBQKBNR b KQkq - 0 4",
+            "rollIndex": 0,
+            "stateHash": "6fa25b8699cef67497f7afc7ec56db2ff9d90bbc9f533bc2026f8db87bc9ba51"
+          }
+        ],
+        "result": null
+      }
+    ]
+  },
+  "aiBundle": {
+    "schema": "echiquier.ai-replay.bundle",
+    "schemaVersion": 1,
+    "engineVersion": "0.14.2",
+    "exportedAt": "2026-12-28T20:00:00.000Z",
+    "matchCount": 2,
+    "verificationScope": "same-engine-replay",
+    "proofNote": "Vérifie l’absence de divergence par rejeu strict dans le même moteur (0.14.2) ; ne constitue pas une preuve indépendante de légalité externe ni une garantie anti-triche.",
+    "matches": [
+      {
+        "schema": "echiquier.ai-replay.match",
+        "schemaVersion": 1,
+        "engineVersion": "0.14.2",
+        "codecVersion": 1,
+        "matchId": "archive-0142-trinity",
+        "mode": "cpu",
+        "track": "discovery",
+        "status": "interrupted",
+        "startedAt": "2026-12-28T20:00:00.000Z",
+        "updatedAt": "2026-12-28T20:00:00.000Z",
+        "initial": {
+          "frames": {
+            "w": "trinity",
+            "b": "volt"
+          },
+          "rapid": true,
+          "kitLevels": {
+            "w": 3,
+            "b": 3
+          },
+          "rngSeed": 42,
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "customFen": false,
+          "stateHash": "f6b9c39c58ee8c98f54e7e5e21a152d59be3e290288187645b32468029a20985"
+        },
+        "actions": [
+          {
+            "seq": 1,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "spell",
+              "spellId": "well",
+              "from": "a2",
+              "to": "a2"
+            },
+            "bonus": false,
+            "ply": 1,
+            "turns": {
+              "w": 1,
+              "b": 0
+            },
+            "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 1 1",
+            "rollIndex": 0,
+            "stateHash": "86502493bfd2fdc51115e204c9afd392f155557f993c1df9d52c78ee9c776590"
+          },
+          {
+            "seq": 2,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "h7",
+              "to": "h6"
+            },
+            "bonus": false,
+            "ply": 2,
+            "turns": {
+              "w": 1,
+              "b": 1
+            },
+            "fen": "rnbqkbnr/ppppppp1/7p/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 2",
+            "rollIndex": 0,
+            "stateHash": "545bb90cdba1fdc39e760134ae07dd57a7b291949332f30d8307f65423a39dfc"
+          },
+          {
+            "seq": 3,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "a2",
+              "to": "a3"
+            },
+            "bonus": false,
+            "ply": 3,
+            "turns": {
+              "w": 2,
+              "b": 1
+            },
+            "fen": "rnbqkbnr/ppppppp1/7p/8/8/P7/1PPPPPPP/RNBQKBNR b KQkq - 0 2",
+            "rollIndex": 0,
+            "stateHash": "7ccc23391b507427c8b8ecde8f2f78e5d5abcb2afc1104136737fd1df602ae24"
+          },
+          {
+            "seq": 4,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "h6",
+              "to": "h5"
+            },
+            "bonus": false,
+            "ply": 4,
+            "turns": {
+              "w": 2,
+              "b": 2
+            },
+            "fen": "rnbqkbnr/ppppppp1/8/7p/8/P7/1PPPPPPP/RNBQKBNR w KQkq - 0 3",
+            "rollIndex": 0,
+            "stateHash": "32c8c5421300d59ffe64fdbc0a28c6ddfe7c39f3548a2bbfb93ecff16b91a063"
+          }
+        ],
+        "result": null
+      },
+      {
+        "schema": "echiquier.ai-replay.match",
+        "schemaVersion": 1,
+        "engineVersion": "0.14.2",
+        "codecVersion": 1,
+        "matchId": "archive-0142-ember",
+        "mode": "cpu",
+        "track": "discovery",
+        "status": "interrupted",
+        "startedAt": "2026-12-28T20:00:00.000Z",
+        "updatedAt": "2026-12-28T20:00:00.000Z",
+        "initial": {
+          "frames": {
+            "w": "ember",
+            "b": "volt"
+          },
+          "rapid": true,
+          "kitLevels": {
+            "w": 3,
+            "b": 3
+          },
+          "rngSeed": 42,
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "customFen": false,
+          "stateHash": "d2bf24beb630f04755a8c955d0009a000b8ceadfacabd09563d2678a3cc9296a"
+        },
+        "actions": [
+          {
+            "seq": 1,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "spell",
+              "spellId": "immolate",
+              "from": "a2",
+              "to": "a2"
+            },
+            "bonus": false,
+            "ply": 1,
+            "turns": {
+              "w": 1,
+              "b": 0
+            },
+            "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 1 1",
+            "rollIndex": 0,
+            "stateHash": "ef35a41f21d546772a2af62d689c8964d599c4efad2160415d4a47754038cf5a"
+          },
+          {
+            "seq": 2,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "h7",
+              "to": "h6"
+            },
+            "bonus": false,
+            "ply": 2,
+            "turns": {
+              "w": 1,
+              "b": 1
+            },
+            "fen": "rnbqkbnr/ppppppp1/7p/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 2",
+            "rollIndex": 0,
+            "stateHash": "9cfafe2a5e3eff630ca0d98d4866ab22aef7e14eb1184e9adef70e84a0b0f977"
+          },
+          {
+            "seq": 3,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "spell",
+              "spellId": "immolate",
+              "from": "b2",
+              "to": "b2"
+            },
+            "bonus": false,
+            "ply": 3,
+            "turns": {
+              "w": 2,
+              "b": 1
+            },
+            "fen": "rnbqkbnr/ppppppp1/7p/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 1 2",
+            "rollIndex": 0,
+            "stateHash": "67ae7804c294d55235f0c183339be83932a727e36ef68026fd7b934169f85f08"
+          },
+          {
+            "seq": 4,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "h6",
+              "to": "h5"
+            },
+            "bonus": false,
+            "ply": 4,
+            "turns": {
+              "w": 2,
+              "b": 2
+            },
+            "fen": "rnbqkbnr/ppppppp1/8/7p/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 3",
+            "rollIndex": 0,
+            "stateHash": "cf14dd494554f44875ebdc2691b6d45aa794d6c9ae80b28f7f540a0bc4bda258"
+          },
+          {
+            "seq": 5,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "spell",
+              "spellId": "immolate",
+              "from": "c2",
+              "to": "c2"
+            },
+            "bonus": false,
+            "ply": 5,
+            "turns": {
+              "w": 3,
+              "b": 2
+            },
+            "fen": "rnbqkbnr/ppppppp1/8/7p/8/8/PPPPPPPP/RNBQKBNR b KQkq - 1 3",
+            "rollIndex": 0,
+            "stateHash": "bd30bad5ad119981e47ea8008caef68b7a26ffb5a02f84187abe639a1a6d0dcb"
+          },
+          {
+            "seq": 6,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "g7",
+              "to": "g6"
+            },
+            "bonus": false,
+            "ply": 6,
+            "turns": {
+              "w": 3,
+              "b": 3
+            },
+            "fen": "rnbqkbnr/pppppp2/6p1/7p/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 4",
+            "rollIndex": 0,
+            "stateHash": "1bb67fee7caacd457a7ac7f29c390c8e3ed1e981c1247815d9501b3e4026fabd"
+          },
+          {
+            "seq": 7,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "spell",
+              "spellId": "fireball",
+              "from": "d4",
+              "to": "d4"
+            },
+            "bonus": true,
+            "ply": 6,
+            "turns": {
+              "w": 3,
+              "b": 3
+            },
+            "fen": "rnbqkbnr/pppppp2/6p1/7p/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 4",
+            "rollIndex": 0,
+            "stateHash": "cc69c8ffbaa0369dbf603a04960b3cd2bf46507cb71c256ac2949ab2ad73d862"
+          },
+          {
+            "seq": 8,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "d2",
+              "to": "d3"
+            },
+            "bonus": false,
+            "ply": 7,
+            "turns": {
+              "w": 4,
+              "b": 3
+            },
+            "fen": "rnbqkbnr/pppppp2/6p1/7p/8/3P4/PPP1PPPP/RNBQKBNR b KQkq - 0 4",
+            "rollIndex": 0,
+            "stateHash": "6fa25b8699cef67497f7afc7ec56db2ff9d90bbc9f533bc2026f8db87bc9ba51"
+          }
+        ],
+        "result": null
+      }
+    ]
+  }
+}

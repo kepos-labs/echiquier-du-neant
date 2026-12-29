@@ -1,0 +1,137 @@
+{
+  "baseline": "29a1bb9592340816ec02daf9338b1f12bc29ffa1",
+  "hashes": {
+    "wave10-actions.mjs": "1b088e4c82ab29b0c587308a483281a8b1fcc66323e0eaf1362105b4a40d635d",
+    "wave11-actions.mjs": "229c62dc6799fbce7f463f71befde98ea3d6031f21fa7a5b76d42bf34cb75ef4",
+    "wave2-actions.mjs": "0a68420dd36cb73c81f3250de97f068acfb28b483ad3977bb3367ab774afe811",
+    "wave3-actions.mjs": "9b66e24ed6350e16be01b7e845e603c88626422cd7ba3220f1166192d166f33d",
+    "wave4-actions.mjs": "eca7a52f4029d786d7cb105203c5ef4cd6dc8b5b1940bf0ed19abbaf99e837b9",
+    "wave5-actions.mjs": "508ac0246f5330734567d83c47a8279f3cabd00ad9a16bdef6b3956ad4db74c8",
+    "wave6-actions.mjs": "36ebc1b93de12c3a4dd2ed530a9def41cf27e64eb4fb962ec8b591568d654ff2",
+    "wave7-actions.mjs": "db7b75a03eba8f9f0f40ec9b295a2ea5173344dca3faeec10276a8cd1038a8fd",
+    "wave8-actions.mjs": "ba49ea93b621db560abb564ca68e84dfc0b86dd910cb17bd523cc4be88076a58",
+    "wave9-actions.mjs": "1718ba70adb346240a464445200df0d9c8d09840527cdedab05a01e0d4fff6a2"
+  },
+  "approved": [
+    [
+      "wave10-actions.mjs",
+      "   if(id==='progeny'){for(const s of units(k))add(s,s,{fx:[patch(s,{triumph:g.ply+4})]});}\n",
+      "   if(id==='progeny'){for(const s of units(k))add(s,s,{fx:[patch(s,{triumph:g.ply+2})]});}\n"
+    ],
+    [
+      "wave11-actions.mjs",
+      "   else if(id==='ripper'&&own(s)&&nonQueen(s)){const sync=g.team[c].lastActionWasMove===true;d={fx:[patch(g,s,sync?{defy:g.ply+4}:{triumph:g.ply+4})],clearFx:sync?[{id:g.ids[s],keys:MALUS}]:[],purgeIds:sync?[g.ids[s]]:[],sync};}\n",
+      "   else if(id==='ripper'&&own(s)&&nonQueen(s)){const sync=g.team[c].lastActionWasMove===true;d={fx:[patch(g,s,sync?{defy:g.ply+2}:{triumph:g.ply+2})],clearFx:sync?[{id:g.ids[s],keys:MALUS}]:[],purgeIds:sync?[g.ids[s]]:[],sync};}\n"
+    ],
+    [
+      "wave2-actions.mjs",
+      "   else if((id==='sleight'||id==='eclipse')&&p?.color===c&&tokenAt(g,s)==='clone')d={fx:[patch(g,s,id==='sleight'?{trap:g.ply+4}:{eclipse:g.ply+4})]};\n",
+      "   else if((id==='sleight'||id==='eclipse')&&p?.color===c&&tokenAt(g,s)==='clone')d={fx:[patch(g,s,id==='sleight'?{trap:g.ply+4}:{eclipse:g.ply+2})]};\n"
+    ],
+    [
+      "wave3-actions.mjs",
+      "   else if(id==='kinetic'&&kind!=='q')d={fx:[patch(a,{kinetic:g.ply+4})]};\n",
+      "   else if(id==='kinetic'&&kind!=='q')d={fx:[patch(a,{kinetic:g.ply+2})]};\n"
+    ],
+    [
+      "wave4-actions.mjs",
+      "   if(id==='smoke'&&own(s)&&nonQueen(s))d={fx:[patch(s,{smoke:g.ply+4})]};\n",
+      "   if(id==='smoke'&&own(s)&&nonQueen(s))d={fx:[patch(s,{smoke:g.ply+2})]};\n"
+    ],
+    [
+      "wave4-actions.mjs",
+      "   else if(id==='well'&&own(s)&&p.type==='p')d={fx:[patch(s,{wellGuard:g.ply+4})]};\n",
+      "   else if(id==='well'&&own(s)&&p.type==='p')d={fx:[patch(s,{wellGuard:g.ply+2})]};\n"
+    ],
+    [
+      "wave4-actions.mjs",
+      "   else if(id==='lightverse'&&own(s)&&['p','n','venari'].includes(kind))d={fx:[patch(s,{guard:g.ply+4})],team:[{color:c,lastVerse:'light'}]};\n",
+      "   else if(id==='lightverse'&&own(s)&&['p','n','venari'].includes(kind))d={fx:[patch(s,{guard:g.ply+2})],team:[{color:c,lastVerse:'light'}]};\n"
+    ],
+    [
+      "wave4-actions.mjs",
+      "  else if(id==='hysteria'&&own(a)&&nonQueen(a)&&adjacent(a,b)&&open(b)&&allowedLanding(p,b))d={transfers:[{from:a,to:b}],fx:[patch(a,{defy:g.ply+4})]};\n",
+      "  else if(id==='hysteria'&&own(a)&&nonQueen(a)&&adjacent(a,b)&&open(b)&&allowedLanding(p,b))d={transfers:[{from:a,to:b}],fx:[patch(a,{defy:g.ply+2})]};\n"
+    ],
+    [
+      "wave5-actions.mjs",
+      "   else if(id==='elude'&&own(s)&&nonQueen(s))d={fx:[patch(s,{elude:g.ply+4})],restraintCost:1};\n",
+      "   else if(id==='elude'&&own(s)&&nonQueen(s))d={fx:[patch(s,{elude:g.ply+2})],restraintCost:1};\n"
+    ],
+    [
+      "wave6-actions.mjs",
+      "   else if(id==='aegis'&&own(s)&&nonQueen(s))d={fx:[patch(s,{defy:g.ply+4,aegisUntil:g.ply+4}),...SQ.filter(t=>foe(t)&&cheb(s,t)<=2).map(t=>patch(t,{slow:g.turns[enemy]+1}))]};\n",
+      "   else if(id==='aegis'&&own(s)&&nonQueen(s))d={fx:[patch(s,{defy:g.ply+2,aegisUntil:g.ply+2}),...SQ.filter(t=>foe(t)&&cheb(s,t)<=2).map(t=>patch(t,{slow:g.turns[enemy]+1}))]};\n"
+    ],
+    [
+      "wave6-actions.mjs",
+      "  else if(id==='mirror'&&own(a)&&nonQueen(a)&&dx===0&&dy*(c==='w'?1:-1)>=1&&Math.abs(dy)<=2&&open(b)&&allowedLanding(p,b)&&rayClear(g,pos,a,b,c))d={transfers:[{from:a,to:b}],fx:[patch(a,{frontGuard:g.ply+4})]};\n",
+      "  else if(id==='mirror'&&own(a)&&nonQueen(a)&&dx===0&&dy*(c==='w'?1:-1)>=1&&Math.abs(dy)<=2&&open(b)&&allowedLanding(p,b)&&rayClear(g,pos,a,b,c))d={transfers:[{from:a,to:b}],fx:[patch(a,{frontGuard:g.ply+2})]};\n"
+    ],
+    [
+      "wave6-actions.mjs",
+      "  else if(id==='pillage'&&own(a)&&nonQueen(a)&&foe(b)&&cheb(a,b)<=3){const r=purge(b);d={clearFx:r.clearFx,fx:[...r.fx,patch(a,{triumph:g.ply+4,...(r.active?{pillageHeavy:g.ply+4}:{})})]};}\n",
+      "  else if(id==='pillage'&&own(a)&&nonQueen(a)&&foe(b)&&cheb(a,b)<=3){const r=purge(b);d={clearFx:r.clearFx,fx:[...r.fx,patch(a,{triumph:g.ply+2,...(r.active?{pillageHeavy:g.ply+2}:{})})]};}\n"
+    ],
+    [
+      "wave8-actions.mjs",
+      "  for(const s of from?[from]:SQ)if(own(s)&&nonQueen(s))add(s,s,wrap({fx:[patch(s,{omamori:g.ply+4})],challenge:{id:roll.challenge,until:g.turns[c]+5,rewardSeed:roll.rewardSeed},grantNow:roll.blessed}));return out;\n",
+      "  for(const s of from?[from]:SQ)if(own(s)&&nonQueen(s))add(s,s,wrap({fx:[patch(s,{omamori:g.ply+2})],challenge:{id:roll.challenge,until:g.turns[c]+5,rewardSeed:roll.rewardSeed},grantNow:roll.blessed}));return out;\n"
+    ],
+    [
+      "wave9-actions.mjs",
+      "     else add(f,t,{transfers:[{from:a,to:t}],jumpPath:true,destroy:[b],fx:isolated(pos,b)?[patch(a,{defy:g.ply+4})]:[],directTargets:[b]});\n",
+      "     else add(f,t,{transfers:[{from:a,to:t}],jumpPath:true,destroy:[b],fx:isolated(pos,b)?[patch(a,{defy:g.ply+2})]:[],directTargets:[b]});\n"
+    ],
+    [
+      "wave9-actions.mjs",
+      "   if(id==='resupply'&&own(a)&&nonQueen(a))d={fx:[patch(a,{ammoUntil:g.ply+5})]};\n",
+      "   if(id==='resupply'&&own(a)&&nonQueen(a))d={fx:[patch(a,{ammoUntil:g.ply+3})]};\n"
+    ],
+    [
+      "wave9-actions.mjs",
+      "   else if(id==='thorns'&&own(a)&&nonQueen(a))d={fx:[patch(a,{triumph:g.ply+4,thornAt:g.turns[c]+1})]};\n",
+      "   else if(id==='thorns'&&own(a)&&nonQueen(a))d={fx:[patch(a,{triumph:g.ply+2,thornAt:g.turns[c]+1})]};\n"
+    ],
+    [
+      "wave9-actions.mjs",
+      "   else if(id==='cathode'&&own(a)&&['p','n','b'].includes(kind(a))&&man(a,b)===1&&open(b)&&allowedLanding(p,b))d={transfers:[{from:a,to:b}],fx:[patch(a,{cathodeUntil:g.ply+5})]};\n",
+      "   else if(id==='cathode'&&own(a)&&['p','n','b'].includes(kind(a))&&man(a,b)===1&&open(b)&&allowedLanding(p,b))d={transfers:[{from:a,to:b}],fx:[patch(a,{cathodeUntil:g.ply+3})]};\n"
+    ],
+    [
+      "wave9-actions.mjs",
+      "   else if(id==='dynar'&&own(a)&&['p','n'].includes(kind(a))&&adjacent(a,b)&&man(a,b)===2&&open(b)&&allowedLanding(p,b))d={transfers:[{from:a,to:b}],fx:[patch(a,{dynarGuard:g.ply+4})]};\n",
+      "   else if(id==='dynar'&&own(a)&&['p','n'].includes(kind(a))&&adjacent(a,b)&&man(a,b)===2&&open(b)&&allowedLanding(p,b))d={transfers:[{from:a,to:b}],fx:[patch(a,{dynarGuard:g.ply+2})]};\n"
+    ],
+    [
+      "wave3-actions.mjs",
+      "   add(s,to,{bonus:true,bonusKind:id,teleport:true,transfers:[{from:s,to}],purgeIds:anchor?[g.ids[s]]:[],clearFx:[{id:g.ids[s],keys:anchor?['anchor','anchorUntil','silence','defySilenceAt','slow','rift','riftOwner','riftGroup','mark','markOwner','spores','sporeOwner','idle','petrified']:['willoDest','willoAt']}]});\n",
+      "   add(s,to,{bonus:true,bonusKind:id,teleport:true,transfers:[{from:s,to}],purgeIds:anchor?[g.ids[s]]:[],clearFx:[{id:g.ids[s],keys:anchor?['anchor','anchorUntil','silence','slow','rift','riftOwner','riftGroup','mark','markOwner','spores','sporeOwner','idle','petrified']:['willoDest','willoAt']}]});\n"
+    ],
+    [
+      "wave3-actions.mjs",
+      "   else if(id==='defy'&&kind==='twin')d={fx:[patch(a,{defy:g.ply+4,defySilenceAt:g.ply+4})]};\n",
+      "   else if(id==='defy'&&kind==='twin')d={fx:[patch(a,{defy:g.ply+2,silence:g.turns[c]+2})]};\n"
+    ],
+    [
+      "wave10-actions.mjs",
+      "import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,unitBlocks,fxAt,tokenAt,forceImmune,inRift,rayClear,allowedLanding,pieceKind,cheb,noStop,cageAllows,protectionPurge,sourceCanAct,minorKind,heavyImmune,immolationActive,defyCaptureBlocked} from './terrain.mjs?v=17.0';\n",
+      "import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,unitBlocks,fxAt,tokenAt,forceImmune,inRift,rayClear,allowedLanding,pieceKind,cheb,noStop,cageAllows,protectionPurge,sourceCanAct,minorKind,heavyImmune,immolationActive} from './terrain.mjs?v=17.0';\n"
+    ],
+    [
+      "wave10-actions.mjs",
+      "const MALUS=['silence','defySilenceAt','slow','darkVerse','noAdvanceUntil','spores','sporeOwner','idle','mark','markOwner','ashThreatTurn','vampire','vampireOwner','curseId','curseOwner','curseUntil','rift','riftOwner','riftGroup','petrified','givre','givreOwner','sulfurMark','sulfurOwner','nyxRange','talons','talonsOwner','cyteMark','cyteOwner'];\n",
+      "const MALUS=['silence','slow','darkVerse','noAdvanceUntil','spores','sporeOwner','idle','mark','markOwner','ashThreatTurn','vampire','vampireOwner','curseId','curseOwner','curseUntil','rift','riftOwner','riftGroup','petrified','givre','givreOwner','sulfurMark','sulfurOwner','nyxRange','talons','talonsOwner','cyteMark','cyteOwner'];\n"
+    ],
+    [
+      "wave10-actions.mjs",
+      "   else if(id==='mercy'){for(const b of SQ)if(foe(b)&&kind(b)!=='q'&&!inRift(g,b)&&cheb(a,b)<=3&&(!sourceCanAct(g,b,pos[b])||(fxAt(g,b).silence>g.turns[enemy]||defyCaptureBlocked(g,b))&&!heavyImmune(g,pos[b])&&!immolationActive(g,b,pos[b])||fxAt(g,b).petrified>g.turns[enemy]))for(const [x,y] of ORTH){const t=at(b,x,y);if(!t||!open(t))continue;if(minorKind(kind(b)))add('mercy:'+a+':'+b,t,{transfers:[{from:a,to:t}],jumpPath:true,destroy:[b],directTargets:[b]});else if(kind(b)==='r'){const r=purge(b);add('mercy:'+a+':'+b,t,{transfers:[{from:a,to:t}],jumpPath:true,clearFx:[r.clearFx],fx:[r.fx],freeze:[freeze(b,2)],directTargets:[b]});}}}\n",
+      "   else if(id==='mercy'){for(const b of SQ)if(foe(b)&&kind(b)!=='q'&&!inRift(g,b)&&cheb(a,b)<=3&&(!sourceCanAct(g,b,pos[b])||fxAt(g,b).silence>g.turns[enemy]&&!heavyImmune(g,pos[b])&&!immolationActive(g,b,pos[b])||fxAt(g,b).petrified>g.turns[enemy]))for(const [x,y] of ORTH){const t=at(b,x,y);if(!t||!open(t))continue;if(minorKind(kind(b)))add('mercy:'+a+':'+b,t,{transfers:[{from:a,to:t}],jumpPath:true,destroy:[b],directTargets:[b]});else if(kind(b)==='r'){const r=purge(b);add('mercy:'+a+':'+b,t,{transfers:[{from:a,to:t}],jumpPath:true,clearFx:[r.clearFx],fx:[r.fx],freeze:[freeze(b,2)],directTargets:[b]});}}}\n"
+    ],
+    [
+      "wave11-actions.mjs",
+      "const MALUS=['silence','defySilenceAt','slow','nyxRange','darkVerse','floodSlow','noAdvanceUntil','spores','sporeOwner','idle','mark','markOwner','ashThreatTurn','vampire','vampireOwner','curseId','curseOwner','curseUntil','cyteMark','cyteOwner','talons','talonsOwner','sonar','sonarOwner','ink','inkOwner','thrall','thrallOwner','givre','givreOwner','sulfurMark','sulfurOwner','crystalUntil','crystalOwner','crystallizedUntil','radiationUntil','lantern','gloom','gloomOwner','rift','riftOwner','riftGroup','petrified'];\n",
+      "const MALUS=['silence','slow','nyxRange','darkVerse','floodSlow','noAdvanceUntil','spores','sporeOwner','idle','mark','markOwner','ashThreatTurn','vampire','vampireOwner','curseId','curseOwner','curseUntil','cyteMark','cyteOwner','talons','talonsOwner','sonar','sonarOwner','ink','inkOwner','thrall','thrallOwner','givre','givreOwner','sulfurMark','sulfurOwner','crystalUntil','crystalOwner','crystallizedUntil','radiationUntil','lantern','gloom','gloomOwner','rift','riftOwner','riftGroup','petrified'];\n"
+    ]
+  ]
+}

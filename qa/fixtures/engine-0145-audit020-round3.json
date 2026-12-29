@@ -1,0 +1,1294 @@
+{
+  "sourceCommit": "170b2d93b8dd59c17e448d2534fafd4e3791afed",
+  "appVersion": "0.20.0",
+  "engineRevision": "0.14.5",
+  "codecVersion": 1,
+  "cases": [
+    {
+      "id": "loki-nova",
+      "initial": {
+        "canonical": "[\"echiquier.private-state\",1,\"0.14.5\",[\"o\",[[\"fen\",\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\"],[\"rapid\",true],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",9051],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"loki\"],[\"b\",\"nova\"]]]],[\"turns\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"decoy\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"transposition\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"disarm\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]],[\"b\",[\"o\",[[\"wormhole\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"antimatter\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"molecular\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]]]]],[\"ply\",0],[\"terrain\",[\"o\",[]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[]]],[\"team\",[\"o\",[[\"w\",[\"o\",[]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"a8\",\"b:a8\"],[\"b8\",\"b:b8\"],[\"c8\",\"b:c8\"],[\"d8\",\"b:d8\"],[\"e8\",\"b:e8\"],[\"f8\",\"b:f8\"],[\"g8\",\"b:g8\"],[\"h8\",\"b:h8\"],[\"a7\",\"b:a7\"],[\"b7\",\"b:b7\"],[\"c7\",\"b:c7\"],[\"d7\",\"b:d7\"],[\"e7\",\"b:e7\"],[\"f7\",\"b:f7\"],[\"g7\",\"b:g7\"],[\"h7\",\"b:h7\"],[\"a2\",\"w:a2\"],[\"b2\",\"w:b2\"],[\"c2\",\"w:c2\"],[\"d2\",\"w:d2\"],[\"e2\",\"w:e2\"],[\"f2\",\"w:f2\"],[\"g2\",\"w:g2\"],[\"h2\",\"w:h2\"],[\"a1\",\"w:a1\"],[\"b1\",\"w:b1\"],[\"c1\",\"w:c1\"],[\"d1\",\"w:d1\"],[\"e1\",\"w:e1\"],[\"f1\",\"w:f1\"],[\"g1\",\"w:g1\"],[\"h1\",\"w:h1\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",-1],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[]]],[\"last\",null],[\"seen\",[\"a\",[[\"a\",[\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]]]]]]]]",
+        "digest": "368d993b3a94e30bbf542c14587dbac131d044b3bafd7eaba793d0c293fea12f"
+      },
+      "afterFirst": {
+        "canonical": "[\"echiquier.private-state\",1,\"0.14.5\",[\"o\",[[\"fen\",\"rnbqkbnr/pppppppp/8/5P2/8/P7/1PPP1PPP/RNBQKBNR b KQkq - 0 2\"],[\"rapid\",true],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",9051],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"loki\"],[\"b\",\"nova\"]]]],[\"turns\",[\"o\",[[\"w\",2],[\"b\",1]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"decoy\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"transposition\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"disarm\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]],[\"b\",[\"o\",[[\"wormhole\",[\"o\",[[\"remaining\",2],[\"readyAt\",4],[\"unlockAt\",0]]]],[\"antimatter\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"molecular\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]]]]],[\"ply\",3],[\"terrain\",[\"o\",[[\"e3\",[\"o\",[[\"kind\",\"portal\"],[\"owner\",\"b\"],[\"until\",5],[\"exit\",\"f5\"]]]],[\"f5\",[\"o\",[[\"kind\",\"portal\"],[\"owner\",\"b\"],[\"until\",5],[\"exit\",\"e3\"]]]]]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[[\"w:a2\",[\"o\",[[\"hasMoved\",true]]]],[\"w:e2\",[\"o\",[[\"hasMoved\",true]]]]]]],[\"team\",[\"o\",[[\"w\",[\"o\",[]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"a8\",\"b:a8\"],[\"b8\",\"b:b8\"],[\"c8\",\"b:c8\"],[\"d8\",\"b:d8\"],[\"e8\",\"b:e8\"],[\"f8\",\"b:f8\"],[\"g8\",\"b:g8\"],[\"h8\",\"b:h8\"],[\"a7\",\"b:a7\"],[\"b7\",\"b:b7\"],[\"c7\",\"b:c7\"],[\"d7\",\"b:d7\"],[\"e7\",\"b:e7\"],[\"f7\",\"b:f7\"],[\"g7\",\"b:g7\"],[\"h7\",\"b:h7\"],[\"b2\",\"w:b2\"],[\"c2\",\"w:c2\"],[\"d2\",\"w:d2\"],[\"f2\",\"w:f2\"],[\"g2\",\"w:g2\"],[\"h2\",\"w:h2\"],[\"a1\",\"w:a1\"],[\"b1\",\"w:b1\"],[\"c1\",\"w:c1\"],[\"d1\",\"w:d1\"],[\"e1\",\"w:e1\"],[\"f1\",\"w:f1\"],[\"g1\",\"w:g1\"],[\"h1\",\"w:h1\"],[\"a3\",\"w:a2\"],[\"f5\",\"w:e2\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",-1],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[[\"o\",[[\"color\",\"w\"],[\"text\",\"a2→a3\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",1]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"Trou de ver · e3 → f5\"],[\"type\",\"spell\"],[\"id\",\"wormhole\"],[\"bonus\",[\"u\"]],[\"ply\",2]]],[\"o\",[[\"color\",\"w\"],[\"text\",\"e2→e3 · terrain → f5\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",3]]]]]],[\"last\",[\"o\",[[\"from\",\"e2\"],[\"to\",\"f5\"],[\"spell\",[\"u\"]]]]],[\"seen\",[\"a\",[[\"a\",[\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/pppppppp/8/8/8/P7/1PPPPPPP/RNBQKBNR b KQkq -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[[\\\"a3\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/pppppppp/8/8/8/P7/1PPPPPPP/RNBQKBNR w KQkq -|3:0,2:0,1:0,2:3,2:0,1:0|[[[\\\"e3\\\",\\\"portal\\\",\\\"b\\\",3,\\\"f5\\\",null,null,null,null],[\\\"f5\\\",\\\"portal\\\",\\\"b\\\",3,\\\"e3\\\",null,null,null,null]],[[\\\"a3\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/pppppppp/8/5P2/8/P7/1PPP1PPP/RNBQKBNR b KQkq -|3:0,2:0,1:0,2:3,2:0,1:0|[[[\\\"e3\\\",\\\"portal\\\",\\\"b\\\",2,\\\"f5\\\",null,null,null,null],[\\\"f5\\\",\\\"portal\\\",\\\"b\\\",2,\\\"e3\\\",null,null,null,null]],[[\\\"a3\\\",{\\\"hasMoved\\\":true}],[\\\"f5\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]]]]]]]]",
+        "digest": "aa0169b1b37a77585d44f49f5c3f9905c8386cc7196fe353944485281c786efc"
+      },
+      "final": {
+        "canonical": "[\"echiquier.private-state\",1,\"0.14.5\",[\"o\",[[\"fen\",\"rnbqkbnr/1ppppppp/p7/8/8/P3P3/1PPP1PPP/RNBQKBNR b KQkq - 0 3\"],[\"rapid\",true],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",9051],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"loki\"],[\"b\",\"nova\"]]]],[\"turns\",[\"o\",[[\"w\",3],[\"b\",2]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"decoy\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"transposition\",[\"o\",[[\"remaining\",1],[\"readyAt\",8],[\"unlockAt\",0]]]],[\"disarm\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]],[\"b\",[\"o\",[[\"wormhole\",[\"o\",[[\"remaining\",2],[\"readyAt\",4],[\"unlockAt\",0]]]],[\"antimatter\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"molecular\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]]]]],[\"ply\",5],[\"terrain\",[\"o\",[]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[[\"w:a2\",[\"o\",[[\"hasMoved\",true]]]],[\"w:e2\",[\"o\",[[\"hasMoved\",true]]]],[\"b:a7\",[\"o\",[[\"hasMoved\",true]]]],[\"w:b2\",[\"o\",[[\"hasMoved\",true]]]]]]],[\"team\",[\"o\",[[\"w\",[\"o\",[]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"a8\",\"b:a8\"],[\"b8\",\"b:b8\"],[\"c8\",\"b:c8\"],[\"d8\",\"b:d8\"],[\"e8\",\"b:e8\"],[\"f8\",\"b:f8\"],[\"g8\",\"b:g8\"],[\"h8\",\"b:h8\"],[\"b7\",\"b:b7\"],[\"c7\",\"b:c7\"],[\"d7\",\"b:d7\"],[\"e7\",\"b:e7\"],[\"f7\",\"b:f7\"],[\"g7\",\"b:g7\"],[\"h7\",\"b:h7\"],[\"c2\",\"w:c2\"],[\"d2\",\"w:d2\"],[\"f2\",\"w:f2\"],[\"g2\",\"w:g2\"],[\"h2\",\"w:h2\"],[\"a1\",\"w:a1\"],[\"b1\",\"w:b1\"],[\"c1\",\"w:c1\"],[\"d1\",\"w:d1\"],[\"e1\",\"w:e1\"],[\"f1\",\"w:f1\"],[\"g1\",\"w:g1\"],[\"h1\",\"w:h1\"],[\"a3\",\"w:a2\"],[\"a6\",\"b:a7\"],[\"b2\",\"w:e2\"],[\"e3\",\"w:b2\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",-1],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[[\"o\",[[\"color\",\"w\"],[\"text\",\"a2→a3\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",1]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"Trou de ver · e3 → f5\"],[\"type\",\"spell\"],[\"id\",\"wormhole\"],[\"bonus\",[\"u\"]],[\"ply\",2]]],[\"o\",[[\"color\",\"w\"],[\"text\",\"e2→e3 · terrain → f5\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",3]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"a7→a6\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",4]]],[\"o\",[[\"color\",\"w\"],[\"text\",\"Transposition · f5 → b2\"],[\"type\",\"spell\"],[\"id\",\"transposition\"],[\"bonus\",[\"u\"]],[\"ply\",5]]]]]],[\"last\",[\"o\",[[\"from\",\"f5\"],[\"to\",\"b2\"],[\"spell\",\"transposition\"]]]],[\"seen\",[\"a\",[[\"a\",[\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/pppppppp/8/8/8/P7/1PPPPPPP/RNBQKBNR b KQkq -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[[\\\"a3\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/pppppppp/8/8/8/P7/1PPPPPPP/RNBQKBNR w KQkq -|3:0,2:0,1:0,2:3,2:0,1:0|[[[\\\"e3\\\",\\\"portal\\\",\\\"b\\\",3,\\\"f5\\\",null,null,null,null],[\\\"f5\\\",\\\"portal\\\",\\\"b\\\",3,\\\"e3\\\",null,null,null,null]],[[\\\"a3\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/pppppppp/8/5P2/8/P7/1PPP1PPP/RNBQKBNR b KQkq -|3:0,2:0,1:0,2:3,2:0,1:0|[[[\\\"e3\\\",\\\"portal\\\",\\\"b\\\",2,\\\"f5\\\",null,null,null,null],[\\\"f5\\\",\\\"portal\\\",\\\"b\\\",2,\\\"e3\\\",null,null,null,null]],[[\\\"a3\\\",{\\\"hasMoved\\\":true}],[\\\"f5\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/1ppppppp/p7/5P2/8/P7/1PPP1PPP/RNBQKBNR w KQkq -|3:0,2:0,1:0,2:2,2:0,1:0|[[[\\\"e3\\\",\\\"portal\\\",\\\"b\\\",1,\\\"f5\\\",null,null,null,null],[\\\"f5\\\",\\\"portal\\\",\\\"b\\\",1,\\\"e3\\\",null,null,null,null]],[[\\\"a3\\\",{\\\"hasMoved\\\":true}],[\\\"a6\\\",{\\\"hasMoved\\\":true}],[\\\"f5\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/1ppppppp/p7/8/8/P3P3/1PPP1PPP/RNBQKBNR b KQkq -|3:0,1:5,1:0,2:2,2:0,1:0|[[],[[\\\"a3\\\",{\\\"hasMoved\\\":true}],[\\\"a6\\\",{\\\"hasMoved\\\":true}],[\\\"b2\\\",{\\\"hasMoved\\\":true}],[\\\"e3\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]]]]]]]]",
+        "digest": "30133d8c2395a385bf752f8fea437d5efced39f32bff95dcd72e36d6a449111a"
+      },
+      "entries": [
+        {
+          "version": 1,
+          "engineVersion": "0.14.5",
+          "seq": 1,
+          "seat": "w",
+          "actionId": "fixture-0145-0",
+          "intent": {
+            "kind": "move",
+            "from": "a2",
+            "to": "a3"
+          },
+          "beforeDigest": "368d993b3a94e30bbf542c14587dbac131d044b3bafd7eaba793d0c293fea12f",
+          "afterDigest": "84bfc23fe98698fa18c5623b8a39214995149f7e8cef2e54c68d3eb56b71c54e",
+          "bonus": false,
+          "visible": {
+            "seq": 1,
+            "seat": "w",
+            "kind": "move",
+            "bonus": false,
+            "ply": 1
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "a2",
+                  "id": "w:a2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "a3",
+                  "id": "w:a2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "w",
+                  "frame": "loki",
+                  "turn": 1,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "decoy",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "transposition",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "disarm",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "w",
+                  "frame": "loki",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "decoy",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "transposition",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "disarm",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.5",
+          "seq": 2,
+          "seat": "b",
+          "actionId": "fixture-0145-1",
+          "intent": {
+            "kind": "spell",
+            "spellId": "wormhole",
+            "from": "e3",
+            "to": "f5"
+          },
+          "beforeDigest": "84bfc23fe98698fa18c5623b8a39214995149f7e8cef2e54c68d3eb56b71c54e",
+          "afterDigest": "218e9699692627cbc1dda91b50b363f7bf3f58a2c5597692cbbd5316130a4128",
+          "bonus": false,
+          "visible": {
+            "seq": 2,
+            "seat": "b",
+            "kind": "spell",
+            "spellId": "wormhole",
+            "bonus": false,
+            "ply": 2
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [],
+            "terrain": [
+              {
+                "before": null,
+                "after": {
+                  "square": "e3",
+                  "terrainKind": "portal",
+                  "mode": null,
+                  "group": null,
+                  "kind": "portal",
+                  "icon": "↔",
+                  "label": "Trou de ver",
+                  "rule": "Une pièce qui termine son coup ici rejoint l’autre portail si la sortie permet son arrivée.",
+                  "owner": "b",
+                  "turns": 2,
+                  "exit": "f5"
+                }
+              },
+              {
+                "before": null,
+                "after": {
+                  "square": "f5",
+                  "terrainKind": "portal",
+                  "mode": null,
+                  "group": null,
+                  "kind": "portal",
+                  "icon": "↔",
+                  "label": "Trou de ver",
+                  "rule": "Une pièce qui termine son coup ici rejoint l’autre portail si la sortie permet son arrivée.",
+                  "owner": "b",
+                  "turns": 2,
+                  "exit": "e3"
+                }
+              }
+            ],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "b",
+                  "frame": "nova",
+                  "turn": 1,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "wormhole",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "antimatter",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "molecular",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "b",
+                  "frame": "nova",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "wormhole",
+                      "remaining": 2,
+                      "maxCharges": 3,
+                      "wait": 3,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "antimatter",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "molecular",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.5",
+          "seq": 3,
+          "seat": "w",
+          "actionId": "fixture-0145-2",
+          "intent": {
+            "kind": "move",
+            "from": "e2",
+            "to": "e3"
+          },
+          "beforeDigest": "218e9699692627cbc1dda91b50b363f7bf3f58a2c5597692cbbd5316130a4128",
+          "afterDigest": "aa0169b1b37a77585d44f49f5c3f9905c8386cc7196fe353944485281c786efc",
+          "bonus": false,
+          "visible": {
+            "seq": 3,
+            "seat": "w",
+            "kind": "move",
+            "bonus": false,
+            "ply": 3
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "e2",
+                  "id": "w:e2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "f5",
+                  "id": "w:e2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [
+              {
+                "before": {
+                  "square": "e3",
+                  "terrainKind": "portal",
+                  "mode": null,
+                  "group": null,
+                  "kind": "portal",
+                  "icon": "↔",
+                  "label": "Trou de ver",
+                  "rule": "Une pièce qui termine son coup ici rejoint l’autre portail si la sortie permet son arrivée.",
+                  "owner": "b",
+                  "turns": 2,
+                  "exit": "f5"
+                },
+                "after": {
+                  "square": "e3",
+                  "terrainKind": "portal",
+                  "mode": null,
+                  "group": null,
+                  "kind": "portal",
+                  "icon": "↔",
+                  "label": "Trou de ver",
+                  "rule": "Une pièce qui termine son coup ici rejoint l’autre portail si la sortie permet son arrivée.",
+                  "owner": "b",
+                  "turns": 1,
+                  "exit": "f5"
+                }
+              },
+              {
+                "before": {
+                  "square": "f5",
+                  "terrainKind": "portal",
+                  "mode": null,
+                  "group": null,
+                  "kind": "portal",
+                  "icon": "↔",
+                  "label": "Trou de ver",
+                  "rule": "Une pièce qui termine son coup ici rejoint l’autre portail si la sortie permet son arrivée.",
+                  "owner": "b",
+                  "turns": 2,
+                  "exit": "e3"
+                },
+                "after": {
+                  "square": "f5",
+                  "terrainKind": "portal",
+                  "mode": null,
+                  "group": null,
+                  "kind": "portal",
+                  "icon": "↔",
+                  "label": "Trou de ver",
+                  "rule": "Une pièce qui termine son coup ici rejoint l’autre portail si la sortie permet son arrivée.",
+                  "owner": "b",
+                  "turns": 1,
+                  "exit": "e3"
+                }
+              }
+            ],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "w",
+                  "frame": "loki",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "decoy",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "transposition",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "disarm",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "w",
+                  "frame": "loki",
+                  "turn": 3,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "decoy",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "transposition",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "disarm",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.5",
+          "seq": 4,
+          "seat": "b",
+          "actionId": "fixture-0145-3",
+          "intent": {
+            "kind": "move",
+            "from": "a7",
+            "to": "a6"
+          },
+          "beforeDigest": "aa0169b1b37a77585d44f49f5c3f9905c8386cc7196fe353944485281c786efc",
+          "afterDigest": "9a835fdab6e68051d9b1b6b65a1f7e5aae4bffc67d22146615076081d6bc5427",
+          "bonus": false,
+          "visible": {
+            "seq": 4,
+            "seat": "b",
+            "kind": "move",
+            "bonus": false,
+            "ply": 4
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "a7",
+                  "id": "b:a7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "a6",
+                  "id": "b:a7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "b",
+                  "frame": "nova",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "wormhole",
+                      "remaining": 2,
+                      "maxCharges": 3,
+                      "wait": 3,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "antimatter",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "molecular",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "b",
+                  "frame": "nova",
+                  "turn": 3,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "wormhole",
+                      "remaining": 2,
+                      "maxCharges": 3,
+                      "wait": 2,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "antimatter",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "molecular",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.5",
+          "seq": 5,
+          "seat": "w",
+          "actionId": "fixture-0145-4",
+          "intent": {
+            "kind": "spell",
+            "spellId": "transposition",
+            "from": "f5",
+            "to": "b2"
+          },
+          "beforeDigest": "9a835fdab6e68051d9b1b6b65a1f7e5aae4bffc67d22146615076081d6bc5427",
+          "afterDigest": "30133d8c2395a385bf752f8fea437d5efced39f32bff95dcd72e36d6a449111a",
+          "bonus": false,
+          "visible": {
+            "seq": 5,
+            "seat": "w",
+            "kind": "spell",
+            "spellId": "transposition",
+            "bonus": false,
+            "ply": 5
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "f5",
+                  "id": "w:e2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "b2",
+                  "id": "w:e2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              },
+              {
+                "before": {
+                  "square": "b2",
+                  "id": "w:b2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "e3",
+                  "id": "w:b2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [
+              {
+                "before": {
+                  "square": "e3",
+                  "terrainKind": "portal",
+                  "mode": null,
+                  "group": null,
+                  "kind": "portal",
+                  "icon": "↔",
+                  "label": "Trou de ver",
+                  "rule": "Une pièce qui termine son coup ici rejoint l’autre portail si la sortie permet son arrivée.",
+                  "owner": "b",
+                  "turns": 1,
+                  "exit": "f5"
+                },
+                "after": null
+              },
+              {
+                "before": {
+                  "square": "f5",
+                  "terrainKind": "portal",
+                  "mode": null,
+                  "group": null,
+                  "kind": "portal",
+                  "icon": "↔",
+                  "label": "Trou de ver",
+                  "rule": "Une pièce qui termine son coup ici rejoint l’autre portail si la sortie permet son arrivée.",
+                  "owner": "b",
+                  "turns": 1,
+                  "exit": "e3"
+                },
+                "after": null
+              }
+            ],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "w",
+                  "frame": "loki",
+                  "turn": 3,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "decoy",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "transposition",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "disarm",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "w",
+                  "frame": "loki",
+                  "turn": 4,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "decoy",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "transposition",
+                      "remaining": 1,
+                      "maxCharges": 2,
+                      "wait": 5,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "disarm",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "match": {
+        "schema": "echiquier.ai-replay.match",
+        "schemaVersion": 1,
+        "engineVersion": "0.14.5",
+        "codecVersion": 1,
+        "matchId": "fixture-0145-loki-nova",
+        "mode": "cpu",
+        "track": "discovery",
+        "status": "interrupted",
+        "startedAt": "2026-12-28T23:15:00.000Z",
+        "updatedAt": "2026-12-28T23:15:00.000Z",
+        "initial": {
+          "frames": {
+            "w": "loki",
+            "b": "nova"
+          },
+          "rapid": true,
+          "kitLevels": {
+            "w": 3,
+            "b": 3
+          },
+          "rngSeed": 9051,
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "customFen": false,
+          "stateHash": "368d993b3a94e30bbf542c14587dbac131d044b3bafd7eaba793d0c293fea12f"
+        },
+        "actions": [
+          {
+            "seq": 1,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "a2",
+              "to": "a3"
+            },
+            "bonus": false,
+            "ply": 1,
+            "turns": {
+              "w": 1,
+              "b": 0
+            },
+            "fen": "rnbqkbnr/pppppppp/8/8/8/P7/1PPPPPPP/RNBQKBNR b KQkq - 0 1",
+            "rollIndex": 0,
+            "stateHash": "84bfc23fe98698fa18c5623b8a39214995149f7e8cef2e54c68d3eb56b71c54e"
+          },
+          {
+            "seq": 2,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "spell",
+              "spellId": "wormhole",
+              "from": "e3",
+              "to": "f5"
+            },
+            "bonus": false,
+            "ply": 2,
+            "turns": {
+              "w": 1,
+              "b": 1
+            },
+            "fen": "rnbqkbnr/pppppppp/8/8/8/P7/1PPPPPPP/RNBQKBNR w KQkq - 1 2",
+            "rollIndex": 0,
+            "stateHash": "218e9699692627cbc1dda91b50b363f7bf3f58a2c5597692cbbd5316130a4128"
+          },
+          {
+            "seq": 3,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "e2",
+              "to": "e3"
+            },
+            "bonus": false,
+            "ply": 3,
+            "turns": {
+              "w": 2,
+              "b": 1
+            },
+            "fen": "rnbqkbnr/pppppppp/8/5P2/8/P7/1PPP1PPP/RNBQKBNR b KQkq - 0 2",
+            "rollIndex": 0,
+            "stateHash": "aa0169b1b37a77585d44f49f5c3f9905c8386cc7196fe353944485281c786efc"
+          },
+          {
+            "seq": 4,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "a7",
+              "to": "a6"
+            },
+            "bonus": false,
+            "ply": 4,
+            "turns": {
+              "w": 2,
+              "b": 2
+            },
+            "fen": "rnbqkbnr/1ppppppp/p7/5P2/8/P7/1PPP1PPP/RNBQKBNR w KQkq - 0 3",
+            "rollIndex": 0,
+            "stateHash": "9a835fdab6e68051d9b1b6b65a1f7e5aae4bffc67d22146615076081d6bc5427"
+          },
+          {
+            "seq": 5,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "spell",
+              "spellId": "transposition",
+              "from": "f5",
+              "to": "b2"
+            },
+            "bonus": false,
+            "ply": 5,
+            "turns": {
+              "w": 3,
+              "b": 2
+            },
+            "fen": "rnbqkbnr/1ppppppp/p7/8/8/P3P3/1PPP1PPP/RNBQKBNR b KQkq - 0 3",
+            "rollIndex": 0,
+            "stateHash": "30133d8c2395a385bf752f8fea437d5efced39f32bff95dcd72e36d6a449111a"
+          }
+        ],
+        "result": null
+      }
+    }
+  ],
+  "aiStore": {
+    "schema": "echiquier.ai-replay.store",
+    "schemaVersion": 1,
+    "matches": [
+      {
+        "schema": "echiquier.ai-replay.match",
+        "schemaVersion": 1,
+        "engineVersion": "0.14.5",
+        "codecVersion": 1,
+        "matchId": "fixture-0145-loki-nova",
+        "mode": "cpu",
+        "track": "discovery",
+        "status": "interrupted",
+        "startedAt": "2026-12-28T23:15:00.000Z",
+        "updatedAt": "2026-12-28T23:15:00.000Z",
+        "initial": {
+          "frames": {
+            "w": "loki",
+            "b": "nova"
+          },
+          "rapid": true,
+          "kitLevels": {
+            "w": 3,
+            "b": 3
+          },
+          "rngSeed": 9051,
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "customFen": false,
+          "stateHash": "368d993b3a94e30bbf542c14587dbac131d044b3bafd7eaba793d0c293fea12f"
+        },
+        "actions": [
+          {
+            "seq": 1,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "a2",
+              "to": "a3"
+            },
+            "bonus": false,
+            "ply": 1,
+            "turns": {
+              "w": 1,
+              "b": 0
+            },
+            "fen": "rnbqkbnr/pppppppp/8/8/8/P7/1PPPPPPP/RNBQKBNR b KQkq - 0 1",
+            "rollIndex": 0,
+            "stateHash": "84bfc23fe98698fa18c5623b8a39214995149f7e8cef2e54c68d3eb56b71c54e"
+          },
+          {
+            "seq": 2,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "spell",
+              "spellId": "wormhole",
+              "from": "e3",
+              "to": "f5"
+            },
+            "bonus": false,
+            "ply": 2,
+            "turns": {
+              "w": 1,
+              "b": 1
+            },
+            "fen": "rnbqkbnr/pppppppp/8/8/8/P7/1PPPPPPP/RNBQKBNR w KQkq - 1 2",
+            "rollIndex": 0,
+            "stateHash": "218e9699692627cbc1dda91b50b363f7bf3f58a2c5597692cbbd5316130a4128"
+          },
+          {
+            "seq": 3,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "e2",
+              "to": "e3"
+            },
+            "bonus": false,
+            "ply": 3,
+            "turns": {
+              "w": 2,
+              "b": 1
+            },
+            "fen": "rnbqkbnr/pppppppp/8/5P2/8/P7/1PPP1PPP/RNBQKBNR b KQkq - 0 2",
+            "rollIndex": 0,
+            "stateHash": "aa0169b1b37a77585d44f49f5c3f9905c8386cc7196fe353944485281c786efc"
+          },
+          {
+            "seq": 4,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "a7",
+              "to": "a6"
+            },
+            "bonus": false,
+            "ply": 4,
+            "turns": {
+              "w": 2,
+              "b": 2
+            },
+            "fen": "rnbqkbnr/1ppppppp/p7/5P2/8/P7/1PPP1PPP/RNBQKBNR w KQkq - 0 3",
+            "rollIndex": 0,
+            "stateHash": "9a835fdab6e68051d9b1b6b65a1f7e5aae4bffc67d22146615076081d6bc5427"
+          },
+          {
+            "seq": 5,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "spell",
+              "spellId": "transposition",
+              "from": "f5",
+              "to": "b2"
+            },
+            "bonus": false,
+            "ply": 5,
+            "turns": {
+              "w": 3,
+              "b": 2
+            },
+            "fen": "rnbqkbnr/1ppppppp/p7/8/8/P3P3/1PPP1PPP/RNBQKBNR b KQkq - 0 3",
+            "rollIndex": 0,
+            "stateHash": "30133d8c2395a385bf752f8fea437d5efced39f32bff95dcd72e36d6a449111a"
+          }
+        ],
+        "result": null
+      }
+    ]
+  },
+  "aiBundle": {
+    "schema": "echiquier.ai-replay.bundle",
+    "schemaVersion": 1,
+    "engineVersion": "0.14.5",
+    "exportedAt": "2026-12-28T23:15:00.000Z",
+    "matchCount": 1,
+    "verificationScope": "same-engine-replay",
+    "proofNote": "Vérifie l’absence de divergence par rejeu strict dans le même moteur (0.14.5) ; ne constitue pas une preuve indépendante de légalité externe ni une garantie anti-triche.",
+    "matches": [
+      {
+        "schema": "echiquier.ai-replay.match",
+        "schemaVersion": 1,
+        "engineVersion": "0.14.5",
+        "codecVersion": 1,
+        "matchId": "fixture-0145-loki-nova",
+        "mode": "cpu",
+        "track": "discovery",
+        "status": "interrupted",
+        "startedAt": "2026-12-28T23:15:00.000Z",
+        "updatedAt": "2026-12-28T23:15:00.000Z",
+        "initial": {
+          "frames": {
+            "w": "loki",
+            "b": "nova"
+          },
+          "rapid": true,
+          "kitLevels": {
+            "w": 3,
+            "b": 3
+          },
+          "rngSeed": 9051,
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "customFen": false,
+          "stateHash": "368d993b3a94e30bbf542c14587dbac131d044b3bafd7eaba793d0c293fea12f"
+        },
+        "actions": [
+          {
+            "seq": 1,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "a2",
+              "to": "a3"
+            },
+            "bonus": false,
+            "ply": 1,
+            "turns": {
+              "w": 1,
+              "b": 0
+            },
+            "fen": "rnbqkbnr/pppppppp/8/8/8/P7/1PPPPPPP/RNBQKBNR b KQkq - 0 1",
+            "rollIndex": 0,
+            "stateHash": "84bfc23fe98698fa18c5623b8a39214995149f7e8cef2e54c68d3eb56b71c54e"
+          },
+          {
+            "seq": 2,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "spell",
+              "spellId": "wormhole",
+              "from": "e3",
+              "to": "f5"
+            },
+            "bonus": false,
+            "ply": 2,
+            "turns": {
+              "w": 1,
+              "b": 1
+            },
+            "fen": "rnbqkbnr/pppppppp/8/8/8/P7/1PPPPPPP/RNBQKBNR w KQkq - 1 2",
+            "rollIndex": 0,
+            "stateHash": "218e9699692627cbc1dda91b50b363f7bf3f58a2c5597692cbbd5316130a4128"
+          },
+          {
+            "seq": 3,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "e2",
+              "to": "e3"
+            },
+            "bonus": false,
+            "ply": 3,
+            "turns": {
+              "w": 2,
+              "b": 1
+            },
+            "fen": "rnbqkbnr/pppppppp/8/5P2/8/P7/1PPP1PPP/RNBQKBNR b KQkq - 0 2",
+            "rollIndex": 0,
+            "stateHash": "aa0169b1b37a77585d44f49f5c3f9905c8386cc7196fe353944485281c786efc"
+          },
+          {
+            "seq": 4,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "a7",
+              "to": "a6"
+            },
+            "bonus": false,
+            "ply": 4,
+            "turns": {
+              "w": 2,
+              "b": 2
+            },
+            "fen": "rnbqkbnr/1ppppppp/p7/5P2/8/P7/1PPP1PPP/RNBQKBNR w KQkq - 0 3",
+            "rollIndex": 0,
+            "stateHash": "9a835fdab6e68051d9b1b6b65a1f7e5aae4bffc67d22146615076081d6bc5427"
+          },
+          {
+            "seq": 5,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "spell",
+              "spellId": "transposition",
+              "from": "f5",
+              "to": "b2"
+            },
+            "bonus": false,
+            "ply": 5,
+            "turns": {
+              "w": 3,
+              "b": 2
+            },
+            "fen": "rnbqkbnr/1ppppppp/p7/8/8/P3P3/1PPP1PPP/RNBQKBNR b KQkq - 0 3",
+            "rollIndex": 0,
+            "stateHash": "30133d8c2395a385bf752f8fea437d5efced39f32bff95dcd72e36d6a449111a"
+          }
+        ],
+        "result": null
+      }
+    ]
+  }
+}

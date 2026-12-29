@@ -1,0 +1,12 @@
+{
+  "name": "echiquier-du-neant-duels",
+  "pages_build_output_dir": "./public",
+  "compatibility_date": "2026-12-28",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "PRIVATE_PAGES_ORIGIN": "https://echiquier-du-neant-duels.pages.dev"
+  },
+  "services": [
+    { "binding": "PRIVATE_RELAY", "service": "echiquier-du-neant-duels" }
+  ]
+}

@@ -1,0 +1,1856 @@
+{
+  "vauban:bastille": {
+    "test": "qa/audit.test.mjs",
+    "line": 6,
+    "from": "mode:vortex",
+    "to": "d4",
+    "summary": "Cavalier d5 → d4",
+    "focus": "",
+    "random": false
+  },
+  "dagath:rakhali": {
+    "test": "qa/audit.test.mjs",
+    "line": 6,
+    "from": "e4",
+    "to": "e7",
+    "summary": "Pion e6 → e7 · Pion e5 → e6",
+    "focus": "",
+    "random": false
+  },
+  "vauban:photon": {
+    "test": "qa/audit.test.mjs",
+    "line": 6,
+    "from": "e7",
+    "to": "e7",
+    "summary": "Frappe à photons en e7 · Photon en e7",
+    "focus": "Photon en e7",
+    "random": false
+  },
+  "mag:pull": {
+    "test": "qa/audit.test.mjs",
+    "line": 6,
+    "from": "e7",
+    "to": "e5",
+    "summary": "Pion e7 → e5",
+    "focus": "",
+    "random": false
+  },
+  "limbo:banish": {
+    "test": "qa/audit.test.mjs",
+    "line": 6,
+    "from": "d5",
+    "to": "d5",
+    "summary": "Faille en d5 · Entrée dans la Faille : d5 · Début : Faille en d5",
+    "focus": "Entrée dans la Faille : d5 · Début : Faille en d5",
+    "random": false
+  },
+  "atlas:petrify": {
+    "test": "qa/audit.test.mjs",
+    "line": 6,
+    "from": "e3",
+    "to": "e3",
+    "summary": "Immobilisation en e3 · Pétrification en e3 · Début : Pétrification en e3 · Immobilisation en e3",
+    "focus": "Début : Pétrification en e3 · Immobilisation en e3",
+    "random": false
+  },
+  "nekros:shadows": {
+    "test": "qa/audit.test.mjs",
+    "line": 6,
+    "from": "grave:lost-rook",
+    "to": "a1",
+    "summary": "Tour en a1",
+    "focus": "",
+    "random": false
+  },
+  "nekros:terror": {
+    "test": "qa/audit.test.mjs",
+    "line": 6,
+    "from": "d4",
+    "to": "e3",
+    "summary": "Pion e3 → e2",
+    "focus": "",
+    "random": false
+  },
+  "excalibur:blind": {
+    "test": "qa/audit.test.mjs",
+    "line": 6,
+    "from": "f4",
+    "to": "e3",
+    "summary": "Immobilisation en e3",
+    "focus": "Immobilisation en e3",
+    "random": false
+  },
+  "rhino:rhinocharge": {
+    "test": "qa/audit.test.mjs",
+    "line": 6,
+    "from": "d2",
+    "to": "d5",
+    "summary": "Pion d2 → d3 · Fin : Mine entravante en d3 · Fin : Mine en d3",
+    "focus": "Fin : Mine en d3",
+    "random": false
+  },
+  "mag:polarize": {
+    "test": "qa/audit.test.mjs",
+    "line": 6,
+    "from": "a1",
+    "to": "b1",
+    "summary": "Tour a1 → b1 · Cavalier b1 → a1",
+    "focus": "",
+    "random": false
+  },
+  "volt:speed": {
+    "test": "qa/engine.test.mjs",
+    "line": 6,
+    "from": "e2",
+    "to": "d4",
+    "summary": "Pion e2 → d4",
+    "focus": "",
+    "random": false
+  },
+  "excalibur:dash": {
+    "test": "qa/engine.test.mjs",
+    "line": 6,
+    "from": "e2",
+    "to": "e5",
+    "summary": "Pion e2 → e5",
+    "focus": "",
+    "random": false
+  },
+  "mag:crush": {
+    "test": "qa/engine.test.mjs",
+    "line": 6,
+    "from": "c6",
+    "to": "d6",
+    "summary": "Cavalier c6 → d6 · Tour d6 → c6",
+    "focus": "",
+    "random": false
+  },
+  "volt:shield": {
+    "test": "qa/engine.test.mjs",
+    "line": 6,
+    "from": "a1",
+    "to": "b2",
+    "summary": "Tour a1 → b2",
+    "focus": "",
+    "random": false
+  },
+  "volt:discharge": {
+    "test": "qa/engine.test.mjs",
+    "line": 6,
+    "from": "c1",
+    "to": "c3",
+    "summary": "Cavalier c1 → c3",
+    "focus": "",
+    "random": false
+  },
+  "excalibur:blade": {
+    "test": "qa/engine.test.mjs",
+    "line": 6,
+    "from": "c4",
+    "to": "d5",
+    "summary": "Retrait en d5 · Parade en c4",
+    "focus": "",
+    "random": false
+  },
+  "loki:decoy": {
+    "test": "qa/engine.test.mjs",
+    "line": 24,
+    "from": "d5",
+    "to": "d5",
+    "summary": "Leurre en d5",
+    "focus": "",
+    "random": false
+  },
+  "saryn:molt": {
+    "test": "qa/engine.test.mjs",
+    "line": 24,
+    "from": "d7",
+    "to": "d6",
+    "summary": "Pion d7 → d6 · Mue en d7",
+    "focus": "",
+    "random": false
+  },
+  "protea:artillery": {
+    "test": "qa/engine.test.mjs",
+    "line": 24,
+    "from": "c7",
+    "to": "d6",
+    "summary": "Tourelle en d6 · Cadence : 1",
+    "focus": "Cadence : 1",
+    "random": false
+  },
+  "ivara:artemis": {
+    "test": "qa/engine.test.mjs",
+    "line": 24,
+    "from": "b7",
+    "to": "e4",
+    "summary": "Retrait en e4",
+    "focus": "",
+    "random": false
+  },
+  "gara:shatter": {
+    "test": "qa/engine.test.mjs",
+    "line": 24,
+    "from": "cut:e7:e6",
+    "to": "e4",
+    "summary": "Retrait en e4",
+    "focus": "",
+    "random": false
+  },
+  "follie:sketch": {
+    "test": "qa/engine.test.mjs",
+    "line": 24,
+    "from": "mode:effigy",
+    "to": "d5",
+    "summary": "Autoportrait en d5",
+    "focus": "",
+    "random": false
+  },
+  "cyte09:neutralize": {
+    "test": "qa/engine.test.mjs",
+    "line": 24,
+    "from": "a8",
+    "to": "e4",
+    "summary": "Retrait en e4",
+    "focus": "",
+    "random": false
+  },
+  "brysko:corebreaker": {
+    "test": "qa/engine.test.mjs",
+    "line": 24,
+    "from": "b7",
+    "to": "e4",
+    "summary": "Retrait en e4 · Oversphère en e4",
+    "focus": "",
+    "random": false
+  },
+  "citrine:prismgem": {
+    "test": "qa/engine.test.mjs",
+    "line": 24,
+    "from": "d5",
+    "to": "d5",
+    "summary": "Prisme en d5",
+    "focus": "",
+    "random": false
+  },
+  "octavia:mallet": {
+    "test": "qa/engine.test.mjs",
+    "line": 24,
+    "from": "d5",
+    "to": "d5",
+    "summary": "Maillet en d5",
+    "focus": "",
+    "random": false
+  },
+  "nokko:amanite": {
+    "test": "qa/engine.test.mjs",
+    "line": 24,
+    "from": "d5",
+    "to": "d5",
+    "summary": "Amanite en d5",
+    "focus": "",
+    "random": false
+  },
+  "qorvex:chyrinka": {
+    "test": "qa/full-roster-interactions.test.mjs",
+    "line": 2,
+    "from": "d4",
+    "to": "d4",
+    "summary": "Pilier Chyrinka en d4 · Pilier en d4",
+    "focus": "Pilier en d4",
+    "random": false
+  },
+  "caliban:fusionstrike": {
+    "test": "qa/full-roster-interactions.test.mjs",
+    "line": 2,
+    "from": "d2",
+    "to": "d5",
+    "summary": "Immobilisation en d5 · Fin : Pilier Chyrinka en d4 · Immobilisation en d5 · Fin : Pilier en d4",
+    "focus": "Immobilisation en d5 · Fin : Pilier en d4",
+    "random": false
+  },
+  "cyte09:seek": {
+    "test": "qa/full-roster-interactions.test.mjs",
+    "line": 2,
+    "from": "d2",
+    "to": "d5",
+    "summary": "Repérage en d5 · Début : Repérage en d5",
+    "focus": "Début : Repérage en d5",
+    "random": false
+  },
+  "grendel:feast": {
+    "test": "qa/full-roster-interactions.test.mjs",
+    "line": 2,
+    "from": "d4",
+    "to": "d5",
+    "summary": "Ventre en d5",
+    "focus": "Ventre 1/2 · d5 libre · Compteurs gelés",
+    "random": false
+  },
+  "hydroid:tidalsurge": {
+    "test": "qa/full-roster-interactions.test.mjs",
+    "line": 2,
+    "from": "d4",
+    "to": "f4",
+    "summary": "Tour d4 → f4 · Case inondée en d4, e4 · Inondation en d4, e4",
+    "focus": "Inondation en d4, e4",
+    "random": false
+  },
+  "hydroid:tempest": {
+    "test": "qa/full-roster-interactions.test.mjs",
+    "line": 2,
+    "from": "f4",
+    "to": "f5",
+    "summary": "Case inondée en f4, f5 · Inondation en f4, f5",
+    "focus": "Inondation en f4, f5",
+    "random": false
+  },
+  "rhino:ironskin": {
+    "test": "qa/full-roster-interactions.test.mjs",
+    "line": 2,
+    "from": "e4",
+    "to": "e4",
+    "summary": "Bouclier absorbant en e4 · Début : Bouclier en e4",
+    "focus": "Début : Bouclier en e4",
+    "random": false
+  },
+  "siriusorion:clash": {
+    "test": "qa/review09.test.mjs",
+    "line": 5,
+    "from": "global",
+    "to": "global",
+    "summary": "Sirius d4 → b3 · Orion b3 → d5",
+    "focus": "Sirius actif · 2 étoiles consommées · Pas auto d4 → d5",
+    "random": false
+  },
+  "koumei:kumihimo": {
+    "test": "qa/review09.test.mjs",
+    "line": 5,
+    "from": "c5",
+    "to": "e5",
+    "summary": "Effet déterminé par les dés après validation.",
+    "focus": "",
+    "random": true
+  },
+  "limbo:cataclysm": {
+    "test": "qa/review09.test.mjs",
+    "line": 5,
+    "from": "d5",
+    "to": "d5",
+    "summary": "Faille en d6, d5 · Entrée dans la Faille : d6, d5 · Début : Faille en d6, d5",
+    "focus": "Entrée dans la Faille : d6, d5 · Début : Faille en d6, d5",
+    "random": false
+  },
+  "follie:pleinair": {
+    "test": "qa/review09.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "d4",
+    "summary": "Ballon en d4",
+    "focus": "Case réservée : d4",
+    "random": false
+  },
+  "follie:perspective": {
+    "test": "qa/review09.test.mjs",
+    "line": 5,
+    "from": "a4",
+    "to": "d4",
+    "summary": "Tour a4 → d4",
+    "focus": "",
+    "random": false
+  },
+  "khora:whip": {
+    "test": "qa/special.test.mjs",
+    "line": 4,
+    "from": "d4",
+    "to": "d5",
+    "summary": "Pion d5 → d6",
+    "focus": "",
+    "random": false
+  },
+  "khora:ensnare": {
+    "test": "qa/special.test.mjs",
+    "line": 4,
+    "from": "d5",
+    "to": "d5",
+    "summary": "Immobilisation en d5, e5",
+    "focus": "Immobilisation en d5, e5",
+    "random": false
+  },
+  "khora:strangledome": {
+    "test": "qa/special.test.mjs",
+    "line": 4,
+    "from": "d4",
+    "to": "d4",
+    "summary": "Cage de Strangledôme en d5, d3, e4, c4 · Cage en d5, d3, e4, c4",
+    "focus": "Cage en d5, d3, e4, c4",
+    "random": false
+  },
+  "atlas:tectonics": {
+    "test": "qa/special.test.mjs",
+    "line": 4,
+    "from": "d3",
+    "to": "e3",
+    "summary": "Mur de glace en d3, e3 · Mur en d3, e3",
+    "focus": "Mur en d3, e3",
+    "random": false
+  },
+  "xaku:grasp": {
+    "test": "qa/special.test.mjs",
+    "line": 4,
+    "from": "copy:d3:d4",
+    "to": "f4",
+    "summary": "Pion d3 → f4",
+    "focus": "",
+    "random": false
+  },
+  "xaku:lost": {
+    "test": "qa/special.test.mjs",
+    "line": 4,
+    "from": "mode:silence",
+    "to": "d5",
+    "summary": "Capture interdite en d5 · Début : Capture interdite en d5",
+    "focus": "Début : Capture interdite en d5",
+    "random": false
+  },
+  "xaku:vast": {
+    "test": "qa/special.test.mjs",
+    "line": 4,
+    "from": "global",
+    "to": "global",
+    "summary": "Le Vaste Temps Intemporel · Charges restantes après usage : 0",
+    "focus": "",
+    "random": false
+  },
+  "atlas:landslide": {
+    "test": "qa/special.test.mjs",
+    "line": 4,
+    "from": "d4",
+    "to": "d6",
+    "summary": "Golem d4 → d6 · Immobilisation en d7",
+    "focus": "Immobilisation en d7",
+    "random": false
+  },
+  "ember:fireball": {
+    "test": "qa/terrain.test.mjs",
+    "line": 6,
+    "from": "e2",
+    "to": "e2",
+    "summary": "Feu en e2",
+    "focus": "Feu en e2",
+    "random": false
+  },
+  "frost:freeze": {
+    "test": "qa/terrain.test.mjs",
+    "line": 6,
+    "from": "e6",
+    "to": "e6",
+    "summary": "Case gelée en e6 · Glace en e6",
+    "focus": "Glace en e6",
+    "random": false
+  },
+  "frost:globe": {
+    "test": "qa/terrain.test.mjs",
+    "line": 6,
+    "from": "e2",
+    "to": "e2",
+    "summary": "Mur de glace en d3, e3, f3",
+    "focus": "Mur en d3, e3, f3 · 2 tours",
+    "random": false
+  },
+  "frost:avalanche": {
+    "test": "qa/terrain.test.mjs",
+    "line": 6,
+    "from": "d3",
+    "to": "d3",
+    "summary": "Immobilisation en c4, d4, c2",
+    "focus": "Gel allié : c2 · Gel adverse : c4, d4",
+    "random": false
+  },
+  "ember:immolate": {
+    "test": "qa/terrain.test.mjs",
+    "line": 6,
+    "from": "a2",
+    "to": "a2",
+    "summary": "Immolation · Charges restantes après usage : 7",
+    "focus": "",
+    "random": false
+  },
+  "ember:inferno": {
+    "test": "qa/terrain.test.mjs",
+    "line": 6,
+    "from": "grave:w:e2",
+    "to": "e2",
+    "summary": "Pion en e2",
+    "focus": "",
+    "random": false
+  },
+  "cyte09:resupply": {
+    "test": "qa/wave10.test.mjs",
+    "line": 2,
+    "from": "d2",
+    "to": "d2",
+    "summary": "Ravitaillement en d2 · Début : Ravitaillement en d2",
+    "focus": "Début : Ravitaillement en d2",
+    "random": false
+  },
+  "chroma:spectral": {
+    "test": "qa/wave10.test.mjs",
+    "line": 2,
+    "from": "d3",
+    "to": "d3",
+    "summary": "Portée réduite en d5, d4 · Début : Portée réduite en d5, d4",
+    "focus": "Début : Portée réduite en d5, d4",
+    "random": false
+  },
+  "chroma:thorns": {
+    "test": "qa/wave10.test.mjs",
+    "line": 2,
+    "from": "d3",
+    "to": "d3",
+    "summary": "Triomphe en d3 · Début : Triomphe en d3",
+    "focus": "Début : Triomphe en d3",
+    "random": false
+  },
+  "chroma:thornstep": {
+    "test": "qa/wave10.test.mjs",
+    "line": 2,
+    "from": "d3",
+    "to": "c3",
+    "summary": "Cavalier d3 → c3 · Action gratuite",
+    "focus": "",
+    "random": false
+  },
+  "chroma:effigy": {
+    "test": "qa/wave10.test.mjs",
+    "line": 2,
+    "from": "d4",
+    "to": "d4",
+    "summary": "Cavalier d5 → d6 · Début : Effigie en d4",
+    "focus": "Début : Effigie en d4",
+    "random": false
+  },
+  "gyre:coil": {
+    "test": "qa/wave10.test.mjs",
+    "line": 2,
+    "from": "d4",
+    "to": "d5",
+    "summary": "Cavalier d5 → d4",
+    "focus": "",
+    "random": false
+  },
+  "gyre:cathode": {
+    "test": "qa/wave10.test.mjs",
+    "line": 2,
+    "from": "d3",
+    "to": "e3",
+    "summary": "Fou d3 → e3 · Grâce cathodique en e3",
+    "focus": "",
+    "random": false
+  },
+  "gyre:rotor": {
+    "test": "qa/wave10.test.mjs",
+    "line": 2,
+    "from": "d5",
+    "to": "d5",
+    "summary": "Capture interdite en e6, f5 · Immobilisation en d5 · Début : Capture interdite en e6, f5 · Immobilisation en d5",
+    "focus": "Début : Capture interdite en e6, f5 · Immobilisation en d5",
+    "random": false
+  },
+  "voruna:dynar": {
+    "test": "qa/wave10.test.mjs",
+    "line": 2,
+    "from": "d3",
+    "to": "e4",
+    "summary": "Cavalier d3 → e4 · Voile de Dynar en e4 · Début : Voile de Dynar en e4",
+    "focus": "Début : Voile de Dynar en e4",
+    "random": false
+  },
+  "voruna:raksh": {
+    "test": "qa/wave10.test.mjs",
+    "line": 2,
+    "from": "hunt:c3:e4",
+    "to": "d4",
+    "summary": "Cavalier c3 → d4 · Capture interdite en e5, e4 · Début : Capture interdite en e5, e4",
+    "focus": "Début : Capture interdite en e5, e4",
+    "random": false
+  },
+  "voruna:ulfrun": {
+    "test": "qa/wave10.test.mjs",
+    "line": 2,
+    "from": "hunt:d3:e5",
+    "to": "d5",
+    "summary": "Retrait en e5 · Cavalier d3 → d5 · Défi en d5 · Début : Défi en d5",
+    "focus": "Début : Défi en d5",
+    "random": false
+  },
+  "caliban:progeny": {
+    "test": "qa/wave11.test.mjs",
+    "line": 2,
+    "from": "b1",
+    "to": "b1",
+    "summary": "Conculyste en b1",
+    "focus": "",
+    "random": false
+  },
+  "yareli:seasnares": {
+    "test": "qa/wave11.test.mjs",
+    "line": 2,
+    "from": "d5",
+    "to": "d5",
+    "summary": "Immobilisation en d5 · Fin : Bouclier absorbant en d5 · Fin : Bouclier en d5 · Immobilisation en d5",
+    "focus": "Fin : Bouclier en d5 · Immobilisation en d5",
+    "random": false
+  },
+  "jade:symphony": {
+    "test": "qa/wave11.test.mjs",
+    "line": 2,
+    "from": "d3",
+    "to": "c4",
+    "summary": "Séraphin d3 → c4 · Chant : Fureur",
+    "focus": "Chant : Fureur",
+    "random": false
+  },
+  "oraxia:web": {
+    "test": "qa/wave11.test.mjs",
+    "line": 2,
+    "from": "d4",
+    "to": "d4",
+    "summary": "Toile en d4",
+    "focus": "Toile en d4",
+    "random": false
+  },
+  "uriel:infernalis": {
+    "test": "qa/wave11.test.mjs",
+    "line": 2,
+    "from": "d3",
+    "to": "d5",
+    "summary": "Démon d3 → d5 · Soufre en e5 · Feu en d3",
+    "focus": "Feu en d3",
+    "random": false
+  },
+  "brysko:deadhand": {
+    "test": "qa/wave11.test.mjs",
+    "line": 2,
+    "from": "d3",
+    "to": "d5",
+    "summary": "Capture interdite en d5, e5 · Début : Capture interdite en d5, e5",
+    "focus": "Début : Capture interdite en d5, e5",
+    "random": false
+  },
+  "narin:neote": {
+    "test": "qa/wave11.test.mjs",
+    "line": 2,
+    "from": "d3",
+    "to": "d4",
+    "summary": "Tour d3 → d4 · Capture interdite en d5 · Givre en d5 · Glace : 1 · Début : Capture interdite en d5 · Début : Givre en d5",
+    "focus": "Glace : 1 · Début : Capture interdite en d5 · Début : Givre en d5",
+    "random": false
+  },
+  "narin:naraemagi": {
+    "test": "qa/wave11.test.mjs",
+    "line": 2,
+    "from": "d3",
+    "to": "d5",
+    "summary": "Fin : Givre en d5 · Bouclier absorbant en d3 · Glace : 1 · Fin : Givre en d5 · Début : Bouclier en d3",
+    "focus": "Glace : 1 · Fin : Givre en d5 · Début : Bouclier en d3",
+    "random": false
+  },
+  "caliban:razorwhirl": {
+    "test": "qa/wave11.test.mjs",
+    "line": 2,
+    "from": "whirl:c3:c5",
+    "to": "d5",
+    "summary": "Cavalier d5 → e5 · Conculyste c3 → c5",
+    "focus": "",
+    "random": false
+  },
+  "yareli:riptide": {
+    "test": "qa/wave11.test.mjs",
+    "line": 2,
+    "from": "d4",
+    "to": "d4",
+    "summary": "Cavalier d5 → d4 · Immobilisation en d4",
+    "focus": "Immobilisation en d4",
+    "random": false
+  },
+  "yareli:aquablades": {
+    "test": "qa/wave11.test.mjs",
+    "line": 2,
+    "from": "d3",
+    "to": "d3",
+    "summary": "Aqualames · Charges restantes après usage : 1 · Début : Aqualames en d3",
+    "focus": "Début : Aqualames en d3",
+    "random": false
+  },
+  "jade:judgment": {
+    "test": "qa/wave11.test.mjs",
+    "line": 2,
+    "from": "d4",
+    "to": "d4",
+    "summary": "Puits de lumière en d4 · Puits de Jade en d4",
+    "focus": "Puits de Jade en d4",
+    "random": false
+  },
+  "jade:ophanim": {
+    "test": "qa/wave11.test.mjs",
+    "line": 2,
+    "from": "d3",
+    "to": "d6",
+    "summary": "Portée réduite en d5 · Fin : Bouclier absorbant en d5 · Fin : Bouclier en d5 · Début : Portée réduite en d5",
+    "focus": "Fin : Bouclier en d5 · Début : Portée réduite en d5",
+    "random": false
+  },
+  "oraxia:mercy": {
+    "test": "qa/wave11.test.mjs",
+    "line": 2,
+    "from": "mercy:d3:e5",
+    "to": "d5",
+    "summary": "Retrait en e5 · Tisseuse d3 → d5",
+    "focus": "",
+    "random": false
+  },
+  "oraxia:silky": {
+    "test": "qa/wave11.test.mjs",
+    "line": 2,
+    "from": "d4",
+    "to": "h5",
+    "summary": "Tisseuse d4 → h5 · Toile en d5, d3 · Échec",
+    "focus": "Toile en d5, d3",
+    "random": false
+  },
+  "uriel:remedium": {
+    "test": "qa/wave11.test.mjs",
+    "line": 2,
+    "from": "d5",
+    "to": "d5",
+    "summary": "Capture interdite en d5 · Soufre en d5 · Fin : Capture interdite en d3 · Début : Capture interdite en d5 · Fin : Capture interdite en d3",
+    "focus": "Début : Capture interdite en d5 · Fin : Capture interdite en d3",
+    "random": false
+  },
+  "uriel:sulfur": {
+    "test": "qa/wave11.test.mjs",
+    "line": 2,
+    "from": "d4",
+    "to": "d4",
+    "summary": "Retrait en d5 · Immobilisation en e5 · Feu en d4, d5, d3, e4, c4, e5, c5, e3, c3 · Soufre : 0 · Feu en d4, d5, d3, e4, c4, e5, c5, e3, c3 · Immobilisation en e5",
+    "focus": "Soufre : 0 · Feu en d4, d5, d3, e4, c4, e5, c5, e3, c3 · Immobilisation en e5",
+    "random": false
+  },
+  "brysko:takedown": {
+    "test": "qa/wave11.test.mjs",
+    "line": 2,
+    "from": "d5",
+    "to": "e5",
+    "summary": "Lien de Laika en d5, e5",
+    "focus": "",
+    "random": false
+  },
+  "narin:hakchum": {
+    "test": "qa/wave11.test.mjs",
+    "line": 2,
+    "from": "frost:d3:d4",
+    "to": "e5",
+    "summary": "Retrait en e5 · Tour d3 → d4 · Glace : 0",
+    "focus": "Glace : 0",
+    "random": false
+  },
+  "citrine:fractured": {
+    "test": "qa/wave12.test.mjs",
+    "line": 2,
+    "from": "d3",
+    "to": "d3",
+    "summary": "Pion d4 → d5 · Cristal en c4, d5 · Fin : Bouclier absorbant en c4 · Fin : Bouclier en c4 · Début : Cristal en c4, d5",
+    "focus": "Fin : Bouclier en c4 · Début : Cristal en c4, d5",
+    "random": false
+  },
+  "hydroid:tentacledeluge": {
+    "test": "qa/wave12.test.mjs",
+    "line": 2,
+    "from": "d4",
+    "to": "d4",
+    "summary": "Retrait en d5 · Immobilisation en e5 · Case inondée en d4, e4, c4, c5, e3, c3",
+    "focus": "Pions détruits : d5 · Gel : e5",
+    "random": false
+  },
+  "octavia:resonator": {
+    "test": "qa/wave12.test.mjs",
+    "line": 2,
+    "from": "a2",
+    "to": "a4",
+    "summary": "Cavalier a6 → a5 · Maillet a2 → a4",
+    "focus": "",
+    "random": false
+  },
+  "octavia:amp": {
+    "test": "qa/wave12.test.mjs",
+    "line": 2,
+    "from": "d4",
+    "to": "d4",
+    "summary": "Ampli · Charges restantes après usage : 0 · Centre Ampli : d4 · Fin Ampli : encore 3 demi-coups",
+    "focus": "Centre Ampli : d4 · Fin Ampli : encore 3 demi-coups",
+    "random": false
+  },
+  "qorvex:containment": {
+    "test": "qa/wave12.test.mjs",
+    "line": 2,
+    "from": "d3",
+    "to": "d4",
+    "summary": "Cavalier e5 → d5 · Radiation en d5 · Début : Radiation en d5",
+    "focus": "Début : Radiation en d5",
+    "random": false
+  },
+  "qorvex:crucible": {
+    "test": "qa/wave12.test.mjs",
+    "line": 2,
+    "from": "creuset:d3:d4",
+    "to": "e5",
+    "summary": "Retrait en e5",
+    "focus": "",
+    "random": false
+  },
+  "temple:pyrotechnics": {
+    "test": "qa/wave12.test.mjs",
+    "line": 2,
+    "from": "d4",
+    "to": "e4",
+    "summary": "Feu en d4, e4 · Lizzie : 1 · Contre-Temps : non · Feu en d4, e4",
+    "focus": "Lizzie : 1 · Contre-Temps : non · Feu en d4, e4",
+    "random": false
+  },
+  "temple:ripper": {
+    "test": "qa/wave12.test.mjs",
+    "line": 2,
+    "from": "d4",
+    "to": "d4",
+    "summary": "Défi en d4 · Fin : Capture interdite en d4 · Lizzie : 1 · Contre-Temps : non · Fin : Capture interdite en d4",
+    "focus": "Lizzie : 1 · Contre-Temps : non · Fin : Capture interdite en d4",
+    "random": false
+  },
+  "temple:templeSolo": {
+    "test": "qa/wave12.test.mjs",
+    "line": 2,
+    "from": "d3",
+    "to": "d4",
+    "summary": "Retrait en d5 · Immobilisation en d4 · Feu en d6 · Lizzie : 0 · Feu en d6 · Immobilisation en d4",
+    "focus": "Lizzie : 0 · Feu en d6 · Immobilisation en d4",
+    "random": false
+  },
+  "nokko:sporesource": {
+    "test": "qa/wave12.test.mjs",
+    "line": 2,
+    "from": "d3",
+    "to": "d5",
+    "summary": "Capture interdite en d5 · Immobilisation en e5 · Début : Capture interdite en d5 · Immobilisation en e5",
+    "focus": "Début : Capture interdite en d5 · Immobilisation en e5",
+    "random": false
+  },
+  "citrine:crystallize": {
+    "test": "qa/wave12.test.mjs",
+    "line": 2,
+    "from": "d2",
+    "to": "d4",
+    "summary": "Immobilisation en c4, d4, e4 · Cristal en c4, d4, e4 · Fin : Bouclier absorbant en c4 · Éclats : 0 · Fin : Bouclier en c4 · Début : Cristal en c4, d4, e4",
+    "focus": "Éclats : 0 · Fin : Bouclier en c4 · Début : Cristal en c4, d4, e4",
+    "random": false
+  },
+  "nokko:dawncap": {
+    "test": "qa/wave12.test.mjs",
+    "line": 2,
+    "from": "e3",
+    "to": "e3",
+    "summary": "Bonnet de l’Aube en e3",
+    "focus": "",
+    "random": false
+  },
+  "dagath:wyrd": {
+    "test": "qa/wave2.test.mjs",
+    "line": 4,
+    "from": "d5",
+    "to": "d5",
+    "summary": "Capture interdite en d5 · Début : Capture interdite en d5",
+    "focus": "Début : Capture interdite en d5",
+    "random": false
+  },
+  "nova:wormhole": {
+    "test": "qa/wave2.test.mjs",
+    "line": 4,
+    "from": "e3",
+    "to": "h4",
+    "summary": "Trou de ver en e3, h4 · Portail en e3, h4",
+    "focus": "Portail en e3, h4",
+    "random": false
+  },
+  "vauban:mine": {
+    "test": "qa/wave2.test.mjs",
+    "line": 4,
+    "from": "d3",
+    "to": "d3",
+    "summary": "Mine entravante en d3 · Mine en d3",
+    "focus": "Mine en d3",
+    "random": false
+  },
+  "dagath:doom": {
+    "test": "qa/wave2.test.mjs",
+    "line": 4,
+    "from": "e6",
+    "to": "e6",
+    "summary": "Destin · Charges restantes après usage : 1 · Début : Marque en e6",
+    "focus": "Début : Marque en e6",
+    "random": false
+  },
+  "loki:transposition": {
+    "test": "qa/wave2.test.mjs",
+    "line": 4,
+    "from": "a1",
+    "to": "b2",
+    "summary": "Cavalier b2 → a1 · Tour a1 → b2",
+    "focus": "",
+    "random": false
+  },
+  "loki:disarm": {
+    "test": "qa/wave2.test.mjs",
+    "line": 4,
+    "from": "global",
+    "to": "global",
+    "summary": "Noirs : Désarmement",
+    "focus": "",
+    "random": false
+  },
+  "rhino:stomp": {
+    "test": "qa/wave2.test.mjs",
+    "line": 4,
+    "from": "e2",
+    "to": "e2",
+    "summary": "Immobilisation en c3",
+    "focus": "Immobilisation en c3",
+    "random": false
+  },
+  "nova:antimatter": {
+    "test": "qa/wave2.test.mjs",
+    "line": 4,
+    "from": "e3",
+    "to": "f3",
+    "summary": "Orbe d’antimatière en f3 · Orbe en f3",
+    "focus": "Orbe en f3",
+    "random": false
+  },
+  "nova:orbmove": {
+    "test": "qa/wave2.test.mjs",
+    "line": 4,
+    "from": "f3",
+    "to": "f4",
+    "summary": "Retrait en f4 · Fin : Orbe d’antimatière en f3 · Action gratuite · Fin : Orbe en f3 · Action gratuite",
+    "focus": "Fin : Orbe en f3 · Action gratuite",
+    "random": false
+  },
+  "nova:molecular": {
+    "test": "qa/wave2.test.mjs",
+    "line": 4,
+    "from": "mode:slow",
+    "to": "mode:slow",
+    "summary": "Amorce moléculaire · Charges restantes après usage : 0 · Adversaire · Ralentissement : encore 2 tours personnels",
+    "focus": "Adversaire · Ralentissement : encore 2 tours personnels",
+    "random": false
+  },
+  "nekros:soulpunch": {
+    "test": "qa/wave2.test.mjs",
+    "line": 4,
+    "from": "d4",
+    "to": "d5",
+    "summary": "Cavalier d5 → d7 · Retrait en d4",
+    "focus": "",
+    "random": false
+  },
+  "limbo:stasis": {
+    "test": "qa/wave2.test.mjs",
+    "line": 4,
+    "from": "global",
+    "to": "global",
+    "summary": "Immobilisation en d5",
+    "focus": "Immobilisation en d5",
+    "random": false
+  },
+  "saryn:spores": {
+    "test": "qa/wave2.test.mjs",
+    "line": 4,
+    "from": "d5",
+    "to": "d5",
+    "summary": "Spores en d5",
+    "focus": "",
+    "random": false
+  },
+  "saryn:miasma": {
+    "test": "qa/wave2.test.mjs",
+    "line": 4,
+    "from": "global",
+    "to": "global",
+    "summary": "Retrait en d5 · Retrait en e5",
+    "focus": "",
+    "random": false
+  },
+  "nidus:virulence": {
+    "test": "qa/wave2.test.mjs",
+    "line": 4,
+    "from": "a3",
+    "to": "a5",
+    "summary": "Pion a5 → a6 · Pion a3 → a4",
+    "focus": "",
+    "random": false
+  },
+  "nidus:larva": {
+    "test": "qa/wave2.test.mjs",
+    "line": 4,
+    "from": "d3",
+    "to": "d3",
+    "summary": "Pion c3 → d3",
+    "focus": "",
+    "random": false
+  },
+  "nidus:ravenous": {
+    "test": "qa/wave2.test.mjs",
+    "line": 4,
+    "from": "d4",
+    "to": "d4",
+    "summary": "Voracité en c5, d5, e5, c4, d4, e4, c3, d3, e3 · Infestation en c5, d5, e5, c4, d4, e4, c3, d3, e3",
+    "focus": "Infestation en c5, d5, e5, c4, d4, e4, c3, d3, e3",
+    "random": false
+  },
+  "equinox:rest": {
+    "test": "qa/wave2.test.mjs",
+    "line": 4,
+    "from": "e5",
+    "to": "e5",
+    "summary": "Immobilisation en e5",
+    "focus": "Immobilisation en e5",
+    "random": false
+  },
+  "equinox:pacify": {
+    "test": "qa/wave2.test.mjs",
+    "line": 4,
+    "from": "a2",
+    "to": "h2",
+    "summary": "Pion a2 → h2 · Cavalier h2 → a2",
+    "focus": "",
+    "random": false
+  },
+  "equinox:mend": {
+    "test": "qa/wave2.test.mjs",
+    "line": 4,
+    "from": "d4",
+    "to": "d4",
+    "summary": "Retrait en d4",
+    "focus": "",
+    "random": false
+  },
+  "mirage:prism": {
+    "test": "qa/wave2.test.mjs",
+    "line": 4,
+    "from": "d1",
+    "to": "c3",
+    "summary": "Clone c3 → d1 · Dame d1 → c3",
+    "focus": "",
+    "random": false
+  },
+  "mirage:eclipse": {
+    "test": "qa/wave2.test.mjs",
+    "line": 4,
+    "from": "d4",
+    "to": "d4",
+    "summary": "Éclipse en d4",
+    "focus": "",
+    "random": false
+  },
+  "mirage:sleight": {
+    "test": "qa/wave2.test.mjs",
+    "line": 4,
+    "from": "d4",
+    "to": "d4",
+    "summary": "Piège en d4",
+    "focus": "",
+    "random": false
+  },
+  "protea:fan": {
+    "test": "qa/wave3.test.mjs",
+    "line": 5,
+    "from": "d5",
+    "to": "e5",
+    "summary": "Éventail de grenades en d5, e5 · Cadence : 1 · Passage interdit en d5, e5",
+    "focus": "Cadence : 1 · Passage interdit en d5, e5",
+    "random": false
+  },
+  "protea:anchor": {
+    "test": "qa/wave3.test.mjs",
+    "line": 5,
+    "from": "e2",
+    "to": "e2",
+    "summary": "Ancre temporelle · Charges restantes après usage : 0 · Cadence : 1 · Début : Ancre en e2",
+    "focus": "Cadence : 1 · Début : Ancre en e2",
+    "random": false
+  },
+  "protea:anchorRecall": {
+    "test": "qa/wave3.test.mjs",
+    "line": 5,
+    "from": "e3",
+    "to": "e2",
+    "summary": "Tour e3 → e2 · Fin : Immobilisation en e2 · Fin : Capture interdite en e2 · Action gratuite · Fin : Capture interdite en e2 · Fin : Ancre en e2 · Fin : immobilisation en e2",
+    "focus": "Fin : Capture interdite en e2 · Fin : Ancre en e2 · Fin : immobilisation en e2",
+    "random": false
+  },
+  "ivara:sleep": {
+    "test": "qa/wave3.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "f6",
+    "summary": "Immobilisation en f6",
+    "focus": "Immobilisation en f6",
+    "random": false
+  },
+  "ivara:zipline": {
+    "test": "qa/wave3.test.mjs",
+    "line": 5,
+    "from": "a4",
+    "to": "a7",
+    "summary": "Tyrolienne en a4, a7",
+    "focus": "Tyrolienne en a4, a7",
+    "random": false
+  },
+  "wisp:reservoir": {
+    "test": "qa/wave3.test.mjs",
+    "line": 5,
+    "from": "mode:haste",
+    "to": "a3",
+    "summary": "Réservoir de Hâte en a3 · Réservoir en a3",
+    "focus": "Réservoir en a3",
+    "random": false
+  },
+  "wisp:willo": {
+    "test": "qa/wave3.test.mjs",
+    "line": 5,
+    "from": "e2",
+    "to": "e2",
+    "summary": "Feu follet · Charges restantes après usage : 1",
+    "focus": "",
+    "random": false
+  },
+  "wisp:willoRecall": {
+    "test": "qa/wave3.test.mjs",
+    "line": 5,
+    "from": "e2",
+    "to": "e4",
+    "summary": "Tour e2 → e4 · Action gratuite",
+    "focus": "",
+    "random": false
+  },
+  "wisp:solar": {
+    "test": "qa/wave3.test.mjs",
+    "line": 5,
+    "from": "e2",
+    "to": "e2",
+    "summary": "Porte solaire · Charges restantes après usage : 0 · Ligne solaire : e · Fin du signal solaire : terminé",
+    "focus": "Ligne solaire : e · Fin du signal solaire : terminé",
+    "random": false
+  },
+  "mesa:ballistic": {
+    "test": "qa/wave3.test.mjs",
+    "line": 5,
+    "from": "a1",
+    "to": "a1",
+    "summary": "Batterie balistique · Charges restantes après usage : 2",
+    "focus": "",
+    "random": false
+  },
+  "mesa:gallery": {
+    "test": "qa/wave3.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "f6",
+    "summary": "Capture interdite en f6 · Début : Capture interdite en f6",
+    "focus": "Début : Capture interdite en f6",
+    "random": false
+  },
+  "mesa:peacemaker": {
+    "test": "qa/wave3.test.mjs",
+    "line": 5,
+    "from": "d3",
+    "to": "d3",
+    "summary": "Pacificateurs · Charges restantes après usage : 0 · Cible de Tranquillité : w:d3",
+    "focus": "Cible de Tranquillité : w:d3",
+    "random": false
+  },
+  "gauss:sonic": {
+    "test": "qa/wave3.test.mjs",
+    "line": 5,
+    "from": "d3",
+    "to": "d6",
+    "summary": "Pion d3 → d6",
+    "focus": "",
+    "random": false
+  },
+  "gauss:kinetic": {
+    "test": "qa/wave3.test.mjs",
+    "line": 5,
+    "from": "e4",
+    "to": "e4",
+    "summary": "Blindage en e4",
+    "focus": "",
+    "random": false
+  },
+  "gauss:redline": {
+    "test": "qa/wave3.test.mjs",
+    "line": 5,
+    "from": "global",
+    "to": "global",
+    "summary": "Blancs : Redline · Échec",
+    "focus": "",
+    "random": false
+  },
+  "wukong:cloud": {
+    "test": "qa/wave3.test.mjs",
+    "line": 5,
+    "from": "d2",
+    "to": "d4",
+    "summary": "Jumeau d2 → d4",
+    "focus": "",
+    "random": false
+  },
+  "wukong:defy": {
+    "test": "qa/wave3.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "d4",
+    "summary": "Défi en d4 · Capture interdite en d4 · Début : Capture interdite en d4 · Début : Défi en d4",
+    "focus": "Début : Capture interdite en d4 · Début : Défi en d4",
+    "random": false
+  },
+  "wukong:staff": {
+    "test": "qa/wave3.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "d6",
+    "summary": "Retrait en d6",
+    "focus": "",
+    "random": false
+  },
+  "zephyr:tailwind": {
+    "test": "qa/wave4.test.mjs",
+    "line": 5,
+    "from": "a4",
+    "to": "g4",
+    "summary": "Pion a4 → g4 · Couture a/h franchie",
+    "focus": "Couture a/h franchie",
+    "random": false
+  },
+  "zephyr:airburst": {
+    "test": "qa/wave4.test.mjs",
+    "line": 5,
+    "from": "a4",
+    "to": "h4",
+    "summary": "Cavalier h4 → g4",
+    "focus": "",
+    "random": false
+  },
+  "zephyr:tornado": {
+    "test": "qa/wave4.test.mjs",
+    "line": 5,
+    "from": "mode:right",
+    "to": "a4",
+    "summary": "Pion a4 → c4 · Cavalier c4 → d4 · Tour h4 → a4 · Couture a/h franchie",
+    "focus": "Couture a/h franchie",
+    "random": false
+  },
+  "ash:smoke": {
+    "test": "qa/wave4.test.mjs",
+    "line": 5,
+    "from": "e4",
+    "to": "e4",
+    "summary": "Camouflage en e4 · Échec",
+    "focus": "",
+    "random": false
+  },
+  "trinity:vampire": {
+    "test": "qa/wave4.test.mjs",
+    "line": 5,
+    "from": "d6",
+    "to": "d6",
+    "summary": "Vampire d’énergie en d6",
+    "focus": "",
+    "random": false
+  },
+  "trinity:blessing": {
+    "test": "qa/wave4.test.mjs",
+    "line": 5,
+    "from": "global",
+    "to": "global",
+    "summary": "Blancs : Bénédiction · Échec · Bénédiction : encore 1 demi-coups",
+    "focus": "Bénédiction : encore 1 demi-coups",
+    "random": false
+  },
+  "sevagoth:summonshadow": {
+    "test": "qa/wave4.test.mjs",
+    "line": 5,
+    "from": "d2",
+    "to": "d2",
+    "summary": "Ombre en d2",
+    "focus": "",
+    "random": false
+  },
+  "sevagoth:reap": {
+    "test": "qa/wave4.test.mjs",
+    "line": 5,
+    "from": "f5",
+    "to": "f5",
+    "summary": "Moisson en f5 · Fauchage en f5",
+    "focus": "Fauchage en f5",
+    "random": false
+  },
+  "sevagoth:gloom": {
+    "test": "qa/wave4.test.mjs",
+    "line": 5,
+    "from": "e4",
+    "to": "e4",
+    "summary": "Linceul · Charges restantes après usage : 1 · Début : Sombre en e4",
+    "focus": "Début : Sombre en e4",
+    "random": false
+  },
+  "dante:lightverse": {
+    "test": "qa/wave4.test.mjs",
+    "line": 5,
+    "from": "e4",
+    "to": "e4",
+    "summary": "Garde en e4 · Verset : Clair · Début : Garde en e4",
+    "focus": "Verset : Clair · Début : Garde en e4",
+    "random": false
+  },
+  "dante:finalverse": {
+    "test": "qa/wave4.test.mjs",
+    "line": 5,
+    "from": "e4",
+    "to": "a2",
+    "summary": "Triomphe en e4, a2 · Début : Triomphe en e4, a2",
+    "focus": "Début : Triomphe en e4, a2",
+    "random": false
+  },
+  "dante:darkverse": {
+    "test": "qa/wave4.test.mjs",
+    "line": 5,
+    "from": "d6",
+    "to": "d6",
+    "summary": "Verset sombre en d6 · Verset : Sombre",
+    "focus": "Verset : Sombre",
+    "random": false
+  },
+  "titania:enchant": {
+    "test": "qa/wave4.test.mjs",
+    "line": 5,
+    "from": "d6",
+    "to": "e6",
+    "summary": "Tour d6 → e6 · Capture interdite en e6 · Début : Capture interdite en e6",
+    "focus": "Début : Capture interdite en e6",
+    "random": false
+  },
+  "titania:lantern": {
+    "test": "qa/wave4.test.mjs",
+    "line": 5,
+    "from": "d5",
+    "to": "d5",
+    "summary": "Immobilisation en d5",
+    "focus": "Immobilisation en d5",
+    "random": false
+  },
+  "titania:razorwing": {
+    "test": "qa/wave4.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "d4",
+    "summary": "Ailes rasoirs · Charges restantes après usage : 0",
+    "focus": "",
+    "random": false
+  },
+  "kullervo:wrath": {
+    "test": "qa/wave4.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "e6",
+    "summary": "Cavalier d4 → e6",
+    "focus": "",
+    "random": false
+  },
+  "kullervo:recompense": {
+    "test": "qa/wave4.test.mjs",
+    "line": 5,
+    "from": "a2",
+    "to": "d4",
+    "summary": "Retrait en a2 · Bouclier absorbant en d4 · Début : Bouclier en d4",
+    "focus": "Début : Bouclier en d4",
+    "random": false
+  },
+  "kullervo:curse": {
+    "test": "qa/wave4.test.mjs",
+    "line": 5,
+    "from": "d6",
+    "to": "f6",
+    "summary": "Malédiction en d6, f6",
+    "focus": "",
+    "random": false
+  },
+  "ash:shuriken": {
+    "test": "qa/wave5.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "d6",
+    "summary": "Shuriken · Charges restantes après usage : 2",
+    "focus": "",
+    "random": false
+  },
+  "ash:fatalteleport": {
+    "test": "qa/wave5.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "d6",
+    "summary": "Tour d4 → d7 · Immobilisation en d6",
+    "focus": "Immobilisation en d6",
+    "random": false
+  },
+  "trinity:well": {
+    "test": "qa/wave5.test.mjs",
+    "line": 5,
+    "from": "e3",
+    "to": "e3",
+    "summary": "Puits de vie · Charges restantes après usage : 2",
+    "focus": "",
+    "random": false
+  },
+  "valkyr:ripline": {
+    "test": "qa/wave5.test.mjs",
+    "line": 5,
+    "from": "d3",
+    "to": "d4",
+    "summary": "Tour d3 → d4",
+    "focus": "",
+    "random": false
+  },
+  "valkyr:warcry": {
+    "test": "qa/wave5.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "d4",
+    "summary": "Portée réduite en d5 · Début : Portée réduite en d5",
+    "focus": "Début : Portée réduite en d5",
+    "random": false
+  },
+  "valkyr:hysteria": {
+    "test": "qa/wave5.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "e5",
+    "summary": "Tour d4 → e5 · Défi en e5 · Échec · Début : Défi en e5",
+    "focus": "Début : Défi en e5",
+    "random": false
+  },
+  "oberon:hallowed": {
+    "test": "qa/wave5.test.mjs",
+    "line": 5,
+    "from": "e4",
+    "to": "e4",
+    "summary": "Sol béni en d4, e4, f4",
+    "focus": "Sol béni en d4, e4, f4",
+    "random": false
+  },
+  "oberon:smite": {
+    "test": "qa/wave5.test.mjs",
+    "line": 5,
+    "from": "d5",
+    "to": "d5",
+    "summary": "Cavalier d5 → d6 · Capture interdite en e6 · Début : Capture interdite en e6",
+    "focus": "Début : Capture interdite en e6",
+    "random": false
+  },
+  "oberon:reckoning": {
+    "test": "qa/wave5.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "d4",
+    "summary": "Immobilisation en d5",
+    "focus": "Immobilisation en d5",
+    "random": false
+  },
+  "banshee:sonicboom": {
+    "test": "qa/wave6.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "d5",
+    "summary": "Cavalier d6 → d7 · Pion d5 → d6",
+    "focus": "",
+    "random": false
+  },
+  "banshee:sonar": {
+    "test": "qa/wave6.test.mjs",
+    "line": 5,
+    "from": "d6",
+    "to": "d6",
+    "summary": "Sonar en d6 · Début : Sonar en d6",
+    "focus": "Début : Sonar en d6",
+    "random": false
+  },
+  "banshee:silence": {
+    "test": "qa/wave6.test.mjs",
+    "line": 5,
+    "from": "global",
+    "to": "global",
+    "summary": "Noirs : Pouvoirs bloqués · Adversaire · Pouvoirs bloqués : encore 1 demi-coups",
+    "focus": "Adversaire · Pouvoirs bloqués : encore 1 demi-coups",
+    "random": false
+  },
+  "harrow:condemn": {
+    "test": "qa/wave6.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "d6",
+    "summary": "Immobilisation en d6",
+    "focus": "Immobilisation en d6",
+    "random": false
+  },
+  "harrow:penance": {
+    "test": "qa/wave6.test.mjs",
+    "line": 5,
+    "from": "a2",
+    "to": "a2",
+    "summary": "Retrait en a2",
+    "focus": "",
+    "random": false
+  },
+  "harrow:pact": {
+    "test": "qa/wave6.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "e4",
+    "summary": "Défi en d4, e4 · Capture interdite en d4, e4 · Début : Capture interdite en d4, e4 · Début : Défi en d4, e4",
+    "focus": "Début : Capture interdite en d4, e4 · Début : Défi en d4, e4",
+    "random": false
+  },
+  "lavos:ophidian": {
+    "test": "qa/wave6.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "f6",
+    "summary": "Capture interdite en f6 · Début : Capture interdite en f6",
+    "focus": "Début : Capture interdite en f6",
+    "random": false
+  },
+  "lavos:vial": {
+    "test": "qa/wave6.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "f4",
+    "summary": "Tour d4 → f4 · Case alchimique en d4, e4 · Zone alchimique en d4, e4",
+    "focus": "Zone alchimique en d4, e4",
+    "random": false
+  },
+  "lavos:probe": {
+    "test": "qa/wave6.test.mjs",
+    "line": 5,
+    "from": "mode:file",
+    "to": "d4",
+    "summary": "Cavalier d6 → d7 · Pion d5 → d6",
+    "focus": "",
+    "random": false
+  },
+  "gara:splinter": {
+    "test": "qa/wave6.test.mjs",
+    "line": 5,
+    "from": "e4",
+    "to": "e4",
+    "summary": "Tempête d’éclats en e4 · Échec",
+    "focus": "",
+    "random": false
+  },
+  "gara:vitrify": {
+    "test": "qa/wave6.test.mjs",
+    "line": 5,
+    "from": "c4",
+    "to": "e4",
+    "summary": "Mur de verre en c4, e4 · Verre en c4, e4",
+    "focus": "Verre en c4, e4",
+    "random": false
+  },
+  "nezha:firewalker": {
+    "test": "qa/wave6.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "f4",
+    "summary": "Tour d4 → f4 · Feu en d4, e4",
+    "focus": "Feu en d4, e4",
+    "random": false
+  },
+  "nezha:chakram": {
+    "test": "qa/wave6.test.mjs",
+    "line": 5,
+    "from": "chakra:d4:d6",
+    "to": "e6",
+    "summary": "Tour d4 → e6 · Capture interdite en d6 · Échec · Début : Capture interdite en d6",
+    "focus": "Début : Capture interdite en d6",
+    "random": false
+  },
+  "nezha:halo": {
+    "test": "qa/wave6.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "d4",
+    "summary": "Bouclier absorbant en d4 · Début : Bouclier en d4",
+    "focus": "Début : Bouclier en d4",
+    "random": false
+  },
+  "baruuk:elude": {
+    "test": "qa/wave6.test.mjs",
+    "line": 5,
+    "from": "e4",
+    "to": "e4",
+    "summary": "Esquive en e4 · Échec · Retenue : 3",
+    "focus": "Retenue : 3",
+    "random": false
+  },
+  "baruuk:lull": {
+    "test": "qa/wave6.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "d4",
+    "summary": "Immobilisation en d5, c4 · Retenue : 2 · Immobilisation en d5, c4",
+    "focus": "Retenue : 2 · Immobilisation en d5, c4",
+    "random": false
+  },
+  "baruuk:serenestorm": {
+    "test": "qa/wave6.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "d5",
+    "summary": "Cavalier d5 → d7",
+    "focus": "",
+    "random": false
+  },
+  "styanax:axios": {
+    "test": "qa/wave7.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "d6",
+    "summary": "Cavalier d6 → d7",
+    "focus": "",
+    "random": false
+  },
+  "styanax:tharros": {
+    "test": "qa/wave7.test.mjs",
+    "line": 5,
+    "from": "d5",
+    "to": "d5",
+    "summary": "Cavalier d5 → d6 · Fin : Bouclier absorbant en d6 · Fin : Bouclier en d6",
+    "focus": "Fin : Bouclier en d6",
+    "random": false
+  },
+  "styanax:laststand": {
+    "test": "qa/wave7.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "d4",
+    "summary": "Cavalier d7 → d8 · Retrait en d6",
+    "focus": "",
+    "random": false
+  },
+  "nyx:mindcontrol": {
+    "test": "qa/wave7.test.mjs",
+    "line": 5,
+    "from": "d6",
+    "to": "e6",
+    "summary": "Pion d6 → e6 · Capture interdite en e6 · Début : Capture interdite en e6",
+    "focus": "Début : Capture interdite en e6",
+    "random": false
+  },
+  "nyx:bolts": {
+    "test": "qa/wave7.test.mjs",
+    "line": 5,
+    "from": "d6",
+    "to": "f6",
+    "summary": "Portée réduite en d6, f6 · Fin : Bouclier absorbant en d6 · Fin : Bouclier en d6",
+    "focus": "Fin : Bouclier en d6",
+    "random": false
+  },
+  "nyx:chaos": {
+    "test": "qa/wave7.test.mjs",
+    "line": 5,
+    "from": "global",
+    "to": "global",
+    "summary": "Capture interdite en d6, e6 · Début : Capture interdite en d6, e6",
+    "focus": "Début : Capture interdite en d6, e6",
+    "random": false
+  },
+  "garuda:mirror": {
+    "test": "qa/wave7.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "d5",
+    "summary": "Tour d4 → d5 · Miroir frontal en d5",
+    "focus": "",
+    "random": false
+  },
+  "garuda:bloodletting": {
+    "test": "qa/wave7.test.mjs",
+    "line": 5,
+    "from": "blood:a2:d4",
+    "to": "f5",
+    "summary": "Cavalier d4 → f5 · Retrait en a2",
+    "focus": "",
+    "random": false
+  },
+  "garuda:talons": {
+    "test": "qa/wave7.test.mjs",
+    "line": 5,
+    "from": "d6",
+    "to": "d6",
+    "summary": "Serres en d6",
+    "focus": "",
+    "random": false
+  },
+  "hildryn:balefire": {
+    "test": "qa/wave7.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "d6",
+    "summary": "Cavalier d6 → d7",
+    "focus": "",
+    "random": false
+  },
+  "hildryn:pillage": {
+    "test": "qa/wave7.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "d6",
+    "summary": "Fin : Bouclier absorbant en d6 · Triomphe en d4 · Pillage en d4 · Fin : Bouclier en d6 · Début : Triomphe en d4",
+    "focus": "Fin : Bouclier en d6 · Début : Triomphe en d4",
+    "random": false
+  },
+  "hildryn:aegis": {
+    "test": "qa/wave7.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "d4",
+    "summary": "Portée réduite en d6 · Immobilisation en d4 · Défi en d4 · Égide en d4 · Début : Portée réduite en d6 · Début : Égide en d4 · Début : Défi en d4",
+    "focus": "Début : Portée réduite en d6 · Début : Égide en d4 · Début : Défi en d4",
+    "random": false
+  },
+  "revenant:thrall": {
+    "test": "qa/wave7.test.mjs",
+    "line": 5,
+    "from": "d5",
+    "to": "d5",
+    "summary": "Servitude en d5",
+    "focus": "",
+    "random": false
+  },
+  "revenant:reave": {
+    "test": "qa/wave7.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "d6",
+    "summary": "Tour d4 → d6 · Capture interdite en d5 · Début : Capture interdite en d5",
+    "focus": "Début : Capture interdite en d5",
+    "random": false
+  },
+  "revenant:danse": {
+    "test": "qa/wave7.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "d4",
+    "summary": "Retrait en d5",
+    "focus": "",
+    "random": false
+  },
+  "inaros:desiccate": {
+    "test": "qa/wave7.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "d4",
+    "summary": "Capture interdite en c5, d5, e5 · Début : Capture interdite en c5, d5, e5",
+    "focus": "Début : Capture interdite en c5, d5, e5",
+    "random": false
+  },
+  "inaros:devour": {
+    "test": "qa/wave7.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "d6",
+    "summary": "Cavalier d6 → d5 · Immobilisation en d5",
+    "focus": "Immobilisation en d5",
+    "random": false
+  },
+  "inaros:sandstorm": {
+    "test": "qa/wave7.test.mjs",
+    "line": 5,
+    "from": "d4",
+    "to": "d4",
+    "summary": "Cavalier d5 → e5 · Immobilisation en e5",
+    "focus": "Immobilisation en e5",
+    "random": false
+  },
+  "follie:balloonPop": {
+    "test": "qa/wave8.test.mjs",
+    "line": 5,
+    "from": "global",
+    "to": "global",
+    "summary": "Cavalier en d6 · Encre en d6 · Action gratuite",
+    "focus": "Retour en d6 · Éclatement gratuit",
+    "random": false
+  },
+  "siriusorion:ejection": {
+    "test": "qa/wave8.test.mjs",
+    "line": 5,
+    "from": "mode:sirius",
+    "to": "f6",
+    "summary": "Cavalier f6 → e5 · Orion b3 → c4",
+    "focus": "Sirius actif · Étoiles 1/4 · Pas auto b3 → c4",
+    "random": false
+  },
+  "siriusorion:sanctuary": {
+    "test": "qa/wave8.test.mjs",
+    "line": 5,
+    "from": "mode:light",
+    "to": "e4",
+    "summary": "Sanctuaire de lumière en e4 · Échec",
+    "focus": "Sirius actif · Étoiles 1/4",
+    "random": false
+  },
+  "grendel:nourish": {
+    "test": "qa/wave9.test.mjs",
+    "line": 6,
+    "from": "d4",
+    "to": "f4",
+    "summary": "Nourrir · Charges restantes après usage : 1",
+    "focus": "Riposte en d4, f4 · Festin −2 t",
+    "random": false
+  },
+  "grendel:regurgitate": {
+    "test": "qa/wave9.test.mjs",
+    "line": 6,
+    "from": "belly:b%3Ad5:d4",
+    "to": "d5",
+    "summary": "Cavalier en d8 · Immobilisation en d8",
+    "focus": "Ventre 0/2 · Proie en d8",
+    "random": false
+  },
+  "koumei:omikuji": {
+    "test": "qa/wave9.test.mjs",
+    "line": 6,
+    "from": "e3",
+    "to": "e3",
+    "summary": "Effet déterminé par les dés après validation.",
+    "focus": "",
+    "random": true
+  },
+  "koumei:bunraku": {
+    "test": "qa/wave9.test.mjs",
+    "line": 6,
+    "from": "d4",
+    "to": "d4",
+    "summary": "Effet déterminé par les dés après validation.",
+    "focus": "",
+    "random": true
+  }
+}

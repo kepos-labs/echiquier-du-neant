@@ -1,0 +1,7 @@
+# Correctif accueil Orokin — 28/12/2026
+
+Publication Pages autorisée par Alex à 16h48. URL unique : https://26251fa9.archimedean.pages.dev ; production https://archimedean.pages.dev/. Aucun déploiement Worker/VPS ni modification Échiquier ; version du jeu 0.16.7 inchangée.
+
+La nouvelle base intégrale Pages est le dossier `pages-v16-7-orokin-fix` de l'espace de déploiement CLI, avec `pages-v16-7-orokin-manifest.json` (277 fichiers). **Utiliser cette base vérifiée pour le prochain déploiement, et non `pages-v16-7-candidate` seul**, sinon le correctif serait perdu. Exactement 2 fichiers modifiés : `index.html`, `assets/orokin-mode.js`. Les 275 autres fichiers sont identiques au manifeste précédent. Les 4 fichiers significatifs (accueil, script, Échiquier, Atelier) ont leur SHA256 attendu sur l'URL unique et en production.
+
+Couverture Orokin : lien Échiquier, équipement dynamique, contrôles Lecture/Pause de la galerie et des fiches, états d'attente et pied de page. Les labels en français restent accessibles ; les icônes/chiffres et le sélecteur de langue restent inchangés. Correctif du libellé de la carte (Conclave privé disponible). Test de régression Chromium headless `qa-orokin-home/home.test.mjs` dans l'espace CLI : 6 zones manquantes avant (RED), 7 couvertes après, changement dynamique de fiche/lecture, focus, retour français, largeur 390 px (GREEN). La recette utilise des fixtures publiques synthétiques, aucune donnée privée.

@@ -1,0 +1,20 @@
+{
+  "name": "echiquier-du-neant-duels",
+  "main": "./private-vpc.mjs",
+  "compatibility_date": "2026-12-28",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "PRIVATE_PUBLIC_ORIGIN": "https://duels.example-account.workers.dev",
+    "PRIVATE_CREATION_PAUSED": "false",
+    "PRIVATE_LEGACY_CREATION_PAUSED": "false",
+    "PRIVATE_PAGES_ORIGIN": "https://echiquier-du-neant-duels.pages.dev"
+  },
+  "vpc_services": [
+    {
+      "binding": "PRIVATE_ARBITER",
+      "service_id": "REPLACE-VPC-SERVICE-ID"
+    }
+  ]
+}

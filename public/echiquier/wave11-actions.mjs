@@ -1,4 +1,4 @@
-import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,tokenAt,forceImmune,inRift,rayClear,allowedLanding,pieceKind,cheb,noStop,cageAllows,protectionPurge,sourceCanAct,kingInCheck,blessedAt,trinityLinked,day} from './terrain.mjs?v=14';
+import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,tokenAt,forceImmune,inRift,rayClear,allowedLanding,pieceKind,cheb,noStop,cageAllows,protectionPurge,sourceCanAct,kingInCheck,blessedAt,trinityLinked,day,immolationActive} from './terrain.mjs?v=20.0';
 const ORTH=[[0,1],[0,-1],[1,0],[-1,0]],DIR=[...ORTH,[1,1],[-1,1],[1,-1],[-1,-1]];
 const minor=k=>['p','n','b','golem','venari','shadow','sentient','demon','laika'].includes(k);
 const mushrooms=new Set(['mushroom_amanite','mushroom_dawn']);
@@ -11,7 +11,7 @@ const cellsOn=(a,dir,n)=>Array.from({length:n},(_,i)=>at(a,(i+1)*dir[0],(i+1)*di
 const ownerUntil=(g,c,n)=>g.ply+2*n+(g.chess.turn()===c?0:1);
 const patch=(g,s,data)=>({id:g.ids[s],...data});
 function purge(g,pos,s,c,patchData={}){const r=protectionPurge(g,pos,s,c);return {fx:patch(g,s,{...r.extras,...patchData}),clear:{id:g.ids[s],keys:r.keys}};}
-const MALUS=['silence','slow','nyxRange','darkVerse','floodSlow','noAdvanceUntil','spores','sporeOwner','idle','mark','markOwner','ashThreatTurn','vampire','vampireOwner','curseId','curseOwner','curseUntil','cyteMark','cyteOwner','talons','talonsOwner','sonar','sonarOwner','ink','inkOwner','thrall','thrallOwner','givre','givreOwner','sulfurMark','sulfurOwner','crystalUntil','crystalOwner','crystallizedUntil','radiationUntil','lantern','gloom','gloomOwner','rift','riftOwner','riftGroup','petrified'];
+const MALUS=['silence','defySilenceAt','slow','nyxRange','darkVerse','floodSlow','noAdvanceUntil','spores','sporeOwner','idle','mark','markOwner','ashThreatTurn','vampire','vampireOwner','curseId','curseOwner','curseUntil','cyteMark','cyteOwner','talons','talonsOwner','sonar','sonarOwner','ink','inkOwner','thrall','thrallOwner','givre','givreOwner','sulfurMark','sulfurOwner','crystalUntil','crystalOwner','crystallizedUntil','radiationUntil','lantern','gloom','gloomOwner','rift','riftOwner','riftGroup','petrified'];
 function clearMalus(f){for(const k of MALUS)if(!['rift','riftOwner','riftGroup','petrified','noAdvanceUntil','lantern'].includes(k))delete f[k];}
 function tagSilence(fx,id,until){fx[id]={...fx[id],silence:Math.max(fx[id]?.silence||0,until)};}
 const specialFreeze=(g,s,p,n=1)=>({id:g.ids[s],color:p.color,until:g.turns[p.color]+n+(p.color===g.chess.turn()?1:0)});
@@ -30,7 +30,7 @@ export function wave11Actions(g,id,from,pos,make){
    else if(id==='mallet'&&free(s)&&anchor(s,3)&&!owned('mallet').length)d=summon(s,'mallet',3);
    else if(id==='amp'&&area(s).length===9&&!area(s).some(t=>royal(pos[t]))&&(owned('mallet').length?owned('mallet').includes(s):free(s)&&anchor(s,3)))d={team:[{color:c,ampliCenter:s,ampliUntil:g.ply+4}]};
    else if(id==='chyrinka'&&free(s)&&anchor(s,3)&&tileOf('pillar').length<2)d={terrain:{[s]:{kind:'pillar',owner:c,until:g.ply+6}},fx:ORTH.map(([x,y])=>at(s,x,y)).filter(foe).map(radiation)};
-   else if(id==='ripper'&&own(s)&&nonQueen(s)){const sync=g.team[c].lastActionWasMove===true;d={fx:[patch(g,s,sync?{defy:g.ply+2}:{triumph:g.ply+2})],clearFx:sync?[{id:g.ids[s],keys:MALUS}]:[],purgeIds:sync?[g.ids[s]]:[],sync};}
+   else if(id==='ripper'&&own(s)&&nonQueen(s)){const sync=g.team[c].lastActionWasMove===true;d={fx:[patch(g,s,sync?{defy:g.ply+4}:{triumph:g.ply+4})],clearFx:sync?[{id:g.ids[s],keys:MALUS}]:[],purgeIds:sync?[g.ids[s]]:[],sync};}
    else if(['amanite','dawncap'].includes(id)&&free(s)&&anchor(s,3)&&activeMushrooms.length<2)d=summon(s,id==='amanite'?'mushroom_amanite':'mushroom_dawn',3);
    if(d)add(s,s,d);
   }return out;
@@ -43,7 +43,7 @@ export function wave11Actions(g,id,from,pos,make){
    }return out;
  }
  if(id==='sporesource'){
-  for(const a of from?[from]:SQ)if(own(a)&&!royal(pos[a]))for(const b of SQ)if(foe(b)&&cheb(a,b)<=3){const chain=[b];while(chain.length<3){const t=order(chain.at(-1),SQ.filter(s=>(foe(s)||activeMushrooms.includes(s))&&!chain.includes(s)&&cheb(s,chain.at(-1))<=2))[0];if(!t)break;chain.push(t);}const hits=chain.slice(1).filter(foe),shrooms=chain.slice(1).filter(t=>activeMushrooms.includes(t)),wasFrozen=t=>{const p=pos[t],f=g.frozen[g.ids[t]];return (f?.until>g.turns[p.color]||g.stun?.square===t||fxAt(g,t).aegisUntil>g.ply)&&!(g.frames[p.color]==='equinox'&&day(t))&&!trinityLinked(g,p,t)&&!blessedAt(g,t,p.color)&&!(fxAt(g,t).furyUntil>g.ply)&&!(fxAt(g,t).chromaEffigy>g.ply);},destroy=hits.filter(t=>pos[t].type==='p'&&wasFrozen(t)&&!inRift(g,t));add(a,b,{fx:[silence(b),...shrooms.map(t=>patch(g,t,{expires:g.ply+6,amaniteUsed:false}))],freeze:hits.filter(t=>!destroy.includes(t)).map(t=>freeze(t)),destroy,directTargets:[b]});}return out;
+  for(const a of from?[from]:SQ)if(own(a)&&!royal(pos[a]))for(const b of SQ)if(foe(b)&&cheb(a,b)<=3){const chain=[b];while(chain.length<3){const t=order(chain.at(-1),SQ.filter(s=>(foe(s)||activeMushrooms.includes(s))&&!chain.includes(s)&&cheb(s,chain.at(-1))<=2))[0];if(!t)break;chain.push(t);}const hits=chain.slice(1).filter(foe),shrooms=chain.slice(1).filter(t=>activeMushrooms.includes(t)),wasFrozen=t=>{const p=pos[t],f=g.frozen[g.ids[t]];return (!immolationActive(g,t,p)||fxAt(g,t).petrified>g.turns[p.color])&&(f?.until>g.turns[p.color]||g.stun?.square===t||fxAt(g,t).aegisUntil>g.ply)&&!(g.frames[p.color]==='equinox'&&day(t))&&!trinityLinked(g,p,t)&&!blessedAt(g,t,p.color)&&!(fxAt(g,t).furyUntil>g.ply)&&!(fxAt(g,t).chromaEffigy>g.ply);},destroy=hits.filter(t=>pos[t].type==='p'&&wasFrozen(t)&&!inRift(g,t));add(a,b,{fx:[silence(b),...shrooms.map(t=>patch(g,t,{expires:g.ply+6,amaniteUsed:false}))],freeze:hits.filter(t=>!destroy.includes(t)).map(t=>freeze(t)),destroy,directTargets:[b]});}return out;
  }
  for(const a of from?[from]:SQ)for(const b of SQ){if(!SQ.includes(a))continue;let d;const p=pos[a],dir=direction(a,b);
   if(id==='crystallize'&&(own(a)&&!royal(p)||owned('prism').includes(a))&&foe(b)&&cheb(a,b)<=3){const boosted=(g.team[c].shards||0)>=3,targets=[b,...order(a,SQ.filter(t=>t!==b&&foe(t)&&cheb(a,t)<=3)).slice(0,boosted?2:1)],cp=targets.map(t=>crystal(t,true));d={fx:cp.map(x=>x.fx),clearFx:cp.map(x=>x.clear),freeze:targets.map(t=>freeze(t)),directTargets:[b],team:boosted?[{color:c,shards:0}]:[]};}
@@ -97,10 +97,14 @@ export function floodArrivals(view,pos,terrain,previousIds,turnsAfter){
 export function wave11AfterMoves({g,desc,pos,ids,fx,team,terrain,c,moving,captures,freeze}){
  const frame=g.frames[c],view={...g,ids,fx,team,terrain};
  if(desc.kind==='normal'&&frame==='octavia'&&(g.turns[c]+1)%2===0&&!captures.length)for(const m of moving)if(m.p.color===c&&minor(pieceKind(g,m.from,m.p))&&fx[m.id])clearMalus(fx[m.id]);
- for(const m of moving){const s=Object.keys(ids).find(t=>ids[t]===m.id),p=pos[s];if(!s||p?.color!==c||royal(p)||tokenAt(view,s)||m.revive)continue;
+ for(const m of moving){const s=Object.keys(ids).find(t=>ids[t]===m.id),p=pos[s];if(!s||!p||royal(p)||tokenAt(view,s)||m.revive)continue;
+  // Resonator may pull an enemy into the Mallet aura during Octavia's own turn.
+  // Such an arrival affects the immediately upcoming opposing turn, not two turns later.
+  if(p.color!==c){if(desc.kind==='resonator'&&m.force&&frame==='octavia'&&SQ.some(t=>pos[t]?.color===c&&fx[ids[t]]?.token==='mallet'&&(team[c].ampliUntil>g.ply?cheb(s,t)===1:man(s,t)===1)))tagSilence(fx,m.id,g.turns[p.color]+1);continue;}
   const f=fx[m.id]||{},enemy=other(c);
   if(g.frames[enemy]==='qorvex'&&Object.entries(terrain).some(([t,v])=>v.owner===enemy&&v.kind==='pillar'&&man(s,t)===1))f.radiationUntil=Math.max(f.radiationUntil||0,ownerUntil(g,enemy,2));
-  if(g.frames[enemy]==='octavia'&&SQ.some(t=>pos[t]?.color===enemy&&fx[ids[t]]?.token==='mallet'&&(team[enemy].ampliUntil>g.ply?cheb(s,t)===1:man(s,t)===1)))f.silence=Math.max(f.silence||0,g.turns[c]+2);
+  // A free move has not spent the upcoming main action; a paid move has.
+  if(g.frames[enemy]==='octavia'&&SQ.some(t=>pos[t]?.color===enemy&&fx[ids[t]]?.token==='mallet'&&(team[enemy].ampliUntil>g.ply?cheb(s,t)===1:man(s,t)===1)))f.silence=Math.max(f.silence||0,g.turns[c]+(desc.bonus?1:2));
   fx[m.id]=f;
   if(g.frames[enemy]==='nokko'){
    const nearby=SQ.filter(t=>pos[t]?.color===enemy&&fx[ids[t]]?.token==='mushroom_amanite'&&!fx[ids[t]].amaniteUsed&&man(s,t)===1);if(nearby.length){for(const mushroom of nearby)fx[ids[mushroom]].amaniteUsed=true;freeze.push({id:m.id,color:c,until:g.turns[c]+2});}

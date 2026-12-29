@@ -1,4 +1,4 @@
-import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,tokenAt,forceImmune,rayClear,allowedLanding,pieceKind,cheb,noStop,cageAllows,protectionPurge,reserved,boardMap,kingInCheck,slippery,stoppingTile,inRift} from './terrain.mjs?v=14';
+import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,tokenAt,forceImmune,rayClear,allowedLanding,pieceKind,cheb,noStop,cageAllows,protectionPurge,reserved,boardMap,kingInCheck,slippery,stoppingTile,inRift} from './terrain.mjs?v=20.0';
 const ORTH=[[0,1],[0,-1],[1,0],[-1,0]],DIR=[...ORTH,[1,1],[1,-1],[-1,1],[-1,-1]];
 export const WAVE7_SINGLE=new Set([]);
 export const WAVE7_MODES={sketch:['effigy','spring','anvil'],ejection:['sirius','orion'],sanctuary:['light','blackhole']};

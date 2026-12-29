@@ -1,0 +1,2043 @@
+{
+  "sourceCommit": "374c484247fde269a14c9403d2ef3641c8b17d58",
+  "appVersion": "0.20.0",
+  "engineRevision": "0.14.6",
+  "codecVersion": 1,
+  "cases": [
+    {
+      "id": "titania-hildryn",
+      "initial": {
+        "canonical": "[\"echiquier.private-state\",1,\"0.14.6\",[\"o\",[[\"fen\",\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/BNRQKRNB w kq - 0 1\"],[\"rapid\",true],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",9051],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"titania\"],[\"b\",\"hildryn\"]]]],[\"turns\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"enchant\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"lantern\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"razorwing\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]],[\"b\",[\"o\",[[\"balefire\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"pillage\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"aegis\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]]]]],[\"ply\",0],[\"terrain\",[\"o\",[]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[]]],[\"team\",[\"o\",[[\"w\",[\"o\",[]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"a8\",\"b:a8\"],[\"b8\",\"b:b8\"],[\"c8\",\"b:c8\"],[\"d8\",\"b:d8\"],[\"e8\",\"b:e8\"],[\"f8\",\"b:f8\"],[\"g8\",\"b:g8\"],[\"h8\",\"b:h8\"],[\"a7\",\"b:a7\"],[\"b7\",\"b:b7\"],[\"c7\",\"b:c7\"],[\"d7\",\"b:d7\"],[\"e7\",\"b:e7\"],[\"f7\",\"b:f7\"],[\"g7\",\"b:g7\"],[\"h7\",\"b:h7\"],[\"a2\",\"w:a2\"],[\"b2\",\"w:b2\"],[\"c2\",\"w:c2\"],[\"d2\",\"w:d2\"],[\"e2\",\"w:e2\"],[\"f2\",\"w:f2\"],[\"g2\",\"w:g2\"],[\"h2\",\"w:h2\"],[\"a1\",\"w:a1\"],[\"b1\",\"w:b1\"],[\"c1\",\"w:c1\"],[\"d1\",\"w:d1\"],[\"e1\",\"w:e1\"],[\"f1\",\"w:f1\"],[\"g1\",\"w:g1\"],[\"h1\",\"w:h1\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",-1],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[]]],[\"last\",null],[\"seen\",[\"a\",[[\"a\",[\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/BNRQKRNB w kq -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]]]]]]]]",
+        "digest": "19a1ed200f3190ed050f89d1b37416e0c9411a9a21ddfd06eacee1cbfe8954b0"
+      },
+      "afterFirst": {
+        "canonical": "[\"echiquier.private-state\",1,\"0.14.6\",[\"o\",[[\"fen\",\"rnbqkbnr/1ppp1pp1/p3p2p/5Q2/4P3/8/PPPP1PPP/BNR1KRNB b kq - 1 4\"],[\"rapid\",true],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",9051],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"titania\"],[\"b\",\"hildryn\"]]]],[\"turns\",[\"o\",[[\"w\",4],[\"b\",3]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"enchant\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"lantern\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"razorwing\",[\"o\",[[\"remaining\",0],[\"readyAt\",4],[\"unlockAt\",0]]]]]]],[\"b\",[\"o\",[[\"balefire\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"pillage\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"aegis\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]]]]],[\"ply\",7],[\"terrain\",[\"o\",[]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[[\"w:e2\",[\"o\",[[\"hasMoved\",true]]]],[\"b:e7\",[\"o\",[[\"hasMoved\",true]]]],[\"w:d1\",[\"o\",[[\"razor\",10]]]],[\"b:a7\",[\"o\",[[\"hasMoved\",true]]]],[\"b:h7\",[\"o\",[[\"hasMoved\",true]]]]]]],[\"team\",[\"o\",[[\"w\",[\"o\",[]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"a8\",\"b:a8\"],[\"b8\",\"b:b8\"],[\"c8\",\"b:c8\"],[\"d8\",\"b:d8\"],[\"e8\",\"b:e8\"],[\"f8\",\"b:f8\"],[\"g8\",\"b:g8\"],[\"h8\",\"b:h8\"],[\"b7\",\"b:b7\"],[\"c7\",\"b:c7\"],[\"d7\",\"b:d7\"],[\"f7\",\"b:f7\"],[\"g7\",\"b:g7\"],[\"a2\",\"w:a2\"],[\"b2\",\"w:b2\"],[\"c2\",\"w:c2\"],[\"d2\",\"w:d2\"],[\"f2\",\"w:f2\"],[\"g2\",\"w:g2\"],[\"h2\",\"w:h2\"],[\"a1\",\"w:a1\"],[\"b1\",\"w:b1\"],[\"c1\",\"w:c1\"],[\"e1\",\"w:e1\"],[\"f1\",\"w:f1\"],[\"g1\",\"w:g1\"],[\"h1\",\"w:h1\"],[\"e4\",\"w:e2\"],[\"e6\",\"b:e7\"],[\"a6\",\"b:a7\"],[\"f5\",\"w:d1\"],[\"h6\",\"b:h7\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",-1],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[[\"o\",[[\"color\",\"w\"],[\"text\",\"e2→e4\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",1]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"e7→e6\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",2]]],[\"o\",[[\"color\",\"w\"],[\"text\",\"d1→f3\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",3]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"a7→a6\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",4]]],[\"o\",[[\"color\",\"w\"],[\"text\",\"f3→f5\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",5]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"h7→h6\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",6]]],[\"o\",[[\"color\",\"w\"],[\"text\",\"Ailes rasoirs · f5\"],[\"type\",\"spell\"],[\"id\",\"razorwing\"],[\"bonus\",[\"u\"]],[\"ply\",7]]]]]],[\"last\",[\"o\",[[\"from\",\"f5\"],[\"to\",\"f5\"],[\"spell\",\"razorwing\"]]]],[\"seen\",[\"a\",[[\"a\",[\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/BNRQKRNB w kq -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/BNRQKRNB b kq -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[[\\\"e4\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/BNRQKRNB w kq -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[[\\\"e4\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/pppp1ppp/4p3/8/4P3/5Q2/PPPP1PPP/BNR1KRNB b kq -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[[\\\"e4\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/1ppp1ppp/p3p3/8/4P3/5Q2/PPPP1PPP/BNR1KRNB w kq -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[[\\\"a6\\\",{\\\"hasMoved\\\":true}],[\\\"e4\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/1ppp1ppp/p3p3/5Q2/4P3/8/PPPP1PPP/BNR1KRNB b kq -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[[\\\"a6\\\",{\\\"hasMoved\\\":true}],[\\\"e4\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/1ppp1pp1/p3p2p/5Q2/4P3/8/PPPP1PPP/BNR1KRNB w kq -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[[\\\"a6\\\",{\\\"hasMoved\\\":true}],[\\\"e4\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true}],[\\\"h6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/1ppp1pp1/p3p2p/5Q2/4P3/8/PPPP1PPP/BNR1KRNB b kq -|3:0,2:0,0:0,3:0,2:0,1:0|[[],[[\\\"a6\\\",{\\\"hasMoved\\\":true}],[\\\"e4\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true}],[\\\"f5\\\",{\\\"razor\\\":3}],[\\\"h6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]]]]]]]]",
+        "digest": "55657a5f9d5c9ba57b309c0898036745c2a70c95a49eebfa43591183af009aaa"
+      },
+      "final": {
+        "canonical": "[\"echiquier.private-state\",1,\"0.14.6\",[\"o\",[[\"fen\",\"rnbqkbnr/1ppp1pp1/p3p2p/5Q2/4P3/P7/1PPP1PPP/BNR1KRNB b kq - 0 5\"],[\"rapid\",true],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",9051],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"titania\"],[\"b\",\"hildryn\"]]]],[\"turns\",[\"o\",[[\"w\",5],[\"b\",4]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"enchant\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"lantern\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"razorwing\",[\"o\",[[\"remaining\",0],[\"readyAt\",4],[\"unlockAt\",0]]]]]]],[\"b\",[\"o\",[[\"balefire\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"pillage\",[\"o\",[[\"remaining\",1],[\"readyAt\",9],[\"unlockAt\",0]]]],[\"aegis\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]]]]],[\"ply\",9],[\"terrain\",[\"o\",[]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[[\"w:e2\",[\"o\",[[\"hasMoved\",true]]]],[\"b:e7\",[\"o\",[[\"hasMoved\",true],[\"triumph\",11]]]],[\"w:d1\",[\"o\",[[\"razor\",10]]]],[\"b:a7\",[\"o\",[[\"hasMoved\",true]]]],[\"b:h7\",[\"o\",[[\"hasMoved\",true]]]],[\"w:a2\",[\"o\",[[\"hasMoved\",true]]]]]]],[\"team\",[\"o\",[[\"w\",[\"o\",[]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"a8\",\"b:a8\"],[\"b8\",\"b:b8\"],[\"c8\",\"b:c8\"],[\"d8\",\"b:d8\"],[\"e8\",\"b:e8\"],[\"f8\",\"b:f8\"],[\"g8\",\"b:g8\"],[\"h8\",\"b:h8\"],[\"b7\",\"b:b7\"],[\"c7\",\"b:c7\"],[\"d7\",\"b:d7\"],[\"f7\",\"b:f7\"],[\"g7\",\"b:g7\"],[\"b2\",\"w:b2\"],[\"c2\",\"w:c2\"],[\"d2\",\"w:d2\"],[\"f2\",\"w:f2\"],[\"g2\",\"w:g2\"],[\"h2\",\"w:h2\"],[\"a1\",\"w:a1\"],[\"b1\",\"w:b1\"],[\"c1\",\"w:c1\"],[\"e1\",\"w:e1\"],[\"f1\",\"w:f1\"],[\"g1\",\"w:g1\"],[\"h1\",\"w:h1\"],[\"e4\",\"w:e2\"],[\"e6\",\"b:e7\"],[\"a6\",\"b:a7\"],[\"f5\",\"w:d1\"],[\"h6\",\"b:h7\"],[\"a3\",\"w:a2\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",-1],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[[\"o\",[[\"color\",\"w\"],[\"text\",\"e2→e4\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",1]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"e7→e6\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",2]]],[\"o\",[[\"color\",\"w\"],[\"text\",\"d1→f3\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",3]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"a7→a6\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",4]]],[\"o\",[[\"color\",\"w\"],[\"text\",\"f3→f5\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",5]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"h7→h6\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",6]]],[\"o\",[[\"color\",\"w\"],[\"text\",\"Ailes rasoirs · f5\"],[\"type\",\"spell\"],[\"id\",\"razorwing\"],[\"bonus\",[\"u\"]],[\"ply\",7]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"Pillage · e6 → f5\"],[\"type\",\"spell\"],[\"id\",\"pillage\"],[\"bonus\",[\"u\"]],[\"ply\",8]]],[\"o\",[[\"color\",\"w\"],[\"text\",\"a2→a3\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",9]]]]]],[\"last\",[\"o\",[[\"from\",\"a2\"],[\"to\",\"a3\"],[\"spell\",[\"u\"]]]]],[\"seen\",[\"a\",[[\"a\",[\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/BNRQKRNB w kq -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/BNRQKRNB b kq -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[[\\\"e4\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/BNRQKRNB w kq -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[[\\\"e4\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/pppp1ppp/4p3/8/4P3/5Q2/PPPP1PPP/BNR1KRNB b kq -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[[\\\"e4\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/1ppp1ppp/p3p3/8/4P3/5Q2/PPPP1PPP/BNR1KRNB w kq -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[[\\\"a6\\\",{\\\"hasMoved\\\":true}],[\\\"e4\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/1ppp1ppp/p3p3/5Q2/4P3/8/PPPP1PPP/BNR1KRNB b kq -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[[\\\"a6\\\",{\\\"hasMoved\\\":true}],[\\\"e4\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/1ppp1pp1/p3p2p/5Q2/4P3/8/PPPP1PPP/BNR1KRNB w kq -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[[\\\"a6\\\",{\\\"hasMoved\\\":true}],[\\\"e4\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true}],[\\\"h6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/1ppp1pp1/p3p2p/5Q2/4P3/8/PPPP1PPP/BNR1KRNB b kq -|3:0,2:0,0:0,3:0,2:0,1:0|[[],[[\\\"a6\\\",{\\\"hasMoved\\\":true}],[\\\"e4\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true}],[\\\"f5\\\",{\\\"razor\\\":3}],[\\\"h6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/1ppp1pp1/p3p2p/5Q2/4P3/8/PPPP1PPP/BNR1KRNB w kq -|3:0,2:0,0:0,3:0,1:5,1:0|[[],[[\\\"a6\\\",{\\\"hasMoved\\\":true}],[\\\"e4\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true,\\\"triumph\\\":3}],[\\\"f5\\\",{\\\"razor\\\":2}],[\\\"h6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/1ppp1pp1/p3p2p/5Q2/4P3/P7/1PPP1PPP/BNR1KRNB b kq -|3:0,2:0,0:0,3:0,1:5,1:0|[[],[[\\\"a3\\\",{\\\"hasMoved\\\":true}],[\\\"a6\\\",{\\\"hasMoved\\\":true}],[\\\"e4\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true,\\\"triumph\\\":2}],[\\\"f5\\\",{\\\"razor\\\":1}],[\\\"h6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]]]]]]]]",
+        "digest": "bb902a0d3c7a5f1dfe0a884b1d42e67a391507953c93736bc22c6861ba446355"
+      },
+      "entries": [
+        {
+          "version": 1,
+          "engineVersion": "0.14.6",
+          "seq": 1,
+          "seat": "w",
+          "actionId": "fixture-0146-0",
+          "intent": {
+            "kind": "move",
+            "from": "e2",
+            "to": "e4"
+          },
+          "beforeDigest": "19a1ed200f3190ed050f89d1b37416e0c9411a9a21ddfd06eacee1cbfe8954b0",
+          "afterDigest": "47d946b29606651a54dcaad2fdb2866a17a6120265a08f6afa6a3ed390644ea6",
+          "bonus": false,
+          "visible": {
+            "seq": 1,
+            "seat": "w",
+            "kind": "move",
+            "bonus": false,
+            "ply": 1
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "e2",
+                  "id": "w:e2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "e4",
+                  "id": "w:e2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "w",
+                  "frame": "titania",
+                  "turn": 1,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "enchant",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "lantern",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "razorwing",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "w",
+                  "frame": "titania",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "enchant",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "lantern",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "razorwing",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.6",
+          "seq": 2,
+          "seat": "b",
+          "actionId": "fixture-0146-1",
+          "intent": {
+            "kind": "move",
+            "from": "e7",
+            "to": "e6"
+          },
+          "beforeDigest": "47d946b29606651a54dcaad2fdb2866a17a6120265a08f6afa6a3ed390644ea6",
+          "afterDigest": "6d9cd2b8579bec72b53254df1ccd13bca7685be7b2e147dad6ff92445680d156",
+          "bonus": false,
+          "visible": {
+            "seq": 2,
+            "seat": "b",
+            "kind": "move",
+            "bonus": false,
+            "ply": 2
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "e7",
+                  "id": "b:e7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "e6",
+                  "id": "b:e7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "b",
+                  "frame": "hildryn",
+                  "turn": 1,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "balefire",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "pillage",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "aegis",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "b",
+                  "frame": "hildryn",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "balefire",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "pillage",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "aegis",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.6",
+          "seq": 3,
+          "seat": "w",
+          "actionId": "fixture-0146-2",
+          "intent": {
+            "kind": "move",
+            "from": "d1",
+            "to": "f3"
+          },
+          "beforeDigest": "6d9cd2b8579bec72b53254df1ccd13bca7685be7b2e147dad6ff92445680d156",
+          "afterDigest": "4015117de15d9d84bcf0a4ac9e575cca1b177fe5d4abeb071fbbebe289986f73",
+          "bonus": false,
+          "visible": {
+            "seq": 3,
+            "seat": "w",
+            "kind": "move",
+            "bonus": false,
+            "ply": 3
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "d1",
+                  "id": "w:d1",
+                  "type": "q",
+                  "color": "w",
+                  "logicalKind": "q",
+                  "geometry": "Déplacement sur ses lignes libres.",
+                  "statuses": []
+                },
+                "after": {
+                  "square": "f3",
+                  "id": "w:d1",
+                  "type": "q",
+                  "color": "w",
+                  "logicalKind": "q",
+                  "geometry": "Déplacement sur ses lignes libres.",
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "w",
+                  "frame": "titania",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "enchant",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "lantern",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "razorwing",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "w",
+                  "frame": "titania",
+                  "turn": 3,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "enchant",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "lantern",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "razorwing",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.6",
+          "seq": 4,
+          "seat": "b",
+          "actionId": "fixture-0146-3",
+          "intent": {
+            "kind": "move",
+            "from": "a7",
+            "to": "a6"
+          },
+          "beforeDigest": "4015117de15d9d84bcf0a4ac9e575cca1b177fe5d4abeb071fbbebe289986f73",
+          "afterDigest": "b899944f5150b4775aba22f85100970cb54896fd813ed5fc5466192045410c50",
+          "bonus": false,
+          "visible": {
+            "seq": 4,
+            "seat": "b",
+            "kind": "move",
+            "bonus": false,
+            "ply": 4
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "a7",
+                  "id": "b:a7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "a6",
+                  "id": "b:a7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "b",
+                  "frame": "hildryn",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "balefire",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "pillage",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "aegis",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "b",
+                  "frame": "hildryn",
+                  "turn": 3,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "balefire",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "pillage",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "aegis",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.6",
+          "seq": 5,
+          "seat": "w",
+          "actionId": "fixture-0146-4",
+          "intent": {
+            "kind": "move",
+            "from": "f3",
+            "to": "f5"
+          },
+          "beforeDigest": "b899944f5150b4775aba22f85100970cb54896fd813ed5fc5466192045410c50",
+          "afterDigest": "d7ead36f07e454071ae714b6cbb1f757cac428846fe16dace67ac90ae8f6a771",
+          "bonus": false,
+          "visible": {
+            "seq": 5,
+            "seat": "w",
+            "kind": "move",
+            "bonus": false,
+            "ply": 5
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "f3",
+                  "id": "w:d1",
+                  "type": "q",
+                  "color": "w",
+                  "logicalKind": "q",
+                  "geometry": "Déplacement sur ses lignes libres.",
+                  "statuses": []
+                },
+                "after": {
+                  "square": "f5",
+                  "id": "w:d1",
+                  "type": "q",
+                  "color": "w",
+                  "logicalKind": "q",
+                  "geometry": "Déplacement sur ses lignes libres.",
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "w",
+                  "frame": "titania",
+                  "turn": 3,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "enchant",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "lantern",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "razorwing",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "w",
+                  "frame": "titania",
+                  "turn": 4,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "enchant",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "lantern",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "razorwing",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.6",
+          "seq": 6,
+          "seat": "b",
+          "actionId": "fixture-0146-5",
+          "intent": {
+            "kind": "move",
+            "from": "h7",
+            "to": "h6"
+          },
+          "beforeDigest": "d7ead36f07e454071ae714b6cbb1f757cac428846fe16dace67ac90ae8f6a771",
+          "afterDigest": "3c83b9cfb06aba13d6f8d5d70b0c697e383be1c6bac15f8cacbc673bb9429aea",
+          "bonus": false,
+          "visible": {
+            "seq": 6,
+            "seat": "b",
+            "kind": "move",
+            "bonus": false,
+            "ply": 6
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "h7",
+                  "id": "b:h7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "h6",
+                  "id": "b:h7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "b",
+                  "frame": "hildryn",
+                  "turn": 3,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "balefire",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "pillage",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "aegis",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "b",
+                  "frame": "hildryn",
+                  "turn": 4,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "balefire",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "pillage",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "aegis",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.6",
+          "seq": 7,
+          "seat": "w",
+          "actionId": "fixture-0146-6",
+          "intent": {
+            "kind": "spell",
+            "spellId": "razorwing",
+            "from": "f5",
+            "to": "f5"
+          },
+          "beforeDigest": "3c83b9cfb06aba13d6f8d5d70b0c697e383be1c6bac15f8cacbc673bb9429aea",
+          "afterDigest": "55657a5f9d5c9ba57b309c0898036745c2a70c95a49eebfa43591183af009aaa",
+          "bonus": false,
+          "visible": {
+            "seq": 7,
+            "seat": "w",
+            "kind": "spell",
+            "spellId": "razorwing",
+            "bonus": false,
+            "ply": 7
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "f5",
+                  "id": "w:d1",
+                  "type": "q",
+                  "color": "w",
+                  "logicalKind": "q",
+                  "geometry": "Déplacement sur ses lignes libres.",
+                  "statuses": []
+                },
+                "after": {
+                  "square": "f5",
+                  "id": "w:d1",
+                  "type": "q",
+                  "color": "w",
+                  "logicalKind": "q",
+                  "geometry": "Ailes rasoirs : mouvements de Cavalier et Roi.",
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "w",
+                  "frame": "titania",
+                  "turn": 4,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "enchant",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "lantern",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "razorwing",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "w",
+                  "frame": "titania",
+                  "turn": 5,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "enchant",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "lantern",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "razorwing",
+                      "remaining": 0,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.6",
+          "seq": 8,
+          "seat": "b",
+          "actionId": "fixture-0146-7",
+          "intent": {
+            "kind": "spell",
+            "spellId": "pillage",
+            "from": "e6",
+            "to": "f5"
+          },
+          "beforeDigest": "55657a5f9d5c9ba57b309c0898036745c2a70c95a49eebfa43591183af009aaa",
+          "afterDigest": "d21a3c86522096299cfda562225d2e7f4e4320ae88ee7b372af12cf19754aed3",
+          "bonus": false,
+          "visible": {
+            "seq": 8,
+            "seat": "b",
+            "kind": "spell",
+            "spellId": "pillage",
+            "bonus": false,
+            "ply": 8
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "e6",
+                  "id": "b:e7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "e6",
+                  "id": "b:e7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": [
+                    {
+                      "kind": "conditional",
+                      "icon": "⛨",
+                      "label": "Triomphe",
+                      "turns": 2,
+                      "count": null,
+                      "rule": "Protégée contre certaines catégories de capture ; consulter le pouvoir correspondant."
+                    }
+                  ]
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "b",
+                  "frame": "hildryn",
+                  "turn": 4,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "balefire",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "pillage",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "aegis",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "b",
+                  "frame": "hildryn",
+                  "turn": 5,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "balefire",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "pillage",
+                      "remaining": 1,
+                      "maxCharges": 2,
+                      "wait": 5,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "aegis",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.6",
+          "seq": 9,
+          "seat": "w",
+          "actionId": "fixture-0146-8",
+          "intent": {
+            "kind": "move",
+            "from": "a2",
+            "to": "a3"
+          },
+          "beforeDigest": "d21a3c86522096299cfda562225d2e7f4e4320ae88ee7b372af12cf19754aed3",
+          "afterDigest": "bb902a0d3c7a5f1dfe0a884b1d42e67a391507953c93736bc22c6861ba446355",
+          "bonus": false,
+          "visible": {
+            "seq": 9,
+            "seat": "w",
+            "kind": "move",
+            "bonus": false,
+            "ply": 9
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "e6",
+                  "id": "b:e7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": [
+                    {
+                      "kind": "conditional",
+                      "icon": "⛨",
+                      "label": "Triomphe",
+                      "turns": 2,
+                      "count": null,
+                      "rule": "Protégée contre certaines catégories de capture ; consulter le pouvoir correspondant."
+                    }
+                  ]
+                },
+                "after": {
+                  "square": "e6",
+                  "id": "b:e7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": [
+                    {
+                      "kind": "conditional",
+                      "icon": "⛨",
+                      "label": "Triomphe",
+                      "turns": 1,
+                      "count": null,
+                      "rule": "Protégée contre certaines catégories de capture ; consulter le pouvoir correspondant."
+                    }
+                  ]
+                }
+              },
+              {
+                "before": {
+                  "square": "a2",
+                  "id": "w:a2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "a3",
+                  "id": "w:a2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "w",
+                  "frame": "titania",
+                  "turn": 5,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "enchant",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "lantern",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "razorwing",
+                      "remaining": 0,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "w",
+                  "frame": "titania",
+                  "turn": 6,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "enchant",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "lantern",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "razorwing",
+                      "remaining": 0,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "match": {
+        "schema": "echiquier.ai-replay.match",
+        "schemaVersion": 1,
+        "engineVersion": "0.14.6",
+        "codecVersion": 1,
+        "matchId": "fixture-0146-titania-hildryn",
+        "mode": "cpu",
+        "track": "discovery",
+        "status": "interrupted",
+        "startedAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "initial": {
+          "frames": {
+            "w": "titania",
+            "b": "hildryn"
+          },
+          "rapid": true,
+          "kitLevels": {
+            "w": 3,
+            "b": 3
+          },
+          "rngSeed": 9051,
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/BNRQKRNB w kq - 0 1",
+          "customFen": false,
+          "stateHash": "19a1ed200f3190ed050f89d1b37416e0c9411a9a21ddfd06eacee1cbfe8954b0"
+        },
+        "actions": [
+          {
+            "seq": 1,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "e2",
+              "to": "e4"
+            },
+            "bonus": false,
+            "ply": 1,
+            "turns": {
+              "w": 1,
+              "b": 0
+            },
+            "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/BNRQKRNB b kq e3 0 1",
+            "rollIndex": 0,
+            "stateHash": "47d946b29606651a54dcaad2fdb2866a17a6120265a08f6afa6a3ed390644ea6"
+          },
+          {
+            "seq": 2,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "e7",
+              "to": "e6"
+            },
+            "bonus": false,
+            "ply": 2,
+            "turns": {
+              "w": 1,
+              "b": 1
+            },
+            "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/BNRQKRNB w kq - 0 2",
+            "rollIndex": 0,
+            "stateHash": "6d9cd2b8579bec72b53254df1ccd13bca7685be7b2e147dad6ff92445680d156"
+          },
+          {
+            "seq": 3,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "d1",
+              "to": "f3"
+            },
+            "bonus": false,
+            "ply": 3,
+            "turns": {
+              "w": 2,
+              "b": 1
+            },
+            "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/5Q2/PPPP1PPP/BNR1KRNB b kq - 1 2",
+            "rollIndex": 0,
+            "stateHash": "4015117de15d9d84bcf0a4ac9e575cca1b177fe5d4abeb071fbbebe289986f73"
+          },
+          {
+            "seq": 4,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "a7",
+              "to": "a6"
+            },
+            "bonus": false,
+            "ply": 4,
+            "turns": {
+              "w": 2,
+              "b": 2
+            },
+            "fen": "rnbqkbnr/1ppp1ppp/p3p3/8/4P3/5Q2/PPPP1PPP/BNR1KRNB w kq - 0 3",
+            "rollIndex": 0,
+            "stateHash": "b899944f5150b4775aba22f85100970cb54896fd813ed5fc5466192045410c50"
+          },
+          {
+            "seq": 5,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "f3",
+              "to": "f5"
+            },
+            "bonus": false,
+            "ply": 5,
+            "turns": {
+              "w": 3,
+              "b": 2
+            },
+            "fen": "rnbqkbnr/1ppp1ppp/p3p3/5Q2/4P3/8/PPPP1PPP/BNR1KRNB b kq - 1 3",
+            "rollIndex": 0,
+            "stateHash": "d7ead36f07e454071ae714b6cbb1f757cac428846fe16dace67ac90ae8f6a771"
+          },
+          {
+            "seq": 6,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "h7",
+              "to": "h6"
+            },
+            "bonus": false,
+            "ply": 6,
+            "turns": {
+              "w": 3,
+              "b": 3
+            },
+            "fen": "rnbqkbnr/1ppp1pp1/p3p2p/5Q2/4P3/8/PPPP1PPP/BNR1KRNB w kq - 0 4",
+            "rollIndex": 0,
+            "stateHash": "3c83b9cfb06aba13d6f8d5d70b0c697e383be1c6bac15f8cacbc673bb9429aea"
+          },
+          {
+            "seq": 7,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "spell",
+              "spellId": "razorwing",
+              "from": "f5",
+              "to": "f5"
+            },
+            "bonus": false,
+            "ply": 7,
+            "turns": {
+              "w": 4,
+              "b": 3
+            },
+            "fen": "rnbqkbnr/1ppp1pp1/p3p2p/5Q2/4P3/8/PPPP1PPP/BNR1KRNB b kq - 1 4",
+            "rollIndex": 0,
+            "stateHash": "55657a5f9d5c9ba57b309c0898036745c2a70c95a49eebfa43591183af009aaa"
+          },
+          {
+            "seq": 8,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "spell",
+              "spellId": "pillage",
+              "from": "e6",
+              "to": "f5"
+            },
+            "bonus": false,
+            "ply": 8,
+            "turns": {
+              "w": 4,
+              "b": 4
+            },
+            "fen": "rnbqkbnr/1ppp1pp1/p3p2p/5Q2/4P3/8/PPPP1PPP/BNR1KRNB w kq - 2 5",
+            "rollIndex": 0,
+            "stateHash": "d21a3c86522096299cfda562225d2e7f4e4320ae88ee7b372af12cf19754aed3"
+          },
+          {
+            "seq": 9,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "a2",
+              "to": "a3"
+            },
+            "bonus": false,
+            "ply": 9,
+            "turns": {
+              "w": 5,
+              "b": 4
+            },
+            "fen": "rnbqkbnr/1ppp1pp1/p3p2p/5Q2/4P3/P7/1PPP1PPP/BNR1KRNB b kq - 0 5",
+            "rollIndex": 0,
+            "stateHash": "bb902a0d3c7a5f1dfe0a884b1d42e67a391507953c93736bc22c6861ba446355"
+          }
+        ],
+        "result": null
+      }
+    }
+  ],
+  "aiStore": {
+    "schema": "echiquier.ai-replay.store",
+    "schemaVersion": 1,
+    "matches": [
+      {
+        "schema": "echiquier.ai-replay.match",
+        "schemaVersion": 1,
+        "engineVersion": "0.14.6",
+        "codecVersion": 1,
+        "matchId": "fixture-0146-titania-hildryn",
+        "mode": "cpu",
+        "track": "discovery",
+        "status": "interrupted",
+        "startedAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "initial": {
+          "frames": {
+            "w": "titania",
+            "b": "hildryn"
+          },
+          "rapid": true,
+          "kitLevels": {
+            "w": 3,
+            "b": 3
+          },
+          "rngSeed": 9051,
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/BNRQKRNB w kq - 0 1",
+          "customFen": false,
+          "stateHash": "19a1ed200f3190ed050f89d1b37416e0c9411a9a21ddfd06eacee1cbfe8954b0"
+        },
+        "actions": [
+          {
+            "seq": 1,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "e2",
+              "to": "e4"
+            },
+            "bonus": false,
+            "ply": 1,
+            "turns": {
+              "w": 1,
+              "b": 0
+            },
+            "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/BNRQKRNB b kq e3 0 1",
+            "rollIndex": 0,
+            "stateHash": "47d946b29606651a54dcaad2fdb2866a17a6120265a08f6afa6a3ed390644ea6"
+          },
+          {
+            "seq": 2,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "e7",
+              "to": "e6"
+            },
+            "bonus": false,
+            "ply": 2,
+            "turns": {
+              "w": 1,
+              "b": 1
+            },
+            "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/BNRQKRNB w kq - 0 2",
+            "rollIndex": 0,
+            "stateHash": "6d9cd2b8579bec72b53254df1ccd13bca7685be7b2e147dad6ff92445680d156"
+          },
+          {
+            "seq": 3,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "d1",
+              "to": "f3"
+            },
+            "bonus": false,
+            "ply": 3,
+            "turns": {
+              "w": 2,
+              "b": 1
+            },
+            "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/5Q2/PPPP1PPP/BNR1KRNB b kq - 1 2",
+            "rollIndex": 0,
+            "stateHash": "4015117de15d9d84bcf0a4ac9e575cca1b177fe5d4abeb071fbbebe289986f73"
+          },
+          {
+            "seq": 4,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "a7",
+              "to": "a6"
+            },
+            "bonus": false,
+            "ply": 4,
+            "turns": {
+              "w": 2,
+              "b": 2
+            },
+            "fen": "rnbqkbnr/1ppp1ppp/p3p3/8/4P3/5Q2/PPPP1PPP/BNR1KRNB w kq - 0 3",
+            "rollIndex": 0,
+            "stateHash": "b899944f5150b4775aba22f85100970cb54896fd813ed5fc5466192045410c50"
+          },
+          {
+            "seq": 5,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "f3",
+              "to": "f5"
+            },
+            "bonus": false,
+            "ply": 5,
+            "turns": {
+              "w": 3,
+              "b": 2
+            },
+            "fen": "rnbqkbnr/1ppp1ppp/p3p3/5Q2/4P3/8/PPPP1PPP/BNR1KRNB b kq - 1 3",
+            "rollIndex": 0,
+            "stateHash": "d7ead36f07e454071ae714b6cbb1f757cac428846fe16dace67ac90ae8f6a771"
+          },
+          {
+            "seq": 6,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "h7",
+              "to": "h6"
+            },
+            "bonus": false,
+            "ply": 6,
+            "turns": {
+              "w": 3,
+              "b": 3
+            },
+            "fen": "rnbqkbnr/1ppp1pp1/p3p2p/5Q2/4P3/8/PPPP1PPP/BNR1KRNB w kq - 0 4",
+            "rollIndex": 0,
+            "stateHash": "3c83b9cfb06aba13d6f8d5d70b0c697e383be1c6bac15f8cacbc673bb9429aea"
+          },
+          {
+            "seq": 7,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "spell",
+              "spellId": "razorwing",
+              "from": "f5",
+              "to": "f5"
+            },
+            "bonus": false,
+            "ply": 7,
+            "turns": {
+              "w": 4,
+              "b": 3
+            },
+            "fen": "rnbqkbnr/1ppp1pp1/p3p2p/5Q2/4P3/8/PPPP1PPP/BNR1KRNB b kq - 1 4",
+            "rollIndex": 0,
+            "stateHash": "55657a5f9d5c9ba57b309c0898036745c2a70c95a49eebfa43591183af009aaa"
+          },
+          {
+            "seq": 8,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "spell",
+              "spellId": "pillage",
+              "from": "e6",
+              "to": "f5"
+            },
+            "bonus": false,
+            "ply": 8,
+            "turns": {
+              "w": 4,
+              "b": 4
+            },
+            "fen": "rnbqkbnr/1ppp1pp1/p3p2p/5Q2/4P3/8/PPPP1PPP/BNR1KRNB w kq - 2 5",
+            "rollIndex": 0,
+            "stateHash": "d21a3c86522096299cfda562225d2e7f4e4320ae88ee7b372af12cf19754aed3"
+          },
+          {
+            "seq": 9,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "a2",
+              "to": "a3"
+            },
+            "bonus": false,
+            "ply": 9,
+            "turns": {
+              "w": 5,
+              "b": 4
+            },
+            "fen": "rnbqkbnr/1ppp1pp1/p3p2p/5Q2/4P3/P7/1PPP1PPP/BNR1KRNB b kq - 0 5",
+            "rollIndex": 0,
+            "stateHash": "bb902a0d3c7a5f1dfe0a884b1d42e67a391507953c93736bc22c6861ba446355"
+          }
+        ],
+        "result": null
+      }
+    ]
+  },
+  "aiBundle": {
+    "schema": "echiquier.ai-replay.bundle",
+    "schemaVersion": 1,
+    "engineVersion": "0.14.6",
+    "exportedAt": "2026-12-29T00:00:00.000Z",
+    "matchCount": 1,
+    "verificationScope": "same-engine-replay",
+    "proofNote": "Vérifie l’absence de divergence par rejeu strict dans le même moteur (0.14.6) ; ne constitue pas une preuve indépendante de légalité externe ni une garantie anti-triche.",
+    "matches": [
+      {
+        "schema": "echiquier.ai-replay.match",
+        "schemaVersion": 1,
+        "engineVersion": "0.14.6",
+        "codecVersion": 1,
+        "matchId": "fixture-0146-titania-hildryn",
+        "mode": "cpu",
+        "track": "discovery",
+        "status": "interrupted",
+        "startedAt": "2026-12-29T00:00:00.000Z",
+        "updatedAt": "2026-12-29T00:00:00.000Z",
+        "initial": {
+          "frames": {
+            "w": "titania",
+            "b": "hildryn"
+          },
+          "rapid": true,
+          "kitLevels": {
+            "w": 3,
+            "b": 3
+          },
+          "rngSeed": 9051,
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/BNRQKRNB w kq - 0 1",
+          "customFen": false,
+          "stateHash": "19a1ed200f3190ed050f89d1b37416e0c9411a9a21ddfd06eacee1cbfe8954b0"
+        },
+        "actions": [
+          {
+            "seq": 1,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "e2",
+              "to": "e4"
+            },
+            "bonus": false,
+            "ply": 1,
+            "turns": {
+              "w": 1,
+              "b": 0
+            },
+            "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/BNRQKRNB b kq e3 0 1",
+            "rollIndex": 0,
+            "stateHash": "47d946b29606651a54dcaad2fdb2866a17a6120265a08f6afa6a3ed390644ea6"
+          },
+          {
+            "seq": 2,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "e7",
+              "to": "e6"
+            },
+            "bonus": false,
+            "ply": 2,
+            "turns": {
+              "w": 1,
+              "b": 1
+            },
+            "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/BNRQKRNB w kq - 0 2",
+            "rollIndex": 0,
+            "stateHash": "6d9cd2b8579bec72b53254df1ccd13bca7685be7b2e147dad6ff92445680d156"
+          },
+          {
+            "seq": 3,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "d1",
+              "to": "f3"
+            },
+            "bonus": false,
+            "ply": 3,
+            "turns": {
+              "w": 2,
+              "b": 1
+            },
+            "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/5Q2/PPPP1PPP/BNR1KRNB b kq - 1 2",
+            "rollIndex": 0,
+            "stateHash": "4015117de15d9d84bcf0a4ac9e575cca1b177fe5d4abeb071fbbebe289986f73"
+          },
+          {
+            "seq": 4,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "a7",
+              "to": "a6"
+            },
+            "bonus": false,
+            "ply": 4,
+            "turns": {
+              "w": 2,
+              "b": 2
+            },
+            "fen": "rnbqkbnr/1ppp1ppp/p3p3/8/4P3/5Q2/PPPP1PPP/BNR1KRNB w kq - 0 3",
+            "rollIndex": 0,
+            "stateHash": "b899944f5150b4775aba22f85100970cb54896fd813ed5fc5466192045410c50"
+          },
+          {
+            "seq": 5,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "f3",
+              "to": "f5"
+            },
+            "bonus": false,
+            "ply": 5,
+            "turns": {
+              "w": 3,
+              "b": 2
+            },
+            "fen": "rnbqkbnr/1ppp1ppp/p3p3/5Q2/4P3/8/PPPP1PPP/BNR1KRNB b kq - 1 3",
+            "rollIndex": 0,
+            "stateHash": "d7ead36f07e454071ae714b6cbb1f757cac428846fe16dace67ac90ae8f6a771"
+          },
+          {
+            "seq": 6,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "h7",
+              "to": "h6"
+            },
+            "bonus": false,
+            "ply": 6,
+            "turns": {
+              "w": 3,
+              "b": 3
+            },
+            "fen": "rnbqkbnr/1ppp1pp1/p3p2p/5Q2/4P3/8/PPPP1PPP/BNR1KRNB w kq - 0 4",
+            "rollIndex": 0,
+            "stateHash": "3c83b9cfb06aba13d6f8d5d70b0c697e383be1c6bac15f8cacbc673bb9429aea"
+          },
+          {
+            "seq": 7,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "spell",
+              "spellId": "razorwing",
+              "from": "f5",
+              "to": "f5"
+            },
+            "bonus": false,
+            "ply": 7,
+            "turns": {
+              "w": 4,
+              "b": 3
+            },
+            "fen": "rnbqkbnr/1ppp1pp1/p3p2p/5Q2/4P3/8/PPPP1PPP/BNR1KRNB b kq - 1 4",
+            "rollIndex": 0,
+            "stateHash": "55657a5f9d5c9ba57b309c0898036745c2a70c95a49eebfa43591183af009aaa"
+          },
+          {
+            "seq": 8,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "spell",
+              "spellId": "pillage",
+              "from": "e6",
+              "to": "f5"
+            },
+            "bonus": false,
+            "ply": 8,
+            "turns": {
+              "w": 4,
+              "b": 4
+            },
+            "fen": "rnbqkbnr/1ppp1pp1/p3p2p/5Q2/4P3/8/PPPP1PPP/BNR1KRNB w kq - 2 5",
+            "rollIndex": 0,
+            "stateHash": "d21a3c86522096299cfda562225d2e7f4e4320ae88ee7b372af12cf19754aed3"
+          },
+          {
+            "seq": 9,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "a2",
+              "to": "a3"
+            },
+            "bonus": false,
+            "ply": 9,
+            "turns": {
+              "w": 5,
+              "b": 4
+            },
+            "fen": "rnbqkbnr/1ppp1pp1/p3p2p/5Q2/4P3/P7/1PPP1PPP/BNR1KRNB b kq - 0 5",
+            "rollIndex": 0,
+            "stateHash": "bb902a0d3c7a5f1dfe0a884b1d42e67a391507953c93736bc22c6861ba446355"
+          }
+        ],
+        "result": null
+      }
+    ]
+  }
+}

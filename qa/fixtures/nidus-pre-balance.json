@@ -1,0 +1,2138 @@
+{
+  "sourceCommit": "43d10067db51c7e62df2b3db3582195036776e67",
+  "cases": [
+    {
+      "w": "nidus",
+      "b": "atlas",
+      "initial": "[\"echiquier.private-state\",1,\"0.14.1\",[\"o\",[[\"fen\",\"r1bqkb1r/pppppppp/2n2n2/8/8/1P1PP1P1/PPPPPPPP/RNBRKBNR w KQkq - 0 1\"],[\"rapid\",false],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",42],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"nidus\"],[\"b\",\"atlas\"]]]],[\"turns\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"virulence\",[\"o\",[[\"remaining\",3],[\"readyAt\",1],[\"unlockAt\",1]]]],[\"larva\",[\"o\",[[\"remaining\",2],[\"readyAt\",4],[\"unlockAt\",4]]]],[\"ravenous\",[\"o\",[[\"remaining\",1],[\"readyAt\",10],[\"unlockAt\",10]]]]]]],[\"b\",[\"o\",[[\"landslide\",[\"o\",[[\"remaining\",3],[\"readyAt\",1],[\"unlockAt\",1]]]],[\"tectonics\",[\"o\",[[\"remaining\",2],[\"readyAt\",4],[\"unlockAt\",4]]]],[\"petrify\",[\"o\",[[\"remaining\",1],[\"readyAt\",10],[\"unlockAt\",10]]]]]]]]]],[\"ply\",0],[\"terrain\",[\"o\",[]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[[\"w:b3\",[\"o\",[[\"hasMoved\",true]]]],[\"w:d3\",[\"o\",[[\"hasMoved\",true]]]],[\"w:e3\",[\"o\",[[\"hasMoved\",true]]]],[\"w:g3\",[\"o\",[[\"hasMoved\",true]]]],[\"b:c6\",[\"o\",[[\"golem\",true]]]],[\"b:f6\",[\"o\",[[\"golem\",true]]]]]]],[\"team\",[\"o\",[[\"w\",[\"o\",[]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"a8\",\"b:a8\"],[\"c8\",\"b:c8\"],[\"d8\",\"b:d8\"],[\"e8\",\"b:e8\"],[\"f8\",\"b:f8\"],[\"h8\",\"b:h8\"],[\"a7\",\"b:a7\"],[\"b7\",\"b:b7\"],[\"c7\",\"b:c7\"],[\"d7\",\"b:d7\"],[\"e7\",\"b:e7\"],[\"f7\",\"b:f7\"],[\"g7\",\"b:g7\"],[\"h7\",\"b:h7\"],[\"c6\",\"b:c6\"],[\"f6\",\"b:f6\"],[\"b3\",\"w:b3\"],[\"d3\",\"w:d3\"],[\"e3\",\"w:e3\"],[\"g3\",\"w:g3\"],[\"a2\",\"w:a2\"],[\"b2\",\"w:b2\"],[\"c2\",\"w:c2\"],[\"d2\",\"w:d2\"],[\"e2\",\"w:e2\"],[\"f2\",\"w:f2\"],[\"g2\",\"w:g2\"],[\"h2\",\"w:h2\"],[\"a1\",\"w:a1\"],[\"b1\",\"w:b1\"],[\"c1\",\"w:c1\"],[\"d1\",\"w:d1\"],[\"e1\",\"w:e1\"],[\"f1\",\"w:f1\"],[\"g1\",\"w:g1\"],[\"h1\",\"w:h1\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",-1],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[]]],[\"last\",null],[\"seen\",[\"a\",[[\"a\",[\"r1bqkb1r/pppppppp/2n2n2/8/8/1P1PP1P1/PPPPPPPP/RNBRKBNR w KQkq -|3:1,2:4,1:10,3:1,2:4,1:10|[[],[[\\\"b3\\\",{\\\"hasMoved\\\":true}],[\\\"c6\\\",{\\\"golem\\\":true}],[\\\"d3\\\",{\\\"hasMoved\\\":true}],[\\\"e3\\\",{\\\"hasMoved\\\":true}],[\\\"f6\\\",{\\\"golem\\\":true}],[\\\"g3\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]]]]]]]]",
+      "entries": [
+        {
+          "version": 1,
+          "engineVersion": "0.14.1",
+          "seq": 1,
+          "seat": "w",
+          "actionId": "fixture-0",
+          "intent": {
+            "kind": "move",
+            "from": "a2",
+            "to": "a3"
+          },
+          "beforeDigest": "cb3a78c42cc3662c6d5f97eac3f57eb5c355b2d1a43a047636fb418e583b795d",
+          "afterDigest": "3095887a1abbb94810327426d848b9e8c359897673e0b5fe10a37dbc0236e222",
+          "bonus": false,
+          "visible": {
+            "seq": 1,
+            "seat": "w",
+            "kind": "move",
+            "bonus": false,
+            "ply": 1
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "a2",
+                  "id": "w:a2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "a3",
+                  "id": "w:a2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "w",
+                  "frame": "nidus",
+                  "turn": 1,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "virulence",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 1,
+                      "unlockWait": 1,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "larva",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 4,
+                      "unlockWait": 4,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "ravenous",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 10,
+                      "unlockWait": 10,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "w",
+                  "frame": "nidus",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "virulence",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "larva",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 3,
+                      "unlockWait": 3,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "ravenous",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 9,
+                      "unlockWait": 9,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.1",
+          "seq": 2,
+          "seat": "b",
+          "actionId": "fixture-1",
+          "intent": {
+            "kind": "move",
+            "from": "e7",
+            "to": "e6"
+          },
+          "beforeDigest": "3095887a1abbb94810327426d848b9e8c359897673e0b5fe10a37dbc0236e222",
+          "afterDigest": "e0c8a0e470f3fd1ea9bf27ba22c1eca2ab6424c58bb32553c3188fa230976a3f",
+          "bonus": false,
+          "visible": {
+            "seq": 2,
+            "seat": "b",
+            "kind": "move",
+            "bonus": false,
+            "ply": 2
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "e7",
+                  "id": "b:e7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "e6",
+                  "id": "b:e7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "b",
+                  "frame": "atlas",
+                  "turn": 1,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "landslide",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 1,
+                      "unlockWait": 1,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "tectonics",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 4,
+                      "unlockWait": 4,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "petrify",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 10,
+                      "unlockWait": 10,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "b",
+                  "frame": "atlas",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "landslide",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "tectonics",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 3,
+                      "unlockWait": 3,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "petrify",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 9,
+                      "unlockWait": 9,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.1",
+          "seq": 3,
+          "seat": "w",
+          "actionId": "fixture-2",
+          "intent": {
+            "kind": "move",
+            "from": "b3",
+            "to": "b4"
+          },
+          "beforeDigest": "e0c8a0e470f3fd1ea9bf27ba22c1eca2ab6424c58bb32553c3188fa230976a3f",
+          "afterDigest": "3df2f60791bb2c0aabc48772ceb7bc86c0df18559e82d6f36f9524ac4f7b389b",
+          "bonus": false,
+          "visible": {
+            "seq": 3,
+            "seat": "w",
+            "kind": "move",
+            "bonus": false,
+            "ply": 3
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "b3",
+                  "id": "w:b3",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "b4",
+                  "id": "w:b3",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "w",
+                  "frame": "nidus",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "virulence",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "larva",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 3,
+                      "unlockWait": 3,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "ravenous",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 9,
+                      "unlockWait": 9,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "w",
+                  "frame": "nidus",
+                  "turn": 3,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "virulence",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "larva",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 2,
+                      "unlockWait": 2,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "ravenous",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 8,
+                      "unlockWait": 8,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.1",
+          "seq": 4,
+          "seat": "b",
+          "actionId": "fixture-3",
+          "intent": {
+            "kind": "move",
+            "from": "b7",
+            "to": "b5"
+          },
+          "beforeDigest": "3df2f60791bb2c0aabc48772ceb7bc86c0df18559e82d6f36f9524ac4f7b389b",
+          "afterDigest": "a54056a64b70fbe8af36546581c4510324dfb92e38697413fb9a1a0c2bec2eea",
+          "bonus": false,
+          "visible": {
+            "seq": 4,
+            "seat": "b",
+            "kind": "move",
+            "bonus": false,
+            "ply": 4
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "b7",
+                  "id": "b:b7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "b5",
+                  "id": "b:b7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "b",
+                  "frame": "atlas",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "landslide",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "tectonics",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 3,
+                      "unlockWait": 3,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "petrify",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 9,
+                      "unlockWait": 9,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "b",
+                  "frame": "atlas",
+                  "turn": 3,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "landslide",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "tectonics",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 2,
+                      "unlockWait": 2,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "petrify",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 8,
+                      "unlockWait": 8,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "final": "[\"echiquier.private-state\",1,\"0.14.1\",[\"o\",[[\"fen\",\"r1bqkb1r/p1pp1ppp/2n1pn2/1p6/1P6/P2PP1P1/1PPPPPPP/RNBRKBNR w KQkq b6 0 3\"],[\"rapid\",false],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",42],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"nidus\"],[\"b\",\"atlas\"]]]],[\"turns\",[\"o\",[[\"w\",2],[\"b\",2]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"virulence\",[\"o\",[[\"remaining\",3],[\"readyAt\",1],[\"unlockAt\",1]]]],[\"larva\",[\"o\",[[\"remaining\",2],[\"readyAt\",4],[\"unlockAt\",4]]]],[\"ravenous\",[\"o\",[[\"remaining\",1],[\"readyAt\",10],[\"unlockAt\",10]]]]]]],[\"b\",[\"o\",[[\"landslide\",[\"o\",[[\"remaining\",3],[\"readyAt\",1],[\"unlockAt\",1]]]],[\"tectonics\",[\"o\",[[\"remaining\",2],[\"readyAt\",4],[\"unlockAt\",4]]]],[\"petrify\",[\"o\",[[\"remaining\",1],[\"readyAt\",10],[\"unlockAt\",10]]]]]]]]]],[\"ply\",4],[\"terrain\",[\"o\",[]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[[\"w:b3\",[\"o\",[[\"hasMoved\",true]]]],[\"w:d3\",[\"o\",[[\"hasMoved\",true]]]],[\"w:e3\",[\"o\",[[\"hasMoved\",true]]]],[\"w:g3\",[\"o\",[[\"hasMoved\",true]]]],[\"b:c6\",[\"o\",[[\"golem\",true]]]],[\"b:f6\",[\"o\",[[\"golem\",true]]]],[\"w:a2\",[\"o\",[[\"hasMoved\",true]]]],[\"b:e7\",[\"o\",[[\"hasMoved\",true]]]],[\"b:b7\",[\"o\",[[\"hasMoved\",true]]]]]]],[\"team\",[\"o\",[[\"w\",[\"o\",[]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"a8\",\"b:a8\"],[\"c8\",\"b:c8\"],[\"d8\",\"b:d8\"],[\"e8\",\"b:e8\"],[\"f8\",\"b:f8\"],[\"h8\",\"b:h8\"],[\"a7\",\"b:a7\"],[\"c7\",\"b:c7\"],[\"d7\",\"b:d7\"],[\"f7\",\"b:f7\"],[\"g7\",\"b:g7\"],[\"h7\",\"b:h7\"],[\"c6\",\"b:c6\"],[\"f6\",\"b:f6\"],[\"d3\",\"w:d3\"],[\"e3\",\"w:e3\"],[\"g3\",\"w:g3\"],[\"b2\",\"w:b2\"],[\"c2\",\"w:c2\"],[\"d2\",\"w:d2\"],[\"e2\",\"w:e2\"],[\"f2\",\"w:f2\"],[\"g2\",\"w:g2\"],[\"h2\",\"w:h2\"],[\"a1\",\"w:a1\"],[\"b1\",\"w:b1\"],[\"c1\",\"w:c1\"],[\"d1\",\"w:d1\"],[\"e1\",\"w:e1\"],[\"f1\",\"w:f1\"],[\"g1\",\"w:g1\"],[\"h1\",\"w:h1\"],[\"a3\",\"w:a2\"],[\"e6\",\"b:e7\"],[\"b4\",\"w:b3\"],[\"b5\",\"b:b7\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",-1],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[[\"o\",[[\"color\",\"w\"],[\"text\",\"a2→a3\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",1]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"e7→e6\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",2]]],[\"o\",[[\"color\",\"w\"],[\"text\",\"b3→b4\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",3]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"b7→b5\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",4]]]]]],[\"last\",[\"o\",[[\"from\",\"b7\"],[\"to\",\"b5\"],[\"spell\",[\"u\"]]]]],[\"seen\",[\"a\",[[\"a\",[\"r1bqkb1r/pppppppp/2n2n2/8/8/1P1PP1P1/PPPPPPPP/RNBRKBNR w KQkq -|3:1,2:4,1:10,3:1,2:4,1:10|[[],[[\\\"b3\\\",{\\\"hasMoved\\\":true}],[\\\"c6\\\",{\\\"golem\\\":true}],[\\\"d3\\\",{\\\"hasMoved\\\":true}],[\\\"e3\\\",{\\\"hasMoved\\\":true}],[\\\"f6\\\",{\\\"golem\\\":true}],[\\\"g3\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"r1bqkb1r/pppppppp/2n2n2/8/8/PP1PP1P1/1PPPPPPP/RNBRKBNR b KQkq -|3:0,2:3,1:9,3:1,2:4,1:10|[[],[[\\\"a3\\\",{\\\"hasMoved\\\":true}],[\\\"b3\\\",{\\\"hasMoved\\\":true}],[\\\"c6\\\",{\\\"golem\\\":true}],[\\\"d3\\\",{\\\"hasMoved\\\":true}],[\\\"e3\\\",{\\\"hasMoved\\\":true}],[\\\"f6\\\",{\\\"golem\\\":true}],[\\\"g3\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"r1bqkb1r/pppp1ppp/2n1pn2/8/8/PP1PP1P1/1PPPPPPP/RNBRKBNR w KQkq -|3:0,2:3,1:9,3:0,2:3,1:9|[[],[[\\\"a3\\\",{\\\"hasMoved\\\":true}],[\\\"b3\\\",{\\\"hasMoved\\\":true}],[\\\"c6\\\",{\\\"golem\\\":true}],[\\\"d3\\\",{\\\"hasMoved\\\":true}],[\\\"e3\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true}],[\\\"f6\\\",{\\\"golem\\\":true}],[\\\"g3\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"r1bqkb1r/pppp1ppp/2n1pn2/8/1P6/P2PP1P1/1PPPPPPP/RNBRKBNR b KQkq -|3:0,2:2,1:8,3:0,2:3,1:9|[[],[[\\\"a3\\\",{\\\"hasMoved\\\":true}],[\\\"b4\\\",{\\\"hasMoved\\\":true}],[\\\"c6\\\",{\\\"golem\\\":true}],[\\\"d3\\\",{\\\"hasMoved\\\":true}],[\\\"e3\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true}],[\\\"f6\\\",{\\\"golem\\\":true}],[\\\"g3\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"r1bqkb1r/p1pp1ppp/2n1pn2/1p6/1P6/P2PP1P1/1PPPPPPP/RNBRKBNR w KQkq -|3:0,2:2,1:8,3:0,2:2,1:8|[[],[[\\\"a3\\\",{\\\"hasMoved\\\":true}],[\\\"b4\\\",{\\\"hasMoved\\\":true}],[\\\"b5\\\",{\\\"hasMoved\\\":true}],[\\\"c6\\\",{\\\"golem\\\":true}],[\\\"d3\\\",{\\\"hasMoved\\\":true}],[\\\"e3\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true}],[\\\"f6\\\",{\\\"golem\\\":true}],[\\\"g3\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]]]]]]]]",
+      "finalDigest": "a54056a64b70fbe8af36546581c4510324dfb92e38697413fb9a1a0c2bec2eea",
+      "match": {
+        "schema": "echiquier.ai-replay.match",
+        "schemaVersion": 1,
+        "engineVersion": "0.14.1",
+        "codecVersion": 1,
+        "matchId": "fixture-nidus-old-nidus-atlas",
+        "mode": "cpu",
+        "track": "discovery",
+        "status": "interrupted",
+        "startedAt": "2026-12-28T16:00:00.000Z",
+        "updatedAt": "2026-12-28T16:00:00.000Z",
+        "initial": {
+          "frames": {
+            "w": "nidus",
+            "b": "atlas"
+          },
+          "rapid": false,
+          "kitLevels": {
+            "w": 3,
+            "b": 3
+          },
+          "rngSeed": 42,
+          "fen": "r1bqkb1r/pppppppp/2n2n2/8/8/1P1PP1P1/PPPPPPPP/RNBRKBNR w KQkq - 0 1",
+          "customFen": false,
+          "stateHash": "cb3a78c42cc3662c6d5f97eac3f57eb5c355b2d1a43a047636fb418e583b795d"
+        },
+        "actions": [
+          {
+            "seq": 1,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "a2",
+              "to": "a3"
+            },
+            "bonus": false,
+            "ply": 1,
+            "turns": {
+              "w": 1,
+              "b": 0
+            },
+            "fen": "r1bqkb1r/pppppppp/2n2n2/8/8/PP1PP1P1/1PPPPPPP/RNBRKBNR b KQkq - 0 1",
+            "rollIndex": 0,
+            "stateHash": "3095887a1abbb94810327426d848b9e8c359897673e0b5fe10a37dbc0236e222"
+          },
+          {
+            "seq": 2,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "e7",
+              "to": "e6"
+            },
+            "bonus": false,
+            "ply": 2,
+            "turns": {
+              "w": 1,
+              "b": 1
+            },
+            "fen": "r1bqkb1r/pppp1ppp/2n1pn2/8/8/PP1PP1P1/1PPPPPPP/RNBRKBNR w KQkq - 0 2",
+            "rollIndex": 0,
+            "stateHash": "e0c8a0e470f3fd1ea9bf27ba22c1eca2ab6424c58bb32553c3188fa230976a3f"
+          },
+          {
+            "seq": 3,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "b3",
+              "to": "b4"
+            },
+            "bonus": false,
+            "ply": 3,
+            "turns": {
+              "w": 2,
+              "b": 1
+            },
+            "fen": "r1bqkb1r/pppp1ppp/2n1pn2/8/1P6/P2PP1P1/1PPPPPPP/RNBRKBNR b KQkq - 0 2",
+            "rollIndex": 0,
+            "stateHash": "3df2f60791bb2c0aabc48772ceb7bc86c0df18559e82d6f36f9524ac4f7b389b"
+          },
+          {
+            "seq": 4,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "b7",
+              "to": "b5"
+            },
+            "bonus": false,
+            "ply": 4,
+            "turns": {
+              "w": 2,
+              "b": 2
+            },
+            "fen": "r1bqkb1r/p1pp1ppp/2n1pn2/1p6/1P6/P2PP1P1/1PPPPPPP/RNBRKBNR w KQkq b6 0 3",
+            "rollIndex": 0,
+            "stateHash": "a54056a64b70fbe8af36546581c4510324dfb92e38697413fb9a1a0c2bec2eea"
+          }
+        ],
+        "result": null
+      }
+    },
+    {
+      "w": "mirage",
+      "b": "nidus",
+      "initial": "[\"echiquier.private-state\",1,\"0.14.1\",[\"o\",[[\"fen\",\"rnbrkbnr/pppppppp/1p1pp1p1/8/8/2N2N2/PPPPPPPP/RNBQKBNR w KQkq - 0 1\"],[\"rapid\",false],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",42],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"mirage\"],[\"b\",\"nidus\"]]]],[\"turns\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"sleight\",[\"o\",[[\"remaining\",3],[\"readyAt\",1],[\"unlockAt\",1]]]],[\"eclipse\",[\"o\",[[\"remaining\",2],[\"readyAt\",4],[\"unlockAt\",4]]]],[\"prism\",[\"o\",[[\"remaining\",1],[\"readyAt\",9],[\"unlockAt\",9]]]]]]],[\"b\",[\"o\",[[\"virulence\",[\"o\",[[\"remaining\",3],[\"readyAt\",1],[\"unlockAt\",1]]]],[\"larva\",[\"o\",[[\"remaining\",2],[\"readyAt\",4],[\"unlockAt\",4]]]],[\"ravenous\",[\"o\",[[\"remaining\",1],[\"readyAt\",10],[\"unlockAt\",10]]]]]]]]]],[\"ply\",0],[\"terrain\",[\"o\",[]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[[\"w:c3\",[\"o\",[[\"token\",\"clone\"]]]],[\"w:f3\",[\"o\",[[\"token\",\"clone\"]]]],[\"b:b6\",[\"o\",[[\"hasMoved\",true]]]],[\"b:d6\",[\"o\",[[\"hasMoved\",true]]]],[\"b:e6\",[\"o\",[[\"hasMoved\",true]]]],[\"b:g6\",[\"o\",[[\"hasMoved\",true]]]]]]],[\"team\",[\"o\",[[\"w\",[\"o\",[]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"a8\",\"b:a8\"],[\"b8\",\"b:b8\"],[\"c8\",\"b:c8\"],[\"d8\",\"b:d8\"],[\"e8\",\"b:e8\"],[\"f8\",\"b:f8\"],[\"g8\",\"b:g8\"],[\"h8\",\"b:h8\"],[\"a7\",\"b:a7\"],[\"b7\",\"b:b7\"],[\"c7\",\"b:c7\"],[\"d7\",\"b:d7\"],[\"e7\",\"b:e7\"],[\"f7\",\"b:f7\"],[\"g7\",\"b:g7\"],[\"h7\",\"b:h7\"],[\"b6\",\"b:b6\"],[\"d6\",\"b:d6\"],[\"e6\",\"b:e6\"],[\"g6\",\"b:g6\"],[\"c3\",\"w:c3\"],[\"f3\",\"w:f3\"],[\"a2\",\"w:a2\"],[\"b2\",\"w:b2\"],[\"c2\",\"w:c2\"],[\"d2\",\"w:d2\"],[\"e2\",\"w:e2\"],[\"f2\",\"w:f2\"],[\"g2\",\"w:g2\"],[\"h2\",\"w:h2\"],[\"a1\",\"w:a1\"],[\"b1\",\"w:b1\"],[\"c1\",\"w:c1\"],[\"d1\",\"w:d1\"],[\"e1\",\"w:e1\"],[\"f1\",\"w:f1\"],[\"g1\",\"w:g1\"],[\"h1\",\"w:h1\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",-1],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[]]],[\"last\",null],[\"seen\",[\"a\",[[\"a\",[\"rnbrkbnr/pppppppp/1p1pp1p1/8/8/2N2N2/PPPPPPPP/RNBQKBNR w KQkq -|3:1,2:4,1:9,3:1,2:4,1:10|[[],[[\\\"b6\\\",{\\\"hasMoved\\\":true}],[\\\"c3\\\",{\\\"token\\\":\\\"clone\\\"}],[\\\"d6\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true}],[\\\"f3\\\",{\\\"token\\\":\\\"clone\\\"}],[\\\"g6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]]]]]]]]",
+      "entries": [
+        {
+          "version": 1,
+          "engineVersion": "0.14.1",
+          "seq": 1,
+          "seat": "w",
+          "actionId": "fixture-0",
+          "intent": {
+            "kind": "move",
+            "from": "e2",
+            "to": "e4"
+          },
+          "beforeDigest": "73f7b75cd79286ccf5a701dab3e1f69dc265bfbad18204020e16cffb39b87269",
+          "afterDigest": "9557a2d7061e2c30c8de6e6737d908108176f0ff4cb0184e79a478eaa9f60be6",
+          "bonus": false,
+          "visible": {
+            "seq": 1,
+            "seat": "w",
+            "kind": "move",
+            "bonus": false,
+            "ply": 1
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "e2",
+                  "id": "w:e2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "e4",
+                  "id": "w:e2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "w",
+                  "frame": "mirage",
+                  "turn": 1,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "sleight",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 1,
+                      "unlockWait": 1,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "eclipse",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 4,
+                      "unlockWait": 4,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "prism",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 9,
+                      "unlockWait": 9,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "w",
+                  "frame": "mirage",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "sleight",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "eclipse",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 3,
+                      "unlockWait": 3,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "prism",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 8,
+                      "unlockWait": 8,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.1",
+          "seq": 2,
+          "seat": "b",
+          "actionId": "fixture-1",
+          "intent": {
+            "kind": "move",
+            "from": "a7",
+            "to": "a6"
+          },
+          "beforeDigest": "9557a2d7061e2c30c8de6e6737d908108176f0ff4cb0184e79a478eaa9f60be6",
+          "afterDigest": "b8ff28b43f432702e18929631c990ff4c3af53551fc87aa2a80ebbe9723a896b",
+          "bonus": false,
+          "visible": {
+            "seq": 2,
+            "seat": "b",
+            "kind": "move",
+            "bonus": false,
+            "ply": 2
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "a7",
+                  "id": "b:a7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "a6",
+                  "id": "b:a7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "b",
+                  "frame": "nidus",
+                  "turn": 1,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "virulence",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 1,
+                      "unlockWait": 1,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "larva",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 4,
+                      "unlockWait": 4,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "ravenous",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 10,
+                      "unlockWait": 10,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "b",
+                  "frame": "nidus",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "virulence",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "larva",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 3,
+                      "unlockWait": 3,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "ravenous",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 9,
+                      "unlockWait": 9,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.1",
+          "seq": 3,
+          "seat": "w",
+          "actionId": "fixture-2",
+          "intent": {
+            "kind": "move",
+            "from": "g2",
+            "to": "g4"
+          },
+          "beforeDigest": "b8ff28b43f432702e18929631c990ff4c3af53551fc87aa2a80ebbe9723a896b",
+          "afterDigest": "72d3b6fcf5f36e357d4b512396af5ad4b7bbfa976e44b17447e100f6f5933cb2",
+          "bonus": false,
+          "visible": {
+            "seq": 3,
+            "seat": "w",
+            "kind": "move",
+            "bonus": false,
+            "ply": 3
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "g2",
+                  "id": "w:g2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "g4",
+                  "id": "w:g2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "w",
+                  "frame": "mirage",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "sleight",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "eclipse",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 3,
+                      "unlockWait": 3,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "prism",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 8,
+                      "unlockWait": 8,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "w",
+                  "frame": "mirage",
+                  "turn": 3,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "sleight",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "eclipse",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 2,
+                      "unlockWait": 2,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "prism",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 7,
+                      "unlockWait": 7,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.1",
+          "seq": 4,
+          "seat": "b",
+          "actionId": "fixture-3",
+          "intent": {
+            "kind": "move",
+            "from": "b6",
+            "to": "b5"
+          },
+          "beforeDigest": "72d3b6fcf5f36e357d4b512396af5ad4b7bbfa976e44b17447e100f6f5933cb2",
+          "afterDigest": "81d51389be1917153f15638929f6bb4b348510afef9670a7d9d38eecfcd39cb4",
+          "bonus": false,
+          "visible": {
+            "seq": 4,
+            "seat": "b",
+            "kind": "move",
+            "bonus": false,
+            "ply": 4
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "b6",
+                  "id": "b:b6",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "b5",
+                  "id": "b:b6",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "b",
+                  "frame": "nidus",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "virulence",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "larva",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 3,
+                      "unlockWait": 3,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "ravenous",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 9,
+                      "unlockWait": 9,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "b",
+                  "frame": "nidus",
+                  "turn": 3,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "virulence",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "larva",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 2,
+                      "unlockWait": 2,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "ravenous",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 8,
+                      "unlockWait": 8,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "final": "[\"echiquier.private-state\",1,\"0.14.1\",[\"o\",[[\"fen\",\"rnbrkbnr/1ppppppp/p2pp1p1/1p6/4P1P1/2N2N2/PPPP1P1P/RNBQKBNR w KQkq - 0 3\"],[\"rapid\",false],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",42],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"mirage\"],[\"b\",\"nidus\"]]]],[\"turns\",[\"o\",[[\"w\",2],[\"b\",2]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"sleight\",[\"o\",[[\"remaining\",3],[\"readyAt\",1],[\"unlockAt\",1]]]],[\"eclipse\",[\"o\",[[\"remaining\",2],[\"readyAt\",4],[\"unlockAt\",4]]]],[\"prism\",[\"o\",[[\"remaining\",1],[\"readyAt\",9],[\"unlockAt\",9]]]]]]],[\"b\",[\"o\",[[\"virulence\",[\"o\",[[\"remaining\",3],[\"readyAt\",1],[\"unlockAt\",1]]]],[\"larva\",[\"o\",[[\"remaining\",2],[\"readyAt\",4],[\"unlockAt\",4]]]],[\"ravenous\",[\"o\",[[\"remaining\",1],[\"readyAt\",10],[\"unlockAt\",10]]]]]]]]]],[\"ply\",4],[\"terrain\",[\"o\",[]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[[\"w:c3\",[\"o\",[[\"token\",\"clone\"]]]],[\"w:f3\",[\"o\",[[\"token\",\"clone\"]]]],[\"b:b6\",[\"o\",[[\"hasMoved\",true]]]],[\"b:d6\",[\"o\",[[\"hasMoved\",true]]]],[\"b:e6\",[\"o\",[[\"hasMoved\",true]]]],[\"b:g6\",[\"o\",[[\"hasMoved\",true]]]],[\"w:e2\",[\"o\",[[\"hasMoved\",true]]]],[\"b:a7\",[\"o\",[[\"hasMoved\",true]]]],[\"w:g2\",[\"o\",[[\"hasMoved\",true]]]]]]],[\"team\",[\"o\",[[\"w\",[\"o\",[]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"a8\",\"b:a8\"],[\"b8\",\"b:b8\"],[\"c8\",\"b:c8\"],[\"d8\",\"b:d8\"],[\"e8\",\"b:e8\"],[\"f8\",\"b:f8\"],[\"g8\",\"b:g8\"],[\"h8\",\"b:h8\"],[\"b7\",\"b:b7\"],[\"c7\",\"b:c7\"],[\"d7\",\"b:d7\"],[\"e7\",\"b:e7\"],[\"f7\",\"b:f7\"],[\"g7\",\"b:g7\"],[\"h7\",\"b:h7\"],[\"d6\",\"b:d6\"],[\"e6\",\"b:e6\"],[\"g6\",\"b:g6\"],[\"c3\",\"w:c3\"],[\"f3\",\"w:f3\"],[\"a2\",\"w:a2\"],[\"b2\",\"w:b2\"],[\"c2\",\"w:c2\"],[\"d2\",\"w:d2\"],[\"f2\",\"w:f2\"],[\"h2\",\"w:h2\"],[\"a1\",\"w:a1\"],[\"b1\",\"w:b1\"],[\"c1\",\"w:c1\"],[\"d1\",\"w:d1\"],[\"e1\",\"w:e1\"],[\"f1\",\"w:f1\"],[\"g1\",\"w:g1\"],[\"h1\",\"w:h1\"],[\"e4\",\"w:e2\"],[\"a6\",\"b:a7\"],[\"g4\",\"w:g2\"],[\"b5\",\"b:b6\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",-1],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[[\"o\",[[\"color\",\"w\"],[\"text\",\"e2→e4\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",1]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"a7→a6\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",2]]],[\"o\",[[\"color\",\"w\"],[\"text\",\"g2→g4\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",3]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"b6→b5\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",4]]]]]],[\"last\",[\"o\",[[\"from\",\"b6\"],[\"to\",\"b5\"],[\"spell\",[\"u\"]]]]],[\"seen\",[\"a\",[[\"a\",[\"rnbrkbnr/pppppppp/1p1pp1p1/8/8/2N2N2/PPPPPPPP/RNBQKBNR w KQkq -|3:1,2:4,1:9,3:1,2:4,1:10|[[],[[\\\"b6\\\",{\\\"hasMoved\\\":true}],[\\\"c3\\\",{\\\"token\\\":\\\"clone\\\"}],[\\\"d6\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true}],[\\\"f3\\\",{\\\"token\\\":\\\"clone\\\"}],[\\\"g6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbrkbnr/pppppppp/1p1pp1p1/8/4P3/2N2N2/PPPP1PPP/RNBQKBNR b KQkq -|3:0,2:3,1:8,3:1,2:4,1:10|[[],[[\\\"b6\\\",{\\\"hasMoved\\\":true}],[\\\"c3\\\",{\\\"token\\\":\\\"clone\\\"}],[\\\"d6\\\",{\\\"hasMoved\\\":true}],[\\\"e4\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true}],[\\\"f3\\\",{\\\"token\\\":\\\"clone\\\"}],[\\\"g6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbrkbnr/1ppppppp/pp1pp1p1/8/4P3/2N2N2/PPPP1PPP/RNBQKBNR w KQkq -|3:0,2:3,1:8,3:0,2:3,1:9|[[],[[\\\"a6\\\",{\\\"hasMoved\\\":true}],[\\\"b6\\\",{\\\"hasMoved\\\":true}],[\\\"c3\\\",{\\\"token\\\":\\\"clone\\\"}],[\\\"d6\\\",{\\\"hasMoved\\\":true}],[\\\"e4\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true}],[\\\"f3\\\",{\\\"token\\\":\\\"clone\\\"}],[\\\"g6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbrkbnr/1ppppppp/pp1pp1p1/8/4P1P1/2N2N2/PPPP1P1P/RNBQKBNR b KQkq -|3:0,2:2,1:7,3:0,2:3,1:9|[[],[[\\\"a6\\\",{\\\"hasMoved\\\":true}],[\\\"b6\\\",{\\\"hasMoved\\\":true}],[\\\"c3\\\",{\\\"token\\\":\\\"clone\\\"}],[\\\"d6\\\",{\\\"hasMoved\\\":true}],[\\\"e4\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true}],[\\\"f3\\\",{\\\"token\\\":\\\"clone\\\"}],[\\\"g4\\\",{\\\"hasMoved\\\":true}],[\\\"g6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbrkbnr/1ppppppp/p2pp1p1/1p6/4P1P1/2N2N2/PPPP1P1P/RNBQKBNR w KQkq -|3:0,2:2,1:7,3:0,2:2,1:8|[[],[[\\\"a6\\\",{\\\"hasMoved\\\":true}],[\\\"b5\\\",{\\\"hasMoved\\\":true}],[\\\"c3\\\",{\\\"token\\\":\\\"clone\\\"}],[\\\"d6\\\",{\\\"hasMoved\\\":true}],[\\\"e4\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true}],[\\\"f3\\\",{\\\"token\\\":\\\"clone\\\"}],[\\\"g4\\\",{\\\"hasMoved\\\":true}],[\\\"g6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]]]]]]]]",
+      "finalDigest": "81d51389be1917153f15638929f6bb4b348510afef9670a7d9d38eecfcd39cb4",
+      "match": {
+        "schema": "echiquier.ai-replay.match",
+        "schemaVersion": 1,
+        "engineVersion": "0.14.1",
+        "codecVersion": 1,
+        "matchId": "fixture-nidus-old-mirage-nidus",
+        "mode": "cpu",
+        "track": "discovery",
+        "status": "interrupted",
+        "startedAt": "2026-12-28T16:00:00.000Z",
+        "updatedAt": "2026-12-28T16:00:00.000Z",
+        "initial": {
+          "frames": {
+            "w": "mirage",
+            "b": "nidus"
+          },
+          "rapid": false,
+          "kitLevels": {
+            "w": 3,
+            "b": 3
+          },
+          "rngSeed": 42,
+          "fen": "rnbrkbnr/pppppppp/1p1pp1p1/8/8/2N2N2/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "customFen": false,
+          "stateHash": "73f7b75cd79286ccf5a701dab3e1f69dc265bfbad18204020e16cffb39b87269"
+        },
+        "actions": [
+          {
+            "seq": 1,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "e2",
+              "to": "e4"
+            },
+            "bonus": false,
+            "ply": 1,
+            "turns": {
+              "w": 1,
+              "b": 0
+            },
+            "fen": "rnbrkbnr/pppppppp/1p1pp1p1/8/4P3/2N2N2/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
+            "rollIndex": 0,
+            "stateHash": "9557a2d7061e2c30c8de6e6737d908108176f0ff4cb0184e79a478eaa9f60be6"
+          },
+          {
+            "seq": 2,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "a7",
+              "to": "a6"
+            },
+            "bonus": false,
+            "ply": 2,
+            "turns": {
+              "w": 1,
+              "b": 1
+            },
+            "fen": "rnbrkbnr/1ppppppp/pp1pp1p1/8/4P3/2N2N2/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+            "rollIndex": 0,
+            "stateHash": "b8ff28b43f432702e18929631c990ff4c3af53551fc87aa2a80ebbe9723a896b"
+          },
+          {
+            "seq": 3,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "g2",
+              "to": "g4"
+            },
+            "bonus": false,
+            "ply": 3,
+            "turns": {
+              "w": 2,
+              "b": 1
+            },
+            "fen": "rnbrkbnr/1ppppppp/pp1pp1p1/8/4P1P1/2N2N2/PPPP1P1P/RNBQKBNR b KQkq g3 0 2",
+            "rollIndex": 0,
+            "stateHash": "72d3b6fcf5f36e357d4b512396af5ad4b7bbfa976e44b17447e100f6f5933cb2"
+          },
+          {
+            "seq": 4,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "b6",
+              "to": "b5"
+            },
+            "bonus": false,
+            "ply": 4,
+            "turns": {
+              "w": 2,
+              "b": 2
+            },
+            "fen": "rnbrkbnr/1ppppppp/p2pp1p1/1p6/4P1P1/2N2N2/PPPP1P1P/RNBQKBNR w KQkq - 0 3",
+            "rollIndex": 0,
+            "stateHash": "81d51389be1917153f15638929f6bb4b348510afef9670a7d9d38eecfcd39cb4"
+          }
+        ],
+        "result": null
+      }
+    },
+    {
+      "w": "nidus",
+      "b": "nidus",
+      "initial": "[\"echiquier.private-state\",1,\"0.14.1\",[\"o\",[[\"fen\",\"rnbrkbnr/pppppppp/1p1pp1p1/8/8/1P1PP1P1/PPPPPPPP/RNBRKBNR w KQkq - 0 1\"],[\"rapid\",false],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",42],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"nidus\"],[\"b\",\"nidus\"]]]],[\"turns\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"virulence\",[\"o\",[[\"remaining\",3],[\"readyAt\",1],[\"unlockAt\",1]]]],[\"larva\",[\"o\",[[\"remaining\",2],[\"readyAt\",4],[\"unlockAt\",4]]]],[\"ravenous\",[\"o\",[[\"remaining\",1],[\"readyAt\",10],[\"unlockAt\",10]]]]]]],[\"b\",[\"o\",[[\"virulence\",[\"o\",[[\"remaining\",3],[\"readyAt\",1],[\"unlockAt\",1]]]],[\"larva\",[\"o\",[[\"remaining\",2],[\"readyAt\",4],[\"unlockAt\",4]]]],[\"ravenous\",[\"o\",[[\"remaining\",1],[\"readyAt\",10],[\"unlockAt\",10]]]]]]]]]],[\"ply\",0],[\"terrain\",[\"o\",[]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[[\"b:b6\",[\"o\",[[\"hasMoved\",true]]]],[\"b:d6\",[\"o\",[[\"hasMoved\",true]]]],[\"b:e6\",[\"o\",[[\"hasMoved\",true]]]],[\"b:g6\",[\"o\",[[\"hasMoved\",true]]]],[\"w:b3\",[\"o\",[[\"hasMoved\",true]]]],[\"w:d3\",[\"o\",[[\"hasMoved\",true]]]],[\"w:e3\",[\"o\",[[\"hasMoved\",true]]]],[\"w:g3\",[\"o\",[[\"hasMoved\",true]]]]]]],[\"team\",[\"o\",[[\"w\",[\"o\",[]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"a8\",\"b:a8\"],[\"b8\",\"b:b8\"],[\"c8\",\"b:c8\"],[\"d8\",\"b:d8\"],[\"e8\",\"b:e8\"],[\"f8\",\"b:f8\"],[\"g8\",\"b:g8\"],[\"h8\",\"b:h8\"],[\"a7\",\"b:a7\"],[\"b7\",\"b:b7\"],[\"c7\",\"b:c7\"],[\"d7\",\"b:d7\"],[\"e7\",\"b:e7\"],[\"f7\",\"b:f7\"],[\"g7\",\"b:g7\"],[\"h7\",\"b:h7\"],[\"b6\",\"b:b6\"],[\"d6\",\"b:d6\"],[\"e6\",\"b:e6\"],[\"g6\",\"b:g6\"],[\"b3\",\"w:b3\"],[\"d3\",\"w:d3\"],[\"e3\",\"w:e3\"],[\"g3\",\"w:g3\"],[\"a2\",\"w:a2\"],[\"b2\",\"w:b2\"],[\"c2\",\"w:c2\"],[\"d2\",\"w:d2\"],[\"e2\",\"w:e2\"],[\"f2\",\"w:f2\"],[\"g2\",\"w:g2\"],[\"h2\",\"w:h2\"],[\"a1\",\"w:a1\"],[\"b1\",\"w:b1\"],[\"c1\",\"w:c1\"],[\"d1\",\"w:d1\"],[\"e1\",\"w:e1\"],[\"f1\",\"w:f1\"],[\"g1\",\"w:g1\"],[\"h1\",\"w:h1\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",-1],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[]]],[\"last\",null],[\"seen\",[\"a\",[[\"a\",[\"rnbrkbnr/pppppppp/1p1pp1p1/8/8/1P1PP1P1/PPPPPPPP/RNBRKBNR w KQkq -|3:1,2:4,1:10,3:1,2:4,1:10|[[],[[\\\"b3\\\",{\\\"hasMoved\\\":true}],[\\\"b6\\\",{\\\"hasMoved\\\":true}],[\\\"d3\\\",{\\\"hasMoved\\\":true}],[\\\"d6\\\",{\\\"hasMoved\\\":true}],[\\\"e3\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true}],[\\\"g3\\\",{\\\"hasMoved\\\":true}],[\\\"g6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]]]]]]]]",
+      "entries": [
+        {
+          "version": 1,
+          "engineVersion": "0.14.1",
+          "seq": 1,
+          "seat": "w",
+          "actionId": "fixture-0",
+          "intent": {
+            "kind": "move",
+            "from": "a2",
+            "to": "a3"
+          },
+          "beforeDigest": "25b7810e231938007b93551c4d6f97b8a6a37ae5bebafc7941d52200b39d2b85",
+          "afterDigest": "4f5bcc2eca59c238f78dd9f79484e6b0ec1b7c201d1cc1b6aa49aee7973f83c6",
+          "bonus": false,
+          "visible": {
+            "seq": 1,
+            "seat": "w",
+            "kind": "move",
+            "bonus": false,
+            "ply": 1
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "a2",
+                  "id": "w:a2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "a3",
+                  "id": "w:a2",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "w",
+                  "frame": "nidus",
+                  "turn": 1,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "virulence",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 1,
+                      "unlockWait": 1,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "larva",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 4,
+                      "unlockWait": 4,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "ravenous",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 10,
+                      "unlockWait": 10,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "w",
+                  "frame": "nidus",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "virulence",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "larva",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 3,
+                      "unlockWait": 3,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "ravenous",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 9,
+                      "unlockWait": 9,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.1",
+          "seq": 2,
+          "seat": "b",
+          "actionId": "fixture-1",
+          "intent": {
+            "kind": "move",
+            "from": "h7",
+            "to": "h6"
+          },
+          "beforeDigest": "4f5bcc2eca59c238f78dd9f79484e6b0ec1b7c201d1cc1b6aa49aee7973f83c6",
+          "afterDigest": "e1e9dc8533d81ccda60498db55280af8dbcbdf8c673de3fdcc82d19a2ae657cd",
+          "bonus": false,
+          "visible": {
+            "seq": 2,
+            "seat": "b",
+            "kind": "move",
+            "bonus": false,
+            "ply": 2
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "h7",
+                  "id": "b:h7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "h6",
+                  "id": "b:h7",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "b",
+                  "frame": "nidus",
+                  "turn": 1,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "virulence",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 1,
+                      "unlockWait": 1,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "larva",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 4,
+                      "unlockWait": 4,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "ravenous",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 10,
+                      "unlockWait": 10,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "b",
+                  "frame": "nidus",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "virulence",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "larva",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 3,
+                      "unlockWait": 3,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "ravenous",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 9,
+                      "unlockWait": 9,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.1",
+          "seq": 3,
+          "seat": "w",
+          "actionId": "fixture-2",
+          "intent": {
+            "kind": "move",
+            "from": "b3",
+            "to": "b4"
+          },
+          "beforeDigest": "e1e9dc8533d81ccda60498db55280af8dbcbdf8c673de3fdcc82d19a2ae657cd",
+          "afterDigest": "49c5211ae697992dee842d24857ee9b5b3bd7e9e0590593b10cda8c428c991ee",
+          "bonus": false,
+          "visible": {
+            "seq": 3,
+            "seat": "w",
+            "kind": "move",
+            "bonus": false,
+            "ply": 3
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "b3",
+                  "id": "w:b3",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "b4",
+                  "id": "w:b3",
+                  "type": "p",
+                  "color": "w",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "w",
+                  "frame": "nidus",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "virulence",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "larva",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 3,
+                      "unlockWait": 3,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "ravenous",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 9,
+                      "unlockWait": 9,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "w",
+                  "frame": "nidus",
+                  "turn": 3,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "virulence",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "larva",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 2,
+                      "unlockWait": 2,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "ravenous",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 8,
+                      "unlockWait": 8,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.1",
+          "seq": 4,
+          "seat": "b",
+          "actionId": "fixture-3",
+          "intent": {
+            "kind": "move",
+            "from": "g6",
+            "to": "g5"
+          },
+          "beforeDigest": "49c5211ae697992dee842d24857ee9b5b3bd7e9e0590593b10cda8c428c991ee",
+          "afterDigest": "3609f79140419aa570b9b444ea53c3864a6fed4e9e806976ef1b4d93735bea3c",
+          "bonus": false,
+          "visible": {
+            "seq": 4,
+            "seat": "b",
+            "kind": "move",
+            "bonus": false,
+            "ply": 4
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "g6",
+                  "id": "b:g6",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "g5",
+                  "id": "b:g6",
+                  "type": "p",
+                  "color": "b",
+                  "logicalKind": "p",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "b",
+                  "frame": "nidus",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "virulence",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "larva",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 3,
+                      "unlockWait": 3,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "ravenous",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 9,
+                      "unlockWait": 9,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "b",
+                  "frame": "nidus",
+                  "turn": 3,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "virulence",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "larva",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 2,
+                      "unlockWait": 2,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "ravenous",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 8,
+                      "unlockWait": 8,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "final": "[\"echiquier.private-state\",1,\"0.14.1\",[\"o\",[[\"fen\",\"rnbrkbnr/ppppppp1/1p1pp2p/6p1/1P6/P2PP1P1/1PPPPPPP/RNBRKBNR w KQkq - 0 3\"],[\"rapid\",false],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",42],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"nidus\"],[\"b\",\"nidus\"]]]],[\"turns\",[\"o\",[[\"w\",2],[\"b\",2]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"virulence\",[\"o\",[[\"remaining\",3],[\"readyAt\",1],[\"unlockAt\",1]]]],[\"larva\",[\"o\",[[\"remaining\",2],[\"readyAt\",4],[\"unlockAt\",4]]]],[\"ravenous\",[\"o\",[[\"remaining\",1],[\"readyAt\",10],[\"unlockAt\",10]]]]]]],[\"b\",[\"o\",[[\"virulence\",[\"o\",[[\"remaining\",3],[\"readyAt\",1],[\"unlockAt\",1]]]],[\"larva\",[\"o\",[[\"remaining\",2],[\"readyAt\",4],[\"unlockAt\",4]]]],[\"ravenous\",[\"o\",[[\"remaining\",1],[\"readyAt\",10],[\"unlockAt\",10]]]]]]]]]],[\"ply\",4],[\"terrain\",[\"o\",[]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[[\"b:b6\",[\"o\",[[\"hasMoved\",true]]]],[\"b:d6\",[\"o\",[[\"hasMoved\",true]]]],[\"b:e6\",[\"o\",[[\"hasMoved\",true]]]],[\"b:g6\",[\"o\",[[\"hasMoved\",true]]]],[\"w:b3\",[\"o\",[[\"hasMoved\",true]]]],[\"w:d3\",[\"o\",[[\"hasMoved\",true]]]],[\"w:e3\",[\"o\",[[\"hasMoved\",true]]]],[\"w:g3\",[\"o\",[[\"hasMoved\",true]]]],[\"w:a2\",[\"o\",[[\"hasMoved\",true]]]],[\"b:h7\",[\"o\",[[\"hasMoved\",true]]]]]]],[\"team\",[\"o\",[[\"w\",[\"o\",[]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"a8\",\"b:a8\"],[\"b8\",\"b:b8\"],[\"c8\",\"b:c8\"],[\"d8\",\"b:d8\"],[\"e8\",\"b:e8\"],[\"f8\",\"b:f8\"],[\"g8\",\"b:g8\"],[\"h8\",\"b:h8\"],[\"a7\",\"b:a7\"],[\"b7\",\"b:b7\"],[\"c7\",\"b:c7\"],[\"d7\",\"b:d7\"],[\"e7\",\"b:e7\"],[\"f7\",\"b:f7\"],[\"g7\",\"b:g7\"],[\"b6\",\"b:b6\"],[\"d6\",\"b:d6\"],[\"e6\",\"b:e6\"],[\"d3\",\"w:d3\"],[\"e3\",\"w:e3\"],[\"g3\",\"w:g3\"],[\"b2\",\"w:b2\"],[\"c2\",\"w:c2\"],[\"d2\",\"w:d2\"],[\"e2\",\"w:e2\"],[\"f2\",\"w:f2\"],[\"g2\",\"w:g2\"],[\"h2\",\"w:h2\"],[\"a1\",\"w:a1\"],[\"b1\",\"w:b1\"],[\"c1\",\"w:c1\"],[\"d1\",\"w:d1\"],[\"e1\",\"w:e1\"],[\"f1\",\"w:f1\"],[\"g1\",\"w:g1\"],[\"h1\",\"w:h1\"],[\"a3\",\"w:a2\"],[\"h6\",\"b:h7\"],[\"b4\",\"w:b3\"],[\"g5\",\"b:g6\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",-1],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[[\"o\",[[\"color\",\"w\"],[\"text\",\"a2→a3\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",1]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"h7→h6\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",2]]],[\"o\",[[\"color\",\"w\"],[\"text\",\"b3→b4\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",3]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"g6→g5\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",4]]]]]],[\"last\",[\"o\",[[\"from\",\"g6\"],[\"to\",\"g5\"],[\"spell\",[\"u\"]]]]],[\"seen\",[\"a\",[[\"a\",[\"rnbrkbnr/pppppppp/1p1pp1p1/8/8/1P1PP1P1/PPPPPPPP/RNBRKBNR w KQkq -|3:1,2:4,1:10,3:1,2:4,1:10|[[],[[\\\"b3\\\",{\\\"hasMoved\\\":true}],[\\\"b6\\\",{\\\"hasMoved\\\":true}],[\\\"d3\\\",{\\\"hasMoved\\\":true}],[\\\"d6\\\",{\\\"hasMoved\\\":true}],[\\\"e3\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true}],[\\\"g3\\\",{\\\"hasMoved\\\":true}],[\\\"g6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbrkbnr/pppppppp/1p1pp1p1/8/8/PP1PP1P1/1PPPPPPP/RNBRKBNR b KQkq -|3:0,2:3,1:9,3:1,2:4,1:10|[[],[[\\\"a3\\\",{\\\"hasMoved\\\":true}],[\\\"b3\\\",{\\\"hasMoved\\\":true}],[\\\"b6\\\",{\\\"hasMoved\\\":true}],[\\\"d3\\\",{\\\"hasMoved\\\":true}],[\\\"d6\\\",{\\\"hasMoved\\\":true}],[\\\"e3\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true}],[\\\"g3\\\",{\\\"hasMoved\\\":true}],[\\\"g6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbrkbnr/ppppppp1/1p1pp1pp/8/8/PP1PP1P1/1PPPPPPP/RNBRKBNR w KQkq -|3:0,2:3,1:9,3:0,2:3,1:9|[[],[[\\\"a3\\\",{\\\"hasMoved\\\":true}],[\\\"b3\\\",{\\\"hasMoved\\\":true}],[\\\"b6\\\",{\\\"hasMoved\\\":true}],[\\\"d3\\\",{\\\"hasMoved\\\":true}],[\\\"d6\\\",{\\\"hasMoved\\\":true}],[\\\"e3\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true}],[\\\"g3\\\",{\\\"hasMoved\\\":true}],[\\\"g6\\\",{\\\"hasMoved\\\":true}],[\\\"h6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbrkbnr/ppppppp1/1p1pp1pp/8/1P6/P2PP1P1/1PPPPPPP/RNBRKBNR b KQkq -|3:0,2:2,1:8,3:0,2:3,1:9|[[],[[\\\"a3\\\",{\\\"hasMoved\\\":true}],[\\\"b4\\\",{\\\"hasMoved\\\":true}],[\\\"b6\\\",{\\\"hasMoved\\\":true}],[\\\"d3\\\",{\\\"hasMoved\\\":true}],[\\\"d6\\\",{\\\"hasMoved\\\":true}],[\\\"e3\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true}],[\\\"g3\\\",{\\\"hasMoved\\\":true}],[\\\"g6\\\",{\\\"hasMoved\\\":true}],[\\\"h6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbrkbnr/ppppppp1/1p1pp2p/6p1/1P6/P2PP1P1/1PPPPPPP/RNBRKBNR w KQkq -|3:0,2:2,1:8,3:0,2:2,1:8|[[],[[\\\"a3\\\",{\\\"hasMoved\\\":true}],[\\\"b4\\\",{\\\"hasMoved\\\":true}],[\\\"b6\\\",{\\\"hasMoved\\\":true}],[\\\"d3\\\",{\\\"hasMoved\\\":true}],[\\\"d6\\\",{\\\"hasMoved\\\":true}],[\\\"e3\\\",{\\\"hasMoved\\\":true}],[\\\"e6\\\",{\\\"hasMoved\\\":true}],[\\\"g3\\\",{\\\"hasMoved\\\":true}],[\\\"g5\\\",{\\\"hasMoved\\\":true}],[\\\"h6\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]]]]]]]]",
+      "finalDigest": "3609f79140419aa570b9b444ea53c3864a6fed4e9e806976ef1b4d93735bea3c",
+      "match": {
+        "schema": "echiquier.ai-replay.match",
+        "schemaVersion": 1,
+        "engineVersion": "0.14.1",
+        "codecVersion": 1,
+        "matchId": "fixture-nidus-old-nidus-nidus",
+        "mode": "cpu",
+        "track": "discovery",
+        "status": "interrupted",
+        "startedAt": "2026-12-28T16:00:00.000Z",
+        "updatedAt": "2026-12-28T16:00:00.000Z",
+        "initial": {
+          "frames": {
+            "w": "nidus",
+            "b": "nidus"
+          },
+          "rapid": false,
+          "kitLevels": {
+            "w": 3,
+            "b": 3
+          },
+          "rngSeed": 42,
+          "fen": "rnbrkbnr/pppppppp/1p1pp1p1/8/8/1P1PP1P1/PPPPPPPP/RNBRKBNR w KQkq - 0 1",
+          "customFen": false,
+          "stateHash": "25b7810e231938007b93551c4d6f97b8a6a37ae5bebafc7941d52200b39d2b85"
+        },
+        "actions": [
+          {
+            "seq": 1,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "a2",
+              "to": "a3"
+            },
+            "bonus": false,
+            "ply": 1,
+            "turns": {
+              "w": 1,
+              "b": 0
+            },
+            "fen": "rnbrkbnr/pppppppp/1p1pp1p1/8/8/PP1PP1P1/1PPPPPPP/RNBRKBNR b KQkq - 0 1",
+            "rollIndex": 0,
+            "stateHash": "4f5bcc2eca59c238f78dd9f79484e6b0ec1b7c201d1cc1b6aa49aee7973f83c6"
+          },
+          {
+            "seq": 2,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "h7",
+              "to": "h6"
+            },
+            "bonus": false,
+            "ply": 2,
+            "turns": {
+              "w": 1,
+              "b": 1
+            },
+            "fen": "rnbrkbnr/ppppppp1/1p1pp1pp/8/8/PP1PP1P1/1PPPPPPP/RNBRKBNR w KQkq - 0 2",
+            "rollIndex": 0,
+            "stateHash": "e1e9dc8533d81ccda60498db55280af8dbcbdf8c673de3fdcc82d19a2ae657cd"
+          },
+          {
+            "seq": 3,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "b3",
+              "to": "b4"
+            },
+            "bonus": false,
+            "ply": 3,
+            "turns": {
+              "w": 2,
+              "b": 1
+            },
+            "fen": "rnbrkbnr/ppppppp1/1p1pp1pp/8/1P6/P2PP1P1/1PPPPPPP/RNBRKBNR b KQkq - 0 2",
+            "rollIndex": 0,
+            "stateHash": "49c5211ae697992dee842d24857ee9b5b3bd7e9e0590593b10cda8c428c991ee"
+          },
+          {
+            "seq": 4,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "g6",
+              "to": "g5"
+            },
+            "bonus": false,
+            "ply": 4,
+            "turns": {
+              "w": 2,
+              "b": 2
+            },
+            "fen": "rnbrkbnr/ppppppp1/1p1pp2p/6p1/1P6/P2PP1P1/1PPPPPPP/RNBRKBNR w KQkq - 0 3",
+            "rollIndex": 0,
+            "stateHash": "3609f79140419aa570b9b444ea53c3864a6fed4e9e806976ef1b4d93735bea3c"
+          }
+        ],
+        "result": null
+      }
+    }
+  ]
+}

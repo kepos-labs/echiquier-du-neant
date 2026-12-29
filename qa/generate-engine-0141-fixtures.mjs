@@ -1,0 +1,20 @@
+// Generate genuine synthetic 0.14.1 rule-history evidence from the exact clean last candidate.
+import assert from 'node:assert/strict';
+import path from 'node:path';import {pathToFileURL} from 'node:url';
+import {execFileSync} from 'node:child_process';import {writeFile,readFile} from 'node:fs/promises';
+const legacy=path.resolve(process.argv[2]||'.');const sourceCommit='350c4b9ab44001140b3d0d313ef06afe3a5ce536';
+const git=(...args)=>execFileSync('git',['-C',legacy,...args],{encoding:'utf8'}).trim();assert.equal(git('rev-parse','HEAD'),sourceCommit);assert.equal(git('status','--porcelain','--untracked-files=all'),'','Legacy source must be clean');
+const moduleAt=name=>import(pathToFileURL(path.join(legacy,'public','echiquier',name)).href);
+const E=await moduleAt('engine.mjs'),C=await moduleAt('match-codec.mjs'),S=await moduleAt('match-schema.mjs'),V=await moduleAt('ai-replay-verifier.mjs'),A=await moduleAt('ai-replay.mjs');assert.equal(S.ENGINE_REVISION,'0.14.1');assert.equal(S.CODEC_VERSION,1);
+const appVersion=JSON.parse(await readFile(path.join(legacy,'package.json'),'utf8')).version,now=()=> '2026-12-28T19:00:00.000Z';
+const memory=new Map(),storage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,String(v)),removeItem:k=>memory.delete(k)},store=A.createAiReplayStore(storage);const opts={rapid:true,seed:9051};
+const spell=(spellId,from,to=from)=>({kind:'spell',spellId,from,to}),move=(from,to)=>({kind:'move',from,to});
+async function snapshot(g){const canonical=C.encodeCanonical(g),digest=await C.stateDigest(g);assert.equal(C.encodeCanonical(C.decodeCanonical(canonical)),canonical);assert.equal(V.sha256Hex(canonical),digest);return {canonical,digest};}
+async function record(id,g,intents,customFen,step){const initial=await snapshot(g),entries=[],session=A.createAiReplaySession({game:g,mode:'cpu',track:'discovery',store,customFen,now,matchId:'fixture-0141-'+id});for(const intent of intents){const r=await C.applyIntent(g,{seat:g.chess.turn(),expectedSeq:entries.length,actionId:'fixture-'+id+'-'+entries.length,intent});assert.ok(r.ok,id+' '+JSON.stringify(intent)+' '+r.code);g=r.state;entries.push(r.entry);assert.ok(session.recordCommittedAction(g,{seat:r.entry.seat,intent}).ok);step?.(g,entries.length);}session.markInterrupted();const final=await snapshot(g),match=session.getMatch();assert.equal(V.verifyAiReplay(match).ok,true);assert.equal(V.verifyAiReplay(match).checkedActions,entries.length);assert.equal(C.encodeCanonical(await C.replayJournal(initial.canonical,entries)),final.canonical);return {id,initial,final,entries,match};}
+const ember=await record('ember',E.newGame('ember','volt',undefined,opts),[spell('fireball','e4'),move('e7','e5'),move('g1','f3')],false,(g,n)=>{if(n===1)assert.equal(g.terrain.e4.until,2);if(n===2)assert.equal(g.terrain.e4,undefined);});
+const ashFen='7k/r7/8/3p4/4R3/8/PP6/4K3 w - - 0 1';const ashGame=E.newGame('volt','ash',ashFen,opts);assert.equal(ashGame.fx[ashGame.ids.e4]?.ashThreatTurn,0,'old lower-rank pawn marks rook');assert.equal(ashGame.fx[ashGame.ids.a2]?.ashThreatTurn,0,'old higher-rank rook marks pawn');
+const ash=await record('ash',ashGame,[move('b2','b3'),move('h8','g8'),move('e4','e5')],true,(g,n)=>{if(n===1){assert.equal(g.fx[g.ids.e4].silence,2);assert.equal(g.fx[g.ids.a2].silence,2);}});
+const nidus=await record('nidus',E.newGame('nidus','atlas',undefined,opts),[move('a3','a4'),move('e7','e6')],false);
+const bundle=JSON.parse(store.exportAllJson(now));assert.equal(V.verifyAiReplayBundle(bundle).ok,true);
+const result={sourceCommit,appVersion,engineRevision:S.ENGINE_REVISION,codecVersion:S.CODEC_VERSION,cases:[ember,ash,nidus],aiStore:JSON.parse(storage.getItem(A.AI_REPLAY_STORAGE_KEY)),aiBundle:bundle};
+const serialized=JSON.stringify(result,null,2)+'\n';if(process.argv[3])await writeFile(path.resolve(process.argv[3]),serialized,'utf8');else process.stdout.write(serialized);

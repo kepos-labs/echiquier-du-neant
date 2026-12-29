@@ -1,0 +1,1968 @@
+{
+  "sourceCommit": "1f6da29a96c43bbf1dd71067e4684c75d701a603",
+  "appVersion": "0.16.6",
+  "engineRevision": "0.14.0",
+  "codecVersion": 1,
+  "ep": {
+    "initial": {
+      "canonical": "[\"echiquier.private-state\",1,\"0.14.0\",[\"o\",[[\"fen\",\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\"],[\"rapid\",true],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",1],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"excalibur\"],[\"b\",\"excalibur\"]]]],[\"turns\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"dash\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"blind\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"blade\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]],[\"b\",[\"o\",[[\"dash\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"blind\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"blade\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]]]]],[\"ply\",0],[\"terrain\",[\"o\",[]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[]]],[\"team\",[\"o\",[[\"w\",[\"o\",[]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"a8\",\"b:a8\"],[\"b8\",\"b:b8\"],[\"c8\",\"b:c8\"],[\"d8\",\"b:d8\"],[\"e8\",\"b:e8\"],[\"f8\",\"b:f8\"],[\"g8\",\"b:g8\"],[\"h8\",\"b:h8\"],[\"a7\",\"b:a7\"],[\"b7\",\"b:b7\"],[\"c7\",\"b:c7\"],[\"d7\",\"b:d7\"],[\"e7\",\"b:e7\"],[\"f7\",\"b:f7\"],[\"g7\",\"b:g7\"],[\"h7\",\"b:h7\"],[\"a2\",\"w:a2\"],[\"b2\",\"w:b2\"],[\"c2\",\"w:c2\"],[\"d2\",\"w:d2\"],[\"e2\",\"w:e2\"],[\"f2\",\"w:f2\"],[\"g2\",\"w:g2\"],[\"h2\",\"w:h2\"],[\"a1\",\"w:a1\"],[\"b1\",\"w:b1\"],[\"c1\",\"w:c1\"],[\"d1\",\"w:d1\"],[\"e1\",\"w:e1\"],[\"f1\",\"w:f1\"],[\"g1\",\"w:g1\"],[\"h1\",\"w:h1\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",-1],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[]]],[\"last\",null],[\"seen\",[\"a\",[[\"a\",[\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -|2:0,2:0,1:0,2:0,2:0,1:0|[[],[],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]]]]]]]]",
+      "digest": "66342161f38338628ed4c9415702b2391bdfbabc2140f1ee97fb23cb60e2adb3"
+    },
+    "afterFirst": {
+      "canonical": "[\"echiquier.private-state\",1,\"0.14.0\",[\"o\",[[\"fen\",\"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1\"],[\"rapid\",true],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",1],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"excalibur\"],[\"b\",\"excalibur\"]]]],[\"turns\",[\"o\",[[\"w\",1],[\"b\",0]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"dash\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"blind\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"blade\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]],[\"b\",[\"o\",[[\"dash\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"blind\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"blade\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]]]]],[\"ply\",1],[\"terrain\",[\"o\",[]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[[\"w:e2\",[\"o\",[[\"hasMoved\",true]]]]]]],[\"team\",[\"o\",[[\"w\",[\"o\",[]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"a8\",\"b:a8\"],[\"b8\",\"b:b8\"],[\"c8\",\"b:c8\"],[\"d8\",\"b:d8\"],[\"e8\",\"b:e8\"],[\"f8\",\"b:f8\"],[\"g8\",\"b:g8\"],[\"h8\",\"b:h8\"],[\"a7\",\"b:a7\"],[\"b7\",\"b:b7\"],[\"c7\",\"b:c7\"],[\"d7\",\"b:d7\"],[\"e7\",\"b:e7\"],[\"f7\",\"b:f7\"],[\"g7\",\"b:g7\"],[\"h7\",\"b:h7\"],[\"a2\",\"w:a2\"],[\"b2\",\"w:b2\"],[\"c2\",\"w:c2\"],[\"d2\",\"w:d2\"],[\"f2\",\"w:f2\"],[\"g2\",\"w:g2\"],[\"h2\",\"w:h2\"],[\"a1\",\"w:a1\"],[\"b1\",\"w:b1\"],[\"c1\",\"w:c1\"],[\"d1\",\"w:d1\"],[\"e1\",\"w:e1\"],[\"f1\",\"w:f1\"],[\"g1\",\"w:g1\"],[\"h1\",\"w:h1\"],[\"e4\",\"w:e2\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",-1],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[[\"o\",[[\"color\",\"w\"],[\"text\",\"e2→e4\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",1]]]]]],[\"last\",[\"o\",[[\"from\",\"e2\"],[\"to\",\"e4\"],[\"spell\",[\"u\"]]]]],[\"seen\",[\"a\",[[\"a\",[\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -|2:0,2:0,1:0,2:0,2:0,1:0|[[],[],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3|2:0,2:0,1:0,2:0,2:0,1:0|[[],[[\\\"e4\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]]]]]]]]",
+      "digest": "bf1c25bbe78d30c8385470acdca613f278f0da1af01138638ec4498c08041d4b"
+    },
+    "afterCycle": {
+      "canonical": "[\"echiquier.private-state\",1,\"0.14.0\",[\"o\",[[\"fen\",\"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 4 3\"],[\"rapid\",true],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",1],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"excalibur\"],[\"b\",\"excalibur\"]]]],[\"turns\",[\"o\",[[\"w\",3],[\"b\",2]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"dash\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"blind\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"blade\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]],[\"b\",[\"o\",[[\"dash\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"blind\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"blade\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]]]]],[\"ply\",5],[\"terrain\",[\"o\",[]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[[\"w:e2\",[\"o\",[[\"hasMoved\",true]]]],[\"b:g8\",[\"o\",[]]],[\"w:g1\",[\"o\",[]]]]]],[\"team\",[\"o\",[[\"w\",[\"o\",[]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"a8\",\"b:a8\"],[\"b8\",\"b:b8\"],[\"c8\",\"b:c8\"],[\"d8\",\"b:d8\"],[\"e8\",\"b:e8\"],[\"f8\",\"b:f8\"],[\"h8\",\"b:h8\"],[\"a7\",\"b:a7\"],[\"b7\",\"b:b7\"],[\"c7\",\"b:c7\"],[\"d7\",\"b:d7\"],[\"e7\",\"b:e7\"],[\"f7\",\"b:f7\"],[\"g7\",\"b:g7\"],[\"h7\",\"b:h7\"],[\"a2\",\"w:a2\"],[\"b2\",\"w:b2\"],[\"c2\",\"w:c2\"],[\"d2\",\"w:d2\"],[\"f2\",\"w:f2\"],[\"g2\",\"w:g2\"],[\"h2\",\"w:h2\"],[\"a1\",\"w:a1\"],[\"b1\",\"w:b1\"],[\"c1\",\"w:c1\"],[\"d1\",\"w:d1\"],[\"e1\",\"w:e1\"],[\"f1\",\"w:f1\"],[\"h1\",\"w:h1\"],[\"e4\",\"w:e2\"],[\"g8\",\"b:g8\"],[\"g1\",\"w:g1\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",-1],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[[\"o\",[[\"color\",\"w\"],[\"text\",\"e2→e4\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",1]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"g8→f6\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",2]]],[\"o\",[[\"color\",\"w\"],[\"text\",\"g1→f3\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",3]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"f6→g8\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",4]]],[\"o\",[[\"color\",\"w\"],[\"text\",\"f3→g1\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",5]]]]]],[\"last\",[\"o\",[[\"from\",\"f3\"],[\"to\",\"g1\"],[\"spell\",[\"u\"]]]]],[\"seen\",[\"a\",[[\"a\",[\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -|2:0,2:0,1:0,2:0,2:0,1:0|[[],[],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3|2:0,2:0,1:0,2:0,2:0,1:0|[[],[[\\\"e4\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -|2:0,2:0,1:0,2:0,2:0,1:0|[[],[[\\\"e4\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkb1r/pppppppp/5n2/8/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -|2:0,2:0,1:0,2:0,2:0,1:0|[[],[[\\\"e4\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/pppppppp/8/8/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -|2:0,2:0,1:0,2:0,2:0,1:0|[[],[[\\\"e4\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -|2:0,2:0,1:0,2:0,2:0,1:0|[[],[[\\\"e4\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]]]]]]]]",
+      "digest": "17d6c81e08c3813be64c1bbd7d97e1d5f202e37f233c42761dcaa5ca5bb574e7"
+    },
+    "final": {
+      "canonical": "[\"echiquier.private-state\",1,\"0.14.0\",[\"o\",[[\"fen\",\"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 8 5\"],[\"rapid\",true],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",1],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"excalibur\"],[\"b\",\"excalibur\"]]]],[\"turns\",[\"o\",[[\"w\",5],[\"b\",4]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"dash\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"blind\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"blade\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]],[\"b\",[\"o\",[[\"dash\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"blind\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"blade\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]]]]],[\"ply\",9],[\"terrain\",[\"o\",[]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[[\"w:e2\",[\"o\",[[\"hasMoved\",true]]]],[\"b:g8\",[\"o\",[]]],[\"w:g1\",[\"o\",[]]]]]],[\"team\",[\"o\",[[\"w\",[\"o\",[]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"a8\",\"b:a8\"],[\"b8\",\"b:b8\"],[\"c8\",\"b:c8\"],[\"d8\",\"b:d8\"],[\"e8\",\"b:e8\"],[\"f8\",\"b:f8\"],[\"h8\",\"b:h8\"],[\"a7\",\"b:a7\"],[\"b7\",\"b:b7\"],[\"c7\",\"b:c7\"],[\"d7\",\"b:d7\"],[\"e7\",\"b:e7\"],[\"f7\",\"b:f7\"],[\"g7\",\"b:g7\"],[\"h7\",\"b:h7\"],[\"a2\",\"w:a2\"],[\"b2\",\"w:b2\"],[\"c2\",\"w:c2\"],[\"d2\",\"w:d2\"],[\"f2\",\"w:f2\"],[\"g2\",\"w:g2\"],[\"h2\",\"w:h2\"],[\"a1\",\"w:a1\"],[\"b1\",\"w:b1\"],[\"c1\",\"w:c1\"],[\"d1\",\"w:d1\"],[\"e1\",\"w:e1\"],[\"f1\",\"w:f1\"],[\"h1\",\"w:h1\"],[\"e4\",\"w:e2\"],[\"g8\",\"b:g8\"],[\"g1\",\"w:g1\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",-1],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[[\"o\",[[\"color\",\"w\"],[\"text\",\"e2→e4\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",1]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"g8→f6\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",2]]],[\"o\",[[\"color\",\"w\"],[\"text\",\"g1→f3\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",3]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"f6→g8\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",4]]],[\"o\",[[\"color\",\"w\"],[\"text\",\"f3→g1\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",5]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"g8→f6\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",6]]],[\"o\",[[\"color\",\"w\"],[\"text\",\"g1→f3\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",7]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"f6→g8\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",8]]],[\"o\",[[\"color\",\"w\"],[\"text\",\"f3→g1\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",9]]]]]],[\"last\",[\"o\",[[\"from\",\"f3\"],[\"to\",\"g1\"],[\"spell\",[\"u\"]]]]],[\"seen\",[\"a\",[[\"a\",[\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -|2:0,2:0,1:0,2:0,2:0,1:0|[[],[],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3|2:0,2:0,1:0,2:0,2:0,1:0|[[],[[\\\"e4\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -|2:0,2:0,1:0,2:0,2:0,1:0|[[],[[\\\"e4\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",2]],[\"a\",[\"rnbqkb1r/pppppppp/5n2/8/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -|2:0,2:0,1:0,2:0,2:0,1:0|[[],[[\\\"e4\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",2]],[\"a\",[\"rnbqkbnr/pppppppp/8/8/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -|2:0,2:0,1:0,2:0,2:0,1:0|[[],[[\\\"e4\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",2]],[\"a\",[\"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -|2:0,2:0,1:0,2:0,2:0,1:0|[[],[[\\\"e4\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",2]]]]]]]]",
+      "digest": "06af0d6adf29d1bc4ebcb969280ef8718511afc28c49c690badeff49a80f449b"
+    },
+    "entries": [
+      {
+        "version": 1,
+        "engineVersion": "0.14.0",
+        "seq": 1,
+        "seat": "w",
+        "actionId": "legacy-ep-0",
+        "intent": {
+          "kind": "move",
+          "from": "e2",
+          "to": "e4"
+        },
+        "beforeDigest": "66342161f38338628ed4c9415702b2391bdfbabc2140f1ee97fb23cb60e2adb3",
+        "afterDigest": "bf1c25bbe78d30c8385470acdca613f278f0da1af01138638ec4498c08041d4b",
+        "bonus": false,
+        "visible": {
+          "seq": 1,
+          "seat": "w",
+          "kind": "move",
+          "bonus": false,
+          "ply": 1
+        },
+        "outcome": null,
+        "changes": {
+          "pieces": [
+            {
+              "before": {
+                "square": "e2",
+                "id": "w:e2",
+                "type": "p",
+                "color": "w",
+                "logicalKind": "p",
+                "geometry": null,
+                "statuses": []
+              },
+              "after": {
+                "square": "e4",
+                "id": "w:e2",
+                "type": "p",
+                "color": "w",
+                "logicalKind": "p",
+                "geometry": null,
+                "statuses": []
+              }
+            }
+          ],
+          "terrain": [],
+          "offboard": [],
+          "players": [
+            {
+              "before": {
+                "seat": "w",
+                "frame": "excalibur",
+                "turn": 1,
+                "kit": 3,
+                "spells": [
+                  {
+                    "id": "dash",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blind",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blade",
+                    "remaining": 1,
+                    "maxCharges": 1,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  }
+                ],
+                "resources": [],
+                "challenge": null,
+                "decrees": [],
+                "grave": []
+              },
+              "after": {
+                "seat": "w",
+                "frame": "excalibur",
+                "turn": 2,
+                "kit": 3,
+                "spells": [
+                  {
+                    "id": "dash",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blind",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blade",
+                    "remaining": 1,
+                    "maxCharges": 1,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  }
+                ],
+                "resources": [],
+                "challenge": null,
+                "decrees": [],
+                "grave": []
+              }
+            }
+          ]
+        }
+      },
+      {
+        "version": 1,
+        "engineVersion": "0.14.0",
+        "seq": 2,
+        "seat": "b",
+        "actionId": "legacy-ep-1",
+        "intent": {
+          "kind": "move",
+          "from": "g8",
+          "to": "f6"
+        },
+        "beforeDigest": "bf1c25bbe78d30c8385470acdca613f278f0da1af01138638ec4498c08041d4b",
+        "afterDigest": "19241d2e2dd41803b4367174e5b18f9033e5b8b1f080de5ede49a77d63fd4b1c",
+        "bonus": false,
+        "visible": {
+          "seq": 2,
+          "seat": "b",
+          "kind": "move",
+          "bonus": false,
+          "ply": 2
+        },
+        "outcome": null,
+        "changes": {
+          "pieces": [
+            {
+              "before": {
+                "square": "g8",
+                "id": "b:g8",
+                "type": "n",
+                "color": "b",
+                "logicalKind": "n",
+                "geometry": "Déplacement de Cavalier (saut).",
+                "statuses": []
+              },
+              "after": {
+                "square": "f6",
+                "id": "b:g8",
+                "type": "n",
+                "color": "b",
+                "logicalKind": "n",
+                "geometry": "Déplacement de Cavalier (saut).",
+                "statuses": []
+              }
+            }
+          ],
+          "terrain": [],
+          "offboard": [],
+          "players": [
+            {
+              "before": {
+                "seat": "b",
+                "frame": "excalibur",
+                "turn": 1,
+                "kit": 3,
+                "spells": [
+                  {
+                    "id": "dash",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blind",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blade",
+                    "remaining": 1,
+                    "maxCharges": 1,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  }
+                ],
+                "resources": [],
+                "challenge": null,
+                "decrees": [],
+                "grave": []
+              },
+              "after": {
+                "seat": "b",
+                "frame": "excalibur",
+                "turn": 2,
+                "kit": 3,
+                "spells": [
+                  {
+                    "id": "dash",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blind",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blade",
+                    "remaining": 1,
+                    "maxCharges": 1,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  }
+                ],
+                "resources": [],
+                "challenge": null,
+                "decrees": [],
+                "grave": []
+              }
+            }
+          ]
+        }
+      },
+      {
+        "version": 1,
+        "engineVersion": "0.14.0",
+        "seq": 3,
+        "seat": "w",
+        "actionId": "legacy-ep-2",
+        "intent": {
+          "kind": "move",
+          "from": "g1",
+          "to": "f3"
+        },
+        "beforeDigest": "19241d2e2dd41803b4367174e5b18f9033e5b8b1f080de5ede49a77d63fd4b1c",
+        "afterDigest": "e6012e3a3c16f50f86aa82dbb1d83b2440addf89004698f1345b0a2d9e812e9a",
+        "bonus": false,
+        "visible": {
+          "seq": 3,
+          "seat": "w",
+          "kind": "move",
+          "bonus": false,
+          "ply": 3
+        },
+        "outcome": null,
+        "changes": {
+          "pieces": [
+            {
+              "before": {
+                "square": "g1",
+                "id": "w:g1",
+                "type": "n",
+                "color": "w",
+                "logicalKind": "n",
+                "geometry": "Déplacement de Cavalier (saut).",
+                "statuses": []
+              },
+              "after": {
+                "square": "f3",
+                "id": "w:g1",
+                "type": "n",
+                "color": "w",
+                "logicalKind": "n",
+                "geometry": "Déplacement de Cavalier (saut).",
+                "statuses": []
+              }
+            }
+          ],
+          "terrain": [],
+          "offboard": [],
+          "players": [
+            {
+              "before": {
+                "seat": "w",
+                "frame": "excalibur",
+                "turn": 2,
+                "kit": 3,
+                "spells": [
+                  {
+                    "id": "dash",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blind",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blade",
+                    "remaining": 1,
+                    "maxCharges": 1,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  }
+                ],
+                "resources": [],
+                "challenge": null,
+                "decrees": [],
+                "grave": []
+              },
+              "after": {
+                "seat": "w",
+                "frame": "excalibur",
+                "turn": 3,
+                "kit": 3,
+                "spells": [
+                  {
+                    "id": "dash",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blind",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blade",
+                    "remaining": 1,
+                    "maxCharges": 1,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  }
+                ],
+                "resources": [],
+                "challenge": null,
+                "decrees": [],
+                "grave": []
+              }
+            }
+          ]
+        }
+      },
+      {
+        "version": 1,
+        "engineVersion": "0.14.0",
+        "seq": 4,
+        "seat": "b",
+        "actionId": "legacy-ep-3",
+        "intent": {
+          "kind": "move",
+          "from": "f6",
+          "to": "g8"
+        },
+        "beforeDigest": "e6012e3a3c16f50f86aa82dbb1d83b2440addf89004698f1345b0a2d9e812e9a",
+        "afterDigest": "d42c0322e851122f25c4f8ec64005804ab04a902c7fd126903199abab32feb2a",
+        "bonus": false,
+        "visible": {
+          "seq": 4,
+          "seat": "b",
+          "kind": "move",
+          "bonus": false,
+          "ply": 4
+        },
+        "outcome": null,
+        "changes": {
+          "pieces": [
+            {
+              "before": {
+                "square": "f6",
+                "id": "b:g8",
+                "type": "n",
+                "color": "b",
+                "logicalKind": "n",
+                "geometry": "Déplacement de Cavalier (saut).",
+                "statuses": []
+              },
+              "after": {
+                "square": "g8",
+                "id": "b:g8",
+                "type": "n",
+                "color": "b",
+                "logicalKind": "n",
+                "geometry": "Déplacement de Cavalier (saut).",
+                "statuses": []
+              }
+            }
+          ],
+          "terrain": [],
+          "offboard": [],
+          "players": [
+            {
+              "before": {
+                "seat": "b",
+                "frame": "excalibur",
+                "turn": 2,
+                "kit": 3,
+                "spells": [
+                  {
+                    "id": "dash",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blind",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blade",
+                    "remaining": 1,
+                    "maxCharges": 1,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  }
+                ],
+                "resources": [],
+                "challenge": null,
+                "decrees": [],
+                "grave": []
+              },
+              "after": {
+                "seat": "b",
+                "frame": "excalibur",
+                "turn": 3,
+                "kit": 3,
+                "spells": [
+                  {
+                    "id": "dash",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blind",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blade",
+                    "remaining": 1,
+                    "maxCharges": 1,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  }
+                ],
+                "resources": [],
+                "challenge": null,
+                "decrees": [],
+                "grave": []
+              }
+            }
+          ]
+        }
+      },
+      {
+        "version": 1,
+        "engineVersion": "0.14.0",
+        "seq": 5,
+        "seat": "w",
+        "actionId": "legacy-ep-4",
+        "intent": {
+          "kind": "move",
+          "from": "f3",
+          "to": "g1"
+        },
+        "beforeDigest": "d42c0322e851122f25c4f8ec64005804ab04a902c7fd126903199abab32feb2a",
+        "afterDigest": "17d6c81e08c3813be64c1bbd7d97e1d5f202e37f233c42761dcaa5ca5bb574e7",
+        "bonus": false,
+        "visible": {
+          "seq": 5,
+          "seat": "w",
+          "kind": "move",
+          "bonus": false,
+          "ply": 5
+        },
+        "outcome": null,
+        "changes": {
+          "pieces": [
+            {
+              "before": {
+                "square": "f3",
+                "id": "w:g1",
+                "type": "n",
+                "color": "w",
+                "logicalKind": "n",
+                "geometry": "Déplacement de Cavalier (saut).",
+                "statuses": []
+              },
+              "after": {
+                "square": "g1",
+                "id": "w:g1",
+                "type": "n",
+                "color": "w",
+                "logicalKind": "n",
+                "geometry": "Déplacement de Cavalier (saut).",
+                "statuses": []
+              }
+            }
+          ],
+          "terrain": [],
+          "offboard": [],
+          "players": [
+            {
+              "before": {
+                "seat": "w",
+                "frame": "excalibur",
+                "turn": 3,
+                "kit": 3,
+                "spells": [
+                  {
+                    "id": "dash",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blind",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blade",
+                    "remaining": 1,
+                    "maxCharges": 1,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  }
+                ],
+                "resources": [],
+                "challenge": null,
+                "decrees": [],
+                "grave": []
+              },
+              "after": {
+                "seat": "w",
+                "frame": "excalibur",
+                "turn": 4,
+                "kit": 3,
+                "spells": [
+                  {
+                    "id": "dash",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blind",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blade",
+                    "remaining": 1,
+                    "maxCharges": 1,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  }
+                ],
+                "resources": [],
+                "challenge": null,
+                "decrees": [],
+                "grave": []
+              }
+            }
+          ]
+        }
+      },
+      {
+        "version": 1,
+        "engineVersion": "0.14.0",
+        "seq": 6,
+        "seat": "b",
+        "actionId": "legacy-ep-5",
+        "intent": {
+          "kind": "move",
+          "from": "g8",
+          "to": "f6"
+        },
+        "beforeDigest": "17d6c81e08c3813be64c1bbd7d97e1d5f202e37f233c42761dcaa5ca5bb574e7",
+        "afterDigest": "ab875581baf6a56a34b7f4c3825ada7b197b467f8c79828fdf29d2a2fed0d058",
+        "bonus": false,
+        "visible": {
+          "seq": 6,
+          "seat": "b",
+          "kind": "move",
+          "bonus": false,
+          "ply": 6
+        },
+        "outcome": null,
+        "changes": {
+          "pieces": [
+            {
+              "before": {
+                "square": "g8",
+                "id": "b:g8",
+                "type": "n",
+                "color": "b",
+                "logicalKind": "n",
+                "geometry": "Déplacement de Cavalier (saut).",
+                "statuses": []
+              },
+              "after": {
+                "square": "f6",
+                "id": "b:g8",
+                "type": "n",
+                "color": "b",
+                "logicalKind": "n",
+                "geometry": "Déplacement de Cavalier (saut).",
+                "statuses": []
+              }
+            }
+          ],
+          "terrain": [],
+          "offboard": [],
+          "players": [
+            {
+              "before": {
+                "seat": "b",
+                "frame": "excalibur",
+                "turn": 3,
+                "kit": 3,
+                "spells": [
+                  {
+                    "id": "dash",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blind",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blade",
+                    "remaining": 1,
+                    "maxCharges": 1,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  }
+                ],
+                "resources": [],
+                "challenge": null,
+                "decrees": [],
+                "grave": []
+              },
+              "after": {
+                "seat": "b",
+                "frame": "excalibur",
+                "turn": 4,
+                "kit": 3,
+                "spells": [
+                  {
+                    "id": "dash",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blind",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blade",
+                    "remaining": 1,
+                    "maxCharges": 1,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  }
+                ],
+                "resources": [],
+                "challenge": null,
+                "decrees": [],
+                "grave": []
+              }
+            }
+          ]
+        }
+      },
+      {
+        "version": 1,
+        "engineVersion": "0.14.0",
+        "seq": 7,
+        "seat": "w",
+        "actionId": "legacy-ep-6",
+        "intent": {
+          "kind": "move",
+          "from": "g1",
+          "to": "f3"
+        },
+        "beforeDigest": "ab875581baf6a56a34b7f4c3825ada7b197b467f8c79828fdf29d2a2fed0d058",
+        "afterDigest": "0760c23a8399383e87319f30d229fd863fa92fa6fcc2e344bae2c1ab56470961",
+        "bonus": false,
+        "visible": {
+          "seq": 7,
+          "seat": "w",
+          "kind": "move",
+          "bonus": false,
+          "ply": 7
+        },
+        "outcome": null,
+        "changes": {
+          "pieces": [
+            {
+              "before": {
+                "square": "g1",
+                "id": "w:g1",
+                "type": "n",
+                "color": "w",
+                "logicalKind": "n",
+                "geometry": "Déplacement de Cavalier (saut).",
+                "statuses": []
+              },
+              "after": {
+                "square": "f3",
+                "id": "w:g1",
+                "type": "n",
+                "color": "w",
+                "logicalKind": "n",
+                "geometry": "Déplacement de Cavalier (saut).",
+                "statuses": []
+              }
+            }
+          ],
+          "terrain": [],
+          "offboard": [],
+          "players": [
+            {
+              "before": {
+                "seat": "w",
+                "frame": "excalibur",
+                "turn": 4,
+                "kit": 3,
+                "spells": [
+                  {
+                    "id": "dash",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blind",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blade",
+                    "remaining": 1,
+                    "maxCharges": 1,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  }
+                ],
+                "resources": [],
+                "challenge": null,
+                "decrees": [],
+                "grave": []
+              },
+              "after": {
+                "seat": "w",
+                "frame": "excalibur",
+                "turn": 5,
+                "kit": 3,
+                "spells": [
+                  {
+                    "id": "dash",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blind",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blade",
+                    "remaining": 1,
+                    "maxCharges": 1,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  }
+                ],
+                "resources": [],
+                "challenge": null,
+                "decrees": [],
+                "grave": []
+              }
+            }
+          ]
+        }
+      },
+      {
+        "version": 1,
+        "engineVersion": "0.14.0",
+        "seq": 8,
+        "seat": "b",
+        "actionId": "legacy-ep-7",
+        "intent": {
+          "kind": "move",
+          "from": "f6",
+          "to": "g8"
+        },
+        "beforeDigest": "0760c23a8399383e87319f30d229fd863fa92fa6fcc2e344bae2c1ab56470961",
+        "afterDigest": "2dbb4aafc52d2a8d47b16fbdccafa0a68913fabedad1c3064fac2757c5d3e6c6",
+        "bonus": false,
+        "visible": {
+          "seq": 8,
+          "seat": "b",
+          "kind": "move",
+          "bonus": false,
+          "ply": 8
+        },
+        "outcome": null,
+        "changes": {
+          "pieces": [
+            {
+              "before": {
+                "square": "f6",
+                "id": "b:g8",
+                "type": "n",
+                "color": "b",
+                "logicalKind": "n",
+                "geometry": "Déplacement de Cavalier (saut).",
+                "statuses": []
+              },
+              "after": {
+                "square": "g8",
+                "id": "b:g8",
+                "type": "n",
+                "color": "b",
+                "logicalKind": "n",
+                "geometry": "Déplacement de Cavalier (saut).",
+                "statuses": []
+              }
+            }
+          ],
+          "terrain": [],
+          "offboard": [],
+          "players": [
+            {
+              "before": {
+                "seat": "b",
+                "frame": "excalibur",
+                "turn": 4,
+                "kit": 3,
+                "spells": [
+                  {
+                    "id": "dash",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blind",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blade",
+                    "remaining": 1,
+                    "maxCharges": 1,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  }
+                ],
+                "resources": [],
+                "challenge": null,
+                "decrees": [],
+                "grave": []
+              },
+              "after": {
+                "seat": "b",
+                "frame": "excalibur",
+                "turn": 5,
+                "kit": 3,
+                "spells": [
+                  {
+                    "id": "dash",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blind",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blade",
+                    "remaining": 1,
+                    "maxCharges": 1,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  }
+                ],
+                "resources": [],
+                "challenge": null,
+                "decrees": [],
+                "grave": []
+              }
+            }
+          ]
+        }
+      },
+      {
+        "version": 1,
+        "engineVersion": "0.14.0",
+        "seq": 9,
+        "seat": "w",
+        "actionId": "legacy-ep-8",
+        "intent": {
+          "kind": "move",
+          "from": "f3",
+          "to": "g1"
+        },
+        "beforeDigest": "2dbb4aafc52d2a8d47b16fbdccafa0a68913fabedad1c3064fac2757c5d3e6c6",
+        "afterDigest": "06af0d6adf29d1bc4ebcb969280ef8718511afc28c49c690badeff49a80f449b",
+        "bonus": false,
+        "visible": {
+          "seq": 9,
+          "seat": "w",
+          "kind": "move",
+          "bonus": false,
+          "ply": 9
+        },
+        "outcome": null,
+        "changes": {
+          "pieces": [
+            {
+              "before": {
+                "square": "f3",
+                "id": "w:g1",
+                "type": "n",
+                "color": "w",
+                "logicalKind": "n",
+                "geometry": "Déplacement de Cavalier (saut).",
+                "statuses": []
+              },
+              "after": {
+                "square": "g1",
+                "id": "w:g1",
+                "type": "n",
+                "color": "w",
+                "logicalKind": "n",
+                "geometry": "Déplacement de Cavalier (saut).",
+                "statuses": []
+              }
+            }
+          ],
+          "terrain": [],
+          "offboard": [],
+          "players": [
+            {
+              "before": {
+                "seat": "w",
+                "frame": "excalibur",
+                "turn": 5,
+                "kit": 3,
+                "spells": [
+                  {
+                    "id": "dash",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blind",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blade",
+                    "remaining": 1,
+                    "maxCharges": 1,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  }
+                ],
+                "resources": [],
+                "challenge": null,
+                "decrees": [],
+                "grave": []
+              },
+              "after": {
+                "seat": "w",
+                "frame": "excalibur",
+                "turn": 6,
+                "kit": 3,
+                "spells": [
+                  {
+                    "id": "dash",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blind",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blade",
+                    "remaining": 1,
+                    "maxCharges": 1,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  }
+                ],
+                "resources": [],
+                "challenge": null,
+                "decrees": [],
+                "grave": []
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "outcome": null,
+    "recordedVisits": 2
+  },
+  "venari": {
+    "initial": {
+      "canonical": "[\"echiquier.private-state\",1,\"0.14.0\",[\"o\",[[\"fen\",\"8/8/8/3k4/3N4/8/8/K7 b - - 0 1\"],[\"rapid\",true],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",1],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"khora\"],[\"b\",\"excalibur\"]]]],[\"turns\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"whip\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"ensnare\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"strangledome\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]],[\"b\",[\"o\",[[\"dash\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"blind\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"blade\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]]]]],[\"ply\",0],[\"terrain\",[\"o\",[]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[[\"w:d4\",[\"o\",[[\"venari\",true]]]]]]],[\"team\",[\"o\",[[\"w\",[\"o\",[]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"d5\",\"b:d5\"],[\"d4\",\"w:d4\"],[\"a1\",\"w:a1\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",-1],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[]]],[\"last\",null],[\"seen\",[\"a\",[[\"a\",[\"8/8/8/3k4/3N4/8/8/K7 b - -|3:0,2:0,1:0,2:0,2:0,1:0|[[],[[\\\"d4\\\",{\\\"venari\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]]]]]]]]",
+      "digest": "5aa08b928ff897b847c5b3b2a4a3b39208cdc1ee85fe300ca88e9f285d6e7b34"
+    },
+    "final": {
+      "canonical": "[\"echiquier.private-state\",1,\"0.14.0\",[\"o\",[[\"fen\",\"8/8/8/8/3k4/8/8/K7 w - - 0 2\"],[\"rapid\",true],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",1],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"khora\"],[\"b\",\"excalibur\"]]]],[\"turns\",[\"o\",[[\"w\",0],[\"b\",1]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"whip\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"ensnare\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"strangledome\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]],[\"b\",[\"o\",[[\"dash\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"blind\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"blade\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]]]]],[\"ply\",1],[\"terrain\",[\"o\",[]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[[\"b:d5\",[\"o\",[[\"hasMoved\",true]]]]]]],[\"team\",[\"o\",[[\"w\",[\"o\",[[\"venariUsed\",true],[\"venariPending\",3]]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"a1\",\"w:a1\"],[\"d4\",\"b:d5\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",-1],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[[\"o\",[[\"color\",\"b\"],[\"text\",\"d5→d4\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",1]]]]]],[\"last\",[\"o\",[[\"from\",\"d5\"],[\"to\",\"d4\"],[\"spell\",[\"u\"]]]]],[\"seen\",[\"a\",[[\"a\",[\"8/8/8/3k4/3N4/8/8/K7 b - -|3:0,2:0,1:0,2:0,2:0,1:0|[[],[[\\\"d4\\\",{\\\"venari\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"8/8/8/8/3k4/8/8/K7 w - -|3:0,2:0,1:0,2:0,2:0,1:0|[[],[[\\\"d4\\\",{\\\"hasMoved\\\":true}]],[{\\\"venariUsed\\\":true,\\\"venariPending\\\":3},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]]]]]]]]",
+      "digest": "29bd7349eb4312f017f2e5249280f60b380dfb1ea2ec236891540af76096802c"
+    },
+    "entries": [
+      {
+        "version": 1,
+        "engineVersion": "0.14.0",
+        "seq": 1,
+        "seat": "b",
+        "actionId": "legacy-venari-0",
+        "intent": {
+          "kind": "move",
+          "from": "d5",
+          "to": "d4"
+        },
+        "beforeDigest": "5aa08b928ff897b847c5b3b2a4a3b39208cdc1ee85fe300ca88e9f285d6e7b34",
+        "afterDigest": "29bd7349eb4312f017f2e5249280f60b380dfb1ea2ec236891540af76096802c",
+        "bonus": false,
+        "visible": {
+          "seq": 1,
+          "seat": "b",
+          "kind": "move",
+          "bonus": false,
+          "ply": 1
+        },
+        "outcome": {
+          "type": "draw",
+          "reason": "Rois seuls"
+        },
+        "changes": {
+          "pieces": [
+            {
+              "before": {
+                "square": "d5",
+                "id": "b:d5",
+                "type": "k",
+                "color": "b",
+                "logicalKind": "k",
+                "geometry": null,
+                "statuses": []
+              },
+              "after": {
+                "square": "d4",
+                "id": "b:d5",
+                "type": "k",
+                "color": "b",
+                "logicalKind": "k",
+                "geometry": null,
+                "statuses": []
+              }
+            },
+            {
+              "before": {
+                "square": "d4",
+                "id": "w:d4",
+                "type": "n",
+                "color": "w",
+                "logicalKind": "venari",
+                "geometry": "Déplacement de Cavalier (saut).",
+                "statuses": []
+              },
+              "after": null
+            }
+          ],
+          "terrain": [],
+          "offboard": [],
+          "players": [
+            {
+              "before": {
+                "seat": "b",
+                "frame": "excalibur",
+                "turn": 1,
+                "kit": 3,
+                "spells": [
+                  {
+                    "id": "dash",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blind",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blade",
+                    "remaining": 1,
+                    "maxCharges": 1,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  }
+                ],
+                "resources": [],
+                "challenge": null,
+                "decrees": [],
+                "grave": []
+              },
+              "after": {
+                "seat": "b",
+                "frame": "excalibur",
+                "turn": 2,
+                "kit": 3,
+                "spells": [
+                  {
+                    "id": "dash",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blind",
+                    "remaining": 2,
+                    "maxCharges": 2,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  },
+                  {
+                    "id": "blade",
+                    "remaining": 1,
+                    "maxCharges": 1,
+                    "wait": 0,
+                    "unlockWait": 0,
+                    "lockedShop": false,
+                    "disabled": false,
+                    "bonus": false,
+                    "free": false,
+                    "restraintBlocked": false
+                  }
+                ],
+                "resources": [],
+                "challenge": null,
+                "decrees": [],
+                "grave": []
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "outcome": {
+      "type": "draw",
+      "reason": "Rois seuls"
+    }
+  },
+  "aiStore": {
+    "schema": "echiquier.ai-replay.store",
+    "schemaVersion": 1,
+    "matches": [
+      {
+        "schema": "echiquier.ai-replay.match",
+        "schemaVersion": 1,
+        "engineVersion": "0.14.0",
+        "codecVersion": 1,
+        "matchId": "fixture-0140-ep-cycle",
+        "mode": "cpu",
+        "track": "discovery",
+        "status": "interrupted",
+        "startedAt": "2026-12-28T15:40:00.000Z",
+        "updatedAt": "2026-12-28T15:40:00.000Z",
+        "initial": {
+          "frames": {
+            "w": "excalibur",
+            "b": "excalibur"
+          },
+          "rapid": true,
+          "kitLevels": {
+            "w": 3,
+            "b": 3
+          },
+          "rngSeed": 1,
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "customFen": false,
+          "stateHash": "66342161f38338628ed4c9415702b2391bdfbabc2140f1ee97fb23cb60e2adb3"
+        },
+        "actions": [
+          {
+            "seq": 1,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "e2",
+              "to": "e4"
+            },
+            "bonus": false,
+            "ply": 1,
+            "turns": {
+              "w": 1,
+              "b": 0
+            },
+            "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
+            "rollIndex": 0,
+            "stateHash": "bf1c25bbe78d30c8385470acdca613f278f0da1af01138638ec4498c08041d4b"
+          },
+          {
+            "seq": 2,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "g8",
+              "to": "f6"
+            },
+            "bonus": false,
+            "ply": 2,
+            "turns": {
+              "w": 1,
+              "b": 1
+            },
+            "fen": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+            "rollIndex": 0,
+            "stateHash": "19241d2e2dd41803b4367174e5b18f9033e5b8b1f080de5ede49a77d63fd4b1c"
+          },
+          {
+            "seq": 3,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "g1",
+              "to": "f3"
+            },
+            "bonus": false,
+            "ply": 3,
+            "turns": {
+              "w": 2,
+              "b": 1
+            },
+            "fen": "rnbqkb1r/pppppppp/5n2/8/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 2 2",
+            "rollIndex": 0,
+            "stateHash": "e6012e3a3c16f50f86aa82dbb1d83b2440addf89004698f1345b0a2d9e812e9a"
+          },
+          {
+            "seq": 4,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "f6",
+              "to": "g8"
+            },
+            "bonus": false,
+            "ply": 4,
+            "turns": {
+              "w": 2,
+              "b": 2
+            },
+            "fen": "rnbqkbnr/pppppppp/8/8/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 3 3",
+            "rollIndex": 0,
+            "stateHash": "d42c0322e851122f25c4f8ec64005804ab04a902c7fd126903199abab32feb2a"
+          },
+          {
+            "seq": 5,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "f3",
+              "to": "g1"
+            },
+            "bonus": false,
+            "ply": 5,
+            "turns": {
+              "w": 3,
+              "b": 2
+            },
+            "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 4 3",
+            "rollIndex": 0,
+            "stateHash": "17d6c81e08c3813be64c1bbd7d97e1d5f202e37f233c42761dcaa5ca5bb574e7"
+          },
+          {
+            "seq": 6,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "g8",
+              "to": "f6"
+            },
+            "bonus": false,
+            "ply": 6,
+            "turns": {
+              "w": 3,
+              "b": 3
+            },
+            "fen": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 5 4",
+            "rollIndex": 0,
+            "stateHash": "ab875581baf6a56a34b7f4c3825ada7b197b467f8c79828fdf29d2a2fed0d058"
+          },
+          {
+            "seq": 7,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "g1",
+              "to": "f3"
+            },
+            "bonus": false,
+            "ply": 7,
+            "turns": {
+              "w": 4,
+              "b": 3
+            },
+            "fen": "rnbqkb1r/pppppppp/5n2/8/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 6 4",
+            "rollIndex": 0,
+            "stateHash": "0760c23a8399383e87319f30d229fd863fa92fa6fcc2e344bae2c1ab56470961"
+          },
+          {
+            "seq": 8,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "f6",
+              "to": "g8"
+            },
+            "bonus": false,
+            "ply": 8,
+            "turns": {
+              "w": 4,
+              "b": 4
+            },
+            "fen": "rnbqkbnr/pppppppp/8/8/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 7 5",
+            "rollIndex": 0,
+            "stateHash": "2dbb4aafc52d2a8d47b16fbdccafa0a68913fabedad1c3064fac2757c5d3e6c6"
+          },
+          {
+            "seq": 9,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "f3",
+              "to": "g1"
+            },
+            "bonus": false,
+            "ply": 9,
+            "turns": {
+              "w": 5,
+              "b": 4
+            },
+            "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 8 5",
+            "rollIndex": 0,
+            "stateHash": "06af0d6adf29d1bc4ebcb969280ef8718511afc28c49c690badeff49a80f449b"
+          }
+        ],
+        "result": null
+      }
+    ]
+  },
+  "aiBundle": {
+    "schema": "echiquier.ai-replay.bundle",
+    "schemaVersion": 1,
+    "engineVersion": "0.14.0",
+    "exportedAt": "2026-12-28T15:40:00.000Z",
+    "matchCount": 1,
+    "verificationScope": "same-engine-replay",
+    "proofNote": "Vérifie l’absence de divergence par rejeu strict dans le même moteur (0.14.0) ; ne constitue pas une preuve indépendante de légalité externe ni une garantie anti-triche.",
+    "matches": [
+      {
+        "schema": "echiquier.ai-replay.match",
+        "schemaVersion": 1,
+        "engineVersion": "0.14.0",
+        "codecVersion": 1,
+        "matchId": "fixture-0140-ep-cycle",
+        "mode": "cpu",
+        "track": "discovery",
+        "status": "interrupted",
+        "startedAt": "2026-12-28T15:40:00.000Z",
+        "updatedAt": "2026-12-28T15:40:00.000Z",
+        "initial": {
+          "frames": {
+            "w": "excalibur",
+            "b": "excalibur"
+          },
+          "rapid": true,
+          "kitLevels": {
+            "w": 3,
+            "b": 3
+          },
+          "rngSeed": 1,
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "customFen": false,
+          "stateHash": "66342161f38338628ed4c9415702b2391bdfbabc2140f1ee97fb23cb60e2adb3"
+        },
+        "actions": [
+          {
+            "seq": 1,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "e2",
+              "to": "e4"
+            },
+            "bonus": false,
+            "ply": 1,
+            "turns": {
+              "w": 1,
+              "b": 0
+            },
+            "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
+            "rollIndex": 0,
+            "stateHash": "bf1c25bbe78d30c8385470acdca613f278f0da1af01138638ec4498c08041d4b"
+          },
+          {
+            "seq": 2,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "g8",
+              "to": "f6"
+            },
+            "bonus": false,
+            "ply": 2,
+            "turns": {
+              "w": 1,
+              "b": 1
+            },
+            "fen": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+            "rollIndex": 0,
+            "stateHash": "19241d2e2dd41803b4367174e5b18f9033e5b8b1f080de5ede49a77d63fd4b1c"
+          },
+          {
+            "seq": 3,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "g1",
+              "to": "f3"
+            },
+            "bonus": false,
+            "ply": 3,
+            "turns": {
+              "w": 2,
+              "b": 1
+            },
+            "fen": "rnbqkb1r/pppppppp/5n2/8/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 2 2",
+            "rollIndex": 0,
+            "stateHash": "e6012e3a3c16f50f86aa82dbb1d83b2440addf89004698f1345b0a2d9e812e9a"
+          },
+          {
+            "seq": 4,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "f6",
+              "to": "g8"
+            },
+            "bonus": false,
+            "ply": 4,
+            "turns": {
+              "w": 2,
+              "b": 2
+            },
+            "fen": "rnbqkbnr/pppppppp/8/8/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 3 3",
+            "rollIndex": 0,
+            "stateHash": "d42c0322e851122f25c4f8ec64005804ab04a902c7fd126903199abab32feb2a"
+          },
+          {
+            "seq": 5,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "f3",
+              "to": "g1"
+            },
+            "bonus": false,
+            "ply": 5,
+            "turns": {
+              "w": 3,
+              "b": 2
+            },
+            "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 4 3",
+            "rollIndex": 0,
+            "stateHash": "17d6c81e08c3813be64c1bbd7d97e1d5f202e37f233c42761dcaa5ca5bb574e7"
+          },
+          {
+            "seq": 6,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "g8",
+              "to": "f6"
+            },
+            "bonus": false,
+            "ply": 6,
+            "turns": {
+              "w": 3,
+              "b": 3
+            },
+            "fen": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 5 4",
+            "rollIndex": 0,
+            "stateHash": "ab875581baf6a56a34b7f4c3825ada7b197b467f8c79828fdf29d2a2fed0d058"
+          },
+          {
+            "seq": 7,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "g1",
+              "to": "f3"
+            },
+            "bonus": false,
+            "ply": 7,
+            "turns": {
+              "w": 4,
+              "b": 3
+            },
+            "fen": "rnbqkb1r/pppppppp/5n2/8/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 6 4",
+            "rollIndex": 0,
+            "stateHash": "0760c23a8399383e87319f30d229fd863fa92fa6fcc2e344bae2c1ab56470961"
+          },
+          {
+            "seq": 8,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "f6",
+              "to": "g8"
+            },
+            "bonus": false,
+            "ply": 8,
+            "turns": {
+              "w": 4,
+              "b": 4
+            },
+            "fen": "rnbqkbnr/pppppppp/8/8/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 7 5",
+            "rollIndex": 0,
+            "stateHash": "2dbb4aafc52d2a8d47b16fbdccafa0a68913fabedad1c3064fac2757c5d3e6c6"
+          },
+          {
+            "seq": 9,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "f3",
+              "to": "g1"
+            },
+            "bonus": false,
+            "ply": 9,
+            "turns": {
+              "w": 5,
+              "b": 4
+            },
+            "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 8 5",
+            "rollIndex": 0,
+            "stateHash": "06af0d6adf29d1bc4ebcb969280ef8718511afc28c49c690badeff49a80f449b"
+          }
+        ],
+        "result": null
+      }
+    ]
+  }
+}

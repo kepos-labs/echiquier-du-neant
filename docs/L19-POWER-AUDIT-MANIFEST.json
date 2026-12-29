@@ -1,0 +1,1492 @@
+{
+  "base": "00bf4de63f25cd2580e0bea700c48bf41f4188ab",
+  "details": [
+    {
+      "lot": "A",
+      "sha": "725abf9020e984986e06237c792c8b2a5a82cd9e",
+      "frames": 11,
+      "powers": 33,
+      "changed": 33,
+      "files": [
+        "docs/L18-POWER-AUDIT-A.md",
+        "public/echiquier/engine.mjs",
+        "public/echiquier/wave4-frames.mjs",
+        "public/echiquier/wave5-frames.mjs",
+        "public/echiquier/wave6-frames.mjs",
+        "qa/l18-power-audit-a.test.mjs"
+      ]
+    },
+    {
+      "lot": "B",
+      "sha": "e9eb9967ee50c881682ea0747be86211a85a38dd",
+      "frames": 11,
+      "powers": 33,
+      "changed": 33,
+      "files": [
+        "docs/L18-POWERS-AUDIT-B.md",
+        "public/echiquier/engine.mjs",
+        "public/echiquier/wave2-frames.mjs",
+        "public/echiquier/wave6-frames.mjs",
+        "public/echiquier/wave9-frames.mjs"
+      ]
+    },
+    {
+      "lot": "C",
+      "sha": "cccfaae6a19e8814378ae34f94a96dfc9a488e75",
+      "frames": 11,
+      "powers": 33,
+      "changed": 33,
+      "files": [
+        "docs/AUDIT-201-LOT-C.md",
+        "public/echiquier/wave2-frames.mjs",
+        "public/echiquier/wave3-frames.mjs",
+        "public/echiquier/wave4-frames.mjs",
+        "public/echiquier/wave5-frames.mjs"
+      ]
+    },
+    {
+      "lot": "D",
+      "sha": "8c93be2e81c06d2567cb5933d1bd9939abfbc83d",
+      "frames": 11,
+      "powers": 33,
+      "changed": 33,
+      "files": [
+        "docs/L18-POWER-AUDIT-D.md",
+        "public/echiquier/wave10-frames.mjs",
+        "public/echiquier/wave11-frames.mjs",
+        "public/echiquier/wave2-frames.mjs",
+        "public/echiquier/wave5-frames.mjs"
+      ]
+    },
+    {
+      "lot": "E",
+      "sha": "3a39d266e79be1ff727d7a4a6de47654524083a2",
+      "frames": 11,
+      "powers": 33,
+      "changed": 33,
+      "files": [
+        "docs/L19-POWERS-AUDIT-E.md",
+        "public/echiquier/wave2-frames.mjs",
+        "public/echiquier/wave3-frames.mjs",
+        "public/echiquier/wave4-frames.mjs"
+      ]
+    },
+    {
+      "lot": "F",
+      "sha": "673f59d63ddb1d5f9ed0226317a534d73b404197",
+      "frames": 12,
+      "powers": 36,
+      "changed": 35,
+      "files": [
+        "docs/L19-POWERS-LOT-F.md",
+        "public/echiquier/wave10-frames.mjs",
+        "public/echiquier/wave4-frames.mjs",
+        "public/echiquier/wave7-frames.mjs",
+        "public/echiquier/wave8-frames.mjs"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "lot": "A",
+      "frame": "mag",
+      "id": "pull",
+      "old": "Attire un pion adverse de deux cases vers ton camp, si les deux cases sont libres. Pas de promotion par pouvoir.",
+      "new": "Choisis un pion adverse puis la case exactement deux rangées vers ton camp, dans sa colonne. Les deux cases doivent être libres ; aucune capture ni promotion."
+    },
+    {
+      "lot": "A",
+      "frame": "mag",
+      "id": "polarize",
+      "old": "Échange deux pièces alliées non royales orthogonalement voisines.",
+      "new": "Choisis deux pièces alliées non royales orthogonalement voisines. Elles échangent leurs cases ; aucune ne doit être immobilisée."
+    },
+    {
+      "lot": "A",
+      "frame": "mag",
+      "id": "crush",
+      "old": "Échange deux pièces ennemies non royales orthogonalement voisines, dont au moins une à portée 3 d’un allié non royal.",
+      "new": "Choisis deux ennemis non royaux orthogonalement voisins, dont au moins un à portée 3 d’un allié non royal. Échange leurs cases, sauf immunité au déplacement forcé."
+    },
+    {
+      "lot": "A",
+      "frame": "volt",
+      "id": "speed",
+      "old": "Avance un pion allié d’une case libre, puis d’une case dans n’importe quelle direction libre, sans revenir au départ. Pas de capture, d’en passant ni de promotion.",
+      "new": "Choisis un pion allié qui peut avancer d’une case libre, puis sa destination parmi les huit voisines libres de cette première case, sauf le départ. Pas de capture, d’en passant ni de promotion."
+    },
+    {
+      "lot": "A",
+      "frame": "volt",
+      "id": "shield",
+      "old": "Déplace une tour alliée d’une case diagonale vide. Le roque avec cette tour est perdu.",
+      "new": "Choisis une Tour alliée puis une case diagonale voisine vide. Déplace la Tour sur cette case ; le droit au roque avec elle est perdu."
+    },
+    {
+      "lot": "A",
+      "frame": "volt",
+      "id": "discharge",
+      "old": "Déplace un allié non royal de deux cases orthogonales vers une case vide, même en sautant une pièce mais pas un terrain bloquant.",
+      "new": "Choisis un allié non royal puis une case vide exactement deux cases plus loin, orthogonalement. Il peut sauter une pièce intermédiaire, mais pas un terrain bloquant."
+    },
+    {
+      "lot": "A",
+      "frame": "excalibur",
+      "id": "dash",
+      "old": "Avance un pion allié de trois cases libres. Pas de capture, d’en passant ni de promotion.",
+      "new": "Choisis un pion allié puis sa destination trois cases droit devant lui. Les trois cases doivent être libres ; aucune capture, en passant ou promotion."
+    },
+    {
+      "lot": "A",
+      "frame": "excalibur",
+      "id": "blind",
+      "old": "Choisis un allié non royal puis un ennemi non royal à portée 2, même sans ligne dégagée. Immobilise la cible à son prochain tour ; elle conserve ses attaques.",
+      "new": "Choisis un allié non royal puis un ennemi non royal à portée 2, même sans ligne dégagée. Immobilise la cible à son prochain tour (sauf immunité) ; elle conserve ses attaques."
+    },
+    {
+      "lot": "A",
+      "frame": "excalibur",
+      "id": "blade",
+      "old": "Depuis un allié non royal, élimine à distance un ennemi hors Roi/Dame, à portée 2 en ligne droite ou diagonale dégagée ; les interdictions de capture s’appliquent.",
+      "new": "Choisis un allié non royal puis un ennemi hors Roi/Dame à portée 2, sur une ligne droite ou diagonale dégagée. Élimine la cible sans déplacer l’allié. Les interdictions de capture s’appliquent ; les boucliers absorbant une capture classique n’arrêtent pas ce pouvoir."
+    },
+    {
+      "lot": "A",
+      "frame": "trinity",
+      "id": "well",
+      "old": "Protège un pion allié contre les captures par pions jusqu’à ton prochain tour.",
+      "new": "Choisis un pion allié. Il est protégé contre les captures par pions jusqu’à ton prochain tour, même loin de ton Roi."
+    },
+    {
+      "lot": "A",
+      "frame": "trinity",
+      "id": "vampire",
+      "old": "Marque un ennemi non royal 2 tours : sa capture effective par ton camp réduit les CD de 2 et rend une charge de Puits de vie (max 3).",
+      "new": "Choisis un ennemi non royal, sans limite de portée. Marque-le jusqu’au début de ton deuxième prochain tour. Si ton camp le capture effectivement avant l’expiration, réduis tes CD en cours de 2 et récupère une charge de Puits de vie (max 3)."
+    },
+    {
+      "lot": "A",
+      "frame": "trinity",
+      "id": "blessing",
+      "old": "Activation globale : jusqu’à ton prochain tour, tes pièces dans ta moitié du plateau sont protégées contre les captures par pions et pièces mineures.",
+      "new": "Activation globale, sans cible. Jusqu’à ton prochain tour, tes pièces non royales dans ta moitié du plateau sont protégées contre les captures par pions, pièces mineures et assimilées."
+    },
+    {
+      "lot": "A",
+      "frame": "valkyr",
+      "id": "ripline",
+      "old": "Choisis un allié non royal puis la dernière case libre avant une pièce en ligne droite ou diagonale, à 1–3 cases libres. Déplace l’allié jusqu’à cette case.",
+      "new": "Choisis un allié non royal puis une destination libre en ligne droite ou diagonale, à 1–3 cases, juste avant le premier obstacle occupé par une pièce. Le trajet doit être dégagé ; déplace l’allié jusqu’à cette destination."
+    },
+    {
+      "lot": "A",
+      "frame": "valkyr",
+      "id": "warcry",
+      "old": "Choisis un allié non royal. Limite la portée des ennemis non royaux orthogonalement voisins à 1 case à leur prochain tour.",
+      "new": "Choisis un allié non royal ayant au moins un ennemi non royal orthogonalement voisin. Limite la portée de ces ennemis à 1 case à leur prochain tour, sauf immunité ; les Cavaliers concernés ne peuvent plus sauter."
+    },
+    {
+      "lot": "A",
+      "frame": "valkyr",
+      "id": "hysteria",
+      "old": "Déplace un allié hors Roi/Dame d’une case libre. Il devient incapturable jusqu’à ton prochain tour.",
+      "new": "Choisis un allié hors Roi/Dame puis l’une de ses huit cases voisines libres. Déplace-le sur cette case et rends-le incapturable jusqu’à ton prochain tour, sauf contournement de protection."
+    },
+    {
+      "lot": "A",
+      "frame": "banshee",
+      "id": "sonicboom",
+      "old": "Choisis un allié non royal et une direction orthogonale. Repousse d’une case les ennemis non royaux sur les deux cases devant, du plus éloigné au plus proche.",
+      "new": "Choisis un allié non royal puis la case orthogonale voisine pour indiquer une direction. Repousse d’une case les ennemis non royaux sur les deux cases devant, du plus éloigné au plus proche. Au moins une cible doit pouvoir reculer."
+    },
+    {
+      "lot": "A",
+      "frame": "banshee",
+      "id": "sonar",
+      "old": "Marque un ennemi non royal 2 tours. Tes captures classiques ignorent ses protections (sans traverser la Faille) ; sa capture effective réduit tes CD de 1.",
+      "new": "Choisis un ennemi non royal, sans limite de portée. Marque-le jusqu’au début de ton deuxième prochain tour : tes captures classiques ignorent ses protections, sans franchir la Faille ni ignorer les interdictions de capture. Sa capture classique effective réduit tes CD en cours de 1."
+    },
+    {
+      "lot": "A",
+      "frame": "banshee",
+      "id": "silence",
+      "old": "L’adversaire ne peut lancer aucun pouvoir pendant ses deux prochains tours. Ses CD continuent de décroître.",
+      "new": "Activation globale, sans cible. L’adversaire ne peut lancer aucun pouvoir pendant ses deux prochains tours. Ses CD continuent de décroître ; les coups classiques restent possibles."
+    },
+    {
+      "lot": "A",
+      "frame": "harrow",
+      "id": "condemn",
+      "old": "Choisis un allié non royal et le premier ennemi non royal sur une ligne orthogonale dégagée à portée 3 ; immobilise la cible à son prochain tour.",
+      "new": "Choisis un allié non royal puis le premier ennemi non royal sur une ligne orthogonale dégagée à portée 3. Immobilise la cible à son prochain tour, sauf immunité."
+    },
+    {
+      "lot": "A",
+      "frame": "harrow",
+      "id": "penance",
+      "old": "Sacrifie un pion allié si ton Roi reste en sécurité. CD des autres pouvoirs −2, T de Pacte −2 si verrouillé, +1 charge de Condamnation (max 3).",
+      "new": "Choisis un pion allié à sacrifier sans exposer ton Roi. Réduis de 2 les CD des autres pouvoirs et avance de 2 tours le déblocage de Pacte s’il est encore verrouillé (au plus tôt ton prochain tour). Récupère une charge de Condamnation (max 3)."
+    },
+    {
+      "lot": "A",
+      "frame": "harrow",
+      "id": "pact",
+      "old": "Choisis 1 ou 2 alliés hors Roi/Dame, distants de 2 cases max (même case deux fois pour un seul). Ces pièces sont incapturables jusqu’à ton prochain tour ; elles ne peuvent pas capturer à ton prochain tour.",
+      "new": "Choisis deux alliés hors Roi/Dame distants de 2 cases au plus, ou reclique le même pour un seul. Ils deviennent incapturables jusqu’à ton prochain tour, sauf contournement de protection ; à ce prochain tour, ils ne peuvent pas capturer, sauf immunité."
+    },
+    {
+      "lot": "A",
+      "frame": "styanax",
+      "id": "axios",
+      "old": "Depuis un allié, cible un ennemi non royal à portée 3 en ligne droite ou diagonale dégagée : repousse d’une case vers son camp ; si bloqué, immobilise à son prochain tour.",
+      "new": "Choisis un allié (Roi compris) puis un ennemi non royal à portée 3 sur une ligne droite ou diagonale dégagée. Repousse la cible d’une case vers son camp ; si le déplacement est impossible, immobilise-la à son prochain tour, sauf immunité."
+    },
+    {
+      "lot": "A",
+      "frame": "styanax",
+      "id": "tharros",
+      "old": "Choisis un ennemi non royal orthogonalement voisin d’un allié. Retire ses protections et repousse-le d’une case vers son camp ; s’il est bloqué, il ne peut pas capturer à son prochain tour.",
+      "new": "Choisis un ennemi non royal orthogonalement voisin d’un allié. Retire ses protections et repousse-le d’une case vers son camp ; si le déplacement est impossible, il ne peut pas capturer à son prochain tour, sauf immunité."
+    },
+    {
+      "lot": "A",
+      "frame": "styanax",
+      "id": "laststand",
+      "old": "Choisis une colonne contenant deux alliés ou plus et aucun Roi adverse. Élimine le premier pion adverse visible à 3 cases d’un allié, puis repousse les autres ennemis non royaux d’une case vers leur camp.",
+      "new": "Choisis une colonne avec au moins deux alliés et aucun Roi adverse. Parmi les pions ennemis visibles à portée 3 d’un allié de cette colonne, élimine celui le plus proche de ta première rangée, s’il existe. Repousse les autres ennemis non royaux d’une case vers leur camp, du plus proche de leur première rangée au plus éloigné, si possible."
+    },
+    {
+      "lot": "A",
+      "frame": "nyx",
+      "id": "mindcontrol",
+      "old": "Force un pion adverse à avancer ou se décaler latéralement d’une case libre, sans capture ni promotion.",
+      "new": "Choisis un pion adverse puis une case libre juste devant lui (vers ton camp) ou sur un de ses côtés. Déplace-le sur cette case sans capture ni promotion ; ton passif lui interdit la capture à son prochain tour, sauf immunité."
+    },
+    {
+      "lot": "A",
+      "frame": "nyx",
+      "id": "bolts",
+      "old": "Choisis 1 ou 2 ennemis non royaux tous à portée 3 du même allié (même cible deux fois pour une seule). Retire leurs protections et réduit leur portée de 1 à leur prochain tour (min 1, hors Cavaliers).",
+      "new": "Choisis deux ennemis non royaux à portée 3 du même allié (sans ligne dégagée requise), ou reclique le même pour un seul. Retire leurs protections et réduit leur portée de 1 à leur prochain tour (min 1, hors Cavaliers et immunités)."
+    },
+    {
+      "lot": "A",
+      "frame": "nyx",
+      "id": "chaos",
+      "old": "Activation globale : les ennemis non royaux orthogonalement voisins d’une autre pièce ennemie ne peuvent pas capturer à leur prochain tour.",
+      "new": "Activation globale, sans cible. Les ennemis non royaux orthogonalement voisins d’une autre pièce de leur camp reçoivent Capture interdite à leur prochain tour, sauf immunité."
+    },
+    {
+      "lot": "A",
+      "frame": "garuda",
+      "id": "mirror",
+      "old": "Avance un allié hors Roi/Dame de 1 ou 2 cases libres. Jusqu’à ton prochain tour, il ne peut être capturé depuis une rangée plus avancée.",
+      "new": "Choisis un allié hors Roi/Dame puis une destination 1 ou 2 cases droit devant lui, trajet libre. Jusqu’à ton prochain tour, les ennemis situés dans les rangées devant lui ne peuvent pas le capturer, sauf contournement de protection."
+    },
+    {
+      "lot": "A",
+      "frame": "garuda",
+      "id": "bloodletting",
+      "old": "Sacrifie un pion, puis déplace un autre allié non royal selon une direction classique, à 1 ou 2 cases libres (saut de Cavalier autorisé).",
+      "new": "Choisis un pion allié à sacrifier, puis un autre allié non royal et sa destination libre à portée 2 selon ses déplacements classiques sans capture (saut du Cavalier autorisé). Ni promotion ni téléportation ; ton Roi doit rester en sécurité."
+    },
+    {
+      "lot": "A",
+      "frame": "garuda",
+      "id": "talons",
+      "old": "Marque 1 ou 2 ennemis non royaux sur des cases attaquées par tes pièces hors Roi pendant 2 tours. Ils ne peuvent pas se rapprocher de ta première rangée.",
+      "new": "Choisis deux ennemis non royaux sur des cases attaquées par tes pièces hors Roi, ou reclique le même pour un seul. Pendant leurs deux prochains tours, ils ne peuvent pas se rapprocher de ta première rangée par un déplacement volontaire, même en diagonale."
+    },
+    {
+      "lot": "A",
+      "frame": "hildryn",
+      "id": "balefire",
+      "old": "Choisis un allié puis un ennemi non royal à portée 2 en ligne droite ou diagonale dégagée. Repousse la cible d’une case vers son camp ; si elle est bloquée, elle ne peut pas capturer à son prochain tour.",
+      "new": "Choisis un allié (Roi compris) puis un ennemi non royal à portée 2 sur une ligne droite ou diagonale dégagée. Repousse la cible d’une case vers son camp ; si le déplacement est impossible, elle ne peut pas capturer à son prochain tour, sauf immunité."
+    },
+    {
+      "lot": "A",
+      "frame": "hildryn",
+      "id": "pillage",
+      "old": "Choisis un allié hors Roi/Dame puis un ennemi non royal à portée 3. Retire les protections actives de la cible. Protège l’allié contre les captures par pions et pièces mineures jusqu’à ton prochain tour, aussi contre les Tours si une protection a été retirée.",
+      "new": "Choisis un allié hors Roi/Dame puis un ennemi non royal à portée 3, même sans ligne dégagée. Retire les protections de la cible. Jusqu’à ton prochain tour, protège l’allié contre les captures par pions, pièces mineures et assimilées, ainsi que par les Tours si une protection a été retirée."
+    },
+    {
+      "lot": "A",
+      "frame": "hildryn",
+      "id": "aegis",
+      "old": "Choisis un allié hors Roi/Dame. Il est immobilisé et incapturable jusqu’à ton prochain tour. Limite la portée des ennemis non royaux à distance 2 ou moins à 1 case à leur prochain tour.",
+      "new": "Choisis un allié hors Roi/Dame. Immobilise-le et rends-le incapturable jusqu’à ton prochain tour, sauf contournement de protection. Limite à 1 case la portée des ennemis non royaux situés à portée 2 de l’allié, à leur prochain tour, sauf immunité ; les Cavaliers concernés ne peuvent plus sauter."
+    },
+    {
+      "lot": "B",
+      "frame": "ember",
+      "id": "fireball",
+      "old": "Pose du feu sur une case vide sans terrain jusqu’à ton prochain tour : bloque pièces et lignes d’attaque, sauf immunités. Trois embrasements distincts donnent une action bonus sans consommer de charge ni le tour, même en recharge (au plus une par tour).",
+      "new": "Choisis une case vide non réservée, sans terrain posé (la corrosion peut coexister). Le feu bloque déplacements et lignes d’attaque jusqu’au début de ton prochain tour, sauf immunités au feu et report de disparition pour la sécurité du Roi. Si tu as un bonus de Boule de feu, le pouvoir le consomme sans prendre de charge ni le tour, même en recharge ou sans charge (au plus une fois par tour) ; les deux Rois doivent rester en sécurité."
+    },
+    {
+      "lot": "B",
+      "frame": "ember",
+      "id": "immolate",
+      "old": "Embrase une pièce non royale (alliée ou ennemie) une seule fois : +1 Flamme. Toutes les 3 nouvelles pièces, gagne une action bonus de Boule de feu.",
+      "new": "Choisis une pièce non royale de n’importe quel camp, même une invocation. Elle ne peut être embrasée qu’une fois par pièce : tu gagnes 1 Flamme, sans l’éliminer ni la bloquer. Tous les trois embrasements distincts, gagne un bonus de Boule de feu utilisable à ton tour."
+    },
+    {
+      "lot": "B",
+      "frame": "ember",
+      "id": "inferno",
+      "old": "Choisis une pièce alliée capturée : ressuscite-la sur tes deux premières rangées (pion sur sa rangée de départ), case libre sans glace. Coût : Pion 1, Cavalier 2, Fou 3, Tour 4, Dame 5 flammes.",
+      "new": "Choisis une pièce de ton cimetière, puis une case vide accessible sans glace sur tes deux premières rangées (pion sur sa rangée de départ uniquement). Ressuscite-la sur cette case en dépensant des Flammes selon son type de base : Pion 1, Cavalier 2, Fou 3, Tour 4, Dame 5. Il faut disposer du coût."
+    },
+    {
+      "lot": "B",
+      "frame": "frost",
+      "id": "freeze",
+      "old": "Pose de la glace sur une case vide sans terrain, jusqu’au début de ton deuxième prochain tour. Une pièce qui s’y arrête par déplacement glisse d’une case dans sa direction si possible, sauf Cavaliers/assimilés, immunités et téléportations.",
+      "new": "Choisis une case vide non réservée sans terrain posé (la corrosion peut coexister) : elle devient glacée jusqu’au début de ton deuxième prochain tour. Une pièce qui s’y arrête en se déplaçant glisse d’une case dans sa direction si elle est accessible. Les Cavaliers et assimilés, les pièces immunisées, les sauts classiques, roques, téléportations et résurrections ne déclenchent pas cette glissade."
+    },
+    {
+      "lot": "B",
+      "frame": "frost",
+      "id": "globe",
+      "old": "Choisis un pion allié : crée 3 cases de mur devant lui (gauche, centre, droite), toutes libres et sans terrain, jusqu’au début de ton deuxième prochain tour.",
+      "new": "Choisis un pion allié non immobilisé. Crée trois cases de mur sur la rangée directement devant lui (gauche, centre, droite), toutes vides, non réservées et sans terrain posé. Les murs bloquent les déplacements et les lignes d’attaque jusqu’au début de ton deuxième prochain tour ; leur disparition peut être retardée pour la sécurité du Roi."
+    },
+    {
+      "lot": "B",
+      "frame": "frost",
+      "id": "avalanche",
+      "old": "Choisis un allié non royal : immobilise les pièces non royales sur ses huit cases voisines, même alliées, à leur prochain tour. Leurs attaques restent actives.",
+      "new": "Choisis un allié non royal non immobilisé. Immobilise toutes les pièces non royales des huit cases voisines, alliées comme ennemies, à leur prochain tour (sauf immunités). Il faut au moins une pièce non royale voisine ; leurs attaques restent normalement actives."
+    },
+    {
+      "lot": "B",
+      "frame": "loki",
+      "id": "decoy",
+      "old": "Invoque un Leurre immobile, capturable et bloquant sur une case vide sans terrain, pendant 2 tours.",
+      "new": "Invoque un Leurre sur une case vide non réservée sans terrain posé. Il est immobile, capturable et bloque les lignes et déplacements ; sa capture ne l’ajoute pas au cimetière. Il disparaît normalement au début de ton deuxième prochain tour, sauf report pour la sécurité du Roi."
+    },
+    {
+      "lot": "B",
+      "frame": "loki",
+      "id": "transposition",
+      "old": "Échange deux pièces alliées non royales ; aucun pion en première ou dernière rangée.",
+      "new": "Choisis deux pièces alliées non royales capables de se déplacer, quelle que soit leur distance. Échange leur position, sans capturer et sans exiger de voie dégagée. Aucune arrivée de pion sur la première ou dernière rangée."
+    },
+    {
+      "lot": "B",
+      "frame": "loki",
+      "id": "disarm",
+      "old": "Activation globale : limite la portée des Dames, Tours et Fous ennemis à 2 cases pendant leurs 2 prochains tours.",
+      "new": "Activation globale : limite la portée des Dames, Tours et Fous ennemis à 2 cases pendant leurs deux prochains tours, sauf immunités. Cela n’interdit ni les captures encore à portée ni l’utilisation des pouvoirs."
+    },
+    {
+      "lot": "B",
+      "frame": "nova",
+      "id": "wormhole",
+      "old": "Lie deux cases vides sans terrain pendant 2 tours. Une pièce terminant un déplacement sur une entrée rejoint l’autre si libre et accessible ; pas de transfert lors d’une téléportation ou résurrection.",
+      "new": "Choisis deux cases distinctes, vides, non réservées et sans terrain posé. Elles forment deux portails liés jusqu’au début de ton deuxième prochain tour (disparition éventuellement retardée pour la sécurité du Roi). Une pièce des deux camps s’arrêtant sur une entrée rejoint l’autre si l’arrivée est libre et accessible, sauf immunité ; sinon elle reste sur l’entrée. La traversée simple, les téléportations (hors rebond de Tremplin) et les résurrections ne déclenchent pas le transfert."
+    },
+    {
+      "lot": "B",
+      "frame": "nova",
+      "id": "antimatter",
+      "old": "Place un orbe unique sur une case vide sans terrain voisine d’un allié. À ton prochain tour, déplace-le d’une case par une action bonus. Il détruit un pion ennemi percuté et disparaît, même sans victime.",
+      "new": "Choisis un allié puis une de ses huit cases voisines vides, non réservées et sans terrain posé : place un orbe (un seul actif). À ton prochain tour uniquement, sélectionne Déplacer l’orbe puis une case voisine sans terrain, vide ou occupée par un pion ennemi. Ce mouvement bonus ne consomme ni charge ni tour ; il élimine le pion percuté et fait disparaître l’orbe, même sans victime. Le bonus doit laisser les deux Rois en sécurité ; l’orbe expire à la fin du tour si inutilisé."
+    },
+    {
+      "lot": "B",
+      "frame": "nova",
+      "id": "molecular",
+      "old": "Choisis un mode global pendant deux tours : Slowva réduit la portée maximale adverse d’une case (hors Roi/Cavalier) ; Speedva permet les doubles pas de pion, chemin libre, sans en passant hors départ normal.",
+      "new": "Activation globale : choisis Ralentir (Slowva) ou Accélérer (Speedva). Slowva réduit la portée maximale adverse d’une case (minimum 1), hors Roi/Cavalier et assimilés, pendant leurs deux prochains tours. Speedva permet à tes pions d’avancer de deux cases libres même s’ils ont déjà bougé, pendant tes deux prochains tours ; pas d’en passant hors départ normal. Les immunités et autres restrictions de déplacement restent applicables."
+    },
+    {
+      "lot": "B",
+      "frame": "limbo",
+      "id": "banish",
+      "old": "Envoie une pièce non royale dans la Faille 3 tours, jusqu’au début du tour de son propriétaire.",
+      "new": "Choisis une pièce non royale de l’un des camps, hors jetons d’invocation. Elle entre dans la Faille sans se déplacer. Pour une alliée, retour au début de ton troisième prochain tour ; pour une ennemie, pendant ses trois prochains tours, retour au début du quatrième. La sortie peut être retardée pour la sécurité du Roi."
+    },
+    {
+      "lot": "B",
+      "frame": "limbo",
+      "id": "stasis",
+      "old": "Immobilise les pièces ennemies de la Faille pendant leurs 2 prochains tours.",
+      "new": "Activation globale : immobilise toutes les pièces ennemies non royales présentes dans la Faille, hors jetons d’invocation, pendant leurs deux prochains tours (sauf immunités). Il faut au moins une cible. Elles gardent normalement leurs attaques dans leur plan."
+    },
+    {
+      "lot": "B",
+      "frame": "limbo",
+      "id": "cataclysm",
+      "old": "Choisis le centre d’une zone complète 3×3 sans Roi : les pièces présentes hors invocations passent dans la Faille pendant 3 tours.",
+      "new": "Choisis le centre d’une zone complète 3×3 qui ne contient aucun Roi et au moins une pièce admissible. Toutes les pièces présentes, alliées ou ennemies hors jetons d’invocation, passent dans la Faille sans se déplacer. Elles en ressortent ensemble normalement au début de ton troisième prochain tour ; la sortie du groupe peut être retardée pour la sécurité du Roi."
+    },
+    {
+      "lot": "B",
+      "frame": "revenant",
+      "id": "thrall",
+      "old": "Marque un pion ennemi à portée 2 d’un allié pendant 2 tours. Tes pièces glissantes peuvent le capturer normalement, ou le franchir pour un déplacement sans capture.",
+      "new": "Choisis un pion ennemi non invoqué à portée 2 d’une pièce alliée. Jusqu’au début de ton deuxième prochain tour, tes pièces glissantes peuvent le capturer ou le traverser sur leur trajet sans capturer aucune pièce après lui. Cette traversée ne prolonge pas leur ligne d’attaque."
+    },
+    {
+      "lot": "B",
+      "frame": "revenant",
+      "id": "reave",
+      "old": "Choisis un allié hors Roi/Dame. Traverse une pièce non royale orthogonalement voisine et arrive derrière elle. Si elle est ennemie, elle ne peut pas capturer à son prochain tour.",
+      "new": "Choisis un allié hors Roi/Dame pouvant se déplacer, puis une case libre à exactement 2 cases sur sa rangée ou colonne. La case intermédiaire doit contenir une pièce non royale : ton allié la traverse sans la capturer. Si c’est une pièce ennemie hors jeton d’invocation, elle ne peut pas capturer à son prochain tour."
+    },
+    {
+      "lot": "B",
+      "frame": "revenant",
+      "id": "danse",
+      "old": "Depuis un allié hors Roi/Dame, repousse les ennemis non royaux sur rangée/colonne à portée 2, du plus éloigné au proche. Un obstacle ou allié coupe le rayon ; les pions impossibles à repousser sont éliminés.",
+      "new": "Choisis un allié hors Roi/Dame. Sur ses quatre rayons orthogonaux à portée 2, repousse les ennemis non royaux d’une case vers l’extérieur, du plus éloigné au proche. Un allié, un Roi, un jeton d’invocation ou un terrain bloquant le rayon ou l’arrêtant arrête la recherche ; un pion qui ne peut pas être repoussé est éliminé."
+    },
+    {
+      "lot": "B",
+      "frame": "inaros",
+      "id": "desiccate",
+      "old": "Choisis un allié non royal. Les ennemis non royaux sur les trois cases directement devant lui ne peuvent pas capturer à leur prochain tour.",
+      "new": "Choisis un allié non royal. Sur les trois cases de la rangée immédiatement devant lui (gauche, centre, droite), les ennemis non royaux ne peuvent pas capturer à leur prochain tour. Il faut au moins un ennemi admissible ; les immunités s’appliquent."
+    },
+    {
+      "lot": "B",
+      "frame": "inaros",
+      "id": "devour",
+      "old": "Choisis un allié puis un ennemi non royal à exactement 2 cases orthogonales, trajet libre. Attire la cible d’une case vers cet allié et immobilise-la à son prochain tour.",
+      "new": "Choisis un allié puis un ennemi non royal à exactement 2 cases sur la même rangée ou colonne, ligne dégagée. Attire la cible d’une case vers cet allié et immobilise-la à son prochain tour. La case intermédiaire doit être accessible et la cible doit pouvoir être déplacée."
+    },
+    {
+      "lot": "B",
+      "frame": "inaros",
+      "id": "sandstorm",
+      "old": "Choisis un allié hors Roi/Dame en rangée 3 à 6. Les ennemis autour pivotent simultanément d’une case dans le sens horaire en sautant les cases fixes, puis sont immobilisés à leur prochain tour.",
+      "new": "Choisis un allié hors Roi/Dame sur les rangées 3 à 6. Les ennemis autour de lui tournent ensemble dans le sens horaire vers le premier emplacement admissible suivant, en sautant les alliés, Rois, jetons, cases de Faille, pièces ancrées et cases à corrosion, mur, verre, feu, Bastille, cage, mine ou terrain d’arrêt. Les ennemis non royaux des huit cases voisines sont aussi immobilisés à leur prochain tour, sauf immunités."
+    },
+    {
+      "lot": "B",
+      "frame": "cyte09",
+      "id": "seek",
+      "old": "Marque pendant 2 tours un ennemi non royal à portée 4 en ligne droite ou diagonale d’un allié, même derrière un obstacle. Dame, Tours et Fous peuvent le capturer à travers un obstacle (pièce ou mur), sans attaque traversante sur le Roi.",
+      "new": "Choisis un allié puis un ennemi non royal à portée 4, alignés sur une rangée, colonne ou diagonale, même avec obstacle. La cible reste repérée jusqu’au début de ton deuxième prochain tour. Tes Tours, Fous et Dame peuvent alors la capturer à travers un obstacle franchissable au maximum (jamais un Roi), sans prolonger leur ligne d’attaque ; leur portée reste applicable."
+    },
+    {
+      "lot": "B",
+      "frame": "cyte09",
+      "id": "resupply",
+      "old": "Charge un allié hors Roi/Dame jusqu’à la fin de ton prochain tour : sa prochaine capture classique ignore les protections non absolues (hors Faille) et immobilise les pions ennemis orthogonalement voisins de la capture à leur prochain tour.",
+      "new": "Choisis un allié hors Roi/Dame : il est ravitaillé jusqu’à la fin de ton prochain tour. Sa prochaine capture classique consomme le ravitaillement : hors Faille, elle contourne les protections non absolues, dont le bouclier absorbant. Les pions ennemis orthogonalement voisins de la case capturée sont immobilisés à leur prochain tour."
+    },
+    {
+      "lot": "B",
+      "frame": "cyte09",
+      "id": "neutralize",
+      "old": "Depuis un allié non royal à portée 4 alignée et au plus un obstacle, élimine un pion ou une mineure ennemie sans déplacement ; une Tour perd ses protections et est immobilisée pendant ses 2 prochains tours. Roi/Dame exclus.",
+      "new": "Choisis un allié non royal pouvant agir hors Faille, puis un ennemi hors Faille à portée 4 en ligne droite ou diagonale, avec au plus un obstacle franchissable (jamais un Roi). Élimine sans déplacer le lanceur un pion, Cavalier, Fou ou assimilé mineur. Si la cible est une Tour, retire ses protections et immobilise-la pendant ses deux prochains tours. Roi et Dame exclus."
+    },
+    {
+      "lot": "B",
+      "frame": "chroma",
+      "id": "spectral",
+      "old": "Choisis un allié non royal. Limite la portée des ennemis non royaux sur les deux cases devant lui à 1 case à leur prochain tour.",
+      "new": "Choisis un allié non royal. Sur les deux cases alignées directement devant lui, limite à 1 case la portée des ennemis non royaux à leur prochain tour. Il faut au moins une cible ; aucun déplacement ni interdiction de capture supplémentaire."
+    },
+    {
+      "lot": "B",
+      "frame": "chroma",
+      "id": "thorns",
+      "old": "Protège un allié hors Roi/Dame contre les captures par pions et pièces mineures jusqu’à ton prochain tour. S’il commence ce tour attaqué, une action bonus permet un pas libre et sûr avant le coup.",
+      "new": "Choisis un allié hors Roi/Dame : protège-le contre les captures par pions et pièces mineures jusqu’au début de ton prochain tour. À ce tour uniquement, s’il est attaqué, sélectionne Pas d’épines, la pièce puis une de ses huit cases voisines libres. Ce pas est une action bonus sans charge ni tour, et les deux Rois doivent rester en sécurité."
+    },
+    {
+      "lot": "B",
+      "frame": "chroma",
+      "id": "effigy",
+      "old": "Choisis une Tour ou Dame alliée : repousse les ennemis non royaux sur ses huit cases voisines d’une case ; immobilise les bloqués au prochain tour. Pendant tes 2 prochains tours, l’allié ignore l’immobilisation et traverse une pièce alliée sans capture.",
+      "new": "Choisis une Tour ou une Dame alliée. Repousse chaque ennemi non royal des huit cases voisines d’une case vers l’extérieur ; les cibles impossibles à repousser sont immobilisées à leur prochain tour, sauf immunités. L’allié ignore l’immobilisation et peut franchir une pièce alliée en déplacement sans capture jusqu’au début de ton troisième prochain tour."
+    },
+    {
+      "lot": "B",
+      "frame": "gyre",
+      "id": "coil",
+      "old": "Choisis une case vide alignée à portée 3 d’un allié, ligne libre, puis un ennemi non royal orthogonalement voisin de cette case. Attire-le sur cette case.",
+      "new": "Choisis une case d’arrivée vide et accessible, alignée à portée 3 d’un allié (ligne dégagée). Puis choisis un ennemi non royal orthogonalement voisin de cette case, qui peut être déplacé. Attire-le sur la case choisie."
+    },
+    {
+      "lot": "B",
+      "frame": "gyre",
+      "id": "cathode",
+      "old": "Déplace un pion, Cavalier ou Fou d’une case orthogonale libre. Si cette pièce capture classiquement avant la fin de ton prochain tour, réduit les CD en cours de 2 et restitue une charge d’Horizon (max 3).",
+      "new": "Choisis un pion, Cavalier ou Fou allié puis une case orthogonalement voisine libre : déplace-le sur cette case. Si cette pièce réussit une capture classique à ton prochain tour (hors jetons, Ombres, Golems et Venari), réduit les CD en cours de 2 et restitue une charge d’Horizon (max 3), sans avancer les T. L’effet est consommé par la capture ou expire à la fin de ce tour."
+    },
+    {
+      "lot": "B",
+      "frame": "gyre",
+      "id": "rotor",
+      "old": "Immobilise un ennemi non royal à portée 3 d’un allié. Jusqu’à deux autres ennemis non royaux à portée 2 du précédent ne peuvent pas capturer ; priorité distance, N/S/E/O puis diagonales.",
+      "new": "Choisis un ennemi non royal à portée 3 d’un allié : immobilise-le à son prochain tour. Le courant rebondit automatiquement sur jusqu’à deux autres ennemis non royaux distincts à portée 2 du précédent ; ils ne peuvent pas capturer à leur prochain tour. Priorité au plus proche, puis N/S/E/O, NE/NO/SE/SO, et ordre alphabétique des cases en cas d’égalité."
+    },
+    {
+      "lot": "B",
+      "frame": "voruna",
+      "id": "dynar",
+      "old": "Déplace un pion ou Cavalier d’une case diagonale libre. Protège-le contre les captures par Tours et Dames jusqu’à ton prochain tour.",
+      "new": "Choisis un pion ou Cavalier allié puis une case diagonale voisine libre : déplace-le sur cette case. Protège cette pièce contre les captures par Tours et Dames jusqu’au début de ton prochain tour."
+    },
+    {
+      "lot": "B",
+      "frame": "voruna",
+      "id": "raksh",
+      "old": "Choisis un allié hors Roi/Dame, un ennemi non royal à portée 2 puis une case orthogonale libre voisine. L’allié bondit sur la case ; la cible et son premier voisin ennemi orthogonal (N/S/E/O) ne peuvent pas capturer à leur prochain tour.",
+      "new": "Choisis un allié hors Roi/Dame pouvant agir, puis un ennemi non royal hors Faille à portée 2 et une case libre orthogonalement voisine de la cible. Ton allié bondit sur la case choisie sans exiger de ligne dégagée. La cible et son premier voisin ennemi non royal hors Faille (N/S/E/O) ne peuvent pas capturer à leur prochain tour."
+    },
+    {
+      "lot": "B",
+      "frame": "voruna",
+      "id": "ulfrun",
+      "old": "Cavalier allié (Fou si aucun Cavalier) : bondit à portée 2 sur une case libre orthogonalement voisine à un pion ou mineure ennemie et élimine cette cible. Si isolée, ton allié est incapturable jusqu’au prochain tour.",
+      "new": "Choisis un Cavalier allié pouvant agir (un Fou seulement s’il ne reste aucun Cavalier allié), puis un pion, Cavalier, Fou ou assimilé mineur ennemi hors Faille. Choisis une case libre orthogonalement voisine de cette cible, à portée 2 du lanceur : il bondit et élimine la cible. Si elle était isolée (aucune autre pièce de son camp sur ses huit cases voisines), le lanceur est incapturable jusqu’au début de ton prochain tour, hors exceptions explicites comme Sonar."
+    },
+    {
+      "lot": "C",
+      "frame": "saryn",
+      "id": "spores",
+      "old": "Infecte un ennemi non royal. Après 1 tour immobile, il contamine une pièce voisine de son camp (huit cases autour, priorité ordre des cases). À 2 Spores, la pièce ne peut pas capturer à son prochain tour.",
+      "new": "Choisis un ennemi non royal hors jetons d’invocation, sans limite de portée. Infecte-le d’une Spore (max 2) ; atteindre 2 Spores l’empêche de capturer à son prochain tour. À chaque fin de son tour où il n’a pas bougé, il transmet une Spore à une pièce non royale de son propre camp hors jetons d’invocation sur ses huit cases voisines, choisi automatiquement par ordre des coordonnées (moins de 2 Spores), si elle existe."
+    },
+    {
+      "lot": "C",
+      "frame": "saryn",
+      "id": "molt",
+      "old": "Décale un allié non royal d’une case orthogonale vide ; départ et arrivée sans terrain. Laisse une Mue immobile capturable 2 tours, contaminant son preneur.",
+      "new": "Choisis un allié non royal capable de se déplacer puis une case orthogonalement voisine libre. Les deux cases doivent être sans terrain. Déplace l’allié et invoque une Mue immobile, bloquante et capturable sur sa case de départ, jusqu’au début de ton deuxième prochain tour. Une capture de la Mue par un ennemi non royal lui transmet une Spore."
+    },
+    {
+      "lot": "C",
+      "frame": "saryn",
+      "id": "miasma",
+      "old": "Activation globale : immobilise les ennemis non royaux portant tes Spores à leur prochain tour ; les pions portant 2 de tes Spores sont détruits.",
+      "new": "Activation globale, seulement si au moins un ennemi non royal hors jetons d’invocation porte tes Spores. Détruit les pions ennemis portant 2 de tes Spores ; immobilise les autres cibles infectées à leur prochain tour."
+    },
+    {
+      "lot": "C",
+      "frame": "protea",
+      "id": "fan",
+      "old": "Choisis deux cases vides sans terrain, orthogonalement voisines : arrêt adverse interdit, traversée autorisée, 2 tours. Cadence : sans charge, mais consomme le tour et déclenche le CD.",
+      "new": "Choisis deux cases vides sans terrain, orthogonalement voisines. Jusqu’au début de ton deuxième prochain tour, les ennemis peuvent les traverser, mais ne peuvent pas y terminer leur mouvement. Si Cadence est prête, ne consomme pas de charge, mais consomme le tour et déclenche le CD."
+    },
+    {
+      "lot": "C",
+      "frame": "protea",
+      "id": "artillery",
+      "old": "Choisis un allié puis une case vide sans terrain adjacente : tourelle capturable 2 tours. Détruit le premier pion adverse qui finit son coup sur sa ligne orthogonale dégagée à portée 3, puis disparaît. Cadence : sans charge, mais consomme le tour et déclenche le CD.",
+      "new": "Choisis un allié puis une des huit cases voisines vide sans terrain. Invoque une Tourelle immobile, bloquante et capturable jusqu’au début de ton deuxième prochain tour. Elle détruit le premier pion ennemi qui termine un déplacement durant un tour adverse (hors action bonus) sur une de ses lignes orthogonales dégagées à portée 3, puis disparaît. Si Cadence est prête, ne consomme pas de charge, mais consomme le tour et déclenche le CD."
+    },
+    {
+      "lot": "C",
+      "frame": "protea",
+      "id": "anchor",
+      "old": "Mémorise la case d’un allié non royal. Pendant tes 3 prochains tours, une action bonus permet de retourner sur cette case si elle est libre. Purge les malus ; les deux Rois doivent rester en sécurité.",
+      "new": "Choisis un allié non royal : mémorise sa case actuelle. Durant tes 3 prochains tours, le Rappel temporel est une action bonus : sélectionne cette pièce pour la téléporter sur sa case mémorisée si elle est libre et accessible. Retire notamment l’immobilisation, l’interdiction de capture, les Spores et la Faille ; les deux Rois doivent rester en sécurité. Le rappel ne consomme pas le tour et efface l’ancre."
+    },
+    {
+      "lot": "C",
+      "frame": "ivara",
+      "id": "sleep",
+      "old": "Depuis un allié, immobilise un ennemi non royal sur une diagonale dégagée à portée 3 durant son prochain tour.",
+      "new": "Choisis un allié puis un ennemi non royal à portée 3 sur une diagonale dégagée. Immobilise la cible à son prochain tour."
+    },
+    {
+      "lot": "C",
+      "frame": "ivara",
+      "id": "zipline",
+      "old": "Relie deux cases vides sur une ligne ou colonne à portée 4. Pendant tes deux prochains tours, un pion allié peut rejoindre l’autre entrée libre par un coup classique sans capture ni en passant.",
+      "new": "Choisis deux cases vides sans terrain sur la même rangée ou colonne, distantes de 1 à 4 cases. Durant tes deux prochains tours, un pion allié sur une des entrées peut rejoindre l’autre, si libre et accessible, par un coup classique sans capture, en passant ni promotion, même si le trajet entre les entrées est obstrué."
+    },
+    {
+      "lot": "C",
+      "frame": "ivara",
+      "id": "artemis",
+      "old": "Élimine un pion ou une pièce mineure adverse, diagonale dégagée à portée 3 d’un allié non royal.",
+      "new": "Choisis un allié non royal puis un pion ou une pièce mineure ennemie (Cavalier, Fou, Venari, Conculyste, Démon, Laika ; pas Golem ni Ombre) sur une diagonale dégagée à portée 3. Élimine la cible à distance, sans déplacer l’allié."
+    },
+    {
+      "lot": "C",
+      "frame": "wisp",
+      "id": "reservoir",
+      "old": "Choisis une case vide sans terrain de ton camp et le mode : Hâte (+1 portée sans capture, pion double pas sans en passant au tour commencé sur la case) ou Vitalité (protège la pièce sur la case contre les captures par pions). Deux réservoirs permanents max ; le plus ancien est remplacé.",
+      "new": "Choisis Hâte ou Vitalité, puis une case vide sans terrain dans ta moitié du plateau. Hâte : une Tour, un Fou ou une Dame alliée qui y commence son tour gagne +1 case de portée de déplacement sans capture ; un pion qui y commence son tour peut avancer de deux cases libres sans en passant ni promotion. Vitalité : protège l’allié présent contre les captures par pions ennemis. Deux réservoirs permanents max ; le plus ancien est remplacé."
+    },
+    {
+      "lot": "C",
+      "frame": "wisp",
+      "id": "willo",
+      "old": "Projette un marqueur intangible deux cases devant un allié non royal. À ton prochain tour, une action bonus permet de téléporter l’allié sur cette case si elle est libre et les Rois en sécurité.",
+      "new": "Choisis un allié non royal : mémorise un repère intangible deux cases devant lui, même si occupé. À ton prochain tour seulement, sélectionne cet allié pour le téléporter sur le repère s’il est libre et accessible, par une action bonus. Le rappel ne consomme pas le tour et les deux Rois doivent rester en sécurité."
+    },
+    {
+      "lot": "C",
+      "frame": "wisp",
+      "id": "solar",
+      "old": "Marque la colonne d’un allié non royal, sans Roi adverse ; les ennemis non royaux restant sur cette colonne à la fin de leur tour sont immobilisés pour leur prochain tour.",
+      "new": "Choisis un allié non royal dont la colonne ne contient pas le Roi adverse. À la fin du prochain tour adverse, immobilise à leur prochain tour les ennemis non royaux hors jetons d’invocation encore présents sur cette colonne. Le marquage disparaît."
+    },
+    {
+      "lot": "C",
+      "frame": "ash",
+      "id": "shuriken",
+      "old": "Depuis un allié, cible un pion adverse à portée 3 en ligne droite ou diagonale dégagée : il ne peut pas avancer à ses deux prochains tours, mais peut capturer.",
+      "new": "Choisis un allié puis un pion ennemi à portée 3, sur une ligne droite ou diagonale dégagée. Il ne peut pas avancer pendant ses deux prochains tours, mais peut capturer."
+    },
+    {
+      "lot": "C",
+      "frame": "ash",
+      "id": "smoke",
+      "old": "Allié hors Roi/Dame : ne peut être capturé que par une pièce adjacente jusqu’à ton prochain tour.",
+      "new": "Choisis un allié hors Roi/Dame. Jusqu’au début de ton prochain tour, protège-le contre les captures depuis une case non voisine (distance supérieure à 1, diagonales comprises)."
+    },
+    {
+      "lot": "C",
+      "frame": "ash",
+      "id": "fatalteleport",
+      "old": "Choisis un allié hors Roi/Dame puis un ennemi non royal à portée 3. Téléporte l’allié sur la case libre derrière lui, dans ton sens d’avancée, et immobilise la cible à son prochain tour.",
+      "new": "Choisis un allié hors Roi/Dame puis un ennemi non royal à portée 3, même sans ligne dégagée. Téléporte l’allié sur la case libre derrière la cible, dans ton sens d’avancée. Immobilise la cible à son prochain tour."
+    },
+    {
+      "lot": "C",
+      "frame": "oberon",
+      "id": "smite",
+      "old": "Choisis un ennemi non royal à portée 2 d’un allié. Repousse-le d’une case libre vers son camp. Les pions ennemis orthogonalement voisins de son arrivée ne peuvent pas capturer à leur prochain tour.",
+      "new": "Choisis un ennemi non royal à portée 2 d’au moins un allié, sans sélectionner la source ni exiger une ligne dégagée. Repousse-le d’une case libre vers son camp. Les pions ennemis orthogonalement voisins de son arrivée réelle ne peuvent pas capturer à leur prochain tour."
+    },
+    {
+      "lot": "C",
+      "frame": "oberon",
+      "id": "hallowed",
+      "old": "Consacre 3 cases horizontales consécutives sans Roi adverse, 3 tours, une zone maximum. Supprime et bloque feu, glace, corrosion et mine adverses ; alliés immunisés contre immobilisation et déplacement forcé.",
+      "new": "Choisis la case centrale de trois cases horizontales consécutives, sans Roi adverse ; terrain interdit sauf feu, glace ou mine adverses, ou ton ancien Sol béni. Remplace la zone précédente et retire ces terrains et la corrosion adverse des trois cases. Jusqu’au début de ton troisième prochain tour, protège les alliés présents contre l’immobilisation et les déplacements forcés adverses, et empêche la corrosion adverse de s’y installer."
+    },
+    {
+      "lot": "C",
+      "frame": "oberon",
+      "id": "reckoning",
+      "old": "Si Sol béni existe, activation globale : immobilise les ennemis non royaux sur la zone ou orthogonalement voisins d’un allié sur la zone. Sinon, choisis un allié et immobilise ses voisins ennemis non royaux orthogonaux. Durée : leur prochain tour.",
+      "new": "Si ton Sol béni est actif, activation globale : immobilise les ennemis non royaux qui s’y trouvent ou sont orthogonalement voisins d’un allié dessus. Sans Sol béni, choisis un allié et immobilise ses ennemis non royaux orthogonalement voisins. Il faut au moins une cible ; chacune est immobilisée à son prochain tour."
+    },
+    {
+      "lot": "C",
+      "frame": "sevagoth",
+      "id": "reap",
+      "old": "Marque une case vide sans terrain à portée 3 d’un allié, 2 tours. Le premier ennemi non royal qui y finit son coup ne peut pas capturer à son prochain tour ; la marque disparaît.",
+      "new": "Choisis une case vide sans terrain à portée 3 d’au moins un allié. Jusqu’au début de ton deuxième prochain tour, la première pièce ennemie non royale qui y termine un déplacement durant un tour adverse (hors action bonus) ne peut pas capturer à son prochain tour ; la marque disparaît alors."
+    },
+    {
+      "lot": "C",
+      "frame": "sevagoth",
+      "id": "gloom",
+      "old": "Choisis un allié non royal. Aura mobile pendant 2 tours : limite la portée des ennemis non royaux sur ses huit cases voisines à 2 cases.",
+      "new": "Choisis un allié non royal. Jusqu’au début de ton deuxième prochain tour, son aura suit ses déplacements et limite la portée des ennemis non royaux sur ses huit cases voisines à 2 cases, sauf immunités ; l’expiration peut être reportée pour préserver la sécurité royale."
+    },
+    {
+      "lot": "C",
+      "frame": "sevagoth",
+      "id": "summonshadow",
+      "old": "Invoque une Ombre (cavalier non royal) adjacente au Roi, durant 4 tours personnels. Disponible T13 ou à 4 Âmes.",
+      "new": "Choisis une des huit cases voisines de ton Roi, libre et accessible. Invoque une Ombre mobile qui se déplace et capture comme un Cavalier, sans alimenter le Puits des âmes. Elle disparaît au début de ton quatrième prochain tour, ou plus tard si sa disparition mettrait prématurément un Roi en échec. Disponible dès 4 Âmes, même avant T13."
+    },
+    {
+      "lot": "C",
+      "frame": "dante",
+      "id": "lightverse",
+      "old": "Choisis un pion ou Cavalier allié : Garde contre la capture par une pièce de valeur égale ou inférieure jusqu’à ton prochain tour.",
+      "new": "Choisis un pion ou Cavalier allié (Venari comprise). Jusqu’au début de ton prochain tour, la Garde le protège contre les captures par des pièces de même valeur ou de valeur inférieure (pion 1, Cavalier 3). Le Verset clair devient le dernier Verset prononcé."
+    },
+    {
+      "lot": "C",
+      "frame": "dante",
+      "id": "darkverse",
+      "old": "Choisis un ennemi hors Roi/Dame à portée 3 d’un allié. Limite sa portée à 2 cases pendant ses 2 prochains tours, hors Cavaliers.",
+      "new": "Choisis un ennemi hors Roi/Dame à portée 3 d’au moins un allié, sans sélectionner la source. Limite sa portée à 2 cases pendant ses deux prochains tours, sauf les Cavaliers, assimilés et immunités. Le Verset sombre devient le dernier Verset prononcé."
+    },
+    {
+      "lot": "C",
+      "frame": "dante",
+      "id": "finalverse",
+      "old": "Dernier Verset clair : protège 1 ou 2 alliés hors Roi/Dame contre les captures par pions et pièces mineures jusqu’à ton prochain tour (même case deux fois pour un seul). Sombre : activation globale, immobilise 1 tour les ennemis sous Verset sombre ou immobiles depuis 2 tours.",
+      "new": "Il faut avoir prononcé un Verset clair ou sombre. Dernier Verset clair : choisis 1 ou 2 alliés hors Roi/Dame (même case deux fois pour un seul), sans limite de distance ; protège-les contre les captures par pions et pièces mineures jusqu’au début de ton prochain tour. Dernier Verset sombre : activation globale, immobilise à leur prochain tour les ennemis non royaux sous Verset sombre actif ou immobiles depuis deux de leurs tours (au moins une cible requise)."
+    },
+    {
+      "lot": "C",
+      "frame": "lavos",
+      "id": "ophidian",
+      "old": "Choisis un ennemi non royal en diagonale dégagée à portée 2 d’un allié. Il ne peut pas capturer à son prochain tour. CD de Ruée de fiole −1.",
+      "new": "Choisis un allié puis un ennemi non royal à portée 2 sur une diagonale dégagée. La cible ne peut pas capturer à son prochain tour. Réduit le CD en cours de Ruée de fiole de 1, sans avancer son T."
+    },
+    {
+      "lot": "C",
+      "frame": "lavos",
+      "id": "vial",
+      "old": "Déplace un allié hors Roi/Dame de 2 cases orthogonales libres, laisse deux cases Alchimiques pendant 2 tours : tout ennemi les traversant est stoppé.",
+      "new": "Choisis un allié hors Roi/Dame puis une case libre exactement deux cases plus loin en direction orthogonale, trajet libre. Le départ et la case traversée doivent être sans terrain. Déplace l’allié et laisse deux cases Alchimiques sur le départ et le passage jusqu’au début de ton deuxième prochain tour : elles arrêtent les ennemis qui y entrent ou les traversent et interrompent leurs lignes d’attaque au-delà."
+    },
+    {
+      "lot": "C",
+      "frame": "lavos",
+      "id": "probe",
+      "old": "Choisis une ligne ou colonne contenant un allié non royal sans Roi adverse : repousse les ennemis d’une case vers leur camp. Remet les CD à 0 sans avancer les T ; +1 charge de Morsure si vide.",
+      "new": "Choisis le mode Rangée ou Colonne, puis une case de la ligne qui contient un allié non royal et aucun Roi adverse. Repousse d’une case vers leur camp les ennemis non royaux de la ligne si possible, les plus proches de leur camp d’abord. Remet tes CD à 0 sans avancer les T ; restitue une charge de Morsure ophidienne seulement si elle n’en a plus. Peut s’activer sans ennemi sur la ligne."
+    },
+    {
+      "lot": "C",
+      "frame": "gara",
+      "id": "splinter",
+      "old": "Protège un allié hors Roi/Dame contre les captures de pion pendant 2 tours.",
+      "new": "Choisis un allié hors Roi/Dame. Jusqu’au début de ton deuxième prochain tour, protège-le contre les captures par pions ennemis."
+    },
+    {
+      "lot": "C",
+      "frame": "gara",
+      "id": "vitrify",
+      "old": "Pose deux murs de verre sur des cases vides orthogonalement voisines du même allié, 2 tours. Impossible tant qu’un de tes murs de verre subsiste ; bloquent les deux camps.",
+      "new": "Choisis deux cases vides sans terrain, toutes deux orthogonalement voisines du même allié (sans le sélectionner). Crée deux murs de verre bloquant les déplacements et lignes d’attaque des deux camps jusqu’au début de ton deuxième prochain tour. Impossible si un de tes murs de verre est encore présent."
+    },
+    {
+      "lot": "C",
+      "frame": "gara",
+      "id": "shatter",
+      "old": "Brise tous tes murs ; sans mur, choisis un allié et une coupe orthogonale de 2 cases vides/ennemies sans Roi. Élimine 1 pion ennemi voisin orthogonal au choix s’il y en a, et immobilise les autres voisins ennemis non royaux à leur prochain tour.",
+      "new": "Si tes murs de verre sont présents, brise-les tous : choisis un pion ennemi orthogonalement voisin d’un mur, ou le mur proposé si aucun pion n’est éligible. Sans mur, choisis un allié puis une direction orthogonale : les deux cases devant lui doivent être vides ou ennemies, sans Roi ni obstacle. Élimine un pion ennemi orthogonalement voisin des murs ou de la coupe au choix, s’il existe (sinon confirme la case proposée). Immobilise les autres ennemis non royaux orthogonalement voisins des murs ou de la coupe à leur prochain tour. Briser tes murs déclenche aussi Éclat de verre."
+    },
+    {
+      "lot": "C",
+      "frame": "nezha",
+      "id": "firewalker",
+      "old": "Déplace un allié hors Roi/Dame de 2 cases orthogonales libres. Enflamme départ et case traversée jusqu’à ton prochain tour.",
+      "new": "Choisis un allié hors Roi/Dame puis une case libre exactement deux cases plus loin en direction orthogonale, trajet libre. Le départ et le passage doivent être sans terrain ou déjà sous ton feu. Déplace l’allié et enflamme départ et passage jusqu’au début de ton prochain tour."
+    },
+    {
+      "lot": "C",
+      "frame": "nezha",
+      "id": "chakram",
+      "old": "Choisis un allié hors Roi/Dame, un ennemi non royal à portée 3 en ligne dégagée puis une case libre orthogonalement voisine de cet ennemi. Téléporte l’allié ; la cible ne peut pas capturer à son prochain tour.",
+      "new": "Choisis un allié hors Roi/Dame puis un ennemi non royal à portée 3, sur une ligne droite ou diagonale dégagée. Choisis ensuite une case libre orthogonalement voisine de cet ennemi. Téléporte l’allié sur cette case ; la cible ne peut pas capturer à son prochain tour."
+    },
+    {
+      "lot": "C",
+      "frame": "nezha",
+      "id": "halo",
+      "old": "Donne un bouclier absorbant (Halo) à un allié hors Roi/Dame pendant 3 tours, un actif max. La prochaine capture classique échoue ; si l’action reste légale, elle consomme le tour et immobilise l’attaquant non royal à son prochain tour.",
+      "new": "Choisis un allié hors Roi/Dame : donne-lui un bouclier absorbant (Halo) jusqu’au début de ton troisième prochain tour, un actif max. La prochaine capture classique annulée consomme le tour adverse, brise le Halo et immobilise l’attaquant non royal à son prochain tour. L’annulation doit rester légale et les contournements de protection s’appliquent."
+    },
+    {
+      "lot": "D",
+      "frame": "dagath",
+      "id": "wyrd",
+      "old": "Choisis un ennemi à portée 2 d’un Cavalier : il ne peut pas capturer jusqu’à ton prochain tour.",
+      "new": "Choisis un ennemi non royal à portée 2 d’un de tes Cavaliers, sans sélectionner le Cavalier. La cible ne peut pas capturer à son prochain tour."
+    },
+    {
+      "lot": "D",
+      "frame": "dagath",
+      "id": "doom",
+      "old": "Marque une pièce ennemie non royale 3 tours. Si tu captures une autre pièce ennemie, limite la portée de la cible marquée à 1 case pendant 2 tours.",
+      "new": "Choisis un ennemi non royal : marque-le jusqu’au début de ton troisième prochain tour. Si tu prends une autre pièce ennemie éligible avant l’expiration de la marque, celle-ci est consommée et la portée de la cible marquée est limitée à 1 case pendant ses 2 prochains tours."
+    },
+    {
+      "lot": "D",
+      "frame": "dagath",
+      "id": "rakhali",
+      "old": "Choisis un Cavalier puis une autre case de sa rangée ou colonne, sans Roi adverse sur cette ligne. Repousse les pions et mineures ennemis de toute la ligne vers leur camp ; les bloqués sont immobilisés.",
+      "new": "Choisis un Cavalier allié puis une autre case de sa rangée ou colonne, ligne entière sans Roi adverse. Repousse d’une case vers leur propre camp les pions, Cavaliers, Fous, Conculystes, Démons et Laika ennemis sur cette ligne, en commençant par ceux les plus proches de leur camp. Immobilise les cibles bloquées à leur prochain tour."
+    },
+    {
+      "lot": "D",
+      "frame": "rhino",
+      "id": "rhinocharge",
+      "old": "Pion/cavalier se déplace orthogonalement de 1–3 cases, sans capture, et pousse le premier obstacle non royal si l’arrière est libre.",
+      "new": "Choisis un pion ou Cavalier allié puis une case à 1–3 cases orthogonales, chemin intermédiaire libre. Déplace ta pièce jusqu’à la destination, sans capture ; si elle est occupée par une pièce non royale déplaçable (alliée ou ennemie), repousse-la d’une case dans la même direction si la case derrière est libre. Les jetons immobiles (comme le Leurre) ne peuvent pas être repoussés par cette charge."
+    },
+    {
+      "lot": "D",
+      "frame": "rhino",
+      "id": "ironskin",
+      "old": "Donne un bouclier absorbant à un allié hors Roi/Dame pendant 3 tours, un seul actif. La prochaine capture échoue et consomme le tour adverse si légal.",
+      "new": "Choisis un allié hors Roi/Dame, si tu n’as aucun bouclier absorbant actif. Donne-lui un bouclier absorbant jusqu’au début de ton troisième prochain tour. La prochaine capture classique est annulée et consomme le tour adverse si l’action reste légale, sauf contournement de protection."
+    },
+    {
+      "lot": "D",
+      "frame": "rhino",
+      "id": "stomp",
+      "old": "Choisis un allié. Immobilise les ennemis non royaux à portée 2 à leur prochain tour.",
+      "new": "Choisis un allié ayant au moins un ennemi non royal éligible dans un rayon de portée 2. Immobilise les ennemis non royaux dans ce rayon à leur prochain tour ; leurs attaques restent normalement actives."
+    },
+    {
+      "lot": "D",
+      "frame": "nekros",
+      "id": "terror",
+      "old": "Repousse une pièce ennemie non royale à 2 cases d’une pièce alliée d’une case vers son camp.",
+      "new": "Choisis un allié puis un ennemi non royal à portée 2. Repousse l’ennemi d’une case vers son propre camp si son déplacement est légal et la case derrière libre."
+    },
+    {
+      "lot": "D",
+      "frame": "nekros",
+      "id": "soulpunch",
+      "old": "Sacrifie un de tes pions pour repousser de deux cases vers son camp un ennemi non royal de sa colonne à 3 cases ou moins. Les deux cases derrière la cible doivent être libres ; ton Roi doit rester en sécurité.",
+      "new": "Choisis un pion allié puis un ennemi non royal sur la même colonne, à portée 3. Sacrifie ton pion et repousse l’ennemi de deux cases vers son propre camp : les deux cases derrière doivent être libres, ton Roi doit rester en sécurité."
+    },
+    {
+      "lot": "D",
+      "frame": "nekros",
+      "id": "shadows",
+      "old": "Ressuscite la dernière pièce alliée capturée éligible (hors Roi/Dame). Choisis une case libre des deux rangées de départ, ou de la rangée de départ des pions pour un pion. Disparaît après 4 tours.",
+      "new": "La dernière pièce alliée capturée éligible (hors Roi/Dame) est sélectionnée automatiquement dans ton cimetière. Choisis une case vide sans terrain sur tes deux premières rangées, ou la rangée de départ des pions pour un pion. Ressuscite-la comme Ombre jusqu’au début de ton quatrième prochain tour ; elle disparaît ensuite et ne retourne pas au cimetière si capturée."
+    },
+    {
+      "lot": "D",
+      "frame": "baruuk",
+      "id": "elude",
+      "old": "Protège un allié hors Roi/Dame des captures à 2 cases ou moins (diagonale comprise), hors Roi, jusqu’à ton prochain tour. Retenue -1.",
+      "new": "Choisis un allié hors Roi/Dame. Protège-le contre les captures effectuées à portée 2, sauf par un Roi ou contournement de protection, jusqu’à ton prochain tour. Retenue −1 (minimum 0)."
+    },
+    {
+      "lot": "D",
+      "frame": "baruuk",
+      "id": "lull",
+      "old": "Choisis un allié. Immobilise jusqu’à 2 ennemis non royaux orthogonalement voisins, priorité N/S/E/O, à leur prochain tour. Retenue −1, encore −1 si deux immobilisés.",
+      "new": "Choisis un allié voisin d’au moins un ennemi non royal éligible. Immobilise jusqu’à 2 de ses voisins ennemis orthogonaux à leur prochain tour, automatiquement dans l’ordre Nord, Sud, Est, Ouest. Retenue −1, ou −2 si deux cibles sont immobilisées (minimum 0)."
+    },
+    {
+      "lot": "D",
+      "frame": "baruuk",
+      "id": "serenestorm",
+      "old": "Retenue 0 requise. Depuis un allié non royal, choisis une direction droite/diagonale. Les ennemis sur 3 cases reculent jusqu’à 2 vers leur camp, du plus éloigné au proche ; ceux n’ayant pas reculé de 2 sont immobilisés 2 tours.",
+      "new": "Retenue 0 requise. Choisis un allié non royal puis une case voisine pour indiquer une direction orthogonale ou diagonale : vise les ennemis non royaux sur les trois premières cases de cette ligne. Du plus éloigné au plus proche sur la ligne, repousse chacun jusqu’à 2 cases vers son propre camp ; s’il n’a pas reculé de 2 cases, immobilise-le pendant ses 2 prochains tours."
+    },
+    {
+      "lot": "D",
+      "frame": "narin",
+      "id": "neote",
+      "old": "Avance un allié hors Roi/Dame d’une ou deux cases libres. Depuis son arrivée réelle : si un premier ennemi non royal se trouve devant à portée 2 sans obstacle, applique Givre 2 tours ; cet ennemi ne peut pas capturer à son prochain tour et tu gagnes 1 Glace.",
+      "new": "Choisis un allié hors Roi/Dame puis une case libre une ou deux cases droit devant, trajet libre. Depuis son arrivée réelle, cherche le premier ennemi non royal dans les deux cases devant, sans obstacle : retire ses protections, applique Givre jusqu’au début de ton deuxième prochain tour et il ne peut pas capturer à son prochain tour. Si une cible est trouvée, gagne 1 Glace (max 4)."
+    },
+    {
+      "lot": "D",
+      "frame": "narin",
+      "id": "naraemagi",
+      "old": "Choisis un allié hors Roi/Dame et un ennemi à portée 2 portant ton Givre. Retire ce Givre, gagne 1 Glace (max 4) et donne un bouclier absorbant de 2 tours à l’allié ; remplace tes autres boucliers.",
+      "new": "Choisis un allié hors Roi/Dame puis un ennemi non royal à portée 2 portant ton Givre. Retire ce Givre et gagne 1 Glace (max 4). Donne à l’allié un bouclier absorbant jusqu’au début de ton deuxième prochain tour : la prochaine capture classique est annulée et consomme le tour adverse si l’action reste légale, sauf contournement de protection ; remplace tes autres boucliers."
+    },
+    {
+      "lot": "D",
+      "frame": "narin",
+      "id": "hakchum",
+      "old": "T10 dès 3 Glaces, sinon T13. Téléporte un allié hors Roi/Dame à portée 3 ; Givre 2 tours et immobilise 1 tour les ennemis voisins orthogonaux. Dès 3 Glaces, consomme toute la jauge et élimine au choix un pion/mineure déjà Givré par toi à portée 2 de l’arrivée, si possible.",
+      "new": "T10 dès 3 Glaces, sinon T13. Choisis un allié hors Roi/Dame puis une case libre à portée 3 pour le téléporter ; retire les protections des ennemis non royaux orthogonalement voisins de son arrivée, applique Givre jusqu’au début de ton deuxième prochain tour et immobilise-les à leur prochain tour. Avec moins de 3 Glaces, gagne 1 par ennemi touché (max 4). Dès 3 Glaces, consomme toute la jauge et, si une cible éligible existe, choisis un pion ou une pièce mineure ennemie portant déjà ton Givre à portée 2 de la case choisie pour l’éliminer."
+    },
+    {
+      "lot": "D",
+      "frame": "citrine",
+      "id": "fractured",
+      "old": "Choisis un allié non royal : les ennemis sur les 3 cases devant lui reçoivent Cristal 2 tours et perdent leurs protections actives. Repousse le pion ennemi central si possible.",
+      "new": "Choisis un allié non royal ayant au moins un ennemi non royal sur les trois cases de la rangée devant lui (gauche, centre, droite). Retire les protections de ces ennemis et applique Cristal jusqu’au début de ton deuxième prochain tour : les protections non absolues sont contournées, hors Faille. Repousse le pion ennemi de la case centrale d’une case droit devant si possible."
+    },
+    {
+      "lot": "D",
+      "frame": "citrine",
+      "id": "prismgem",
+      "old": "Invoque un Prisme immobile et capturable à portée 3 d’un allié, 4 tours, max 1. Après une capture classique effective à portée 2 du Prisme, un ennemi non royal choisi automatiquement dans ce rayon ne peut pas capturer à son prochain tour.",
+      "new": "Choisis une case vide sans terrain à portée 3 d’un allié. Invoque un Prisme immobile et capturable jusqu’au début de ton quatrième prochain tour, un actif max. Quand tu réalises une capture classique effective à portée 2 du Prisme, gagne 1 Éclat (max 3), réduis tes CD en cours de 1 et le premier ennemi non royal dans ce rayon ne peut pas capturer à son prochain tour (plus proche, puis priorité N/S/E/O et diagonales)."
+    },
+    {
+      "lot": "D",
+      "frame": "citrine",
+      "id": "crystallize",
+      "old": "Choisis un allié non royal ou le Prisme puis un ennemi à portée 3. La cible et jusqu’à 1 autre automatiquement (2 autres si 3 Éclats consommés) sont immobilisées à leur prochain tour et cristallisées 2 tours. Capturer classiquement une cible ainsi cristallisée protège le preneur non royal contre les captures par pions au prochain tour adverse.",
+      "new": "Choisis un allié non royal ou ton Prisme, puis un ennemi non royal à portée 3. La cible et l’autre ennemi non royal éligible le plus proche de la source (s’il existe ; départage N/S/E/O, diagonales) perdent leurs protections, reçoivent Cristal et Cristallisation jusqu’au début de ton deuxième prochain tour et sont immobilisés à leur prochain tour. Dès 3 Éclats, consomme-les pour affecter jusqu’à 2 autres ennemis au lieu d’un. Une capture classique effective d’une cible cristallisée donne 1 Éclat et réduit tes CD de 1 ; elle protège le preneur non royal contre les captures par pions au prochain tour adverse."
+    },
+    {
+      "lot": "D",
+      "frame": "hydroid",
+      "id": "tempest",
+      "old": "Inonde deux cases vides sans terrain, orthogonalement voisines et à portée 3 d’un allié, 3 tours, max 4. Retire les protections des ennemis qui y arrivent et réduit leur portée de 1 case à leur prochain tour (hors Cavaliers et immunités).",
+      "new": "Choisis deux cases vides sans terrain, orthogonalement voisines, chacune à portée 3 d’un allié ; au plus 2 cases Inondées alliées déjà actives. Inonde-les jusqu’au début de ton troisième prochain tour (max 4 pour ce pouvoir). Tout ennemi non royal qui y arrive, même par déplacement forcé, perd ses protections et subit une portée réduite de 1 case à son prochain tour (hors Cavalier et assimilés pour la portée, immunités et Hydroid)."
+    },
+    {
+      "lot": "D",
+      "frame": "hydroid",
+      "id": "tidalsurge",
+      "old": "Déplace un allié hors Roi/Dame de deux cases orthogonales libres, inonde départ et passage 2 tours (sans terrain incompatible), repousse d’une case l’ennemi directement devant l’arrivée si possible.",
+      "new": "Choisis un allié hors Roi/Dame puis une case libre à 2 cases orthogonales, trajet libre. Inonde le départ et la case traversée jusqu’au début de ton deuxième prochain tour, sans écraser un terrain incompatible ; les plus anciennes cases Inondées sont retirées au-delà de 4. Repousse d’une case, dans la même direction, l’ennemi non royal directement devant la destination choisie si possible."
+    },
+    {
+      "lot": "D",
+      "frame": "hydroid",
+      "id": "tentacledeluge",
+      "old": "Choisis le centre d’une zone complète 3×3 sans Roi, à portée 3 d’un allié : inonde les cases vides sans terrain 2 tours, immobilise les ennemis non royaux à leur prochain tour et détruit les pions ennemis déjà sur tes cases Inondées.",
+      "new": "Choisis le centre d’une zone complète 3×3 sans Roi à portée 3 d’un allié. Inonde les cases vides sans terrain jusqu’au début de ton deuxième prochain tour et immobilise les ennemis non royaux de la zone à leur prochain tour. Élimine à la place les pions ennemis déjà sur tes cases Inondées, hors Faille."
+    },
+    {
+      "lot": "D",
+      "frame": "octavia",
+      "id": "mallet",
+      "old": "Invoque un Maillet immobile et capturable à portée 3 d’un allié, 3 tours, max 1. Les ennemis non royaux qui terminent leur coup orthogonalement voisins ne peuvent pas capturer à leur prochain tour ; immobilise son preneur non royal.",
+      "new": "Choisis une case vide sans terrain à portée 3 d’un allié. Invoque un Maillet immobile et capturable jusqu’au début de ton troisième prochain tour (un actif max). Un ennemi non royal qui finit un déplacement orthogonalement voisin du Maillet ne peut pas capturer à son prochain tour ; si Ampli est actif, cela vaut aussi pour les voisins diagonaux. Immobilise le preneur non royal du Maillet à son prochain tour."
+    },
+    {
+      "lot": "D",
+      "frame": "octavia",
+      "id": "resonator",
+      "old": "Déplace le Maillet (ou, s’il est absent, un allié hors Roi/Dame) de 2 cases alignées libres. Attire automatiquement un ennemi à exactement 2 cases orthogonales de son arrivée, si possible.",
+      "new": "Choisis ton Maillet, ou un allié hors Roi/Dame si le Maillet est absent, puis une case libre à 2 cases en ligne droite ou diagonale, trajet libre. Déplace la pièce vers cette case. Si possible, attire d’une case vers cette destination le premier ennemi non royal éligible situé exactement à 2 cases orthogonales de celle-ci (Nord, Sud, Est, Ouest)."
+    },
+    {
+      "lot": "D",
+      "frame": "octavia",
+      "id": "amp",
+      "old": "Zone 3×3 sans Roi, centrée sur le Maillet s’il existe, sinon case libre à portée 3 d’un allié. 2 tours : Maillet incapturable, aura diagonale ; alliés non royaux y commençant leur tour ignorent réduction de portée et interdiction de capture.",
+      "new": "Choisis ton Maillet comme centre ; s’il est absent, choisis une case vide sans terrain à portée 3 d’un allié. La zone doit être une 3×3 complète sans Roi, valable jusqu’au début de ton deuxième prochain tour. Pendant l’effet, Maillet incapturable et son interdiction de capture s’étend aux voisins diagonaux. Les alliés non royaux qui commencent leur tour dans la zone ignorent la réduction de portée et l’interdiction de capture durant ce tour."
+    },
+    {
+      "lot": "D",
+      "frame": "qorvex",
+      "id": "chyrinka",
+      "old": "Pose un Pilier incapturable sur case vide sans terrain à portée 3 d’un allié, 3 tours, max 2. À la pose : Radiation 2 tours aux ennemis non royaux orthogonalement voisins.",
+      "new": "Choisis une case vide sans terrain à portée 3 d’un allié ; au plus 1 Pilier déjà actif. Pose un Pilier incapturable bloquant les déplacements et les lignes jusqu’au début de ton troisième prochain tour. À la pose, applique Radiation jusqu’au début de ton deuxième prochain tour aux ennemis non royaux orthogonalement voisins : leurs protections non absolues sont contournées, hors Faille."
+    },
+    {
+      "lot": "D",
+      "frame": "qorvex",
+      "id": "containment",
+      "old": "Choisis un allié non royal puis une direction orthogonale : couloir de 3 cases, bande 3×3 sans Roi. Attire les ennemis déplaçables des flancs vers le centre et applique Radiation 2 tours à ceux déplacés.",
+      "new": "Choisis un allié non royal puis une case orthogonalement voisine pour indiquer la direction. La bande de 3 cases de long sur 3 de large devant l’allié doit être complète et sans Roi. En partant du plus proche, attire d’une case les ennemis non royaux déplaçables des flancs vers les cases centrales libres, un seul par case centrale (Ouest avant Est si couloir vertical, Nord avant Sud si horizontal). Applique Radiation jusqu’au début de ton deuxième prochain tour aux ennemis déplacés."
+    },
+    {
+      "lot": "D",
+      "frame": "qorvex",
+      "id": "crucible",
+      "old": "Choisis un allié non royal puis une direction orthogonale : faisceau jusqu’à 4 cases sans Roi adverse, immobilise les ennemis non royaux à leur prochain tour. Si le faisceau touche un Pilier, résonance vers le second aligné ou à portée 3 : immobilise leurs voisins orthogonaux et élimine un pion irradié voisin au choix si présent.",
+      "new": "Choisis un allié non royal puis une case orthogonalement voisine pour orienter le faisceau : jusqu’à 4 cases, sans Roi adverse, immobilise les ennemis non royaux à leur prochain tour. Si la ligne touche un Pilier allié, elle résonne aussi vers ton autre Pilier s’il est aligné ou à portée 3 du premier. Immobilise également leurs voisins ennemis orthogonaux ; si un pion ennemi irradié hors Faille est voisin d’un de ces Piliers, choisis-le pour l’éliminer à la place."
+    },
+    {
+      "lot": "D",
+      "frame": "temple",
+      "id": "pyrotechnics",
+      "old": "Pose un pilier de feu sur case libre à portée 3 d’un allié jusqu’à ton prochain tour ; le premier voisin ennemi orthogonal ne peut pas capturer à son prochain tour. Sync après un coup classique : second pilier à portée 2 si possible, max 2.",
+      "new": "Choisis une case vide sans terrain à portée 3 d’un allié, avec moins de 2 feux alliés actifs. Pose du feu jusqu’à ton prochain tour ; le premier voisin ennemi non royal orthogonal de la première case ne peut pas capturer à son prochain tour (Nord, Sud, Est, Ouest). Sync si ton tour précédent était un coup classique : si tu n’as aucun feu actif et qu’une seconde case vide sans terrain est à portée 2 de la première, choisis-la pour y poser du feu aussi. Sync réduit le CD de ce pouvoir de 1 et donne 1 Charge de Lizzie (max 3)."
+    },
+    {
+      "lot": "D",
+      "frame": "temple",
+      "id": "ripper",
+      "old": "Allié hors Roi/Dame protégé contre les captures par pions et pièces mineures jusqu’au prochain tour. Sync : incapturable et purge des malus.",
+      "new": "Choisis un allié hors Roi/Dame : protège-le contre les captures par pions et pièces mineures jusqu’à ton prochain tour. Sync si ton tour précédent était un coup classique : à la place, rends-le incapturable et purge ses malus, immobilisation comprise. Sync réduit le CD de ce pouvoir de 1 et donne 1 Charge de Lizzie (max 3)."
+    },
+    {
+      "lot": "D",
+      "frame": "temple",
+      "id": "templeSolo",
+      "old": "T10 dès 3 Charges de Lizzie, sinon T13. Choisis un allié non royal puis la direction avant : 3 cases sans Roi adverse, feu sur les cases vides sans terrain, purge des protections ennemies et immobilisation 1 tour. Dès 3 Charges, élimine la première cible pion/mineure éligible. Consomme la jauge.",
+      "new": "T10 dès 3 Charges de Lizzie, sinon T13. Choisis un allié non royal puis la case juste devant lui : les trois cases droit devant doivent exister et ne contenir aucun Roi adverse. Pose du feu jusqu’à ton prochain tour sur les cases vides sans terrain ; retire les protections des ennemis non royaux de la ligne et immobilise-les à leur prochain tour. Consomme toute la jauge ; dès 3 Charges, élimine à la place le premier pion ou pièce mineure ennemie hors Faille sur la ligne."
+    },
+    {
+      "lot": "D",
+      "frame": "nokko",
+      "id": "amanite",
+      "old": "Invoque un champignon immobile et capturable sur une case vide sans terrain à portée 3 d’un allié, 3 tours, max 2 champignons tous types. Immobilise le premier ennemi non royal finissant son coup orthogonalement voisin à son prochain tour (une fois).",
+      "new": "Choisis une case vide sans terrain à portée 3 d’un allié. Invoque une Amanite immobile et capturable jusqu’au début de ton troisième prochain tour (max 2 champignons tous types). Une seule fois par Amanite, immobilise le premier ennemi non royal qui finit un déplacement orthogonalement voisin, à son prochain tour."
+    },
+    {
+      "lot": "D",
+      "frame": "nokko",
+      "id": "dawncap",
+      "old": "Invoque un champignon immobile capturable à portée 3 d’un allié, 3 tours, max 2 champignons tous types. Alliés non royaux commençant leur tour orthogonalement voisins : ignorent réduction de portée/interdiction de capture ; première capture classique depuis une case voisine : CD −1.",
+      "new": "Choisis une case vide sans terrain à portée 3 d’un allié. Invoque un Bonnet de l’Aube immobile et capturable jusqu’au début de ton troisième prochain tour (max 2 champignons tous types). Les alliés non royaux commençant leur tour orthogonalement voisins ignorent la réduction de portée et l’interdiction de capture durant ce tour. Une capture classique effective depuis une case orthogonalement voisine réduit tes CD en cours de 1, une fois par action."
+    },
+    {
+      "lot": "D",
+      "frame": "nokko",
+      "id": "sporesource",
+      "old": "Choisis un allié non royal puis un ennemi non royal à portée 3. La cible ne peut pas capturer à son prochain tour. Rebond déterministe sur 2 autres ennemis/champignons alliés à portée 2 du précédent ; immobilise les ennemis des rebonds à leur prochain tour (pion déjà immobilisé éliminé), régénère les champignons et réactive l’immobilisation de l’Amanite.",
+      "new": "Choisis un allié non royal puis un ennemi non royal à portée 3 : la cible ne peut pas capturer à son prochain tour. Le pouvoir rebondit jusqu’à 2 fois sur l’ennemi non royal ou champignon allié non encore touché le plus proche à portée 2 du précédent (priorité N/S/E/O, diagonales). Immobilise les ennemis des rebonds à leur prochain tour ; élimine à la place les pions déjà immobilisés hors Faille. Les champignons touchés retrouvent 3 tours de durée à partir du lancement et leur déclenchement d’Amanite est réactivé."
+    },
+    {
+      "lot": "E",
+      "frame": "vauban",
+      "id": "mine",
+      "old": "Un piège sur case vide stoppe la première pièce adverse qui y entre ou la traverse ; 2 mines actives maximum.",
+      "new": "Choisis une case vide sans terrain. La Mine reste en place jusqu’à son déclenchement : elle arrête la première pièce ennemie qui y entre ou la traverse, puis disparaît. Maximum deux Mines actives."
+    },
+    {
+      "lot": "E",
+      "frame": "vauban",
+      "id": "photon",
+      "old": "Cible une case : au début de ton prochain tour, détruit le pion ennemi qui y demeure, sauf si sa disparition met son Roi en échec.",
+      "new": "Choisis une case sans terrain, occupée ou non. Au début de ton prochain tour, la frappe élimine tout pion ennemi présent sur cette case, sauf si sa disparition met son Roi en échec. Aucun effet sur les autres pièces."
+    },
+    {
+      "lot": "E",
+      "frame": "vauban",
+      "id": "bastille",
+      "old": "Choisis Bastille ou Vortex puis le centre d’une zone 3×3 sans Roi. Bastille interdit l’entrée adverse 2 tours ; Vortex attire une seule pièce non royale, alliée ou adverse : N/S/E/O puis diagonales.",
+      "new": "Choisis Bastille ou Vortex, puis le centre d’une zone complète 3×3 sans Roi. Bastille exige une zone sans terrain et interdit l’entrée et la traversée ennemies jusqu’au début de ton deuxième prochain tour. Vortex attire immédiatement vers le centre libre une seule pièce non royale des deux camps, éligible selon l’ordre nord, sud, est, ouest, puis diagonales NE, NO, SE, SO."
+    },
+    {
+      "lot": "E",
+      "frame": "nidus",
+      "id": "virulence",
+      "old": "Avance d’une case libre jusqu’à deux pions alliés de la même colonne. Sélectionne deux pions (ou deux fois le même pour un seul).",
+      "new": "Choisis un pion allié puis un autre pion allié de la même colonne, ou le même deux fois pour un seul. Chaque pion choisi avance d’une case libre vers le camp ennemi ; les deux doivent pouvoir avancer. Pas de capture, d’en passant ni de promotion ou Mutation."
+    },
+    {
+      "lot": "E",
+      "frame": "nidus",
+      "id": "larva",
+      "old": "Cible une case vide : attire un pion adjacent libre de se déplacer, priorité orthogonale puis diagonale ; immobilise un pion adverse attiré 1 tour.",
+      "new": "Choisis une case vide sans terrain, voisine d’au moins un pion de l’un des deux camps pouvant être attiré. Attire automatiquement un seul pion sur cette case, priorité aux voisins orthogonaux, puis diagonaux, puis par ordre des coordonnées. Si le pion est ennemi, immobilise-le à son prochain tour."
+    },
+    {
+      "lot": "E",
+      "frame": "nidus",
+      "id": "ravenous",
+      "old": "Infeste une zone 3×3 sans Roi pendant deux tours : les pions alliés à l’intérieur peuvent capturer droit devant eux.",
+      "new": "Choisis le centre d’une zone complète 3×3 sans Roi ni terrain. Jusqu’au début de ton deuxième prochain tour, un pion allié situé dans la zone peut aussi capturer un ennemi sur la case directement devant lui. Le Roi ennemi est également menacé par cette attaque."
+    },
+    {
+      "lot": "E",
+      "frame": "equinox",
+      "id": "rest",
+      "old": "Immobilise un ennemi non royal en Nuit pour un tour, ou force un pion ennemi en Jour à avancer d’une case libre.",
+      "new": "Choisis un ennemi non royal. En Nuit (colonnes e–h), immobilise-le à son prochain tour ; en Jour (a–d), seuls les pions sont éligibles : force le pion à avancer d’une case libre vers ton camp. Respecte les immunités aux déplacements forcés."
+    },
+    {
+      "lot": "E",
+      "frame": "equinox",
+      "id": "pacify",
+      "old": "Échange deux pièces alliées non royales, l’une de Jour et l’autre de Nuit.",
+      "new": "Choisis une pièce alliée non royale en Jour (colonnes a–d) puis une pièce alliée non royale en Nuit (e–h), ou l’inverse. Échange immédiatement leurs cases, sans limitation de distance ni prise ; les deux doivent pouvoir se déplacer."
+    },
+    {
+      "lot": "E",
+      "frame": "equinox",
+      "id": "mend",
+      "old": "Si davantage d’alliés en Jour, détruis un pion ou une pièce mineure adverse à portée 2 ; sinon protège les pièces en Nuit des captures par pions et pièces mineures jusqu’au prochain tour.",
+      "new": "Le mode est automatique selon le nombre de tes pièces sur le plateau (hors jetons). Si le Jour (a–d) domine, choisis un ennemi à portée 2 d’un allié : pion, Cavalier, Fou, Venari, Conculyste, Démon ou Laika ; élimine-le sans déplacement. Sinon, égalité comprise, activation globale : protège tes pièces non royales en Nuit (e–h) contre les captures par pions et pièces mineures jusqu’à ton prochain tour."
+    },
+    {
+      "lot": "E",
+      "frame": "mirage",
+      "id": "sleight",
+      "old": "Piège un clone pendant 2 tours. Le preneur est immobilisé au prochain tour.",
+      "new": "Choisis un de tes Clones en jeu. Il est piégé jusqu’au début de ton deuxième prochain tour : si une pièce ennemie non royale le capture pendant ce délai, elle est immobilisée à son prochain tour. Le Clone est capturé normalement."
+    },
+    {
+      "lot": "E",
+      "frame": "mirage",
+      "id": "eclipse",
+      "old": "Choisis un Clone : il devient incapturable jusqu’à ton prochain tour.",
+      "new": "Choisis un de tes Clones en jeu. Il devient incapturable jusqu’à ton prochain tour."
+    },
+    {
+      "lot": "E",
+      "frame": "mirage",
+      "id": "prism",
+      "old": "Échange ta Dame avec un de tes clones en jeu.",
+      "new": "Choisis ta Dame puis un de tes Clones en jeu, à n’importe quelle distance. Échange leurs cases sans trajet ni capture. L’autre Clone suit d’une case la direction du déplacement de la Dame, si possible ; le Clone échangé ne bouge pas de nouveau."
+    },
+    {
+      "lot": "E",
+      "frame": "khora",
+      "id": "whip",
+      "old": "Repousse d’une case vers son camp un ennemi non royal à 2 cases ou moins, aligné en ligne ou diagonale avec Venari ou ta Dame.",
+      "new": "Choisis Venari ou ta Dame puis un ennemi non royal à portée 2, aligné en ligne droite ou diagonale, même sans ligne dégagée. Repousse cet ennemi d’une case vers son propre camp ; la case d’arrivée doit être libre et le déplacement autorisé."
+    },
+    {
+      "lot": "E",
+      "frame": "khora",
+      "id": "ensnare",
+      "old": "Immobilise un ennemi non royal 1 tour, ainsi qu’un voisin ennemi orthogonal s’il existe (premier par ordre des coordonnées).",
+      "new": "Choisis un ennemi non royal, à n’importe quelle distance. Immobilise-le à son prochain tour, ainsi que son premier voisin orthogonal ennemi non royal s’il existe (ordre des coordonnées)."
+    },
+    {
+      "lot": "E",
+      "frame": "khora",
+      "id": "strangledome",
+      "old": "Sur une case vide sans Roi adjacent, crée une cage de quatre cases orthogonales : les ennemis ne peuvent y entrer ni en sortir pendant 2 tours.",
+      "new": "Choisis une case vide sans terrain, avec ses quatre voisines orthogonales sans terrain et aucun Roi dans les huit cases voisines. Les quatre cases orthogonales forment une Cage : les pièces ennemies ne peuvent ni y entrer ni en sortir jusqu’au début de ton deuxième prochain tour. Un Cavalier de Wisp peut en sortir."
+    },
+    {
+      "lot": "E",
+      "frame": "atlas",
+      "id": "landslide",
+      "old": "Déplace un Golem de 2 cases libres en ligne ou diagonale, ou un pion de 2 cases droit devant. Immobilise un ennemi non royal situé juste devant l’arrivée, s’il existe.",
+      "new": "Choisis un Golem ou un pion allié pouvant se déplacer, puis une arrivée à exactement deux cases libres, trajet libre. Le Golem avance en ligne droite ou diagonale ; le pion avance droit devant, sans capture ni promotion. Immobilise l’ennemi non royal éventuel situé une case au-delà de l’arrivée, dans la direction du mouvement, à son prochain tour."
+    },
+    {
+      "lot": "E",
+      "frame": "atlas",
+      "id": "tectonics",
+      "old": "Mur de pierre sur deux cases vides orthogonales adjacentes, pendant deux tours.",
+      "new": "Choisis deux cases vides sans terrain, orthogonalement voisines. Un mur de pierre occupe ces deux cases et interdit leur traversée ou occupation aux deux camps jusqu’au début de ton deuxième prochain tour."
+    },
+    {
+      "lot": "E",
+      "frame": "atlas",
+      "id": "petrify",
+      "old": "Choisis un ennemi non royal à portée 2 d’un allié. Il est pétrifié pendant ses deux prochains tours : immobilisé, incapturable et cesse d’attaquer.",
+      "new": "Choisis un ennemi non royal à portée 2 d’au moins un allié, même sans ligne dégagée. Pétrifie-le pendant ses deux prochains tours : il est incapturable et cesse d’attaquer au sens des cases contrôlées, avec immobilisation sauf immunité. Une pièce immunisée (Jour d’Equinox) peut encore se déplacer ou capturer ; certains pouvoirs retirent sa protection."
+    },
+    {
+      "lot": "E",
+      "frame": "xaku",
+      "id": "grasp",
+      "old": "Choisis un pion allié, une pièce adverse non royale à portée 2, puis imite son mouvement vers une case vide à 3 cases maximum.",
+      "new": "Choisis un pion allié pouvant se déplacer, puis un ennemi non royal à portée 2 de ce pion. Choisis une case libre à portée 3 pour y déplacer le pion selon la géométrie de mouvement de la cible : les trajets glissants doivent être dégagés. Le pion conserve sa forme ; pas de capture, d’en passant ni de promotion."
+    },
+    {
+      "lot": "E",
+      "frame": "xaku",
+      "id": "lost",
+      "old": "Choisis un ennemi non royal à portée 2 d’un allié. Choisis l’effet : la cible ne peut pas capturer à son prochain tour, ou elle recule d’une case libre.",
+      "new": "Choisis Silence (capture interdite) ou Retraite (Retreat en solo), puis un ennemi non royal à portée 2 d’au moins un allié. Silence : la cible ne peut pas capturer à son prochain tour. Retraite : repousse-la d’une case vers son propre camp si cette case est libre et le déplacement autorisé."
+    },
+    {
+      "lot": "E",
+      "frame": "xaku",
+      "id": "vast",
+      "old": "Réduit la portée ennemie non royale (hors pions) d’une case pendant deux de ses tours et tes CD en cours de 2 tours.",
+      "new": "Activation globale : pendant les deux prochains tours adverses, réduit d’une case la portée ennemie (hors Roi et pions), ce qui empêche aussi le saut habituel des Cavaliers. Les immunités et les mouvements de Golem ou de Dame sous Ailes rasoirs ne sont pas affectés. Réduit immédiatement tes CD en cours de 2 tours personnels, sans avancer le tour de déblocage ni restituer de charge."
+    },
+    {
+      "lot": "E",
+      "frame": "mesa",
+      "id": "ballistic",
+      "old": "Une pièce alliée non royale traverse une seule pièce alliée lors de son prochain déplacement sans capture. Pas d’en passant.",
+      "new": "Choisis une pièce alliée non royale qui n’a pas déjà la charge balistique. Elle peut traverser une seule pièce alliée lors d’un déplacement classique sans capture, si sa géométrie le permet. La charge disparaît au premier déplacement classique sans capture de cette pièce, même sans franchissement ; pas d’en passant par-dessus un allié."
+    },
+    {
+      "lot": "E",
+      "frame": "mesa",
+      "id": "gallery",
+      "old": "Une pièce adverse sous le contrôle d’un de tes Fous ou de ta Dame ne peut pas capturer à son prochain tour.",
+      "new": "Choisis un de tes Fous ou ta Dame, puis un ennemi non royal sur une case qu’il attaque. La cible ne peut pas capturer à son prochain tour. Aucun déplacement de la source."
+    },
+    {
+      "lot": "E",
+      "frame": "mesa",
+      "id": "peacemaker",
+      "old": "Marque un Fou ou la Dame : les ennemis non royaux terminant leur coup sur une de ses cases attaquées sont immobilisés pour leur prochain tour.",
+      "new": "Choisis un de tes Fous ou ta Dame. À la fin du prochain coup adverse consommant son tour, toute pièce ennemie non royale déplacée et arrivée sur une case attaquée par cette pièce est immobilisée à son prochain tour. Le marquage cesse alors ; si la pièce marquée a disparu, aucun effet."
+    },
+    {
+      "lot": "E",
+      "frame": "gauss",
+      "id": "sonic",
+      "old": "Avance un pion ou Cavalier de 2 ou 3 cases libres en ligne droite vers le camp adverse, sans capture ni en passant.",
+      "new": "Choisis un pion ou un Cavalier allié (Venari également éligible) puis une arrivée à deux ou trois cases libres vers le camp adverse, trajet libre. Le pion avance droit devant ; le Cavalier ou Venari peut aussi avancer en diagonale. Pas de capture, d’en passant ni de promotion."
+    },
+    {
+      "lot": "E",
+      "frame": "gauss",
+      "id": "kinetic",
+      "old": "Protège un allié hors Roi/Dame des captures à distance Chebyshev > 2 jusqu’au prochain tour, sauf attaques de Cavalier ou Venari.",
+      "new": "Choisis un allié hors Roi/Dame. Jusqu’à ton prochain tour, protège-le contre les captures depuis une distance supérieure à deux cases (diagonales comprises). Les captures de Cavaliers ou de Venari ignorent cette protection."
+    },
+    {
+      "lot": "E",
+      "frame": "gauss",
+      "id": "redline",
+      "old": "Deux prochains tours : double pas libre des pions, sans en passant ni promotion ; déviation diagonale finale des Tours sans capture.",
+      "new": "Activation globale, pour tes deux prochains tours personnels. Tes pions peuvent avancer de deux cases libres même hors de leur rangée de départ, sans promotion ni en passant avec ce double pas. Tes Tours peuvent prolonger un déplacement orthogonal sans capture par un dernier pas diagonal libre, sans capturer."
+    },
+    {
+      "lot": "E",
+      "frame": "wukong",
+      "id": "cloud",
+      "old": "Un Jumeau se déplace exactement deux cases en ligne ou diagonale vers une case vide, saut permis.",
+      "new": "Choisis un Jumeau pouvant se déplacer, puis une case libre à exactement deux cases en ligne droite ou diagonale. Saute directement sur cette case, même par-dessus un obstacle, sans capture. Un Portail sur l’arrivée peut prolonger le déplacement."
+    },
+    {
+      "lot": "E",
+      "frame": "wukong",
+      "id": "defy",
+      "old": "Un Jumeau est incapturable jusqu’au prochain tour, puis ne peut pas capturer durant ce tour. Il conserve son contrôle des cases.",
+      "new": "Choisis un Jumeau. Il devient incapturable jusqu’à ton prochain tour, puis ne peut pas capturer durant ce tour. Il peut se déplacer sans capture et conserve ses attaques."
+    },
+    {
+      "lot": "E",
+      "frame": "wukong",
+      "id": "staff",
+      "old": "Élimine un pion ou une pièce mineure adverse à exactement 2 cases d’un Jumeau, en ligne dégagée.",
+      "new": "Choisis un Jumeau puis un ennemi à exactement deux cases en ligne droite ou diagonale dégagée : pion, Cavalier, Fou, Venari, Conculyste, Démon ou Laika. Élimine la cible sans déplacer le Jumeau."
+    },
+    {
+      "lot": "E",
+      "frame": "titania",
+      "id": "enchant",
+      "old": "Décale un ennemi non royal à portée 3 d’un allié d’une case libre. La cible ne peut pas capturer à son prochain tour.",
+      "new": "Choisis un ennemi non royal à portée 3 d’au moins un allié, puis une de ses huit cases voisines libres et autorisées. Déplace la cible sur cette case, même en diagonale. Elle ne peut pas capturer à son prochain tour."
+    },
+    {
+      "lot": "E",
+      "frame": "titania",
+      "id": "lantern",
+      "old": "Transforme un pion adverse en Lanterne immobile 2 tours : ses voisins ennemis non royaux doivent terminer leurs coups dans la zone, portée d’attaque incluse.",
+      "new": "Choisis un pion ennemi, à n’importe quelle distance : immobilise-le pendant ses deux prochains tours et fais-en le centre de la Lanterne. Jusqu’au début de ton deuxième prochain tour, les ennemis non royaux se trouvant dans ses huit cases voisines doivent y rester (ou atteindre le centre), même pour attaquer. Le pion reste capturable."
+    },
+    {
+      "lot": "E",
+      "frame": "titania",
+      "id": "razorwing",
+      "old": "Ta Dame devient hybride Roi/Cavalier pendant 2 tours personnels et ne peut pas être capturée par des pions.",
+      "new": "Choisis ta Dame : elle se déplace et capture comme un Roi non royal ou un Cavalier, au lieu de sa géométrie habituelle. Elle est transformée et protégée contre les captures par pions jusqu’au début de ton deuxième prochain tour. Cela couvre un seul de tes prochains tours d’action et deux tours adverses."
+    },
+    {
+      "lot": "F",
+      "frame": "kullervo",
+      "id": "wrath",
+      "old": "Téléporte ton Cavalier/Fou à côté d’un ennemi non royal à portée 3.",
+      "new": "Choisis un Cavalier/Fou allié (ou assimilé), puis une case libre voisine, orthogonalement ou en diagonale, d’un ennemi non royal situé à portée 3 de la pièce choisie. Téléporte ton allié sur cette arrivée, sans capture."
+    },
+    {
+      "lot": "F",
+      "frame": "kullervo",
+      "id": "recompense",
+      "old": "Sacrifie un pion pour donner un bouclier absorbant de 3 tours à un Cavalier/Fou (un actif maximum).",
+      "new": "Choisis un pion allié à sacrifier, puis un Cavalier/Fou allié (ou assimilé). Il reçoit un bouclier absorbant jusqu’au début de ton 3e prochain tour : la prochaine tentative de capture classique est annulée et consomme le bouclier, sauf contournement. Impossible si un allié possède déjà un bouclier absorbant."
+    },
+    {
+      "lot": "F",
+      "frame": "kullervo",
+      "id": "curse",
+      "old": "Lie deux ennemis hors Roi/Dame distants de 2 max. Pendant 3 tours personnels, capturer l’un détruit l’autre si sa valeur est inférieure ou égale, sinon l’immobilise 2 tours.",
+      "new": "Choisis deux ennemis hors Roi/Dame à portée 2 l’un de l’autre. Jusqu’au début de ton 3e prochain tour, si tu captures effectivement l’un par un coup classique, l’autre est détruit si sa valeur est inférieure ou égale à celle du capturé ; sinon il est immobilisé pendant ses 2 prochains tours."
+    },
+    {
+      "lot": "F",
+      "frame": "zephyr",
+      "id": "tailwind",
+      "old": "Déplace un allié non royal de 1 à 3 cases horizontalement, chemin libre, couture a/h incluse.",
+      "new": "Choisis un allié non royal puis une case libre sur sa rangée, à 1 à 3 cases vers la gauche ou la droite, chemin dégagé. Déplace la pièce sans capture : a et h sont voisines sur le cylindre."
+    },
+    {
+      "lot": "F",
+      "frame": "zephyr",
+      "id": "airburst",
+      "old": "Choisis un allié puis un ennemi non royal sur la même rangée à portée 3, chemin libre. Repousse la cible de 1 ou 2 cases libres dans le même sens, couture a/h incluse.",
+      "new": "Choisis un allié puis un ennemi non royal sur la même rangée à portée 3, chemin dégagé, en comptant la couture a/h. Repousse automatiquement la cible dans le même sens jusqu’à 2 cases libres ; elle s’arrête à la dernière case autorisée, à au moins 1 case du départ."
+    },
+    {
+      "lot": "F",
+      "frame": "zephyr",
+      "id": "tornado",
+      "old": "Choisis gauche/droite et une rangée sans Roi : toutes les pièces mobiles des deux camps tournent d’un cran dans le cycle des cases disponibles, avec couture a/h.",
+      "new": "Choisis gauche ou droite puis une case d’une rangée sans Roi. Les pièces éligibles des deux camps tournent ensemble d’un cran dans le cycle des cases disponibles, avec couture a/h. Les cases exclues (corrosion, mur de glace, feu, Bastille, cage, grenade, mine, invocation, Faille, compteur d’immobilisation ou immunité aux déplacements forcés) sont sautées."
+    },
+    {
+      "lot": "F",
+      "frame": "follie",
+      "id": "perspective",
+      "old": "Téléporte un allié non royal sur une case libre à 3 cases max, sans capture ni promotion. Un Tremplin peut prolonger l’arrivée. Encre les ennemis non royaux orthogonalement voisins de l’arrivée ; ils ne peuvent pas capturer.",
+      "new": "Choisis un allié non royal puis une arrivée libre à portée 3 : téléportation sans capture ni promotion. Si tu choisis un Tremplin allié, un rebond de 1 ou 2 cases peut prolonger l’arrivée. Encre jusqu’au début de ton 2e prochain tour les ennemis non royaux orthogonalement voisins de l’arrivée réelle ; ils ne peuvent pas capturer à leur prochain tour."
+    },
+    {
+      "lot": "F",
+      "frame": "follie",
+      "id": "sketch",
+      "old": "Roue de trois croquis : Autoportrait redirige une capture voisine ; Tremplin permet un rebond de 1 ou 2 cases ; Enclume bloque et immobilise un pion voisin à la disparition. Deux croquis actifs max, 2 tours.",
+      "new": "Choisis un Croquis dans la roue, puis une case vide sans terrain (2 croquis actifs maximum, jusqu’au début de ton 2e prochain tour). Autoportrait : invoque un Autoportrait immobile et capturable qui se sacrifie à la place d’un allié hors Roi/Dame voisin dans les 8 directions lors d’une tentative de capture classique, sans déplacement de l’attaquant, qu’il encre s’il est non royal. Tremplin : propose un rebond allié de 1 ou 2 cases libres dans le même sens lors d’un coup classique ou de Perspective. Enclume : mur bloquant ; à sa disparition immobilise le premier pion ennemi orthogonalement voisin à son prochain tour (Nord, Sud, Est, Ouest) et l’encre pendant 4 demi-coups."
+    },
+    {
+      "lot": "F",
+      "frame": "follie",
+      "id": "pleinair",
+      "old": "Choisis 1 ou 2 ennemis hors Roi/Dame encrés ou voisins d’un croquis (même cible deux fois pour une seule). Stocke-les dans des Ballons hors plateau pendant 2 tours, cases réservées. Action bonus d’éclatement avant ton coup si légal, ou éclatement automatique, et immobilisation des voisins ennemis.",
+      "new": "Choisis 1 ou 2 ennemis hors Roi/Dame encrés par toi ou voisins d’un de tes Croquis dans les 8 directions (même cible deux fois pour une seule), non immunisés aux déplacements forcés. Stocke-les dans des Ballons hors plateau, cases réservées, jusqu’au début de ton 2e prochain tour. Action bonus Éclater les ballons : retour avant ton coup si les deux Rois restent en sécurité ; sinon retour automatique lorsque possible. À leur retour, immobilise à leur prochain tour et encre les ennemis non royaux orthogonalement voisins.",
+      "integrationNote": "Reordonne le libelle canonique Ballons hors plateau, sens identique."
+    },
+    {
+      "lot": "F",
+      "frame": "siriusorion",
+      "id": "ejection",
+      "old": "Choisis Sirius ou Orion présent sur le plateau : Sirius attire d’une case en diagonale à portée 3 ; Orion repousse d’une case en ligne à portée 3 et retire les protections. Les deux peuvent déplacer leur trou noir de 2 cases et le prolonger.",
+      "new": "Choisis Sirius ou Orion présent (pas 3 Étoiles consécutives du même frère), puis la cible non royale ennemie à portée 3, chemin dégagé. Sirius attire d’une case sur sa diagonale vers lui ; Orion repousse d’une case sur une ligne droite ou diagonale et retire les protections. Ton trou noir peut aussi être ciblé : déplacement de 2 cases libres dans le sens du pouvoir, durée prolongée d’un tour et attraction d’un ennemi voisin. Active le frère choisi et ajoute son Étoile (max 4), puis l’autre peut faire son pas autonome si légal."
+    },
+    {
+      "lot": "F",
+      "frame": "siriusorion",
+      "id": "sanctuary",
+      "old": "Sirius pose une lumière 3 tours : protection anti-pion centrale puis croix. Orion pose un trou noir 3 tours : attire un ennemi adjacent selon l’ordre déterministe.",
+      "new": "Choisis Sirius ou Orion présent (pas 3 Étoiles consécutives du même frère), puis une case sans terrain. Sirius : lumière sur une case libre ou alliée, protège les alliés non royaux contre les captures par pions au centre, puis en croix orthogonale dès ton prochain tour. Orion : trou noir sur case vide, un actif max ; attire aussitôt le premier ennemi non royal éligible parmi les 8 voisins (Nord, Sud, Est, Ouest puis diagonales). Durée jusqu’au début de ton 3e prochain tour ; active le frère et ajoute son Étoile (max 4), puis pas autonome de l’autre si légal."
+    },
+    {
+      "lot": "F",
+      "frame": "siriusorion",
+      "id": "clash",
+      "old": "Deux frères en jeu et au moins 2 Étoiles : consomme toutes les Étoiles sans en créer, échange les frères et immobilise les ennemis sur le segment. Le pas autonome habituel suit si légal. Avec les deux couleurs consommées, choisis un pion ou mineure éligible sur la ligne à éliminer, s’il existe.",
+      "new": "Les deux frères doivent être présents et tu dois avoir au moins 2 Étoiles. Consomme toutes les Étoiles sans en créer, échange les frères et immobilise à leur prochain tour les ennemis non royaux sur le segment entre eux. Si les deux couleurs d’Étoiles sont présentes et qu’un pion ou une pièce mineure éligible est sur ce segment, choisis-en un à éliminer ; sinon activation globale. Le pas autonome habituel suit si légal."
+    },
+    {
+      "lot": "F",
+      "frame": "grendel",
+      "id": "feast",
+      "old": "Choisis un allié non royal puis un pion ou mineure ennemie orthogonalement voisine, hors Faille/Pétrification. Avale la cible dans le Ventre (2 proies max) : sa case est libérée, ses états suspendus hors plateau pendant 3 tours, puis retour si légal.",
+      "new": "Choisis un allié non royal capable d’agir puis un pion ou une pièce mineure ennemie orthogonalement voisine, hors Faille/Pétrification. Avale la cible dans le Ventre (2 proies maximum) : sa case est libérée et ses compteurs d’état suspendus hors plateau. Retour automatique prévu au début de ton 3e prochain tour, sur la case de départ ou une autre case autorisée si nécessaire ; report si aucun retour légal."
+    },
+    {
+      "lot": "F",
+      "frame": "grendel",
+      "id": "nourish",
+      "old": "Ventre non vide : CD des autres pouvoirs -2, T de Régurgitation -2 si verrouillé. Protège 1 ou 2 alliés hors Roi/Dame par une aura : leur preneur non royal est immobilisé.",
+      "new": "Le Ventre doit contenir au moins une proie, sans la consommer. Choisis 1 ou 2 alliés hors Roi/Dame (même pièce deux fois pour une seule). Jusqu’à ton prochain tour, toute capture effective de l’un d’eux immobilise son preneur non royal à son prochain tour. Réduit de 2 tours personnels les CD des autres pouvoirs et avance de 2 tours l’ouverture de Régurgitation si encore verrouillée, sans la rendre disponible avant ton prochain tour."
+    },
+    {
+      "lot": "F",
+      "frame": "grendel",
+      "id": "regurgitate",
+      "old": "Choisis une proie du Ventre, un allié non royal puis une direction adjacente : projection jusqu’à 4 cases libres. Si un pion percute un ennemi, seule la proie est détruite ; retire les protections de la cible et l’immobilise pendant ses 2 prochains tours. Une mineure atterrit immobilisée 1 tour, repousse la cible ou l’immobilise si bloquée.",
+      "new": "Choisis une proie du Ventre, un allié non royal capable d’agir, puis une case voisine pour indiquer la direction (orthogonale ou diagonale). Projette la proie jusqu’à 4 cases libres, avec au moins 1 case d’arrivée possible. Si un pion percute un ennemi non royal, seule la proie est détruite ; retire les protections de la cible et l’immobilise pendant ses 2 prochains tours. Sinon la proie revient immobilisée à son prochain tour. Si une pièce mineure percute un ennemi, elle le repousse d’une case si possible, sinon l’immobilise pendant ses 2 prochains tours."
+    },
+    {
+      "lot": "F",
+      "frame": "koumei",
+      "id": "kumihimo",
+      "old": "Choisis les deux extrémités d’un fil droit de 3 cases vides, orthogonal ou diagonal, 2 tours, un fil actif. 3–8 : traversée autorisée, interdit de capturer au prochain tour adverse ; 9–13 : stase à l’arrêt ; Béni : barrage, stoppe et immobilise. Disparaît au premier ennemi non royal touché.",
+      "new": "Choisis les 2 extrémités d’un fil droit de 3 cases vides sans terrain, orthogonal ou diagonal. Le fil reste jusqu’au début de ton 2e prochain tour ; remplace le précédent. Somme 3–8 : ne stoppe pas le déplacement, mais la première pièce ennemie non royale touchée ne peut pas capturer à son prochain tour ; 9–13 : immobilise à son prochain tour la première qui s’y arrête ; Béni (somme ≥14 ou au moins 2 six, prioritaire) : arrête et immobilise la première qui entre ou traverse à son prochain tour. Le fil disparaît à son premier déclenchement."
+    },
+    {
+      "lot": "F",
+      "frame": "koumei",
+      "id": "omikuji",
+      "old": "Charme Omamori : protège un allié hors Roi/Dame contre les captures par pions jusqu’à ton prochain tour ; tire un défi de 4 tours personnels. Béni : réussi immédiatement. Décret de Fortune (−1 CD futurs min 2), Soie (pièces mineures ancrées), Égide (centre protégé contre les captures par pions).",
+      "new": "Choisis un allié hors Roi/Dame, protégé des captures par pions jusqu’à ton prochain tour. Tire un nouveau Défi à réussir par un coup classique dans tes 4 prochains tours personnels : pion dans la moitié adverse, capture par Cavalier/Fou, pièce non pion au centre, ou donner échec. Béni : réussite immédiate ; sinon le Défi expire s’il n’est pas accompli. En cas de réussite, un Décret permanent non possédé est accordé : Fortune (CD futurs non nuls −1, min. 2), Soie (tes Cavaliers/Fous ancrés contre les déplacements forcés ennemis), Égide (tes non-royaux au centre protégés des captures par pions)."
+    },
+    {
+      "lot": "F",
+      "frame": "koumei",
+      "id": "bunraku",
+      "old": "Zone 3×3 sans Roi, centre à portée 3 d’un allié. Au moins un ennemi non royal requis, sauf si Béni. Immobilise les ennemis non royaux 1 tour ; 9–13 ou Béni repousse les pions vers leur camp si possible ; Béni donne aussi un Décret unique.",
+      "new": "Choisis un centre à portée 3 d’un allié, zone 3×3 complète et sans Roi. Au moins un ennemi non royal requis, sauf si Béni. Immobilise les ennemis non royaux de la zone à leur prochain tour ; somme 9–13 ou Béni, repousse aussi leurs pions d’une case vers leur camp si possible, les plus proches de leur camp d’abord. Béni : accorde un Décret permanent non possédé. En Conclave, les cibles peuvent dépendre du jet courant engagé ; seuls les dés joués sont affichés, ni refus ni coup classique ne le relancent."
+    },
+    {
+      "lot": "F",
+      "frame": "caliban",
+      "id": "razorwhirl",
+      "old": "Choisis un Conculyste puis son arrivée à deux cases libres, orthogonales ou diagonales. Si une cible ennemie non royale se trouve orthogonalement voisine de l’arrivée, sélectionne-la pour la repousser si possible.",
+      "new": "Choisis un Conculyste capable d’agir, puis une arrivée libre à 2 cases en ligne droite ou diagonale dégagée. Si un ennemi non royal est orthogonalement voisin de l’arrivée, sélectionne-en un : il est repoussé d’une case dans la direction qui l’éloigne du Conculyste, si possible. Sinon, valide l’arrivée seule."
+    },
+    {
+      "lot": "F",
+      "frame": "caliban",
+      "id": "progeny",
+      "old": "Ressuscite un Conculyste capturé sur une case libre des deux premières rangées (max 2) ; si aucun n’est capturé, protège un Conculyste contre les captures par pions et pièces mineures jusqu’au prochain tour.",
+      "new": "Si un Conculyste a été capturé et que tu en as moins de 2 présents ou stockés hors plateau, choisis une case libre de tes 2 rangées de départ pour ressusciter le dernier capturé. Sinon, choisis un Conculyste présent : il est protégé contre les captures par pions et pièces mineures jusqu’à ton prochain tour."
+    },
+    {
+      "lot": "F",
+      "frame": "caliban",
+      "id": "fusionstrike",
+      "old": "Choisis un Conculyste puis un pion ou mineure ennemie à portée 4 sur la même rangée ou colonne, sans Roi adverse sur la ligne. Détruit les murs et retire les protections des pièces non royales des deux camps sur toute la ligne. Si le trajet devient libre, élimine le pion ou immobilise la mineure pendant ses 2 prochains tours.",
+      "new": "Choisis un Conculyste puis un pion ou une pièce mineure ennemie à portée 4 sur la même rangée ou colonne, sans Roi adverse sur cette ligne. Détruit les murs (dont verre, enclume et pilier) et retire les protections des pièces non royales des deux camps sur toute la ligne. Le trajet doit alors être libre : élimine le pion ciblé ou immobilise la pièce mineure ciblée pendant ses 2 prochains tours."
+    },
+    {
+      "lot": "F",
+      "frame": "yareli",
+      "id": "seasnares",
+      "old": "Ennemi non royal à portée 3 de Méruline, ou d’un allié non royal si la monture est dissipée : retire les protections et immobilise la cible à son prochain tour.",
+      "new": "Choisis un ennemi non royal à portée 3 de Méruline, ou d’un allié non royal une fois la monture dissipée. Retire les protections de la cible et l’immobilise à son prochain tour."
+    },
+    {
+      "lot": "F",
+      "frame": "yareli",
+      "id": "riptide",
+      "old": "Case vide à portée 3 de Méruline, zone 3×3 sans Roi : attire vers le centre un seul ennemi non royal éligible et l’immobilise à son prochain tour, priorité N/S/E/O puis diagonales.",
+      "new": "Méruline doit être présente. Choisis une case vide à portée 3 d’elle, sans Roi dans les huit cases voisines. Attire un seul ennemi non royal voisin sur cette case et l’immobilise à son prochain tour : premier ennemi éligible selon Nord, Sud, Est, Ouest puis diagonales."
+    },
+    {
+      "lot": "F",
+      "frame": "jade",
+      "id": "judgment",
+      "old": "Pose un Puits de lumière sur une case vide à portée 3 du Séraphin, 2 tours, max 2. À l’arrivée : purge les malus d’un allié, retire les protections d’un ennemi non royal.",
+      "new": "Choisis une case vide sans terrain à portée 3 du Séraphin : un Puits de lumière y reste jusqu’au début de ton 2e prochain tour. Lorsqu’une pièce non royale y termine un déplacement, il purge certains malus et l’immobilisation d’un allié, ou retire les protections d’un ennemi. Deux puits actifs maximum : un troisième remplace le plus ancien."
+    },
+    {
+      "lot": "F",
+      "frame": "jade",
+      "id": "symphony",
+      "old": "Bascule Grâce/Fureur et déplace le Séraphin d’une ou deux cases libres, traversée d’un allié autorisée sans capture.",
+      "new": "Choisis le Séraphin puis une arrivée libre à 1 ou 2 cases en ligne droite ou diagonale. Le trajet peut traverser un seul allié, pas un ennemi ni un obstacle ; aucune capture. Bascule alors le Chant de Grâce à Fureur ou inversement."
+    },
+    {
+      "lot": "F",
+      "frame": "jade",
+      "id": "ophanim",
+      "old": "Choisis l’extrémité à 3 cases, alignée avec le Séraphin, sans Roi adverse sur ce trajet. Retire les protections des ennemis non royaux touchés et limite leur portée à 1 case pendant leurs 2 prochains tours.",
+      "new": "Choisis le Séraphin puis l’extrémité à exactement 3 cases en ligne droite ou diagonale. Le trajet doit inclure au moins un ennemi non royal et aucun Roi adverse. Retire les protections de tous les ennemis non royaux sur ces 3 cases et limite leur portée à 1 case pendant leurs 2 prochains tours."
+    },
+    {
+      "lot": "F",
+      "frame": "oraxia",
+      "id": "web",
+      "old": "Toile sur une case vide à portée 3 d’une Tisseuse (3 tours, max 2). Stoppe et immobilise 1 tour le premier ennemi non royal qui y entre/passe.",
+      "new": "Choisis une case vide sans terrain à portée 3 d’une Tisseuse. Pose une toile jusqu’au début de ton 3e prochain tour. Elle arrête et immobilise à son prochain tour le premier ennemi non royal (hors Tisseuse) qui entre ou traverse, puis disparaît. Deux toiles actives maximum : la plus ancienne est remplacée."
+    },
+    {
+      "lot": "F",
+      "frame": "oraxia",
+      "id": "mercy",
+      "old": "Choisis une Tisseuse ou un Cavalier puis un ennemi hors Roi/Dame immobilisé ou qui ne peut pas capturer, à portée 3. Choisis une arrivée libre orthogonalement voisine de la cible. Élimine pion/mineure ; retire les protections d’une Tour et l’immobilise pendant ses 2 prochains tours.",
+      "new": "Choisis une Tisseuse ou un Cavalier capable d’agir, puis un pion, une pièce mineure ou une Tour ennemie à portée 3, immobilisée ou qui ne peut pas capturer, hors Faille. Choisis une arrivée libre orthogonalement voisine de la cible : ton allié bondit sans trajet à dégager. Élimine le pion ou la pièce mineure ; retire les protections de la Tour et l’immobilise pendant ses 2 prochains tours."
+    },
+    {
+      "lot": "F",
+      "frame": "oraxia",
+      "id": "silky",
+      "old": "Téléporte une Tisseuse sur case vide a/h, rangs 2–7, et crée jusqu’à deux toiles sur ses cases de départ voisines orthogonales libres (2 tours).",
+      "new": "Choisis une Tisseuse puis une case libre sur a/h, rangée 2 à 7 : elle s’y téléporte sans capture. Pose jusqu’à 2 toiles sur des cases libres sans terrain orthogonalement voisines du départ, par priorité Nord, Sud, Est, Ouest, jusqu’au début de ton 2e prochain tour. Maximum 2 toiles au total, les plus anciennes sont remplacées."
+    },
+    {
+      "lot": "F",
+      "frame": "uriel",
+      "id": "infernalis",
+      "old": "Propulse un Démon de deux cases libres orthogonalement, incendie le départ jusqu’au prochain tour et marque 2 tours les ennemis non royaux orthogonalement voisins de l’arrivée.",
+      "new": "Choisis un Démon puis une arrivée libre à 2 cases orthogonalement, chemin dégagé. Sa case de départ prend feu jusqu’à ton prochain tour si elle ne portait pas déjà de terrain. Marque de Soufre les ennemis non royaux orthogonalement voisins de l’arrivée réelle jusqu’au début de ton 2e prochain tour."
+    },
+    {
+      "lot": "F",
+      "frame": "uriel",
+      "id": "remedium",
+      "old": "Ressuscite un Démon capturé sur les deux premières rangées (max 3) ; sinon purge les malus des Démons, marque et interdit la capture d’un ennemi non royal à portée 2.",
+      "new": "Si un Démon a été capturé et que tu en as moins de 3 présents ou stockés hors plateau, choisis une case libre de tes 2 rangées de départ pour ressusciter le dernier capturé. Sinon, choisis un ennemi non royal à portée 2 d’un Démon présent : purge certains malus et l’immobilisation de tes Démons présents, marque la cible de Soufre jusqu’au début de ton 2e prochain tour et lui interdit la capture à son prochain tour."
+    },
+    {
+      "lot": "F",
+      "frame": "uriel",
+      "id": "sulfur",
+      "old": "Disponible T10 avec 3 Soufres, sinon T14. Consomme le Soufre ; zone 3×3 sans Roi centrée sur/près d’un Démon, feu 2 tours, immobilisation ennemie 1 tour, élimine les pions marqués.",
+      "new": "Disponible T10 avec 3 Soufres, sinon T14 ; consomme tout ton Soufre. Choisis un centre sur un Démon ou parmi ses 8 cases voisines : aucun Roi dans la zone 3×3 (bord du plateau compris). Les cases sans terrain autorisées prennent feu jusqu’au début de ton 2e prochain tour. Élimine les pions ennemis marqués de Soufre et immobilise les autres ennemis non royaux de la zone à leur prochain tour."
+    },
+    {
+      "lot": "F",
+      "frame": "brysko",
+      "id": "deadhand",
+      "old": "Depuis un allié non royal, cible un ennemi non royal à 3 cases ou moins, aligné et chemin libre. Lui et, s’il existe, son premier voisin ennemi orthogonal ne peuvent pas capturer à leur prochain tour.",
+      "new": "Choisis un allié non royal puis un ennemi non royal à 3 cases ou moins, en ligne droite ou diagonale dégagée. La cible et, s’il existe, son premier voisin ennemi non royal orthogonal (Nord, Sud, Est, Ouest) ne peuvent pas capturer à leur prochain tour."
+    },
+    {
+      "lot": "F",
+      "frame": "brysko",
+      "id": "takedown",
+      "old": "Laika lie deux ennemis non royaux à portée 2 pendant deux tours : la capture classique de l’un retire les protections de l’autre et l’immobilise. Si Laika est absente et non stockée hors plateau, invoque-la de nouveau sur les deux premières rangées.",
+      "new": "Si Laika est présente, choisis deux ennemis non royaux différents à portée 2 d’elle. Jusqu’au début de ton 2e prochain tour, capturer classiquement l’un retire les protections de l’autre et l’immobilise à son prochain tour. Si Laika est absente et non stockée hors plateau, choisis une case libre de tes 2 rangées de départ pour la faire revenir ; tu peux alors lier deux cibles à portée 2 ou valider le rappel seul."
+    },
+    {
+      "lot": "F",
+      "frame": "brysko",
+      "id": "corebreaker",
+      "old": "Choisis un allié non royal puis un pion ou mineure ennemie à portée 3 en ligne droite ou diagonale dégagée. Élimine la cible. Une Oversphère occupe sa case 2 tours ; les pions ennemis orthogonalement voisins ne peuvent pas capturer.",
+      "new": "Choisis un allié non royal capable d’agir, puis un pion ou une pièce mineure ennemie hors Faille à portée 3, en ligne droite ou diagonale dégagée. Élimine la cible et invoque une Oversphère immobile et capturable sur sa case jusqu’au début de ton 2e prochain tour. Au début des tours adverses tant qu’elle est présente, les pions ennemis orthogonalement voisins ne peuvent pas capturer durant ce tour."
+    }
+  ]
+}

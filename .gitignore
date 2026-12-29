@@ -5,3 +5,10 @@ qa/*.png
 .env.*
 .DS_Store
 Thumbs.db
+
+private-rooms.sqlite*
+
+# Local Pages operational config (never upload or commit secrets)
+pages-neutral/wrangler.jsonc
+pages-neutral/.wrangler/
+pages-neutral/.dev.vars*

@@ -1,0 +1,16 @@
+# Refonte des pièces : Le Néant sous verre
+
+Alex valide le 28/12/2026 une refonte complète : même silhouette de chaque unité spéciale, ivoire et or pour les Blancs, obsidienne et liseré clair/or pour les Noirs ; six silhouettes orthodoxes inspirées du style Nano Banana existant. Option Classique conservant les glyphes orthodoxes et sprites spéciaux d’origine. Aucune modification du moteur, du profil de progression ou du protocole ; aucun déploiement. Travail isolé sur la 0.20.
+
+## Plan
+- [x] Atlas original généré d’après les sprites existants ; contrôler alpha, silhouettes et alignement ; découpe/recentrage conservateurs en WebP 96/192 sans redessiner.
+- [x] Registre commun `art-catalog.mjs` : six clés standard, 22 custom, routes exactes 96/192, option locale / défaut Orokin. Test unitaire rouge puis vert.
+- [x] Rendu commun (solo / Conclave) par camp et CSS, variantes des mêmes pixels sources sans inventer d’identité ; plateau, aperçu, historique, captures, stockage/inspecteur. Thème classique réversible sans changer une action, contraste et badges inchangés, fallback glyphes si image indisponible.
+- [x] Tests réels Chrome desktop/mobile, couleurs de camp et option persistante ; 56 combinaisons type/camp, petit format, capture, aperçu, journal, offboard, route/allowlist et moteur inchangés. Pas d’activation en production. La nouvelle allowlist d’art implique de vérifier relais et pont Cloudflare si le lot est publié.
+
+## Source et recette
+
+- Planche `orokin-classical-reference.png` originale générée dans le style des trois sprites Nano Banana Golem/Méruline/Sirius, SHA-256 `86cb16238776a7a083f87be1e0970e0ef846c2908b89bec767a2885fa1b76426`. `tools/build-orokin-classics.py` n’en fait que le découpage sur une rangée transparente vérifiée, recadrage, centrage et WebP 96/192. Les douze fichiers ajoutés totalisent 64 090 octets. Les 22 sprites Gemini d'origine ne changent pas.
+- Rendu noir : matrice SVG sRGB purement graphique, teinte graphite + masque des accents chauds, contour clair et socle distinct. Les surfaces tactiques (zone, danger, badge, animations) ne deviennent pas des pièces. Le filtre s'applique selon le camp réel, y compris au fantôme historique et aux pièces capturées / stockées, pas selon le joueur local. Le menu natif `Pièces` et la préférence locale sont réversibles, sans persistance de jeu ni appel réseau de commande.
+- QA : `npm test` PASS ; `npm run test:readability` PASS avec les 32 REVIEW lexicaux antérieurs ; 56 combinaisons visuelles dans Chrome, 390/1920 px, vrai Conclave deux camps, persistance du thème, contrôle des captures/ghost et fermeture du journal, serveurs/allowlist 7/7, non-régression d’intention opaque dans VM. La recette ne certifie pas toutes les préférences esthétiques : inspection visuelle du plateau et de la planche dans le vrai navigateur. Moteur, codec, profil de progression et serveur de règles inchangés.
+- Déploiement futur : les deux relais importent `art-catalog.mjs`. La whitelist doit inclure strictement les douze WebP en plus des assets préexistants ; il ne suffit pas de republier Pages et l'arbitre. Reconditionner et vérifier les deux relais, garder workersDev/previewUrls désactivés, drainer les salons et vérifier les routes définitives des deux réseaux avant réouverture. Aucune action Cloudflare/VPS n'est effectuée par cette branche.

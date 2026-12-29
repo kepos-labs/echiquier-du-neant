@@ -1,0 +1,1780 @@
+{
+  "sourceCommit": "e276296e44198bee63871b0bd3767284b10f3b85",
+  "appVersion": "0.20.0",
+  "engineRevision": "0.14.3",
+  "codecVersion": 1,
+  "cases": [
+    {
+      "id": "repetition-without-castling",
+      "initial": {
+        "canonical": "[\"echiquier.private-state\",1,\"0.14.3\",[\"o\",[[\"fen\",\"4k3/8/8/8/8/8/8/4K2R w - - 0 1\"],[\"rapid\",true],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",42],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"mag\"],[\"b\",\"volt\"]]]],[\"turns\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"pull\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"polarize\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"crush\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]],[\"b\",[\"o\",[[\"speed\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"shield\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"discharge\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]]]]],[\"ply\",0],[\"terrain\",[\"o\",[]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[]]],[\"team\",[\"o\",[[\"w\",[\"o\",[]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"e8\",\"b:e8\"],[\"e1\",\"w:e1\"],[\"h1\",\"w:h1\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",-1],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[]]],[\"last\",null],[\"seen\",[\"a\",[[\"a\",[\"4k3/8/8/8/8/8/8/4K2R w - -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]]]]]]]]",
+        "digest": "83b52aa4645469a6c6ea97340ac8012509e036d6d976182a44477cd33082df13"
+      },
+      "afterFirst": {
+        "canonical": "[\"echiquier.private-state\",1,\"0.14.3\",[\"o\",[[\"fen\",\"4k3/8/8/8/8/8/7R/4K3 b - - 1 1\"],[\"rapid\",true],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",42],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"mag\"],[\"b\",\"volt\"]]]],[\"turns\",[\"o\",[[\"w\",1],[\"b\",0]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"pull\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"polarize\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"crush\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]],[\"b\",[\"o\",[[\"speed\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"shield\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"discharge\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]]]]],[\"ply\",1],[\"terrain\",[\"o\",[]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[[\"w:h1\",[\"o\",[[\"hasMoved\",true]]]]]]],[\"team\",[\"o\",[[\"w\",[\"o\",[]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"e8\",\"b:e8\"],[\"e1\",\"w:e1\"],[\"h2\",\"w:h1\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",-1],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[[\"o\",[[\"color\",\"w\"],[\"text\",\"h1→h2\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",1]]]]]],[\"last\",[\"o\",[[\"from\",\"h1\"],[\"to\",\"h2\"],[\"spell\",[\"u\"]]]]],[\"seen\",[\"a\",[[\"a\",[\"4k3/8/8/8/8/8/8/4K2R w - -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"4k3/8/8/8/8/8/7R/4K3 b - -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[[\\\"h2\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]]]]]]]]",
+        "digest": "908d5f1d4f67408b4ceb27bcf3d61b2079c7eb4885cd7fc88d896dc1b3772b8d"
+      },
+      "final": {
+        "canonical": "[\"echiquier.private-state\",1,\"0.14.3\",[\"o\",[[\"fen\",\"4k3/8/8/8/8/8/8/4K2R w - - 8 5\"],[\"rapid\",true],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",42],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"mag\"],[\"b\",\"volt\"]]]],[\"turns\",[\"o\",[[\"w\",4],[\"b\",4]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"pull\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"polarize\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"crush\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]],[\"b\",[\"o\",[[\"speed\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"shield\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"discharge\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]]]]],[\"ply\",8],[\"terrain\",[\"o\",[]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[[\"w:h1\",[\"o\",[[\"hasMoved\",true]]]],[\"b:e8\",[\"o\",[[\"hasMoved\",true]]]]]]],[\"team\",[\"o\",[[\"w\",[\"o\",[]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"e1\",\"w:e1\"],[\"h1\",\"w:h1\"],[\"e8\",\"b:e8\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",-1],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[[\"o\",[[\"color\",\"w\"],[\"text\",\"h1→h2\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",1]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"e8→e7\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",2]]],[\"o\",[[\"color\",\"w\"],[\"text\",\"h2→h1\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",3]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"e7→e8\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",4]]],[\"o\",[[\"color\",\"w\"],[\"text\",\"h1→h2\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",5]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"e8→e7\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",6]]],[\"o\",[[\"color\",\"w\"],[\"text\",\"h2→h1\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",7]]],[\"o\",[[\"color\",\"b\"],[\"text\",\"e7→e8\"],[\"type\",\"move\"],[\"bonus\",[\"u\"]],[\"ply\",8]]]]]],[\"last\",[\"o\",[[\"from\",\"e7\"],[\"to\",\"e8\"],[\"spell\",[\"u\"]]]]],[\"seen\",[\"a\",[[\"a\",[\"4k3/8/8/8/8/8/8/4K2R w - -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"4k3/8/8/8/8/8/7R/4K3 b - -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[[\\\"h2\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]],[\"a\",[\"8/4k3/8/8/8/8/7R/4K3 w - -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[[\\\"e7\\\",{\\\"hasMoved\\\":true}],[\\\"h2\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",2]],[\"a\",[\"8/4k3/8/8/8/8/8/4K2R b - -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[[\\\"e7\\\",{\\\"hasMoved\\\":true}],[\\\"h1\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",2]],[\"a\",[\"4k3/8/8/8/8/8/8/4K2R w - -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[[\\\"e8\\\",{\\\"hasMoved\\\":true}],[\\\"h1\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",2]],[\"a\",[\"4k3/8/8/8/8/8/7R/4K3 b - -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[[\\\"e8\\\",{\\\"hasMoved\\\":true}],[\\\"h2\\\",{\\\"hasMoved\\\":true}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]]]]]]]]",
+        "digest": "eb9d2421d0d9f308f5560a6b0b75ff74454f120fb85b51260710d0529e84a48c"
+      },
+      "entries": [
+        {
+          "version": 1,
+          "engineVersion": "0.14.3",
+          "seq": 1,
+          "seat": "w",
+          "actionId": "fixture-audit-0",
+          "intent": {
+            "kind": "move",
+            "from": "h1",
+            "to": "h2"
+          },
+          "beforeDigest": "83b52aa4645469a6c6ea97340ac8012509e036d6d976182a44477cd33082df13",
+          "afterDigest": "908d5f1d4f67408b4ceb27bcf3d61b2079c7eb4885cd7fc88d896dc1b3772b8d",
+          "bonus": false,
+          "visible": {
+            "seq": 1,
+            "seat": "w",
+            "kind": "move",
+            "bonus": false,
+            "ply": 1
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "h1",
+                  "id": "w:h1",
+                  "type": "r",
+                  "color": "w",
+                  "logicalKind": "r",
+                  "geometry": "Déplacement sur ses lignes libres.",
+                  "statuses": []
+                },
+                "after": {
+                  "square": "h2",
+                  "id": "w:h1",
+                  "type": "r",
+                  "color": "w",
+                  "logicalKind": "r",
+                  "geometry": "Déplacement sur ses lignes libres.",
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "w",
+                  "frame": "mag",
+                  "turn": 1,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "pull",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "polarize",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "crush",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "w",
+                  "frame": "mag",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "pull",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "polarize",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "crush",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.3",
+          "seq": 2,
+          "seat": "b",
+          "actionId": "fixture-audit-1",
+          "intent": {
+            "kind": "move",
+            "from": "e8",
+            "to": "e7"
+          },
+          "beforeDigest": "908d5f1d4f67408b4ceb27bcf3d61b2079c7eb4885cd7fc88d896dc1b3772b8d",
+          "afterDigest": "414cf3103a5f8580e7b0671bcb62f33058d38b6df8b6bd9fc96cb54fbf14a1e8",
+          "bonus": false,
+          "visible": {
+            "seq": 2,
+            "seat": "b",
+            "kind": "move",
+            "bonus": false,
+            "ply": 2
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "e8",
+                  "id": "b:e8",
+                  "type": "k",
+                  "color": "b",
+                  "logicalKind": "k",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "e7",
+                  "id": "b:e8",
+                  "type": "k",
+                  "color": "b",
+                  "logicalKind": "k",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "b",
+                  "frame": "volt",
+                  "turn": 1,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "speed",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "shield",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "discharge",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "b",
+                  "frame": "volt",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "speed",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "shield",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "discharge",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.3",
+          "seq": 3,
+          "seat": "w",
+          "actionId": "fixture-audit-2",
+          "intent": {
+            "kind": "move",
+            "from": "h2",
+            "to": "h1"
+          },
+          "beforeDigest": "414cf3103a5f8580e7b0671bcb62f33058d38b6df8b6bd9fc96cb54fbf14a1e8",
+          "afterDigest": "dba859d84854f33b2032e9976eb30d658c1cdf834f8211a5df7db84bb4462399",
+          "bonus": false,
+          "visible": {
+            "seq": 3,
+            "seat": "w",
+            "kind": "move",
+            "bonus": false,
+            "ply": 3
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "h2",
+                  "id": "w:h1",
+                  "type": "r",
+                  "color": "w",
+                  "logicalKind": "r",
+                  "geometry": "Déplacement sur ses lignes libres.",
+                  "statuses": []
+                },
+                "after": {
+                  "square": "h1",
+                  "id": "w:h1",
+                  "type": "r",
+                  "color": "w",
+                  "logicalKind": "r",
+                  "geometry": "Déplacement sur ses lignes libres.",
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "w",
+                  "frame": "mag",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "pull",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "polarize",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "crush",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "w",
+                  "frame": "mag",
+                  "turn": 3,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "pull",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "polarize",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "crush",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.3",
+          "seq": 4,
+          "seat": "b",
+          "actionId": "fixture-audit-3",
+          "intent": {
+            "kind": "move",
+            "from": "e7",
+            "to": "e8"
+          },
+          "beforeDigest": "dba859d84854f33b2032e9976eb30d658c1cdf834f8211a5df7db84bb4462399",
+          "afterDigest": "4b9b470059dd3ed4ca25488ba7f898593580eb69f4b34ce6e9e2d3a760575885",
+          "bonus": false,
+          "visible": {
+            "seq": 4,
+            "seat": "b",
+            "kind": "move",
+            "bonus": false,
+            "ply": 4
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "e7",
+                  "id": "b:e8",
+                  "type": "k",
+                  "color": "b",
+                  "logicalKind": "k",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "e8",
+                  "id": "b:e8",
+                  "type": "k",
+                  "color": "b",
+                  "logicalKind": "k",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "b",
+                  "frame": "volt",
+                  "turn": 2,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "speed",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "shield",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "discharge",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "b",
+                  "frame": "volt",
+                  "turn": 3,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "speed",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "shield",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "discharge",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.3",
+          "seq": 5,
+          "seat": "w",
+          "actionId": "fixture-audit-4",
+          "intent": {
+            "kind": "move",
+            "from": "h1",
+            "to": "h2"
+          },
+          "beforeDigest": "4b9b470059dd3ed4ca25488ba7f898593580eb69f4b34ce6e9e2d3a760575885",
+          "afterDigest": "f37aa7d29c1d54d6779d7158b43bbd91e7eb0f0a85f6b451bde448cb5257174f",
+          "bonus": false,
+          "visible": {
+            "seq": 5,
+            "seat": "w",
+            "kind": "move",
+            "bonus": false,
+            "ply": 5
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "h1",
+                  "id": "w:h1",
+                  "type": "r",
+                  "color": "w",
+                  "logicalKind": "r",
+                  "geometry": "Déplacement sur ses lignes libres.",
+                  "statuses": []
+                },
+                "after": {
+                  "square": "h2",
+                  "id": "w:h1",
+                  "type": "r",
+                  "color": "w",
+                  "logicalKind": "r",
+                  "geometry": "Déplacement sur ses lignes libres.",
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "w",
+                  "frame": "mag",
+                  "turn": 3,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "pull",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "polarize",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "crush",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "w",
+                  "frame": "mag",
+                  "turn": 4,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "pull",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "polarize",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "crush",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.3",
+          "seq": 6,
+          "seat": "b",
+          "actionId": "fixture-audit-5",
+          "intent": {
+            "kind": "move",
+            "from": "e8",
+            "to": "e7"
+          },
+          "beforeDigest": "f37aa7d29c1d54d6779d7158b43bbd91e7eb0f0a85f6b451bde448cb5257174f",
+          "afterDigest": "90dfe763bf484f79ba34a154d4213254c6418372587a8aa0ad9fb4970475d9ca",
+          "bonus": false,
+          "visible": {
+            "seq": 6,
+            "seat": "b",
+            "kind": "move",
+            "bonus": false,
+            "ply": 6
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "e8",
+                  "id": "b:e8",
+                  "type": "k",
+                  "color": "b",
+                  "logicalKind": "k",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "e7",
+                  "id": "b:e8",
+                  "type": "k",
+                  "color": "b",
+                  "logicalKind": "k",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "b",
+                  "frame": "volt",
+                  "turn": 3,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "speed",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "shield",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "discharge",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "b",
+                  "frame": "volt",
+                  "turn": 4,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "speed",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "shield",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "discharge",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.3",
+          "seq": 7,
+          "seat": "w",
+          "actionId": "fixture-audit-6",
+          "intent": {
+            "kind": "move",
+            "from": "h2",
+            "to": "h1"
+          },
+          "beforeDigest": "90dfe763bf484f79ba34a154d4213254c6418372587a8aa0ad9fb4970475d9ca",
+          "afterDigest": "23ba020c7be7aef65e88b2f964bd217d33a86860f6c8b4385b103257b3aabafd",
+          "bonus": false,
+          "visible": {
+            "seq": 7,
+            "seat": "w",
+            "kind": "move",
+            "bonus": false,
+            "ply": 7
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "h2",
+                  "id": "w:h1",
+                  "type": "r",
+                  "color": "w",
+                  "logicalKind": "r",
+                  "geometry": "Déplacement sur ses lignes libres.",
+                  "statuses": []
+                },
+                "after": {
+                  "square": "h1",
+                  "id": "w:h1",
+                  "type": "r",
+                  "color": "w",
+                  "logicalKind": "r",
+                  "geometry": "Déplacement sur ses lignes libres.",
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "w",
+                  "frame": "mag",
+                  "turn": 4,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "pull",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "polarize",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "crush",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "w",
+                  "frame": "mag",
+                  "turn": 5,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "pull",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "polarize",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "crush",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": 1,
+          "engineVersion": "0.14.3",
+          "seq": 8,
+          "seat": "b",
+          "actionId": "fixture-audit-7",
+          "intent": {
+            "kind": "move",
+            "from": "e7",
+            "to": "e8"
+          },
+          "beforeDigest": "23ba020c7be7aef65e88b2f964bd217d33a86860f6c8b4385b103257b3aabafd",
+          "afterDigest": "eb9d2421d0d9f308f5560a6b0b75ff74454f120fb85b51260710d0529e84a48c",
+          "bonus": false,
+          "visible": {
+            "seq": 8,
+            "seat": "b",
+            "kind": "move",
+            "bonus": false,
+            "ply": 8
+          },
+          "outcome": null,
+          "changes": {
+            "pieces": [
+              {
+                "before": {
+                  "square": "e7",
+                  "id": "b:e8",
+                  "type": "k",
+                  "color": "b",
+                  "logicalKind": "k",
+                  "geometry": null,
+                  "statuses": []
+                },
+                "after": {
+                  "square": "e8",
+                  "id": "b:e8",
+                  "type": "k",
+                  "color": "b",
+                  "logicalKind": "k",
+                  "geometry": null,
+                  "statuses": []
+                }
+              }
+            ],
+            "terrain": [],
+            "offboard": [],
+            "players": [
+              {
+                "before": {
+                  "seat": "b",
+                  "frame": "volt",
+                  "turn": 4,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "speed",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "shield",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "discharge",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                },
+                "after": {
+                  "seat": "b",
+                  "frame": "volt",
+                  "turn": 5,
+                  "kit": 3,
+                  "spells": [
+                    {
+                      "id": "speed",
+                      "remaining": 3,
+                      "maxCharges": 3,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "shield",
+                      "remaining": 2,
+                      "maxCharges": 2,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    },
+                    {
+                      "id": "discharge",
+                      "remaining": 1,
+                      "maxCharges": 1,
+                      "wait": 0,
+                      "unlockWait": 0,
+                      "lockedShop": false,
+                      "disabled": false,
+                      "bonus": false,
+                      "free": false,
+                      "restraintBlocked": false
+                    }
+                  ],
+                  "resources": [],
+                  "challenge": null,
+                  "decrees": [],
+                  "grave": []
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "match": {
+        "schema": "echiquier.ai-replay.match",
+        "schemaVersion": 1,
+        "engineVersion": "0.14.3",
+        "codecVersion": 1,
+        "matchId": "audit-020-baseline-0143-repetition",
+        "mode": "cpu",
+        "track": "discovery",
+        "status": "interrupted",
+        "startedAt": "2026-12-28T22:39:00.000Z",
+        "updatedAt": "2026-12-28T22:39:00.000Z",
+        "initial": {
+          "frames": {
+            "w": "mag",
+            "b": "volt"
+          },
+          "rapid": true,
+          "kitLevels": {
+            "w": 3,
+            "b": 3
+          },
+          "rngSeed": 42,
+          "fen": "4k3/8/8/8/8/8/8/4K2R w - - 0 1",
+          "customFen": true,
+          "stateHash": "83b52aa4645469a6c6ea97340ac8012509e036d6d976182a44477cd33082df13"
+        },
+        "actions": [
+          {
+            "seq": 1,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "h1",
+              "to": "h2"
+            },
+            "bonus": false,
+            "ply": 1,
+            "turns": {
+              "w": 1,
+              "b": 0
+            },
+            "fen": "4k3/8/8/8/8/8/7R/4K3 b - - 1 1",
+            "rollIndex": 0,
+            "stateHash": "908d5f1d4f67408b4ceb27bcf3d61b2079c7eb4885cd7fc88d896dc1b3772b8d"
+          },
+          {
+            "seq": 2,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "e8",
+              "to": "e7"
+            },
+            "bonus": false,
+            "ply": 2,
+            "turns": {
+              "w": 1,
+              "b": 1
+            },
+            "fen": "8/4k3/8/8/8/8/7R/4K3 w - - 2 2",
+            "rollIndex": 0,
+            "stateHash": "414cf3103a5f8580e7b0671bcb62f33058d38b6df8b6bd9fc96cb54fbf14a1e8"
+          },
+          {
+            "seq": 3,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "h2",
+              "to": "h1"
+            },
+            "bonus": false,
+            "ply": 3,
+            "turns": {
+              "w": 2,
+              "b": 1
+            },
+            "fen": "8/4k3/8/8/8/8/8/4K2R b - - 3 2",
+            "rollIndex": 0,
+            "stateHash": "dba859d84854f33b2032e9976eb30d658c1cdf834f8211a5df7db84bb4462399"
+          },
+          {
+            "seq": 4,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "e7",
+              "to": "e8"
+            },
+            "bonus": false,
+            "ply": 4,
+            "turns": {
+              "w": 2,
+              "b": 2
+            },
+            "fen": "4k3/8/8/8/8/8/8/4K2R w - - 4 3",
+            "rollIndex": 0,
+            "stateHash": "4b9b470059dd3ed4ca25488ba7f898593580eb69f4b34ce6e9e2d3a760575885"
+          },
+          {
+            "seq": 5,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "h1",
+              "to": "h2"
+            },
+            "bonus": false,
+            "ply": 5,
+            "turns": {
+              "w": 3,
+              "b": 2
+            },
+            "fen": "4k3/8/8/8/8/8/7R/4K3 b - - 5 3",
+            "rollIndex": 0,
+            "stateHash": "f37aa7d29c1d54d6779d7158b43bbd91e7eb0f0a85f6b451bde448cb5257174f"
+          },
+          {
+            "seq": 6,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "e8",
+              "to": "e7"
+            },
+            "bonus": false,
+            "ply": 6,
+            "turns": {
+              "w": 3,
+              "b": 3
+            },
+            "fen": "8/4k3/8/8/8/8/7R/4K3 w - - 6 4",
+            "rollIndex": 0,
+            "stateHash": "90dfe763bf484f79ba34a154d4213254c6418372587a8aa0ad9fb4970475d9ca"
+          },
+          {
+            "seq": 7,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "h2",
+              "to": "h1"
+            },
+            "bonus": false,
+            "ply": 7,
+            "turns": {
+              "w": 4,
+              "b": 3
+            },
+            "fen": "8/4k3/8/8/8/8/8/4K2R b - - 7 4",
+            "rollIndex": 0,
+            "stateHash": "23ba020c7be7aef65e88b2f964bd217d33a86860f6c8b4385b103257b3aabafd"
+          },
+          {
+            "seq": 8,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "e7",
+              "to": "e8"
+            },
+            "bonus": false,
+            "ply": 8,
+            "turns": {
+              "w": 4,
+              "b": 4
+            },
+            "fen": "4k3/8/8/8/8/8/8/4K2R w - - 8 5",
+            "rollIndex": 0,
+            "stateHash": "eb9d2421d0d9f308f5560a6b0b75ff74454f120fb85b51260710d0529e84a48c"
+          }
+        ],
+        "result": null
+      }
+    }
+  ],
+  "aiStore": {
+    "schema": "echiquier.ai-replay.store",
+    "schemaVersion": 1,
+    "matches": [
+      {
+        "schema": "echiquier.ai-replay.match",
+        "schemaVersion": 1,
+        "engineVersion": "0.14.3",
+        "codecVersion": 1,
+        "matchId": "audit-020-baseline-0143-repetition",
+        "mode": "cpu",
+        "track": "discovery",
+        "status": "interrupted",
+        "startedAt": "2026-12-28T22:39:00.000Z",
+        "updatedAt": "2026-12-28T22:39:00.000Z",
+        "initial": {
+          "frames": {
+            "w": "mag",
+            "b": "volt"
+          },
+          "rapid": true,
+          "kitLevels": {
+            "w": 3,
+            "b": 3
+          },
+          "rngSeed": 42,
+          "fen": "4k3/8/8/8/8/8/8/4K2R w - - 0 1",
+          "customFen": true,
+          "stateHash": "83b52aa4645469a6c6ea97340ac8012509e036d6d976182a44477cd33082df13"
+        },
+        "actions": [
+          {
+            "seq": 1,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "h1",
+              "to": "h2"
+            },
+            "bonus": false,
+            "ply": 1,
+            "turns": {
+              "w": 1,
+              "b": 0
+            },
+            "fen": "4k3/8/8/8/8/8/7R/4K3 b - - 1 1",
+            "rollIndex": 0,
+            "stateHash": "908d5f1d4f67408b4ceb27bcf3d61b2079c7eb4885cd7fc88d896dc1b3772b8d"
+          },
+          {
+            "seq": 2,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "e8",
+              "to": "e7"
+            },
+            "bonus": false,
+            "ply": 2,
+            "turns": {
+              "w": 1,
+              "b": 1
+            },
+            "fen": "8/4k3/8/8/8/8/7R/4K3 w - - 2 2",
+            "rollIndex": 0,
+            "stateHash": "414cf3103a5f8580e7b0671bcb62f33058d38b6df8b6bd9fc96cb54fbf14a1e8"
+          },
+          {
+            "seq": 3,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "h2",
+              "to": "h1"
+            },
+            "bonus": false,
+            "ply": 3,
+            "turns": {
+              "w": 2,
+              "b": 1
+            },
+            "fen": "8/4k3/8/8/8/8/8/4K2R b - - 3 2",
+            "rollIndex": 0,
+            "stateHash": "dba859d84854f33b2032e9976eb30d658c1cdf834f8211a5df7db84bb4462399"
+          },
+          {
+            "seq": 4,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "e7",
+              "to": "e8"
+            },
+            "bonus": false,
+            "ply": 4,
+            "turns": {
+              "w": 2,
+              "b": 2
+            },
+            "fen": "4k3/8/8/8/8/8/8/4K2R w - - 4 3",
+            "rollIndex": 0,
+            "stateHash": "4b9b470059dd3ed4ca25488ba7f898593580eb69f4b34ce6e9e2d3a760575885"
+          },
+          {
+            "seq": 5,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "h1",
+              "to": "h2"
+            },
+            "bonus": false,
+            "ply": 5,
+            "turns": {
+              "w": 3,
+              "b": 2
+            },
+            "fen": "4k3/8/8/8/8/8/7R/4K3 b - - 5 3",
+            "rollIndex": 0,
+            "stateHash": "f37aa7d29c1d54d6779d7158b43bbd91e7eb0f0a85f6b451bde448cb5257174f"
+          },
+          {
+            "seq": 6,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "e8",
+              "to": "e7"
+            },
+            "bonus": false,
+            "ply": 6,
+            "turns": {
+              "w": 3,
+              "b": 3
+            },
+            "fen": "8/4k3/8/8/8/8/7R/4K3 w - - 6 4",
+            "rollIndex": 0,
+            "stateHash": "90dfe763bf484f79ba34a154d4213254c6418372587a8aa0ad9fb4970475d9ca"
+          },
+          {
+            "seq": 7,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "h2",
+              "to": "h1"
+            },
+            "bonus": false,
+            "ply": 7,
+            "turns": {
+              "w": 4,
+              "b": 3
+            },
+            "fen": "8/4k3/8/8/8/8/8/4K2R b - - 7 4",
+            "rollIndex": 0,
+            "stateHash": "23ba020c7be7aef65e88b2f964bd217d33a86860f6c8b4385b103257b3aabafd"
+          },
+          {
+            "seq": 8,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "e7",
+              "to": "e8"
+            },
+            "bonus": false,
+            "ply": 8,
+            "turns": {
+              "w": 4,
+              "b": 4
+            },
+            "fen": "4k3/8/8/8/8/8/8/4K2R w - - 8 5",
+            "rollIndex": 0,
+            "stateHash": "eb9d2421d0d9f308f5560a6b0b75ff74454f120fb85b51260710d0529e84a48c"
+          }
+        ],
+        "result": null
+      }
+    ]
+  },
+  "aiBundle": {
+    "schema": "echiquier.ai-replay.bundle",
+    "schemaVersion": 1,
+    "engineVersion": "0.14.3",
+    "exportedAt": "2026-12-28T22:39:00.000Z",
+    "matchCount": 1,
+    "verificationScope": "same-engine-replay",
+    "proofNote": "Vérifie l’absence de divergence par rejeu strict dans le même moteur (0.14.3) ; ne constitue pas une preuve indépendante de légalité externe ni une garantie anti-triche.",
+    "matches": [
+      {
+        "schema": "echiquier.ai-replay.match",
+        "schemaVersion": 1,
+        "engineVersion": "0.14.3",
+        "codecVersion": 1,
+        "matchId": "audit-020-baseline-0143-repetition",
+        "mode": "cpu",
+        "track": "discovery",
+        "status": "interrupted",
+        "startedAt": "2026-12-28T22:39:00.000Z",
+        "updatedAt": "2026-12-28T22:39:00.000Z",
+        "initial": {
+          "frames": {
+            "w": "mag",
+            "b": "volt"
+          },
+          "rapid": true,
+          "kitLevels": {
+            "w": 3,
+            "b": 3
+          },
+          "rngSeed": 42,
+          "fen": "4k3/8/8/8/8/8/8/4K2R w - - 0 1",
+          "customFen": true,
+          "stateHash": "83b52aa4645469a6c6ea97340ac8012509e036d6d976182a44477cd33082df13"
+        },
+        "actions": [
+          {
+            "seq": 1,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "h1",
+              "to": "h2"
+            },
+            "bonus": false,
+            "ply": 1,
+            "turns": {
+              "w": 1,
+              "b": 0
+            },
+            "fen": "4k3/8/8/8/8/8/7R/4K3 b - - 1 1",
+            "rollIndex": 0,
+            "stateHash": "908d5f1d4f67408b4ceb27bcf3d61b2079c7eb4885cd7fc88d896dc1b3772b8d"
+          },
+          {
+            "seq": 2,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "e8",
+              "to": "e7"
+            },
+            "bonus": false,
+            "ply": 2,
+            "turns": {
+              "w": 1,
+              "b": 1
+            },
+            "fen": "8/4k3/8/8/8/8/7R/4K3 w - - 2 2",
+            "rollIndex": 0,
+            "stateHash": "414cf3103a5f8580e7b0671bcb62f33058d38b6df8b6bd9fc96cb54fbf14a1e8"
+          },
+          {
+            "seq": 3,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "h2",
+              "to": "h1"
+            },
+            "bonus": false,
+            "ply": 3,
+            "turns": {
+              "w": 2,
+              "b": 1
+            },
+            "fen": "8/4k3/8/8/8/8/8/4K2R b - - 3 2",
+            "rollIndex": 0,
+            "stateHash": "dba859d84854f33b2032e9976eb30d658c1cdf834f8211a5df7db84bb4462399"
+          },
+          {
+            "seq": 4,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "e7",
+              "to": "e8"
+            },
+            "bonus": false,
+            "ply": 4,
+            "turns": {
+              "w": 2,
+              "b": 2
+            },
+            "fen": "4k3/8/8/8/8/8/8/4K2R w - - 4 3",
+            "rollIndex": 0,
+            "stateHash": "4b9b470059dd3ed4ca25488ba7f898593580eb69f4b34ce6e9e2d3a760575885"
+          },
+          {
+            "seq": 5,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "h1",
+              "to": "h2"
+            },
+            "bonus": false,
+            "ply": 5,
+            "turns": {
+              "w": 3,
+              "b": 2
+            },
+            "fen": "4k3/8/8/8/8/8/7R/4K3 b - - 5 3",
+            "rollIndex": 0,
+            "stateHash": "f37aa7d29c1d54d6779d7158b43bbd91e7eb0f0a85f6b451bde448cb5257174f"
+          },
+          {
+            "seq": 6,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "e8",
+              "to": "e7"
+            },
+            "bonus": false,
+            "ply": 6,
+            "turns": {
+              "w": 3,
+              "b": 3
+            },
+            "fen": "8/4k3/8/8/8/8/7R/4K3 w - - 6 4",
+            "rollIndex": 0,
+            "stateHash": "90dfe763bf484f79ba34a154d4213254c6418372587a8aa0ad9fb4970475d9ca"
+          },
+          {
+            "seq": 7,
+            "seat": "w",
+            "actor": "human",
+            "intent": {
+              "kind": "move",
+              "from": "h2",
+              "to": "h1"
+            },
+            "bonus": false,
+            "ply": 7,
+            "turns": {
+              "w": 4,
+              "b": 3
+            },
+            "fen": "8/4k3/8/8/8/8/8/4K2R b - - 7 4",
+            "rollIndex": 0,
+            "stateHash": "23ba020c7be7aef65e88b2f964bd217d33a86860f6c8b4385b103257b3aabafd"
+          },
+          {
+            "seq": 8,
+            "seat": "b",
+            "actor": "cpu",
+            "intent": {
+              "kind": "move",
+              "from": "e7",
+              "to": "e8"
+            },
+            "bonus": false,
+            "ply": 8,
+            "turns": {
+              "w": 4,
+              "b": 4
+            },
+            "fen": "4k3/8/8/8/8/8/8/4K2R w - - 8 5",
+            "rollIndex": 0,
+            "stateHash": "eb9d2421d0d9f308f5560a6b0b75ff74454f120fb85b51260710d0529e84a48c"
+          }
+        ],
+        "result": null
+      }
+    ]
+  }
+}

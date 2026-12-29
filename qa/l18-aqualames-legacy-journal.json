@@ -1,0 +1,293 @@
+{
+  "initial": "[\"echiquier.private-state\",1,\"0.14.1\",[\"o\",[[\"fen\",\"7k/8/3r4/8/8/3Q4/8/K7 w - - 0 1\"],[\"rapid\",true],[\"kitLevels\",[\"o\",[[\"w\",3],[\"b\",3]]]],[\"rngSeed\",123],[\"rollIndex\",0],[\"frames\",[\"o\",[[\"w\",\"yareli\"],[\"b\",\"volt\"]]]],[\"turns\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"slots\",[\"o\",[[\"w\",[\"o\",[[\"seasnares\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"aquablades\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"riptide\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]],[\"b\",[\"o\",[[\"speed\",[\"o\",[[\"remaining\",3],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"shield\",[\"o\",[[\"remaining\",2],[\"readyAt\",0],[\"unlockAt\",0]]]],[\"discharge\",[\"o\",[[\"remaining\",1],[\"readyAt\",0],[\"unlockAt\",0]]]]]]]]]],[\"ply\",0],[\"terrain\",[\"o\",[]]],[\"offboard\",[\"o\",[]]],[\"fx\",[\"o\",[[\"w:d3\",[\"o\",[[\"special\",\"merulina\"]]]]]]],[\"team\",[\"o\",[[\"w\",[\"o\",[]]],[\"b\",[\"o\",[]]]]]],[\"corrosion\",[\"o\",[]]],[\"frozen\",[\"o\",[]]],[\"ids\",[\"o\",[[\"h8\",\"b:h8\"],[\"d6\",\"b:d6\"],[\"d3\",\"w:d3\"],[\"a1\",\"w:a1\"]]]],[\"grave\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"burned\",[\"o\",[[\"w\",[\"a\",[]]],[\"b\",[\"a\",[]]]]]],[\"flames\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonus\",[\"o\",[[\"w\",0],[\"b\",0]]]],[\"bonusAt\",[\"o\",[[\"w\",-1],[\"b\",-1]]]],[\"stun\",null],[\"log\",[\"a\",[]]],[\"last\",null],[\"seen\",[\"a\",[[\"a\",[\"7k/8/3r4/8/8/3Q4/8/K7 w - -|3:0,2:0,1:0,3:0,2:0,1:0|[[],[[\\\"d3\\\",{\\\"special\\\":\\\"merulina\\\"}]],[{},{}],[],[],[],null,null,{\\\"w\\\":0,\\\"b\\\":0},{\\\"w\\\":0,\\\"b\\\":0},false,false,{\\\"w\\\":[],\\\"b\\\":[]},{\\\"w\\\":[],\\\"b\\\":[]},[]]\",1]]]]]]]]",
+  "entries": [
+    {
+      "version": 1,
+      "engineVersion": "0.14.1",
+      "seq": 1,
+      "seat": "w",
+      "actionId": "aqua-test-cast",
+      "intent": {
+        "kind": "spell",
+        "spellId": "aquablades",
+        "from": "d3",
+        "to": "d3"
+      },
+      "beforeDigest": "5a7b66801b5097ec4eaf755529975b36f5ff38ad98883a43417d44b84d1e3e6b",
+      "afterDigest": "a27b1794fb78b580b040f484ed20275aa53adc770e522a86f2e20b37e2296930",
+      "bonus": false,
+      "visible": {
+        "seq": 1,
+        "seat": "w",
+        "kind": "spell",
+        "spellId": "aquablades",
+        "bonus": false,
+        "ply": 1
+      },
+      "outcome": null,
+      "changes": {
+        "pieces": [],
+        "terrain": [],
+        "offboard": [],
+        "players": [
+          {
+            "before": {
+              "seat": "w",
+              "frame": "yareli",
+              "turn": 1,
+              "kit": 3,
+              "spells": [
+                {
+                  "id": "seasnares",
+                  "remaining": 3,
+                  "maxCharges": 3,
+                  "wait": 0,
+                  "unlockWait": 0,
+                  "lockedShop": false,
+                  "disabled": false,
+                  "bonus": false,
+                  "free": false,
+                  "restraintBlocked": false
+                },
+                {
+                  "id": "aquablades",
+                  "remaining": 2,
+                  "maxCharges": 2,
+                  "wait": 0,
+                  "unlockWait": 0,
+                  "lockedShop": false,
+                  "disabled": false,
+                  "bonus": false,
+                  "free": false,
+                  "restraintBlocked": false
+                },
+                {
+                  "id": "riptide",
+                  "remaining": 1,
+                  "maxCharges": 1,
+                  "wait": 0,
+                  "unlockWait": 0,
+                  "lockedShop": false,
+                  "disabled": false,
+                  "bonus": false,
+                  "free": false,
+                  "restraintBlocked": false
+                }
+              ],
+              "resources": [],
+              "challenge": null,
+              "decrees": [],
+              "grave": []
+            },
+            "after": {
+              "seat": "w",
+              "frame": "yareli",
+              "turn": 2,
+              "kit": 3,
+              "spells": [
+                {
+                  "id": "seasnares",
+                  "remaining": 3,
+                  "maxCharges": 3,
+                  "wait": 0,
+                  "unlockWait": 0,
+                  "lockedShop": false,
+                  "disabled": false,
+                  "bonus": false,
+                  "free": false,
+                  "restraintBlocked": false
+                },
+                {
+                  "id": "aquablades",
+                  "remaining": 1,
+                  "maxCharges": 2,
+                  "wait": 4,
+                  "unlockWait": 0,
+                  "lockedShop": false,
+                  "disabled": false,
+                  "bonus": false,
+                  "free": false,
+                  "restraintBlocked": false
+                },
+                {
+                  "id": "riptide",
+                  "remaining": 1,
+                  "maxCharges": 1,
+                  "wait": 0,
+                  "unlockWait": 0,
+                  "lockedShop": false,
+                  "disabled": false,
+                  "bonus": false,
+                  "free": false,
+                  "restraintBlocked": false
+                }
+              ],
+              "resources": [],
+              "challenge": null,
+              "decrees": [],
+              "grave": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": 1,
+      "engineVersion": "0.14.1",
+      "seq": 2,
+      "seat": "b",
+      "actionId": "aqua-test-arrive",
+      "intent": {
+        "kind": "move",
+        "from": "d6",
+        "to": "d4"
+      },
+      "beforeDigest": "a27b1794fb78b580b040f484ed20275aa53adc770e522a86f2e20b37e2296930",
+      "afterDigest": "bd9ea7edb7cdfb0542bd5c04ba0754049614fe16bf6d003edc6641c40bd786bc",
+      "bonus": false,
+      "visible": {
+        "seq": 2,
+        "seat": "b",
+        "kind": "move",
+        "bonus": false,
+        "ply": 2
+      },
+      "outcome": null,
+      "changes": {
+        "pieces": [
+          {
+            "before": {
+              "square": "d6",
+              "id": "b:d6",
+              "type": "r",
+              "color": "b",
+              "logicalKind": "r",
+              "geometry": "Déplacement sur ses lignes libres.",
+              "statuses": []
+            },
+            "after": {
+              "square": "d4",
+              "id": "b:d6",
+              "type": "r",
+              "color": "b",
+              "logicalKind": "r",
+              "geometry": "Déplacement sur ses lignes libres.",
+              "statuses": [
+                {
+                  "kind": "disarm",
+                  "icon": "⊘",
+                  "label": "Capture interdite",
+                  "turns": 1,
+                  "count": null,
+                  "rule": "Ne peut pas capturer pendant cet effet, sauf immunité ; conserve sa carte d’attaques."
+                }
+              ]
+            }
+          }
+        ],
+        "terrain": [],
+        "offboard": [],
+        "players": [
+          {
+            "before": {
+              "seat": "b",
+              "frame": "volt",
+              "turn": 1,
+              "kit": 3,
+              "spells": [
+                {
+                  "id": "speed",
+                  "remaining": 3,
+                  "maxCharges": 3,
+                  "wait": 0,
+                  "unlockWait": 0,
+                  "lockedShop": false,
+                  "disabled": false,
+                  "bonus": false,
+                  "free": false,
+                  "restraintBlocked": false
+                },
+                {
+                  "id": "shield",
+                  "remaining": 2,
+                  "maxCharges": 2,
+                  "wait": 0,
+                  "unlockWait": 0,
+                  "lockedShop": false,
+                  "disabled": false,
+                  "bonus": false,
+                  "free": false,
+                  "restraintBlocked": false
+                },
+                {
+                  "id": "discharge",
+                  "remaining": 1,
+                  "maxCharges": 1,
+                  "wait": 0,
+                  "unlockWait": 0,
+                  "lockedShop": false,
+                  "disabled": false,
+                  "bonus": false,
+                  "free": false,
+                  "restraintBlocked": false
+                }
+              ],
+              "resources": [],
+              "challenge": null,
+              "decrees": [],
+              "grave": []
+            },
+            "after": {
+              "seat": "b",
+              "frame": "volt",
+              "turn": 2,
+              "kit": 3,
+              "spells": [
+                {
+                  "id": "speed",
+                  "remaining": 3,
+                  "maxCharges": 3,
+                  "wait": 0,
+                  "unlockWait": 0,
+                  "lockedShop": false,
+                  "disabled": false,
+                  "bonus": false,
+                  "free": false,
+                  "restraintBlocked": false
+                },
+                {
+                  "id": "shield",
+                  "remaining": 2,
+                  "maxCharges": 2,
+                  "wait": 0,
+                  "unlockWait": 0,
+                  "lockedShop": false,
+                  "disabled": false,
+                  "bonus": false,
+                  "free": false,
+                  "restraintBlocked": false
+                },
+                {
+                  "id": "discharge",
+                  "remaining": 1,
+                  "maxCharges": 1,
+                  "wait": 0,
+                  "unlockWait": 0,
+                  "lockedShop": false,
+                  "disabled": false,
+                  "bonus": false,
+                  "free": false,
+                  "restraintBlocked": false
+                }
+              ],
+              "resources": [],
+              "challenge": null,
+              "decrees": [],
+              "grave": []
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

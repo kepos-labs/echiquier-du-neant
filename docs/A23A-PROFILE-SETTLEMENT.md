@@ -1,0 +1,18 @@
+# A23a – Règlement de progression après remplacement du profil
+
+> **Décision de sortie 0.17 (A23f)** : export seul. Import UI retiré jusqu’à 0.17.1 après reproduction d’une perte de registre malgré ordre Web Locks vérifié. Le présent document décrit le candidat A19/A23a historique, pas une capacité disponible en 0.17. Voir [garde de sortie A23f](A23F-EXPORT-ONLY-RELEASE.md).
+
+Cas A22 reproduit : un duel Progression lancé avec un kit possédé dans un onglet peut se terminer après import d'un profil différent dans un autre. Avant A23a, le règlement ajoutait une ligne à un registre n'ayant plus la Warframe, ou accordait un montant d'affinité incohérent après rétrogradation du kit. Le profil pouvait ensuite devenir non exportable.
+
+## Correction
+
+- Au lancement, associer au match un instantané JSON du profil lu, uniquement en mémoire (WeakMap). Au règlement, lire la valeur locale actuelle dans la transaction et refuser si différente de l'instantané, y compris si le kit reste identique. Un événement storage observant une divergence depuis l'instantané rend l'invalidation persistante pour ce match. Un événement ancien qui aboutit à l'instantané n'invalide pas une nouvelle partie.
+- Une partie invalidée peut se terminer normalement mais ne rapporte aucun Vestige, affinité, contrat ni ligne de registre. Message explicite et pas de bouton Réessayer ; un nouveau duel repart du profil actuel. Les reçus précédemment présents restent idempotents. Les erreurs de quota/stockage non liées à un changement de profil conservent le retry. Le redémarrage du duel est désactivé pendant le règlement asynchrone.
+- Les quatre écritures de l'application (achat, renouvellement, règlement, import) passent par le même Web Lock exclusif à l'origine. Une importation en attente puis un règlement en attente sont sérialisés ; le second lit le contenu effectivement validé par le premier. L'import vérifie toujours son ancien snapshot ; le store relit aussi les octets bruts immédiatement avant setItem. Pas de changement du schéma, du moteur, de la logique des récompenses ou du format A19.
+- En absence de Web Locks, le contrôle optimiste avant écriture reste actif mais ne constitue pas un compare-and-swap atomique. Un onglet exécutant l'ancien code, une modification directe du stockage ou un navigateur sans Web Locks n'est pas protégé par le verrou coopératif. Une modification puis restauration identique non observée ne peut pas être distinguée sans identifiant persistant ; elle ne mélange cependant pas deux profils différents à l'instant du règlement. Fermer les anciens onglets du jeu avant mise à jour, pas de garantie multi-origine ni anti-triche. Ce correctif prévient la corruption future, ne modifie pas les profils déjà corrompus.
+
+## Validation
+
+- node --test qa/profile-settlement.test.mjs : cas frame retirée, kit rétrogradé, retry/idempotence, écriture concurrente simulée juste avant setItem, remplacement puis restauration observée et ancien événement ignoré. Inclus dans npm test.
+- node qa/profile-settlement-browser.test.mjs : deux vrais onglets Chrome dans un profil temporaire, origine loopback, fichier importé par UI réelle. Cas frame retirée avec storage event bloqué ; cas kit rétrogradé avec Web Lock contrôlé et deux écritures concurrentes en attente, import en premier. Registre importé inchangé octet pour octet, export possible et message terminal. Ordre inverse : règlement légitime en premier, aperçu de l’import devenu périmé refusé ; registre crédité préservé. Reproduction rouge avant correction.
+- node qa/shop-overlay.test.mjs et node qa/browser.test.mjs : flux A19, achat, progression normale et récompense ; assertions attendent les états confirmés plutôt que de présumer une écriture synchrone.

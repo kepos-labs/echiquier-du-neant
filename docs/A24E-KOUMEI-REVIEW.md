@@ -1,0 +1,23 @@
+# A24e — Contre-audit Koumei V2 intégré (base 6af1476)
+
+Périmètre : état intégré Alpha 0.17, A20b + revanche A15b + relay A21 + changements A23. Tests synthétiques locaux, aucun salon réel, VPS, publication ou secret externe.
+
+## Deux défauts de validation structurelle reproduits et corrigés
+
+Un snapshot V2 **privé corrompu** pouvait supprimer les dés d'un Omikuji déjà commis, abaisser `rollIndex` et ajuster la clé courante de répétition : le canonical était encore accepté, et la prochaine action du même siège lisait de nouveau la première ligne déjà utilisée. De même, changer le `rewardSeed`, le type de défi ou son échéance dans le canonical actif, avec une clé de répétition cohérente, était accepté et pouvait changer le futur décret du défi. Ce n'est pas une exploitation HTTP démontrée : aucun endpoint ne reçoit de snapshot, et stockage/arbitre demeurent la frontière de confiance. Le rejeu complet de l'ancien journal aurait détecté une divergence. Le défaut était le manque de validation **au chargement** de l'état courant.
+
+Correction ciblée `match-schema.mjs` pour V2 uniquement : les vrais pouvoirs de Koumei doivent avoir exactement une entrée de dés, sans bonus ; seules ces entrées ont le droit de porter des dés. Les charges restantes correspondent aux casts commis du siège (3+2+1, aucune recharge propre de charge). Tout défi encore actif correspond à son dernier Omikuji non Béni, à la ligne du bon siège, à son identifiant, sa récompense et sa véritable échéance ; un défi échu n'est pas actif. Les règles de jeu, le RNG, l'UI, les snapshots legacy/V1 et le format du codec ne sont pas modifiés. Ce contrôle structurel ne constitue pas une preuve d'authenticité face à un administrateur capable de réécrire tous les états et journaux.
+
+RED : deux assertions manquaient une exception sur l'intégration 6af1476. GREEN : `qa/koumei-corruption-audit.test.mjs` vérifie les cas ci-dessus, rejet d'une fausse charge et d'un ID de pouvoir étranger, bonne récompense différée, replay, mélange V1/V2 refusé. Un miroir synthétique à tape fixe consomme **les douze charges réelles en 23 actions**, passé en canonical/replay : index de chaque siège et dés exacts, fin de défi normale et nouvelles parties toujours jouables après épuisement.
+
+## Contre-audit combiné des interfaces
+
+`qa/koumei-relay-review.test.mjs` : chainage **local** Pages → binding simulé → Worker → vrai HTTP/SQLite arbitre. Quarante requêtes synthétiques : deux Koumei sur origines différentes, erreurs d'authentification/version/seq/commande/intent/tentative d'injection de tape sans fuite et sans mutation canonique, idempotence et conflit, deux casts exacts, replay. Nulle, consentement et redémarrage avec activation désactivée : rematch consenti dans le même salon, nouvelle bande, index zéro, ancien journal vidé, anciens coups stale, duplication du consentement sans régénération. Le roster initial 67 est conservé dans le salon, le nouveau salon est 66 et refuse Koumei. Expiration exacte des parties finies, y compris après retrait d'un consentement à T+14 min ; lors du nettoyage, room/receipts/journal sont supprimés ensemble. Les réponses et erreurs traversant les deux hops n'exposent ni tape/seed/digest/récompense privée/actionId, ni jeton de siège hors admission, ni cookies/Location/CORS/en-têtes de confiance.
+
+La pause globale de **création** n'interdit volontairement pas une revanche consentie d'un ancien salon fini. Il faut donc exiger un drain total incluant *finished*, pas seulement *playing/lobby*. Le test le démontre, conformément à A15b et à la procédure A24d ; il n'y a pas de restauration de DB sur des parties conservées. Pas de garantie rollback vers le vieux binaire avec des snapshots V2 non expirés. A21 est un relais local testé, pas la preuve du comportement Cloudflare réel.
+
+Mesure instantanée du processus de test local (40 requêtes mixtes) : RSS 133 MiB ; ce n'est pas un pic isolé, ni une garantie de charge. La recette ARM séparée de l'intégration a vu quatre salles/huit sièges Koumei à 146 MiB déclarés par le processus test ; pas de validation de toutes les parties possibles, configurations ou réseaux. Aucun budget d'abonnement, coût ou limite du cloud modifié.
+
+## Verdict
+
+GO technique ciblé pour V2 **après intégration du correctif** et relance du lot final. HOLD pour une publication non autorisée, une migration avec salon conservé, ou une promesse de sécurité absolue (serveur de confiance, indice du jet courant volontairement admis, pas de test WAN réel). Conserver le contrat export-only/absence d'identité du reste de l'intégration, garder flag Koumei fermé par défaut hors environnement explicitement autorisé.

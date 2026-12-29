@@ -25,10 +25,11 @@ export const trinityLinked=(g,p,s,pos=boardMap(g.chess))=>p?.type==='p'&&g.frame
 export const blessedAt=(g,s,c,terrain=g.terrain)=>terrain[s]?.kind==='blessed'&&terrain[s].owner===c;
 export const phalanx=(g,p,s,pos=boardMap(g.chess))=>p?.type==='p'&&g.frames[p.color]==='styanax'&&Object.entries(pos).some(([t,q])=>q.color===p.color&&q.type==='p'&&man(s,t)===1);
 export const silkImmune=(g,p)=>p&&g.frames[p.color]==='koumei'&&g.team[p.color]?.decrees?.includes('silk')&&['n','b'].includes(p.type);
-export const forceImmune=(g,p,s,owner)=>fxAt(g,s).petrified>g.turns[p.color]||g.frames[p.color]==='vauban'&&p.color!==owner||g.frames[p.color]==='equinox'&&!day(s)||p.color!==owner&&(trinityLinked(g,p,s)||blessedAt(g,s,p.color)||phalanx(g,p,s)||silkImmune(g,p));
+export const immolationActive=(g,s,p=g.chess?.get(s),id=g.ids[s])=>!!p&&!royal(p)&&g.frames[p.color]==='ember'&&!!id&&g.team[p.color]?.immolationId===id;
+export const forceImmune=(g,p,s,owner,id=g.ids[s],pos)=>p.color!==owner&&immolationActive(g,s,p,id)||g.fx?.[id]?.petrified>g.turns[p.color]||g.frames[p.color]==='vauban'&&p.color!==owner||g.frames[p.color]==='equinox'&&!day(s)||p.color!==owner&&(trinityLinked(g,p,s,pos)||blessedAt(g,s,p.color)||phalanx(g,p,s,pos)||silkImmune(g,p));
 export const tokenAt=(g,s)=>fxAt(g,s).token;
 // Physical source (not a passive range anchor or recipient): must be capable of acting.
-export function sourceCanAct(g,s,p){if(!p||royal(p)||tokenAt(g,s)||inRift(g,s))return false;const immune=fxAt(g,s).chromaEffigy>g.ply||g.frames[p.color]==='equinox'&&day(s)||trinityLinked(g,p,s)||blessedAt(g,s,p.color)||fxAt(g,s).furyUntil>g.ply;return !(fxAt(g,s).aegisUntil>g.ply||!immune&&(g.frozen[g.ids[s]]?.until>g.turns[p.color]||g.stun?.square===s));}
+export function sourceCanAct(g,s,p){if(!p||royal(p)||tokenAt(g,s)||inRift(g,s))return false;const immune=fxAt(g,s).chromaEffigy>g.ply||g.frames[p.color]==='equinox'&&day(s)||trinityLinked(g,p,s)||blessedAt(g,s,p.color)||fxAt(g,s).furyUntil>g.ply;return !(immolationActive(g,s,p)?fxAt(g,s).petrified>g.turns[p.color]:fxAt(g,s).aegisUntil>g.ply||!immune&&(g.frozen[g.ids[s]]?.until>g.turns[p.color]||g.stun?.square===s));}
 
 export const reserved=(g,s)=>Object.values(g.offboard||{}).some(p=>p.type!=='belly'&&p.square===s);
 export const noStop=(g,s,color,terrain=g.terrain)=>reserved(g,s)||terrain[s]?.kind==='noStop'&&terrain[s].owner!==color;
@@ -47,7 +48,7 @@ export const specialLimit=(kind,dx,dy)=>{const orth=!dx||!dy,diag=Math.abs(dx)==
 export const webStops=(g,terrain,s,p,from)=>terrain[s]?.kind==='web'&&terrain[s].owner!==p.color&&!royal(p)&&pieceKind(g,from,p)!=='weaver';
 export function prismGuard(g,pos,s,c){if(g.frames[c]!=='citrine'||(g.team[c]?.shards||0)<2||tokenAt(g,s))return null;const t=Object.keys(pos).find(t=>pos[t].color===c&&tokenAt(g,t)==='prism'&&cheb(s,t)<=1);return t?s+':'+g.ids[t]:null;}
 export function protectionPurge(g,pos,s,c){const p=pos[s],f=fxAt(g,s),keys=[],extras={};if(!p)return {active:false,keys,extras};
- for(const k of ['eclipse','defy','kinetic','smoke','wellGuard','guard','triumph','splinter','elude','frontGuard','pillageHeavy','omamori','dynarGuard'])if(f[k]>g.ply)keys.push(k);
+ for(const k of ['eclipse','defy','kinetic','smoke','wellGuard','guard','triumph','splinter','elude','frontGuard','pillageHeavy','omamori','dynarGuard','razorGuardUntil'])if(f[k]>g.ply)keys.push(k);
  if(f.shield)keys.push('shield','shieldUntil','halo');if(f.parade>g.turns[c])keys.push('parade');
  if(f.petrified>g.turns[p.color]&&f.stoneStripped!==f.petrified)extras.stoneStripped=f.petrified;
  if(g.team[p.color]?.blessing>g.ply&&!enemyHalf(s,p.color)&&f.stripBlessing!==g.team[p.color].blessing)extras.stripBlessing=g.team[p.color].blessing;
@@ -58,16 +59,18 @@ export function protectionPurge(g,pos,s,c){const p=pos[s],f=fxAt(g,s),keys=[],ex
  if(g.frames[p.color]==='loki'&&['a','h'].includes(s[0])&&f.stripLoki!==s)extras.stripLoki=s;
  if(g.terrain[s]?.kind==='reservoir'&&g.terrain[s].owner===p.color&&g.terrain[s].mode==='vitality'&&f.stripVitality!==s)extras.stripVitality=s;
  const prism=prismGuard(g,pos,s,p.color);if(prism&&f.stripPrism!==prism)extras.stripPrism=prism;
- if(g.frames[p.color]==='caliban'&&pieceKind(g,s,p)==='sentient'&&g.team[p.color].adaptUntil>g.ply)extras.stripAdapt=g.team[p.color].adaptUntil;
- if(g.frames[p.color]==='jade'&&p.type==='p'&&g.team[p.color].jadeSong==='grace'&&jadeNeighbor(g,pos,s,p.color))extras.stripJade=s;
- if(g.frames[p.color]==='oraxia'&&pieceKind(g,s,p)==='weaver'&&['a','h'].includes(s[0]))extras.stripWeaver=s;
+ if(g.frames[p.color]==='caliban'&&pieceKind(g,s,p)==='sentient'&&g.team[p.color].adaptUntil>g.ply&&f.stripAdapt!==g.team[p.color].adaptUntil)extras.stripAdapt=g.team[p.color].adaptUntil;
+ if(g.frames[p.color]==='jade'&&p.type==='p'&&g.team[p.color].jadeSong==='grace'&&jadeNeighbor(g,pos,s,p.color)&&f.stripJade!==s)extras.stripJade=s;
+ if(g.frames[p.color]==='oraxia'&&pieceKind(g,s,p)==='weaver'&&['a','h'].includes(s[0])&&f.stripWeaver!==s)extras.stripWeaver=s;
  return {active:keys.length>0||Object.keys(extras).length>0,keys,extras};}
 export const heavyImmune=(g,p)=>p&&g.frames[p.color]==='inaros'&&['r','q'].includes(p.type);
 export const isolated=(pos,s)=>!Object.entries(pos).some(([t,p])=>t!==s&&p.color===pos[s]?.color&&cheb(s,t)===1);
 export const specialistImmune=(g,s,p)=>!royal(p)&&fxAt(g,s).specialistAt===g.turns[p.color];
 export function captureBypass(g,pos,from,to){const p=pos[from],q=pos[to];if(!p||!q||royal(q)||inRift(g,from)||inRift(g,to))return false;return fxAt(g,to).radiationUntil>g.ply||fxAt(g,to).crystalUntil>g.ply||(g.frames[p.color]==='jade'&&g.team[p.color].jadeSong==='fury'&&minorKind(pieceKind(g,from,p))&&pieceKind(g,from,p)!=='p'&&jadeNeighbor(g,pos,from,p.color))||(fxAt(g,to).givre>g.ply&&fxAt(g,to).givreOwner===p.color)||(g.frames[p.color]==='cyte09'&&fxAt(g,from).ammoUntil>g.ply)||(g.frames[p.color]==='voruna'&&pieceKind(g,from,p)==='n'&&isolated(pos,to));}
+// Wukong Défi: the drawback begins only after the two-round protection, on one exact ply.
+export const defyCaptureBlocked=(g,s)=>Number.isFinite(fxAt(g,s).defySilenceAt)&&fxAt(g,s).defySilenceAt===g.ply;
 export function captureAllowed(g,pos,from,to,classic=false){const p=pos[from],q=pos[to];if(!p||!q)return true;
- if(tokenAt(g,from)||fxAt(g,from).silence>g.turns[p.color]&&!heavyImmune(g,p)&&!specialistImmune(g,from,p)||inRift(g,from)!==inRift(g,to))return false;
+ if(tokenAt(g,from)||(fxAt(g,from).silence>g.turns[p.color]||defyCaptureBlocked(g,from))&&!heavyImmune(g,p)&&!specialistImmune(g,from,p)&&!immolationActive(g,from,p)||inRift(g,from)!==inRift(g,to))return false;
  if(sonarBypass(g,to,p.color))return true;
  if(fxAt(g,to).petrified>g.turns[q.color]&&fxAt(g,to).stoneStripped!==fxAt(g,to).petrified||fxAt(g,to).eclipse>g.ply||fxAt(g,to).defy>g.ply)return false;
  if(tokenAt(g,to)==='mallet'&&g.team[q.color]?.ampliUntil>g.ply)return false;
@@ -77,7 +80,7 @@ export function captureAllowed(g,pos,from,to,classic=false){const p=pos[from],q=
  if(!royal(q)&&g.frames[q.color]==='caliban'&&targetKind==='sentient'&&g.team[q.color].adaptUntil>g.ply&&g.team[q.color].adaptKind===kind&&f.stripAdapt!==g.team[q.color].adaptUntil)return false;
  if(!royal(q)&&g.frames[q.color]==='jade'&&q.type==='p'&&p.type==='p'&&g.team[q.color].jadeSong==='grace'&&jadeNeighbor(g,pos,to,q.color)&&f.stripJade!==to)return false;
  if(!royal(q)&&g.frames[q.color]==='oraxia'&&targetKind==='weaver'&&['a','h'].includes(to[0])&&dist>2&&f.stripWeaver!==to)return false;
- if(!royal(q)&&((f.dynarGuard>g.ply&&['r','q'].includes(kind))|| (f.wellGuard>g.ply||f.splinter>g.ply||f.omamori>g.ply)&&p.type==='p'||f.elude>g.ply&&dist<=2&&!royal(p)||f.frontGuard>g.ply&&(q.color==='w'?Number(from[1])>Number(to[1]):Number(from[1])<Number(to[1]))||f.pillageHeavy>g.ply&&p.type==='r'||f.smoke>g.ply&&dist!==1||f.razor>g.ply&&p.type==='p'||f.guard>g.ply&&material(kind)<=material(targetKind)||f.triumph>g.ply&&minorKind(kind)||g.team[q.color]?.blessing>g.ply&&f.stripBlessing!==g.team[q.color].blessing&&!enemyHalf(to,q.color)&&minorKind(kind)))return false;
+ if(!royal(q)&&((f.dynarGuard>g.ply&&['r','q'].includes(kind))|| (f.wellGuard>g.ply||f.splinter>g.ply||f.omamori>g.ply)&&p.type==='p'||f.elude>g.ply&&dist<=2&&!royal(p)||f.frontGuard>g.ply&&(q.color==='w'?Number(from[1])>Number(to[1]):Number(from[1])<Number(to[1]))||f.pillageHeavy>g.ply&&p.type==='r'||f.smoke>g.ply&&dist!==1||f.razorGuardUntil>g.ply&&p.type==='p'||f.guard>g.ply&&material(kind)<=material(targetKind)||f.triumph>g.ply&&minorKind(kind)||g.team[q.color]?.blessing>g.ply&&f.stripBlessing!==g.team[q.color].blessing&&!enemyHalf(to,q.color)&&minorKind(kind)))return false;
  if(!royal(q)&&fxAt(g,to).kinetic>g.ply&&!['n','venari'].includes(pieceKind(g,from,p))&&dist>2)return false;
  if(!royal(q)&&p.type==='p'&&!enemyHalf(to,q.color)){const stock=Object.values(g.offboard||{}).filter(x=>x.type==='belly'&&x.owner===q.color).map(x=>x.id).sort().join('|');if(stock&&f.stripBelly!==stock)return false;}
  if(!royal(q)&&p.type==='p'&&g.team[q.color]?.decrees?.includes('aegis')&&['d4','e4','d5','e5'].includes(to)&&f.stripDecree!==to)return false;
@@ -85,7 +88,7 @@ export function captureAllowed(g,pos,from,to,classic=false){const p=pos[from],q=
  if(!royal(q)&&minorKind(pieceKind(g,from,p))&&g.frames[q.color]==='equinox'&&!day(to)&&g.team?.[q.color]?.nightShield>g.ply&&f.stripNight!==g.team[q.color].nightShield)return false;
  return true;
 }
-export function reach(g,s,p,base=7){if(heavyImmune(g,p)||specialistImmune(g,s,p))return base;let n=base;const team=g.team?.[p.color]||{};if(team.xakuSlow>g.turns[p.color]&&!['p','k'].includes(p.type))n=Math.max(1,n-1);if(team.slow>g.turns[p.color]&&!['n','k'].includes(p.type))n=Math.max(1,n-1);if(team.disarm>g.turns[p.color]&&['q','r','b'].includes(p.type))n=Math.min(n,2);if(fxAt(g,s).nyxRange>g.turns[p.color]&&p.type!=='n')n=Math.max(1,n-1);if(fxAt(g,s).floodSlow>g.turns[p.color]&&!['n','venari','laika','shadow'].includes(pieceKind(g,s,p)))n=Math.max(1,n-1);if(fxAt(g,s).slow>g.turns[p.color])n=Math.min(n,1);if(fxAt(g,s).darkVerse>g.turns[p.color]&&p.type!=='n')n=Math.min(n,2);if(!royal(p)&&g.frames[other(p.color)]==='sevagoth'&&Object.entries(g.ids).some(([t,id])=>g.fx[id]?.gloom>g.ply&&g.fx[id]?.gloomOwner!==p.color&&cheb(s,t)===1))n=Math.min(n,2);return n;}
+export function reach(g,s,p,base=7){if(heavyImmune(g,p)||specialistImmune(g,s,p)||immolationActive(g,s,p))return base;let n=base;const team=g.team?.[p.color]||{};if(team.xakuSlow>g.turns[p.color]&&!['p','k'].includes(p.type)&&!(fxAt(g,s).razor>g.ply))n=Math.max(1,n-1);if(team.slow>g.turns[p.color]&&!['n','k'].includes(p.type))n=Math.max(1,n-1);if(team.disarm>g.turns[p.color]&&['q','r','b'].includes(p.type))n=Math.min(n,2);if(fxAt(g,s).nyxRange>g.turns[p.color]&&p.type!=='n')n=Math.max(1,n-1);if(fxAt(g,s).floodSlow>g.turns[p.color]&&!['n','venari','laika','shadow'].includes(pieceKind(g,s,p)))n=Math.max(1,n-1);if(fxAt(g,s).slow>g.turns[p.color])n=Math.min(n,1);if(fxAt(g,s).darkVerse>g.turns[p.color]&&p.type!=='n')n=Math.min(n,2);if(!royal(p)&&g.frames[other(p.color)]==='sevagoth'&&Object.entries(g.ids).some(([t,id])=>g.fx[id]?.gloom>g.ply&&g.fx[id]?.gloomOwner!==p.color&&cheb(s,t)===1))n=Math.min(n,2);return n;}
 export function pinnedPawn(g,pos,s){const p=pos[s];return p?.type==='p'&&g.frames[other(p.color)]==='mag'&&Object.entries(pos).filter(([t,q])=>q.color!==p.color&&!tokenAt(g,t)&&man(s,t)===1).length>=2;}
 export function pawnStop(g,s,p){return p.type==='p'&&!blessedAt(g,s,p.color)&&g.corrosion?.[s]?.owner!==p.color&&g.corrosion?.[s]?.until>g.ply;}
 // Traversal for marked targets only: ordinary terrain/attack rays remain unchanged.
@@ -101,7 +104,7 @@ export function attacked(g,pos,target,by,terrain=g.terrain,only=null,trace=null)
   if(f.special&&f.special!=='laika'){const [dx,dy]=delta(from,target),n=cheb(from,target),max=specialLimit(f.special,dx,dy);if(!max||n>reach(g,from,p,max))continue;let clear=true;for(let i=1;i<n;i++){const t=at(from,Math.sign(dx)*i,Math.sign(dy)*i);if(!t||unitBlocks(g,t,p,from,terrain)||!cageAllows(g,from,t,by,terrain)||stoppingTile(terrain,t,by,p)||webStops(g,terrain,t,p,from)||pos[t]&&inRift(g,t)===inRift(g,from)){clear=false;break;}}if(clear)return success();continue;}
   if(f.brother){const [x,y]=delta(from,target),n=Math.max(Math.abs(x),Math.abs(y)),orth=x===0||y===0,diag=Math.abs(x)===Math.abs(y),cap=f.brother==='sirius'?(diag?7:orth?1:0):(orth?4:diag?1:0);if(cap&&n<=reach(g,from,p,cap)&&rayClear(g,pos,from,target,by,terrain))return success();continue;}
   if(f.golem){if(hit(KING))return success();continue;}
-  if(f.razor>g.ply){if(hit([...KING,...KNIGHT]))return success();continue;}
+  if(f.razor>g.ply){if(hit(reach(g,from,p,2)>=2?[...KING,...KNIGHT]:KING))return success();continue;}
   if(p.type==='b'&&g.frames[by]==='mesa'&&!f.mesaMoved&&hit(ORTH))return success();
   if(p.type==='p'){const d=by==='w'?1:-1;if(hit([[-1,d],[1,d]])||terrain[from]?.kind==='infested'&&terrain[from].owner===by&&step(0,d)===target||g.frames[by]==='ivara'&&enemyHalf(from,by)&&hit([[-1,-d],[1,-d]]))return success();continue;}
   if(p.type==='n'){if(reach(g,from,p,2)>=2&&hit(KNIGHT))return success();continue;}
@@ -136,7 +139,7 @@ export function terrainPseudoMoves(g,fromOnly,immobile){
     for(const x of [-1,1]){const to=moveAt(g,from,x,d,c);if(!to)continue;if(pos[to]?.color===enemy)push(from,to,'c',pos[to].type,{path:[to]});else if(to===fen[3]&&empty(pos,to)&&pos[at(to,0,-d)]?.color===enemy&&pos[at(to,0,-d)]?.type==='p'&&captureAllowed(g,pos,from,at(to,0,-d),true))push(from,to,'e','p',{path:[to]});}
   }else if(p.type==='k'||p.type==='n'||fxAt(g,from).razor>g.ply){
     if(p.type==='n'&&reach(g,from,p,2)<2)continue;
-    for(const [dx,dy] of p.type==='k'?KING:fxAt(g,from).razor>g.ply?[...KING,...KNIGHT]:KNIGHT){let to=moveAt(g,from,dx,dy,c);if(to&&pos[to]?.color!==c)push(from,to,pos[to]?'c':'n',pos[to]?.type,{path:[to],jumpPath:Math.abs(dx*dy)===2});}
+    for(const [dx,dy] of p.type==='k'?KING:fxAt(g,from).razor>g.ply?(reach(g,from,p,2)>=2?[...KING,...KNIGHT]:KING):KNIGHT){let to=moveAt(g,from,dx,dy,c);if(to&&pos[to]?.color!==c)push(from,to,pos[to]?'c':'n',pos[to]?.type,{path:[to],jumpPath:Math.abs(dx*dy)===2});}
     if(p.type==='k'&&from===(c==='w'?'e1':'e8')&&!kingInCheck(g,pos,c)){
       const rank=from[1];
       for(const east of [true,false]){

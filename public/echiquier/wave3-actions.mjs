@@ -1,4 +1,4 @@
-import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,tokenAt,forceImmune,rayClear,attacked,allowedLanding,pieceKind} from './terrain.mjs?v=14';
+import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,tokenAt,forceImmune,rayClear,attacked,allowedLanding,pieceKind} from './terrain.mjs?v=20.0';
 const range=(a,b)=>Math.max(...delta(a,b).map(Math.abs));
 const minor=(g,s,p)=>['p','n','b','venari','sentient','demon','laika'].includes(pieceKind(g,s,p));
 export const WAVE3_SINGLE=new Set(['anchor','willo','solar','ballistic','peacemaker','kinetic','defy']);
@@ -21,7 +21,7 @@ export function wave3Actions(g,id,from,pos,make){
   for(const s of SQ)if(own(s)&&!royal(pos[s])){
    const f=fxAt(g,s),anchor=id==='anchorRecall',to=anchor?f.anchor:f.willoDest;
    if(!to||!open(to)||!allowedLanding(pos[s],to)||!(anchor?f.anchorUntil>g.turns[c]:f.willoAt===g.turns[c]))continue;
-   add(s,to,{bonus:true,bonusKind:id,teleport:true,transfers:[{from:s,to}],purgeIds:anchor?[g.ids[s]]:[],clearFx:[{id:g.ids[s],keys:anchor?['anchor','anchorUntil','silence','slow','rift','riftOwner','riftGroup','mark','markOwner','spores','sporeOwner','idle','petrified']:['willoDest','willoAt']}]});
+   add(s,to,{bonus:true,bonusKind:id,teleport:true,transfers:[{from:s,to}],purgeIds:anchor?[g.ids[s]]:[],clearFx:[{id:g.ids[s],keys:anchor?['anchor','anchorUntil','silence','defySilenceAt','slow','rift','riftOwner','riftGroup','mark','markOwner','spores','sporeOwner','idle','petrified']:['willoDest','willoAt']}]});
   }return out;
  }
  if(WAVE3_SINGLE.has(id)){
@@ -32,8 +32,8 @@ export function wave3Actions(g,id,from,pos,make){
    else if(id==='solar'&&!SQ.some(s=>s[0]===a[0]&&pos[s]?.color===enemy&&royal(pos[s])))d={team:[{color:c,solarFile:a[0],solarUntil:g.turns[c]+1}]};
    else if(id==='ballistic'&&!fxAt(g,a).ballistic)d={fx:[patch(a,{ballistic:true})]};
    else if(id==='peacemaker'&&['b','q'].includes(kind))d={team:[{color:c,peaceId:g.ids[a],peaceUntil:g.turns[c]+1}]};
-   else if(id==='kinetic'&&kind!=='q')d={fx:[patch(a,{kinetic:g.ply+2})]};
-   else if(id==='defy'&&kind==='twin')d={fx:[patch(a,{defy:g.ply+2,silence:g.turns[c]+2})]};
+   else if(id==='kinetic'&&kind!=='q')d={fx:[patch(a,{kinetic:g.ply+4})]};
+   else if(id==='defy'&&kind==='twin')d={fx:[patch(a,{defy:g.ply+4,defySilenceAt:g.ply+4})]};
    if(d)add(a,a,d);
   }return out;
  }

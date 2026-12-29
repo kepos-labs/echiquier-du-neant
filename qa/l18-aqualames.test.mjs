@@ -1,0 +1,54 @@
+import assert from 'node:assert/strict';
+import {ENGINE_REVISION} from '../public/echiquier/match-schema.mjs?v=20.0';
+import fs from 'node:fs';
+import {newGame,privateRepetitionKey,normalMoves,legalSpellAnchors} from '../public/echiquier/engine.mjs?v=20.0';
+import {applyIntent,encodeCanonical,decodeCanonical,projectPublic,replayJournal,stateDigest,PRIVATE_ENGINE_VERSION} from '../public/echiquier/match-codec.mjs?v=20.0';
+import {pieceStatuses} from '../public/echiquier/presentation.mjs?v=20.0';
+import {newAqualamesBaseline} from './fixtures/l19-aqualames-current.mjs';
+const historical=JSON.parse(fs.readFileSync(new URL('./l18-aqualames-legacy-journal.json',import.meta.url),'utf8'));
+const historicalBytes=JSON.stringify(historical);assert.equal(JSON.parse(historical.initial)[2],'0.14.1');assert.ok(historical.entries.every(e=>e.engineVersion==='0.14.1'));
+assert.equal(PRIVATE_ENGINE_VERSION,ENGINE_REVISION);assert.throws(()=>decodeCanonical(historical.initial),/Unsupported private snapshot version/);await assert.rejects(replayJournal(historical.initial,historical.entries),/Unsupported private snapshot version/);
+const initial=newAqualamesBaseline(),currentInitial=encodeCanonical(initial);assert.equal(JSON.parse(currentInitial)[2],PRIVATE_ENGINE_VERSION);
+const cast=await applyIntent(initial,{seat:'w',actionId:'aqua-test-cast',expectedSeq:0,intent:{kind:'spell',spellId:'aquablades',from:'d3',to:'d3'}});assert.ok(cast.ok,cast.code);
+const aura=pieceStatuses(cast.state,'d3').find(x=>x.label==='Aqualames');
+assert.ok(aura,'active aura must be visible to player');
+assert.equal(aura.turns,1);assert.match(aura.rule,/orthogonale/);assert.match(aura.rule,/non royal/);
+const publicAura=projectPublic(cast.state).board.find(x=>x.square==='d3').statuses.find(x=>x.label==='Aqualames');
+assert.deepEqual(publicAura,{...aura,count:null});
+assert.ok(cast.entry.changes.pieces.find(x=>x.after?.square==='d3'&&x.after.statuses.some(t=>t.label==='Aqualames')));
+assert.equal(cast.entry.beforeDigest,await stateDigest(initial));assert.equal(cast.entry.afterDigest,await stateDigest(cast.state));
+const arrival=await applyIntent(cast.state,{seat:'b',actionId:'aqua-test-arrive',expectedSeq:1,intent:{kind:'move',from:'d6',to:'d4'}});assert.ok(arrival.ok,arrival.code);
+assert.equal(pieceStatuses(arrival.state,'d3').some(x=>x.label==='Aqualames'),false);
+assert.ok(pieceStatuses(arrival.state,'d4').some(x=>x.kind==='disarm'&&x.turns===1));
+assert.ok(arrival.entry.changes.pieces.find(x=>x.before?.square==='d3'&&x.before.statuses.some(t=>t.label==='Aqualames')&&!x.after.statuses.some(t=>t.label==='Aqualames')));
+assert.equal(arrival.entry.beforeDigest,cast.entry.afterDigest);assert.equal(arrival.entry.afterDigest,await stateDigest(arrival.state));
+const modern=[cast.entry,arrival.entry];assert.ok(modern.every(e=>e.engineVersion===PRIVATE_ENGINE_VERSION));
+// Handwritten discriminant for this exact position: the modern cast changes
+// only the carrier's aura, and arrival changes the rook plus aura expiry.
+// A same-revision legacy projection never contained that carrier-only row.
+// Do not call/duplicate the production legacy normalization algorithm.
+assert.equal(cast.entry.changes.pieces.length,1);const [carrierCast]=cast.entry.changes.pieces;assert.equal(carrierCast.before.square,'d3');assert.equal(carrierCast.after.square,'d3');assert.deepEqual(carrierCast.before.statuses,[]);assert.deepEqual(carrierCast.after.statuses,[publicAura]);
+assert.equal(arrival.entry.changes.pieces.length,2);const rookArrival=arrival.entry.changes.pieces.find(d=>d.before?.square==='d6'&&d.after?.square==='d4');const carrierExpiry=arrival.entry.changes.pieces.find(d=>d.before?.square==='d3'&&d.after?.square==='d3');assert.ok(rookArrival&&carrierExpiry);assert.deepEqual(carrierExpiry.before.statuses,[publicAura]);assert.deepEqual(carrierExpiry.after.statuses,[]);
+const syntheticLegacy=structuredClone(modern);syntheticLegacy[0].changes.pieces=[];syntheticLegacy[1].changes.pieces=[structuredClone(rookArrival)];
+assert.equal(await stateDigest(await replayJournal(currentInitial,modern)),await stateDigest(arrival.state));
+assert.equal(await stateDigest(await replayJournal(currentInitial,syntheticLegacy)),await stateDigest(arrival.state),'synthetic same-version legacy projection accepted');
+await assert.rejects(replayJournal(currentInitial,historical.entries),/Unsupported journal version/);assert.equal(JSON.stringify(historical),historicalBytes);
+const tampered=structuredClone(syntheticLegacy);tampered[1].changes.pieces[0].after.statuses=[];await assert.rejects(replayJournal(currentInitial,tampered),/mismatch/);
+await assert.rejects(replayJournal(currentInitial,[cast.entry,syntheticLegacy[1]]),/mismatch/);
+await assert.rejects(replayJournal(currentInitial,[syntheticLegacy[0],arrival.entry]),/mismatch/);
+const skip=await applyIntent(cast.state,{seat:'b',actionId:'aqua-diag',expectedSeq:1,intent:{kind:'move',from:'d6',to:'d5'}});assert.ok(skip.ok);assert.ok(!pieceStatuses(skip.state,'d3').some(x=>x.label==='Aqualames'));assert.ok(!pieceStatuses(skip.state,'d5').some(x=>x.kind==='disarm'));
+const dissipated=newGame('yareli','volt','7k/8/8/3r4/8/3Q4/1P6/K7 b - - 0 1',{rapid:true,seed:123});dissipated.fx[dissipated.ids.d3]={special:'merulina'};dissipated.seen=new Map([[privateRepetitionKey(dissipated),1]]);
+const capture=await applyIntent(dissipated,{seat:'b',actionId:'dissipate',expectedSeq:0,intent:{kind:'move',from:'d5',to:'d3'}});assert.ok(capture.ok,capture.code);assert.equal(capture.state.team.w.merulinaDissipated,true);
+assert.ok(legalSpellAnchors(capture.state,'aquablades','b2').some(a=>a.to==='b2'));
+const reuse=await applyIntent(capture.state,{seat:'w',actionId:'aqua-pawn',expectedSeq:1,intent:{kind:'spell',spellId:'aquablades',from:'b2',to:'b2'}});assert.ok(reuse.ok,reuse.code);
+assert.ok(projectPublic(reuse.state).board.find(p=>p.square==='b2').statuses.some(x=>x.label==='Aqualames'));
+assert.ok(!projectPublic(reuse.state).board.find(p=>p.square==='d3').statuses.some(x=>x.label==='Aqualames'));
+const kingArrival=newGame('yareli','volt','8/8/8/8/1k6/8/1P6/K7 w - - 0 1',{rapid:true,seed:123});kingArrival.team.w.merulinaDissipated=true;
+kingArrival.seen=new Map([[privateRepetitionKey(kingArrival),1]]);
+const castKing=await applyIntent(kingArrival,{seat:'w',actionId:'aqua-king-test',expectedSeq:0,intent:{kind:'spell',spellId:'aquablades',from:'b2',to:'b2'}});assert.ok(castKing.ok,castKing.code);
+const king=await applyIntent(castKing.state,{seat:'b',actionId:'aqua-king-arrival',expectedSeq:1,intent:{kind:'move',from:'b4',to:'b3'}});assert.ok(king.ok,king.code);
+assert.ok(!pieceStatuses(king.state,'b3').some(x=>x.kind==='disarm'),'Royal arrival is immune');
+const tamperModern=structuredClone([cast.entry,arrival.entry]);
+tamperModern[0].changes.pieces.find(x=>x.after?.square==='d3').after.statuses[0].turns=2;
+await assert.rejects(replayJournal(currentInitial,tamperModern),/mismatch/);
+console.log('PASS Aqualames visible, expires, disarm on enemy arrival only, after Merulina dissipation, same-revision modern/legacy projections, old 0.14.1 rejected and tampering');

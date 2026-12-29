@@ -1,0 +1,27 @@
+# Priorités après Alpha 0.16.7 – propositions indépendantes du 28/12/2026
+
+Alex a demandé des classements séparés après la publication réussie. Six participants ont répondu sans recevoir les propositions des autres. Ces avis orientent la décision, ne constituent pas une preuve de défaut ni un mandat de mise en œuvre. Règles compétitives déjà notées dans ROADMAP.md ; elles restent à préciser et ne sont pas remises en cause.
+
+| Avis | Priorité 1 | Priorité 2 | Priorités suivantes / contribution distincte |
+|---|---|---|---|
+| Hermès | Lisibilité tactique | PvP privé abouti | 3 niveaux IA, observatoire par match/couleur/usage des pouvoirs, compétitif privé BO3/BO5 avant public. Prévisions avec conséquences déterministes seulement, ne jamais divulguer le RNG futur. |
+| Luna | Résilience du PvP et capacité des salons abandonnés | Tutoriel interactif | Tactique IA qui tient compte des pouvoirs adverses, véritable navigateur de rejeu, matchmaking non classé avant MMR. La suspension de duels abandonnés est une proposition à spécifier (plafonds et reprise si capacité pleine). |
+| Antigravity | Validation WAN réelle + parité ergonomique du PvP | IA tactique / difficultés | Export/import profil local et documentation ; pendule et expiration, Koumei en ligne uniquement après preuve RNG, capacité mesurée. Retarder WebSocket/SSE/comptes/augments et classé. |
+| Codex (arbitre/sécurité) | Confiance règles/moteur | PvP compréhensible | Motifs de refus explicites et tutoriel, IA et équilibre mesurés, compétitif plus tard. |
+| Codex (réseau) | Boucle d'observation/signalement et corrections reproductibles | Conclave : invitation/reconnexion/revanche | Trois mini-défis starters, banc IA/couleurs inversées, attente de retours réels avant matchmaking. |
+| Codex (rejeu/UX) | Corpus de référence indépendant du moteur | PvP résilient | IA à deux niveaux testés, lisibilité/journal et simplification des contrôleurs, classé après preuves d'équilibre. |
+
+## Convergences
+- 6/6 placent le PvP privé dans les priorités immédiates, généralement avec tests terrain WAN et confort de reprise ; il ne s'agit pas d'une preuve qu'un défaut donné se manifeste en production.
+- 6/6 recommandent une IA tactique améliorée et mesurable, sans triche ni modèle externe, avant la compétition classée.
+- Tous convergent sur l'accessibilité du contenu existant : préviews, conditions explicites, tutoriel ou replay ; tous repoussent classement, comptes distants et nouvelles couches avant la preuve d'une boucle de jeu fiable.
+- Les tests actuels sont utiles pour déceler divergences et corruptions, pas pour garantir la justesse de toutes les interactions. Les cas attendus doivent être définis indépendamment ; toute collecte de partie reste locale/export volontaire tant qu'Alex ne choisit pas autre chose.
+
+## Proposition Kêpos – trois missions parallèles (à valider, noms indicatifs)
+1. A15 Conclave : test humain deux vrais réseaux apprentissage sans instruction externe ; parité ergonomique (promotion explicite, sélection cimetière/hors-plateau, état réseau et tour, revanche/couleurs). Petit jalon : deux duels complets et reprise vérifiée ; pas de doublon ni perte de siège ; plusieurs scénarios de pouvoirs sans menu déroulant de secours. Revanche avec accord mutuel, pas d'identité obligatoire. Examiner la suspension des parties désertées séparément : spécifier reprise à capacité pleine, TTL, plafonds, horloge/abandon et absence de défaite injuste ; ne pas effacer de parties. Ne modifier le réseau que si mesures le justifient.
+2. A16 Lisibilité + confiance : réutiliser résultat moteur simulé réellement disponible, expliquer action/refus, signalement/export individuel d'une partie suspecte et corpus de positions d'attaque/capture/protection/bonus/terrain/reprise aveugle avec attendu indépendant. Jalon : 30 positions discriminantes définies avant exécution ; zéro divergence entre aperçu déterministe et résultat confirmé ; pas d'aperçu d'un tirage aléatoire futur. Six kits témoins proposés, aucun objectif de certification globale.
+3. A17 Céphalon : Normal témoin, benchmark tactique (positions de mat, menaces, effets terrain/protections, ressources/pouvoirs), puis réponse adverse par capacités avec budget déterministe/plafonné. Séparer Facile/Difficile en Découverte avant toute récompense. Jalon : aucune action illégale ; mats en un coup de la cohorte attendue correctement vus par niveau fort ; différences mesurables sur adversaires/graines/couleurs inversées, latence publiée sans cible arbitraire.
+
+Petits lots parallèles si validés : trois défis Mag/Volt/Excalibur, export/import profil local vérifié sans duplication de Vestiges ni suppression silencieuse. Observatoire agrégé à partir d'exports volontaires/simulations distinctes, version moteur, tailles et incertitude, pas de nerfs sur quelques exemples. Veille quotas et coût actuels avant augmentation de capacité.
+
+Plus tard : non classé anonyme puis compétitif classé, pendule optionnelle, séries privées et règles Pick & Ban convenues avec Alex. Dépend de tests WAN et d'équilibrage documenté, de règles contre abandon et, pour Koumei, du RNG réseau non prédictible. Pas de nouveau kit, augments, refonte totale ni WebSocket sans besoin démontré.
