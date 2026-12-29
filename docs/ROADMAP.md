@@ -107,3 +107,20 @@
 - Accueil séparant Solo, Multijoueur et Académie.
 - Parcours Solo contre le Céphalon et Conclave privé clairement distincts.
 - 341 exercices guidés pour les 67 Warframes : 201 pouvoirs, passifs, formations et défis, sans incidence sur la progression.
+
+## Alpha 0.22 — Académie et laboratoire tactique
+- Guidage des mouvements et des pouvoirs, verrouillage des étapes, exercices d’autonomie et progression pédagogique locale.
+- Rejeu interactif, archives consultables, interface mobile et outils locaux d’analyse de l’équilibrage.
+- Aucune nouvelle récompense, aucun changement de règles du duel 1v1.
+
+## Alpha 0.23 — Conclave
+- Cadence optionnelle et spectateur privé sur consentement mutuel ; robustesse des projections et de la reprise réseau.
+- Aucun compte obligatoire ni Vestige attribué en duel privé.
+
+## En développement : Alpha 0.24 — Comptes et progression
+- Authentification facultative, progression synchronisée et Vestiges arbitrés côté serveur, nouveaux comptes sans import des anciens profils.
+- Découverte, Académie et Conclave restent accessibles anonymement ; pas de paiement réel.
+
+## En développement : Alpha 0.25 — Quatre camps
+- Prototypes isolés 1v1v1v1 et 2v2 sur un plateau 14×14 ; coins 3×3 à obstacles destructibles à expérimenter.
+- Comparaison avec la croix, tests de symétrie, de sécurité royale et d’équilibrage avant extension du roster. Le duel 1v1 n’est pas modifié.

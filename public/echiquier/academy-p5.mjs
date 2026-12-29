@@ -1,6 +1,6 @@
 // Academy P5: isolated deterministic positions; exercises use normal engine
 // commands, never autoplay the learner's solution or modify the roster.
-import * as E from './engine.mjs?v=21.1';
+import * as E from './engine.mjs?v=22.0';
 
 const move=(from,to,promotion)=>({kind:'move',from,to,...(promotion?{promotion}:{})});
 const spell=(spellId,from,to=from)=>({kind:'spell',spellId,from,to});

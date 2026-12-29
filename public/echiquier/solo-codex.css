@@ -1,0 +1,35 @@
+/* Discovery presets and two independent, read-only canonical archives. */
+.solo-presets{border:1px solid #67604b;border-radius:10px;padding:.85rem 1rem;margin:0 0 .95rem;min-inline-size:0;background:#22271e}
+.solo-presets legend{padding:0 .4rem;color:var(--gold);font-weight:700}
+.solo-preset-controls{display:flex;flex-wrap:wrap;align-items:end;gap:.55rem}
+.solo-preset-controls label{display:grid;gap:.2rem;flex:1 1 11rem;min-width:0;color:var(--dim);font-size:.83rem}
+.solo-preset-controls select,.solo-preset-controls button,.codex-compare select,.compare-tutorial{min-height:48px;box-sizing:border-box}
+.solo-preset-controls select,.codex-compare select{width:100%;font-size:1rem}
+.solo-preset-controls button{flex:1 1 8rem}
+.solo-presets p{color:var(--dim);font-size:.82rem;margin:.5rem 0 0}
+#presetFeedback{color:var(--ink)}
+#presetFeedback:empty{display:none}
+.codex-compare{margin-top:1rem;border-top:1px solid #67604b;padding-top:.45rem}
+.codex-compare summary{padding:.75rem 0;cursor:pointer;font-weight:700;color:var(--gold)}
+.codex-compare summary:focus-visible,.codex-compare button:focus-visible,.solo-presets button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.codex-compare>p{font-size:.85rem;color:var(--dim);margin:.35rem 0 .9rem}
+.compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.compare-column{min-width:0;display:grid;align-content:start;gap:.35rem}
+.compare-column>label{color:var(--dim);font-size:.85rem}
+.compare-card{min-width:0;border-left:3px solid var(--compare-frame);background:#1b2019;border-radius:6px;padding:.7rem;overflow-wrap:anywhere}
+.compare-card h4{font-size:1rem;color:var(--compare-frame);margin:.1rem 0 .3rem}
+.compare-card h5{font-size:.8rem;color:var(--gold);margin:.8rem 0 .3rem}
+.compare-card h6{font-size:.88rem;color:var(--ink);margin:0}
+.compare-card .code,.compare-card p{margin:.25rem 0 .45rem}
+.compare-description{font-size:.82rem;color:var(--dim);line-height:1.55}
+.compare-meta{font:.72rem/1.45 var(--mono);color:var(--gold)}
+.compare-formation{list-style:none;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;margin:.45rem 0;width:min(100%,18rem)}
+.compare-square{aspect-ratio:1;display:grid;place-items:center;border-radius:3px;background:#454b3b;color:#f5ebcd;font:clamp(.85rem,4vw,1.45rem)/1 'Segoe UI Symbol','DejaVu Sans',serif;min-width:0}
+.compare-square.compare-dark{background:#33372b}
+.compare-square:not([data-compare-kind]){color:var(--dim)}
+.compare-sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap;margin:-1px;padding:0;border:0}
+.compare-power{padding:.7rem .45rem .6rem;border-top:1px solid #414639}
+.compare-tutorial{font-size:.8rem;padding:.3rem .6rem;width:100%;text-align:left}
+#soloRematch{grid-column:1/-1;border-color:#9c8254;min-height:48px}
+@media(max-width:670px){.compare-grid{grid-template-columns:1fr}.solo-preset-controls label{flex-basis:100%}.solo-presets{padding:.65rem}}
+@media(forced-colors:active){.compare-card,.compare-square{border:1px solid CanvasText}}

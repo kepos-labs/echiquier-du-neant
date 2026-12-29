@@ -233,6 +233,7 @@ export function createDeterministicClientEnv({
   Date: FakeDate,
   URL,
   Headers,
+  TextDecoder,
   AbortSignal,
   AbortController,
   crypto: globalThis.crypto,

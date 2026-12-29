@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';import os from 'node:os';import path from 'node:path';import {spawn} from 'node:child_process';import {createServer} from 'node:http';import assert from 'node:assert/strict';
 import {freshProfile,settleMatch,beginMatch,purchase,PROFILE_KEY} from '../public/echiquier/progression.mjs';
-import {newGame} from '../public/echiquier/engine.mjs?v=21.1';
+import {newGame} from '../public/echiquier/engine.mjs?v=22.0';
 import {exportProfile} from '../public/echiquier/profile-transfer.mjs';
 const root=path.resolve('public'),wait=ms=>new Promise(r=>setTimeout(r,ms));
 const server=createServer(async(req,res)=>{try{let u=new URL(req.url,'http://127.0.0.1');if(u.pathname==='/qa-seed'){res.setHeader('content-type','text/html');res.end('<!doctype html><title>QA synthetic seed</title>');return;}let p=path.resolve(root,'.'+u.pathname);if(!p.startsWith(root+path.sep)&&p!==root){res.writeHead(403);res.end();return;}if((await fs.stat(p)).isDirectory())p=path.join(p,'index.html');const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.txt':'text/plain; charset=utf-8'};res.setHeader('content-type',mime[path.extname(p)]||'application/octet-stream');res.end(await fs.readFile(p))}catch{res.writeHead(404);res.end()}});
@@ -71,7 +71,7 @@ try{
  await ev2("document.getElementById('journeySolo').click();document.getElementById('chooseProgression').click();document.getElementById('openShop').click()");
  const pick=async file=>{const {root}=await cdp2('DOM.getDocument');const {nodeId}=await cdp2('DOM.querySelector',{nodeId:root.nodeId,selector:'#profileImportFile'});await cdp2('DOM.setFileInputFiles',{nodeId,files:[file]});await until2("document.getElementById('profileImportDialog').open");};
  const confirm=()=>ev2("document.querySelector('#profileImportDialog [value=replace]').click()");
- const read="(async()=>{const {openProfileAuthority}=await import('/echiquier/profile-authority.mjs?v=21.1');const a=await openProfileAuthority({migration:'probe'});try{return await a.read()}finally{a.close()}})()";
+ const read="(async()=>{const {openProfileAuthority}=await import('/echiquier/profile-authority.mjs?v=22.0');const a=await openProfileAuthority({migration:'probe'});try{return await a.read()}finally{a.close()}})()";
  const beforeCancel=await ev2(read);
  {const {root}=await cdp2('DOM.getDocument');const {nodeId}=await cdp2('DOM.querySelector',{nodeId:root.nodeId,selector:'#profileImportFile'});await cdp2('DOM.setFileInputFiles',{nodeId,files:[badFile]});}
  await until2("document.getElementById('profileTransferStatus').textContent.includes('invalide')");

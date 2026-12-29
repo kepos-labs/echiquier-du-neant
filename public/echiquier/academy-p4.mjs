@@ -1,4 +1,4 @@
-import {FRAMES,FRAME_TIERS,newGame,logicalPiece,normalMoves,spellActions,playMove,playSpell,stunnedAt,privateRepetitionKey,isCheck} from './engine.mjs?v=21.1';
+import {FRAMES,FRAME_TIERS,newGame,logicalPiece,normalMoves,spellActions,playMove,playSpell,stunnedAt,privateRepetitionKey,isCheck} from './engine.mjs?v=22.0';
 // Laboratoires déterministes, côté blanc. Toute préparation est signalée.
 const piece=(g,s,t,c='w')=>g.chess.get(s)?.type===t&&g.chess.get(s)?.color===c;
 const vacant=(g,s)=>!g.chess.get(s);

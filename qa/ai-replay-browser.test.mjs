@@ -4,6 +4,7 @@ import path from 'node:path';
 import {spawn} from 'node:child_process';
 import {createServer} from 'node:http';
 import assert from 'node:assert/strict';
+import {verifyAiDiagnostic} from '../public/echiquier/ai-diagnostic.mjs';
 import {AI_REPLAY_ENGINE_VERSION} from '../public/echiquier/ai-replay-verifier.mjs';
 
 const root=path.resolve('public');
@@ -132,7 +133,8 @@ try{
   assert.equal(await ev("document.getElementById('aiReplayDiagnosticCurrent')?.disabled"),false);
   await click('aiReplayDiagnosticCurrent');
   const initialDiag=JSON.parse(await ev('window.__diagnosticBlob.text()'));
-  assert.deepEqual(initialDiag.actions,[]);
+  assert.deepEqual(initialDiag.replay.actions,[]);
+  assert.equal(verifyAiDiagnostic(initialDiag).ok,true);assert.equal(initialDiag.focus.status,'initial');
   assert.equal(await ev("localStorage.getItem('echiquier-du-neant.ai-replay.v1')"),null);
   await square('e2');
   await square('e4');
@@ -147,9 +149,10 @@ try{
   assert.equal(await ev("document.getElementById('aiReplayDiagnosticCurrent')?.disabled"),false);
   await click('aiReplayDiagnosticCurrent');
   const activeDiag=JSON.parse(await ev('window.__diagnosticBlob.text()'));
-  assert.notEqual(activeDiag.matchId,stored.matches[0].matchId);
-  assert.equal(activeDiag.startedAt,'1970-01-01T00:00:00.000Z');assert.equal(activeDiag.updatedAt,activeDiag.startedAt);
-  assert.deepEqual(activeDiag.actions,stored.matches[0].actions);
+  assert.notEqual(activeDiag.replay.matchId,stored.matches[0].matchId);
+  assert.ok(activeDiag.focus.before&&activeDiag.focus.after);assert.equal(verifyAiDiagnostic(activeDiag).ok,true);
+  assert.equal(activeDiag.replay.startedAt,'1970-01-01T00:00:00.000Z');assert.equal(activeDiag.replay.updatedAt,activeDiag.replay.startedAt);
+  assert.deepEqual(activeDiag.replay.actions,stored.matches[0].actions);
   assert.equal(await ev('window.__diagnosticFilename'),'echiquier-signalement.json');
   assert.deepEqual(JSON.parse(await ev("localStorage.getItem('echiquier-du-neant.ai-replay.v1')")),stored);
   assert.match(await ev("document.getElementById('aiReplayBarStatus').textContent"),/signalement.*aucun envoi/i);
@@ -179,8 +182,8 @@ try{
 
   await ev("document.querySelector('[data-replay-diagnostic]').click()");
   const savedDiag=JSON.parse(await ev('window.__diagnosticBlob.text()'));
-  assert.equal(savedDiag.status,'interrupted');assert.equal(savedDiag.updatedAt,'1970-01-01T00:00:00.000Z');assert.notEqual(savedDiag.matchId,activeDiag.matchId);
-  assert.deepEqual(savedDiag.actions,afterBack.matches[0].actions);
+  assert.equal(verifyAiDiagnostic(savedDiag).ok,true);assert.equal(savedDiag.replay.status,'interrupted');assert.equal(savedDiag.replay.updatedAt,'1970-01-01T00:00:00.000Z');assert.notEqual(savedDiag.replay.matchId,activeDiag.replay.matchId);
+  assert.deepEqual(savedDiag.replay.actions,afterBack.matches[0].actions);
   assert.deepEqual(JSON.parse(await ev("localStorage.getItem('echiquier-du-neant.ai-replay.v1')")),afterBack);
 
   // Mobile responsive check (no horizontal overflow)

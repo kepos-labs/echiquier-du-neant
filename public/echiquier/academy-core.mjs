@@ -1,6 +1,6 @@
 // Academy 0.21: independent scenario registry and dedicated local progress.
 // This module never touches game profiles, rewards, replay storage or networking.
-import {FRAMES,FRAME_TIERS} from './engine.mjs?v=21.1';
+import {FRAMES,FRAME_TIERS} from './engine.mjs?v=22.0';
 export const ACADEMY_STORAGE_KEY='echiquier-du-neant.academy.v1';
 export const ACADEMY_FRAME_IDS=Object.freeze(FRAME_TIERS.flatMap(t=>t.keys));
 const tierById=new Map(FRAME_TIERS.flatMap((tier,index)=>tier.keys.map(id=>[id,index+1])));
@@ -24,7 +24,7 @@ export function createAcademyRegistry(lessons,{requireFull=true}={}){
 }
 export async function loadAcademyRegistry(){
  const packs=await Promise.all([
-  import('./academy-p12.mjs?v=21.1'),import('./academy-p3.mjs?v=21.1'),import('./academy-p4.mjs?v=21.1'),import('./academy-p5.mjs?v=21.1'),
+  import('./academy-p12.mjs?v=22.0'),import('./academy-p3.mjs?v=22.0'),import('./academy-p4.mjs?v=22.0'),import('./academy-p5.mjs?v=22.0'),
  ]);
  assertLesson(packs.every(p=>Array.isArray(p.lessons)),'un lot de modules est absent');return createAcademyRegistry(packs.flatMap(p=>p.lessons));
 }
@@ -42,4 +42,11 @@ export function evaluateAcademyStep(step,game){
  const last=game?.log?.at(-1);
  if(!last||last.color!==(step.learnerSide??'w')||last.type!==step.expectedMode||(step.expectedMode==='spell'&&last.id!==step.expectedSpell))return {ok:false,reason:step.hint};
  try{const result=step.verify(game);if(!result?.ok)return {ok:false,reason:result?.reason||step.hint};return {ok:true,message:String(step.successText(game))};}catch{return {ok:false,reason:'Le résultat attendu n’a pas pu être vérifié. Réinitialise l’étape.'};}
+}
+/** Resolve only published principal powers, not arbitrary synthetic step IDs. */
+export function resolveAcademyPower(registry,frameId,spellId){
+ const lesson=registry?.get(frameId);
+ if(!lesson||!FRAMES[frameId]?.spells?.some(s=>s.id===spellId))return null;
+ const index=lesson.steps.findIndex(s=>s.expectedMode==='spell'&&s.expectedSpell===spellId);
+ return index<0?null:{lesson,step:lesson.steps[index],index};
 }

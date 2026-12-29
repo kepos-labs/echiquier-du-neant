@@ -4,7 +4,7 @@
 
 [**Jouer à l’alpha publique**](https://archimedean.pages.dev/echiquier/) · [Feuille de route](docs/ROADMAP.md) · [Roster complet](docs/ROSTER-0.20.md)
 
-**Alpha 0.21.1 (moteur 0.14.7)** : configuration du duel simplifiée, sans modification de l'arbitre Conclave 0.21.0 ni du protocole.
+**Alpha 0.22.0 / Conclave 0.23.0 (moteur 0.14.7)** : Académie guidée, laboratoires de rejeu et d’autonomie, spectateurs privés et cadence optionnelle. Les mécaniques du duel 1v1 sont conservées.
 
 ## Jouer aujourd’hui
 
@@ -39,6 +39,9 @@ Le palier exprime la complexité, pas une hiérarchie de puissance.
 
 ## Dernières versions
 
+- **0.23 (Conclave) :** cadence optionnelle, spectateur sur consentement des deux joueurs, conservation des manches et reprise réseau ; parties privées anonymes et sans Vestiges.
+- **0.22 :** consignes guidées avec mises en évidence et actions verrouillées, exercices d’autonomie, rejeu interactif isolé, Codex solo consultable, interface mobile et observatoire local de l’équilibrage.
+
 - **0.21.1 :** cartes de difficulté, configuration épurée et bouton de duel centré ; Conclave inchangé.
 - **0.21 :** nouvel accueil avec chemins Solo, Multijoueur et Académie ; 341 exercices interactifs sur les 67 Warframes, progression pédagogique locale, aucun gain de Vestiges. Règles moteur inchangées.
 
@@ -70,9 +73,10 @@ Le palier exprime la complexité, pas une hiérarchie de puissance.
 ## Suite du projet
 
 1. Duels privés permanents par invitation en ligne, arbitre serveur et reprise de connexion. Prochaines priorités : validation sur deux réseaux réels, amélioration de l’expérience et des règles ; Koumei dispose d'un profil à dés engagés testé localement ; sa disponibilité publique dépend de la configuration du serveur.
-2. Matchmaking aléatoire après les salons privés, puis progression équitable en ligne.
-3. Équilibrage en playtest, augments, animations d’impact et amélioration du Céphalon.
-4. Comptes et intégration Twitch ultérieure, sans microtransactions.
+2. Alpha 0.24 : comptes facultatifs, nouvelle progression synchronisée et Vestiges arbitrés côté serveur. Les anciens profils locaux ne seront pas importés.
+3. Alpha 0.25 : prototype à quatre camps (1v1v1v1 et 2v2), coins destructibles à expérimenter.
+4. Équilibrage en playtest, augments, animations d’impact et amélioration du Céphalon.
+5. Matchmaking et intégration Twitch ultérieure, sans microtransactions.
 
 ## Développement local
 
@@ -85,6 +89,8 @@ npm run test:browser
 npm run test:matrix
 npm run test:deep
 npm run test:kit-matrix
+npm run test:022-browser
+npm run test:023-browser
 ```
 
 Ouvrir http://localhost:8788/echiquier/. Le test navigateur utilise Chrome/Chromium installé ; définir `CHROME_PATH` si nécessaire. Les tests s'exécutent sur une instance locale isolée, sans compte ni données privées.

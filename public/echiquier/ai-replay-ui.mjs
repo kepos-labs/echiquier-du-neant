@@ -1,8 +1,9 @@
 // Minimal local UI controller for the AI replay journal: list, verify,
 // manual JSON export (Blob download, zero network) and local deletion.
-import {FRAMES} from './engine.mjs?v=21.1';
-import {AI_REPLAY_STORAGE_KEY,createAiReplayStore,isReplayCompatible} from './ai-replay.mjs?v=21.1';
-import {verifyAiReplay} from './ai-replay-verifier.mjs?v=21.1';
+import {FRAMES} from './engine.mjs?v=22.0';
+import {AI_REPLAY_STORAGE_KEY,createAiReplayStore,isReplayCompatible} from './ai-replay.mjs?v=22.0';
+import {verifyAiReplay} from './ai-replay-verifier.mjs?v=22.0';
+import {buildAiDiagnostic} from './ai-diagnostic.mjs?v=22.0';
 
 const $=id=>document.getElementById(id);
 const make=(tag,cls='',txt='')=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt)el.textContent=txt;return el;};
@@ -22,6 +23,11 @@ function downloadJson(filename,text){
   a.click();
   a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),0);
+}
+
+function diagnosticJson(matchOrId){
+  const replay=JSON.parse(aiReplayStore.exportDiagnosticMatchJson(matchOrId));
+  return JSON.stringify(buildAiDiagnostic(replay),null,2);
 }
 
 function statusLabel(match){
@@ -53,7 +59,35 @@ function formatVerdict(v){
   return `Anomalie [${v.anomaly?.code}] (${where}) : ${v.anomaly?.message}`;
 }
 
+let analysisGeneration=0;
+const analysisOpenerReady=opener=>opener.isConnected&&!opener.matches(':disabled')
+  &&!opener.closest('[hidden],[inert]')&&opener.getClientRects().length>0
+  &&getComputedStyle(opener).visibility==='visible';
+async function analyseReplay(match,opener,notice){
+  if(!analysisOpenerReady(opener))return;
+  const generation=++analysisGeneration,session=activeSession;
+  opener.focus();
+  // Navigation can hide then show the same connected button before the lazy
+  // import completes. Any visibility/context mutation invalidates this gesture.
+  let invalidated=false;
+  const observer=new MutationObserver(()=>{invalidated=true;});
+  for(let parent=opener;parent;parent=parent.parentElement)observer.observe(parent,{
+    attributes:true,attributeFilter:['hidden','open','inert','disabled','class','style']
+  });
+  const stillCurrent=()=>{
+    if(observer.takeRecords().length)invalidated=true;
+    return !invalidated&&generation===analysisGeneration&&session===activeSession
+      &&analysisOpenerReady(opener)&&document.activeElement===opener;
+  };
+  try{
+    const {openReplayLab}=await import('./replay-lab-ui.mjs?v=22.0');
+    if(stillCurrent())openReplayLab(match);
+  }catch(e){if(stillCurrent()&&notice?.isConnected)notice.textContent=e?.message||'Analyse impossible.';}
+  finally{observer.disconnect();}
+}
+
 export function renderAiReplayPanel(){
+  analysisGeneration++; // New rows/session invalidate any pending analysis gesture.
   const summary=$('aiReplaySummary'),list=$('aiReplayList'),notice=$('aiReplayNotice');
   const exportAllBtn=$('aiReplayExportAll'),clearBtn=$('aiReplayClear');
   if(!summary||!list)return;
@@ -129,8 +163,8 @@ export function renderAiReplayPanel(){
       reportBtn.addEventListener('click',()=>{
         if(!compatible)return;
         try{
-          downloadJson('echiquier-signalement.json',aiReplayStore.exportDiagnosticMatchJson(match.matchId));
-          if(notice)notice.textContent='Signalement JSON préparé en local : identifiant et dates remplacés, aucun envoi.';
+          downloadJson('echiquier-signalement.json',diagnosticJson(match.matchId));
+          if(notice)notice.textContent='Signalement JSON préparé en local : identifiant et dates remplacés, état avant/après lorsque vérifiable ; aucun envoi.';
         }catch(e){if(notice)notice.textContent=e.message;}
       });
 
@@ -143,7 +177,14 @@ export function renderAiReplayPanel(){
         renderAiReplayPanel();
       });
 
-      actions.append(verifyBtn,expBtn,reportBtn,delBtn);
+      const labBtn=make('button','','Analyser');
+      labBtn.type='button';
+      labBtn.dataset.replayLab=match.matchId;
+      labBtn.disabled=!compatible||match.status==='in_progress';
+      labBtn.setAttribute('aria-label','Analyser : '+title);
+      if(labBtn.disabled)labBtn.title='Analyse réservée aux rejeux compatibles et non actifs.';
+      labBtn.addEventListener('click',()=>{if(!labBtn.disabled)analyseReplay(match,labBtn,notice);});
+      actions.append(labBtn,verifyBtn,expBtn,reportBtn,delBtn);
       li.append(meta,actions);
       list.append(li);
     }
@@ -178,6 +219,9 @@ export function syncAiReplayUi(session){
         ? `Journal IA local · ${count} action${count===1?'':'s'} commise${count===1?'':'s'} · ${statusLabel(match)}`
         : 'Journal IA local prêt · enregistre uniquement les actions commises contre le Céphalon.';
     const canExport=count>0||match.status==='abandoned';
+    const labBtn=$('aiReplayLabCurrent');
+    if(labBtn)labBtn.disabled=match.status==='in_progress';
+
     if(expBtn)expBtn.disabled=!canExport;
     if(verBtn)verBtn.disabled=!canExport;
     if(reportBtn)reportBtn.disabled=false; // Initial-position issues can be reported before a committed action.
@@ -187,6 +231,7 @@ export function syncAiReplayUi(session){
     if(expBtn)expBtn.disabled=true;
     if(verBtn)verBtn.disabled=true;
     if(reportBtn)reportBtn.disabled=true;
+    if($('aiReplayLabCurrent'))$('aiReplayLabCurrent').disabled=true;
   }
 }
 
@@ -194,6 +239,16 @@ export function bindAiReplayUi(){
   try{
     const exportAllBtn=$('aiReplayExportAll'),clearBtn=$('aiReplayClear'),notice=$('aiReplayNotice');
     const expCurr=$('aiReplayExportCurrent'),verCurr=$('aiReplayVerifyCurrent'),reportCurr=$('aiReplayDiagnosticCurrent'),barStatus=$('aiReplayBarStatus');
+
+    if(verCurr&&!$('aiReplayLabCurrent')){
+      const labBtn=make('button','','Analyser cette partie');
+      labBtn.id='aiReplayLabCurrent';labBtn.type='button';labBtn.disabled=true;
+      verCurr.before(labBtn);
+      labBtn.addEventListener('click',()=>{
+        if(!activeSession||labBtn.disabled)return;
+        analyseReplay(activeSession.getMatch(),labBtn,barStatus);
+      });
+    }
 
     exportAllBtn?.addEventListener('click',()=>{
       try{
@@ -226,8 +281,8 @@ export function bindAiReplayUi(){
     reportCurr?.addEventListener('click',()=>{
       if(!activeSession||reportCurr.disabled)return;
       try{
-        downloadJson('echiquier-signalement.json',aiReplayStore.exportDiagnosticMatchJson(activeSession.getMatch()));
-        if(barStatus)barStatus.textContent='Signalement JSON préparé en local : identifiant et dates remplacés, aucun envoi.';
+        downloadJson('echiquier-signalement.json',diagnosticJson(activeSession.getMatch()));
+        if(barStatus)barStatus.textContent='Signalement JSON préparé en local : identifiant et dates remplacés, état avant/après lorsque vérifiable ; aucun envoi.';
       }catch(e){if(barStatus)barStatus.textContent=e.message;}
     });
 

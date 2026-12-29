@@ -2,7 +2,7 @@ import {isPrivateArtPath,privateArtCatalogPath} from '../public/echiquier/art-ca
 import {isIP} from 'node:net';
 
 const staticRoutes=new Set(['/','/private.css','/private-client.mjs','/roster',privateArtCatalogPath]);
-const roomPath=/^\/rooms\/[A-F0-9]{16}$/;
+const roomPath=/^\/rooms\/[A-F0-9]{16}(?:\/spectate)?$/;
 const roomHistoryPath=/^\/rooms\/[A-F0-9]{16}\/history\/[1-9][0-9]{0,8}\/(?:list|[1-9][0-9]?|[1-7][0-9]{2}|800)$/;
 const roomOperation=/^\/rooms\/[A-F0-9]{16}\/(?:join|commands)$/;
 export const workerOriginPattern=/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/;

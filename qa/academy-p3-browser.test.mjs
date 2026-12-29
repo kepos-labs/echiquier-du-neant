@@ -37,10 +37,10 @@ try{
  const ev=async expression=>{const r=await cdp('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;};
  async function until(expression){for(let i=0;i<140;i++){if(await ev(expression))return;await wait(50);}throw Error('Timeout '+current+': '+expression);}
  const isVisible=sel=>'(()=>{const e=document.querySelector('+q(sel)+');return !!e&&!!e.getClientRects().length&&!e.disabled})()';
- async function press(sel){
-  await until(isVisible(sel));
+ async function press(sel,allowBlocked=false){
+  await until(allowBlocked?'(()=>{const e=document.querySelector('+q(sel)+');return !!e&&!!e.getClientRects().length})()':isVisible(sel));
   const point=await ev('(()=>{const e=document.querySelector('+q(sel)+');e.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"});const r=e.getBoundingClientRect();const x=r.x+r.width/2,y=r.y+r.height/2;const top=document.elementFromPoint(x,y);return {x,y,hit:top===e||e.contains(top),top:top?.outerHTML.slice(0,200)}})()');
-  assert.ok(point.hit,'Pointer target obstructed: '+sel+' by '+point.top);
+  assert.ok(allowBlocked||point.hit,'Pointer target obstructed: '+sel+' by '+point.top);
   const {x,y}=point;
   if(mobile){await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}
   else {await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',x,y});await cdp('Input.dispatchMouseEvent',{type:'mousePressed',x,y,button:'left',clickCount:1});await cdp('Input.dispatchMouseEvent',{type:'mouseReleased',x,y,button:'left',clickCount:1});}
@@ -54,25 +54,47 @@ try{
  const isolated=()=>ev("({profile:localStorage.getItem('echiquier-du-neant.profile.v1'),replay:localStorage.getItem('echiquier-du-neant.ai-replay.v1')})");
  async function proofShot(name){await wait(250);const raw=await cdp('Page.captureScreenshot',{format:'png'});await fs.writeFile(path.join(proof,name+'.png'),Buffer.from(raw.data,'base64'));}
  debug=async()=>{await proofShot('failure');console.error('UI state:',await ev("({heading:document.getElementById('tutorialHeading')?.textContent,title:document.getElementById('tutorialStepTitle')?.textContent,feedback:document.getElementById('tutorialFeedback')?.textContent,tone:document.getElementById('tutorialFeedback')?.dataset.tone,hint:document.getElementById('boardHint')?.textContent,history:document.getElementById('history')?.innerText,selected:[...document.querySelectorAll('.square.selected')].map(e=>e.dataset.square),targets:[...document.querySelectorAll('.square.target')].map(e=>e.dataset.square),locked:!!document.querySelector('.square[aria-disabled=true]')})"));};
+ // Assert the real next action cue before each input, and that no off-guide
+ // square can be activated. The visible controls can be duplicated by the
+ // responsive arsenal, but both must agree.
+ async function assertGuide(sel){
+  await until(isVisible(sel));
+  assert.equal(await ev('(()=>{const e=document.querySelector('+q(sel)+');return e.classList.contains("tutorial-guide")&&!e.disabled&&e.getAttribute("aria-disabled")!=="true"})()'),true,'Next interaction must be guided: '+current+' '+sel);
+  assert.equal(await ev("[...document.querySelectorAll('#board .square')].every(b=>b.classList.contains('tutorial-guide')?b.getAttribute('aria-disabled')!=='true'&&!b.classList.contains('tutorial-blocked'):b.classList.contains('selected')&&b.getAttribute('aria-disabled')!=='true'||b.getAttribute('aria-disabled')==='true'&&b.classList.contains('tutorial-blocked'))"),true,'Every square is either guided and enabled or blocked: '+current);
+  assert.equal(await ev("[...document.querySelectorAll('#powers button[data-spell],#quickbar button[data-spell],#graveChoices button')].every(b=>b.disabled||b.classList.contains('tutorial-guide')||b.getAttribute('aria-pressed')==='true')"),true,'Unexpected spell/mode choices disabled: '+current);
+ }
+ async function guided(sel){await assertGuide(sel);await press(sel);}
+ const guideSnapshot=()=>ev("({squares:[...document.querySelectorAll('#board .square.tutorial-guide')].map(b=>b.dataset.square),powers:[...document.querySelectorAll('#powers button.tutorial-guide,#quickbar button.tutorial-guide')].map(b=>b.dataset.spell),choices:[...document.querySelectorAll('#graveChoices button.tutorial-guide')].map(b=>b.dataset.mode||b.textContent),history:document.getElementById('history').textContent,title:document.getElementById('tutorialStepTitle').textContent,tone:document.getElementById('tutorialFeedback').dataset.tone,resetEmphasis:document.getElementById('tutorialResetStep').classList.contains('is-emphasized'),next:document.getElementById('tutorialNext').hidden})");
+ async function blocked(sel,g){
+  assert.ok(await ev('(()=>{const e=document.querySelector('+q(sel)+');return !!e&&(e.disabled||e.getAttribute("aria-disabled")==="true")&&!e.classList.contains("tutorial-guide")})()'),'Off-guide action disabled: '+current+' '+sel);
+  const progress=await done(),before=await guideSnapshot();
+  await press(sel,true);
+  await board(g);
+  assert.deepEqual(await done(),progress,'blocked gesture did not advance progress');
+  const after=await guideSnapshot();
+  assert.deepEqual({...after,tone:before.tone},{...before},'blocked gesture did not change guide, journal or stage');
+  assert.equal(after.next,true,'blocked gesture never reveals next step');assert.equal(after.resetEmphasis,false,'blocked gesture never requests reset');
+ }
  async function choose(label,mode=null){
   await until("!document.getElementById('graveTray').hidden");
   const labels=Array.isArray(label)?label:[label],index=await ev("(()=>{const buttons=[...document.querySelectorAll('#graveChoices button')],mode="+q(mode)+",labels="+q(labels)+";const direct=mode?buttons.findIndex(b=>!b.disabled&&(b.dataset.mode===mode||b.dataset.mode==='mode:'+mode)):-1;return direct>=0?direct:buttons.findIndex(b=>!b.disabled&&labels.some(x=>b.textContent.trim().includes(x)));})()");
-  assert.ok(index>=0,'Option visible '+labels.join('/'));await press('#graveChoices button:nth-of-type('+(index+1)+')');
+  assert.ok(index>=0,'Option visible '+labels.join('/'));await guided('#graveChoices button:nth-of-type('+(index+1)+')');
  }
  // Touch previews must not silently play; final touch is deliberately
  // confirmed a second time only if the first did not commit.
- async function commit(sel){const before=await history();await press(sel);if(mobile&&await history()===before&&await ev("!document.querySelector('#board .square[aria-disabled=true]')"))await press(sel);}
+ async function commit(sel){const before=await history();await guided(sel);if(mobile&&await history()===before&&await ev('(()=>{const e=document.querySelector('+q(sel)+');return !!e&&e.classList.contains("tutorial-guide")&&!e.disabled&&e.getAttribute("aria-disabled")!=="true"})()'))await guided(sel);}
  const label={haste:'Hâte',vitality:'Vitalité',slow:['Slow','Ralentir'],speed:['Speed','Accélérer'],file:'Colonne',rank:'Rangée',left:'Gauche',right:'Droite',effigy:'Autoportrait',spring:'Tremplin',anvil:'Enclume',sirius:'Sirius',orion:'Orion',light:'Sanctuaire',blackhole:'Ergosphère'};
  async function play(i,step){
-  if(i.kind==='move'){await press(square(i.from));await commit(square(i.to));return;}
+  if(i.kind==='move'){await guided(square(i.from));await commit(square(i.to));return;}
   if(i.from==='global'){await commit(power(i.spellId));return;}
-  await press(power(i.spellId));
+  await guided(power(i.spellId));
+  if(current==='ember/ember-fireball'){const bad=await ev("[...document.querySelectorAll('#board .square.tutorial-blocked')].find(b=>!b.classList.contains('occupied'))?.dataset.square");assert.ok(bad);await blocked(square(bad),step.createGame());}
   if(i.from.startsWith('mode:')){const before=await history();await choose(label[i.from.slice(5)],i.from.slice(5));if(i.to!==i.from&&await history()===before)await commit(square(i.to));return;}
-  if(i.from.startsWith('grave:')){const g=step.createGame(),idx=g.grave[g.chess.turn()].findIndex(x=>'grave:'+x.id===i.from);assert.ok(idx>=0);await press('#graveChoices button:nth-of-type('+(idx+1)+')');await commit(square(i.to));return;}
-  if(i.from.includes(':')&&!i.from.startsWith('belly:')){for(const sq of i.from.split(':').slice(1))await press(square(sq));await commit(square(i.to));return;}
-  if(i.from.startsWith('belly:')){const [,key,launcher]=i.from.split(':');await choose(decodeURIComponent(key).split(':').at(-1));await press(square(launcher));await commit(square(i.to));return;}
-  if(i.from!==i.to){await press(square(i.from));await commit(square(i.to));return;}
-  if(E.isSingleSpell(i.spellId)||i.spellId==='clash')await commit(square(i.to));else {await press(square(i.from));await commit(square(i.to));}
+  if(i.from.startsWith('grave:')){const g=step.createGame(),idx=g.grave[g.chess.turn()].findIndex(x=>'grave:'+x.id===i.from);assert.ok(idx>=0);await guided('#graveChoices button:nth-of-type('+(idx+1)+')');await commit(square(i.to));return;}
+  if(i.from.includes(':')&&!i.from.startsWith('belly:')){for(const sq of i.from.split(':').slice(1))await guided(square(sq));await commit(square(i.to));return;}
+  if(i.from.startsWith('belly:')){const [,key,launcher]=i.from.split(':');await choose(decodeURIComponent(key).split(':').at(-1));await guided(square(launcher));await commit(square(i.to));return;}
+  if(i.from!==i.to){await guided(square(i.from));await commit(square(i.to));return;}
+  if(E.isSingleSpell(i.spellId)||i.spellId==='clash')await commit(square(i.to));else {await guided(square(i.from));await commit(square(i.to));}
  }
  async function size(isMobile){mobile=isMobile;await cdp('Emulation.setDeviceMetricsOverride',{width:mobile?390:1280,height:mobile?844:920,deviceScaleFactor:1,mobile});await cdp('Emulation.setTouchEmulationEnabled',{enabled:mobile,maxTouchPoints:1});await wait(150);}
  async function enter(lesson){
@@ -102,18 +124,26 @@ try{
    await until("document.getElementById('tutorialStepTitle').textContent.includes("+q(step.title)+")");
    assert.equal(await ev('document.documentElement.scrollWidth<=innerWidth+1'),true,'no horizontal overflow '+current);
    const expected=step.createGame();assert.equal(await ev("document.querySelector('#powers').closest('[data-camp]').dataset.camp"),step.learnerSide||'w','learner arsenal follows observed side');await board(expected);
-   if(index===0){const wrong=wrongMove(step);assert.ok(wrong,'module has legal wrong action');await play(wrong,step);await until("document.getElementById('tutorialFeedback').dataset.tone==='warn'");assert.ok(!(await done())[lesson.id]?.includes(step.id));assert.equal(await ev("[...document.querySelectorAll('#board .square')].every(b=>b.getAttribute('aria-disabled')==='true')"),true);await press('#tutorialResetStep');await until("!document.querySelector('#board .square[aria-disabled=true]')");await board(expected);}
+   if(index===0){
+    const wrong=wrongMove(step);assert.ok(wrong,'module has legal wrong action');
+    assert.equal(step.expectedMode,'spell','first stage demonstrates a power');
+    await blocked(square(wrong.from),expected);
+    await blocked(square(wrong.to),expected);
+    const incorrectPower=await ev("[...document.querySelectorAll("+q(mobile?'#quickbar button[data-spell]':'#powers button[data-spell]')+")].find(b=>b.dataset.spell!=="+q(step.expectedSpell)+")?.dataset.spell");
+    if(incorrectPower)await blocked(power(incorrectPower),expected);
+    assert.ok(!(await done())[lesson.id]?.includes(step.id));
+   }
    if(step.id==='nova-molecular'){
-    await press(power('molecular'));await until("!document.getElementById('graveTray').hidden");
+    await guided(power('molecular'));await until("!document.getElementById('graveTray').hidden");
     const buttons=await ev("[...document.querySelectorAll('#graveChoices button')].map(b=>({mode:b.dataset.mode??null,label:b.textContent.trim(),disabled:b.disabled}))");
-    if(process.env.ACADEMY_EXPECT_FRENCH_MODES||buttons.some(b=>b.mode))assert.deepEqual(buttons,[{mode:'slow',label:'Ralentir',disabled:false},{mode:'speed',label:'Accélérer',disabled:false}]);
-    else assert.deepEqual(buttons.map(b=>b.label),['Slow','Speed']);
+    assert.deepEqual(buttons,[{mode:'slow',label:'Ralentir',disabled:false},{mode:'speed',label:'Accélérer',disabled:true}]);
     // Speedva is a legal alternative, but the exercise explicitly asks Slowva.
-    const wrong=step.createGame();assert.ok(E.playSpell(wrong,'molecular','mode:speed','mode:speed'));assert.equal(step.verify(wrong).ok,false);await choose(['Speed','Accélérer'],'speed');await until("document.getElementById('tutorialFeedback').dataset.tone==='warn'");assert.ok(!(await done())[lesson.id]?.includes(step.id));await board(wrong);
-    await press('#tutorialResetStep');await until("!document.querySelector('#board .square[aria-disabled=true]')");await board(expected);console.log('PASS Nova mode labels and actual Speedva refusal:',JSON.stringify(buttons));
+    const wrong=step.createGame();assert.ok(E.playSpell(wrong,'molecular','mode:speed','mode:speed'));assert.equal(step.verify(wrong).ok,false);
+    await blocked('#graveChoices button[data-mode="speed"]',expected);
+    console.log('PASS Nova mode labels and actual Speedva blockade:',JSON.stringify(buttons));
    }
    const solve=step.solution;assert.ok(engineAction(expected,solve));assert.equal(step.verify(expected).ok,true);
-   await play(solve,step);await until("document.getElementById('tutorialFeedback').dataset.tone==='ok'");await board(expected);
+   if(step.id==='nova-molecular')await choose('Ralentir','slow');else await play(solve,step);await until("document.getElementById('tutorialFeedback').dataset.tone==='ok'");await board(expected);
    assert.ok((await done())[lesson.id]?.includes(step.id),'real effect recorded as complete');assert.equal(await ev("[...document.querySelectorAll('#board .square')].every(b=>b.getAttribute('aria-disabled')==='true')"),true);
    if(index===lesson.steps.length-1||step.learnerSide==='b'&&step.expectedMode==='spell')await proofShot((mobile?'touch-':'desktop-')+step.id);
    solved++;console.log('PASS',mobile?'touch':'mouse',current);
@@ -124,6 +154,6 @@ try{
  assert.equal(solved,selected.reduce((n,l)=>n+l.steps.length,0));
  assert.deepEqual(errors,[],'no JavaScript exceptions');assert.deepEqual(remote,[],'no external traffic');
  assert.ok(requests.every(r=>r.method==='GET'&&(r.path.startsWith('/echiquier/')||r.path==='/favicon.svg')),'only local static GET requests');
- console.log('PASS all '+solved+' P3 exercises via actual mouse/touch, board+status+history, wrong/reset, completion and isolation. Proof: '+proof);
+ console.log('PASS all '+solved+' P3 exercises via actual mouse/touch, board+status+history, off-guide gestures refused without reset, completion and isolation. Proof: '+proof);
 } catch(error){console.error('FAIL '+current+'; proof: '+proof);await debug().catch(()=>{});throw error;}
 finally{try{socket?.close();}catch{}try{chrome?.kill();}catch{}await new Promise(r=>server.close(r));await fs.rm(profile,{recursive:true,force:true}).catch(()=>{});}

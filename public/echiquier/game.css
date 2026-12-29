@@ -594,3 +594,153 @@ body.tutorial-active .match-controls,body.tutorial-active #aiReplayBar{display:n
 .duel-configuration .seed-field{align-self:center}
 @media (max-width:480px){.cpu-difficulty-card{min-height:92px;padding:.7rem .25rem;gap:.25rem}.cpu-difficulty-card small{font-size:.66rem}.difficulty-choice input:checked+.cpu-difficulty-card::after{top:.25rem;right:.3rem}.difficulty-signal{margin:0}.duel-configuration .start-row #start{width:min(100%,23rem)}}
 @media (forced-colors:active){.cpu-difficulty-card{border-color:ButtonText;background:Canvas;color:CanvasText}.difficulty-choice input:checked+.cpu-difficulty-card{border:2px solid Highlight;color:CanvasText;box-shadow:none}.difficulty-choice input:checked+.cpu-difficulty-card::after{color:Highlight}.difficulty-choice input:focus-visible+.cpu-difficulty-card{outline-color:Highlight}.difficulty-signal i{forced-color-adjust:none;background:GrayText;border-color:GrayText}.difficulty-signal.easy i:first-child,.difficulty-signal.normal i:nth-child(-n+2),.difficulty-signal.hard i{background:ButtonText;border-color:ButtonText}}
+/* Alpha 0.21.2 — Académie: one static, high-contrast interaction cue.
+   Draw at the cell perimeter, not on square::before/::after (last move/targets),
+   nor on the square's own shadow/outline (selection/check/terrain). */
+body.tutorial-active {
+  --guide-gold: #ffdb77;
+  --guide-cyan: #96f2ff;
+  --guide-ink: #172a29;
+}
+body.tutorial-active .cell:has(>.square.tutorial-guide)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  border: 2px solid var(--guide-ink);
+  box-shadow: inset 0 0 0 2px var(--guide-gold);
+  background:
+    linear-gradient(var(--guide-cyan),var(--guide-cyan)) 2px 2px/28% 3px no-repeat,
+    linear-gradient(var(--guide-cyan),var(--guide-cyan)) 2px 2px/3px 28% no-repeat,
+    linear-gradient(var(--guide-cyan),var(--guide-cyan)) calc(100% - 2px) calc(100% - 2px)/28% 3px no-repeat,
+    linear-gradient(var(--guide-cyan),var(--guide-cyan)) calc(100% - 2px) calc(100% - 2px)/3px 28% no-repeat,
+    linear-gradient(var(--guide-ink),var(--guide-ink)) 0 0/33% 7px no-repeat,
+    linear-gradient(var(--guide-ink),var(--guide-ink)) 0 0/7px 33% no-repeat,
+    linear-gradient(var(--guide-ink),var(--guide-ink)) 100% 100%/33% 7px no-repeat,
+    linear-gradient(var(--guide-ink),var(--guide-ink)) 100% 100%/7px 33% no-repeat;
+}
+/* If a cell already carries a perimeter signal, leave its long edges intact.
+   Retain the guide's paired cyan brackets with a dark backing at two corners. */
+body.tutorial-active .cell:has(>.square.tutorial-guide:is(.check,.selected,.source,[data-terrain-visual]:not([data-terrain-visual=""]),.balloon-reserved,.amp-zone))::after {
+  border: 0;
+  box-shadow: none;
+}
+body.tutorial-active .square.tutorial-blocked:not(.tutorial-guide) {
+  opacity: 1;
+  filter: saturate(.84) brightness(.94);
+  cursor: not-allowed;
+}
+body.tutorial-active .square.tutorial-blocked:not(.tutorial-guide):is(.check,.selected,.source,:focus-visible) {
+  filter: none;
+}
+body.tutorial-active .square.tutorial-guide:focus-visible {
+  outline: 2px dashed #fff;
+  outline-offset: -7px;
+}
+/* The same gold/cyan double perimeter identifies the next spell, mobile
+   quick action, tray entry or promotion without changing the box dimensions. */
+body.tutorial-active button.tutorial-guide:not(.square) {
+  outline: 2px solid var(--guide-gold);
+  outline-offset: -2px;
+  box-shadow: 0 0 0 2px var(--guide-ink), inset 0 0 0 4px #96f2ff50;
+  opacity: 1;
+}
+body.tutorial-active button.tutorial-guide:not(.square):focus-visible {
+  outline: 3px dashed var(--guide-cyan);
+  outline-offset: 2px;
+}
+body.tutorial-active :is(.power,.quick-power,.grave-choice,.promo-options button):is(:disabled,[aria-disabled=true]) {
+  opacity: .84;
+}
+@media (prefers-reduced-motion:reduce) {
+  body.tutorial-active :is(.tutorial-guide,.tutorial-blocked) {
+    animation: none;
+    transition: none;
+  }
+}
+@media (forced-colors:active) {
+  body.tutorial-active .cell:has(>.square.tutorial-guide)::after,
+  body.tutorial-active .cell:has(>.square.tutorial-guide:is(.check,.selected,.source,[data-terrain-visual]:not([data-terrain-visual=""]),.balloon-reserved,.amp-zone))::after {
+    border: 3px solid Highlight;
+    background: none;
+    box-shadow: none;
+  }
+  body.tutorial-active .square.tutorial-guide:focus-visible {
+    outline-color: Highlight;
+  }
+  body.tutorial-active .square.tutorial-blocked:not(.tutorial-guide) {
+    filter: none;
+  }
+  body.tutorial-active button.tutorial-guide:not(.square) {
+    outline-color: Highlight;
+    box-shadow: none;
+  }
+}
+
+/* 0.22: fold the same two camps below the board tools, never in an overlay. */
+.mobile-arsenals{grid-area:mobile-decks;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;align-items:start}
+.mobile-arsenals details{min-width:0;border:1px solid #52594a;border-radius:6px;background:#20251c}
+.mobile-arsenals summary{min-height:44px;padding:.5rem .55rem;display:flex;align-items:center;gap:.45rem;cursor:pointer;color:var(--gold);font:700 .74rem/1.3 var(--mono);list-style:none}
+.mobile-arsenals summary::-webkit-details-marker{display:none}
+.mobile-arsenals summary::after{content:'+';font-size:1.05rem;margin-inline-start:auto}
+.mobile-arsenals details[open] summary::after{content:'−'}
+.mobile-arsenals summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.mobile-arsenals summary .side-dot{flex:none}
+.mobile-camp-body{min-width:0;display:grid;gap:.35rem;padding:.35rem}
+@media(max-width:1050px){
+ body.playing .arena.mobile-decks .board-zone{grid-template-areas:'opponent' 'quick' 'hint' 'tray' 'board' 'white' 'tools' 'mobile-decks' 'end' 'reward' 'settings' 'replay'}
+ .mobile-decks .duel-side>.camp-heading{display:none}
+ .mobile-decks .duel-side{grid-template-rows:none;align-self:start;row-gap:.6rem}
+ .mobile-decks #quickbar{grid-area:quick;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;margin:0}
+ .mobile-decks #quickbar .quick-power{min-width:0;min-height:44px;white-space:normal;overflow-wrap:break-word}
+ .mobile-decks .board-tools,.mobile-decks .match-actions{flex-wrap:wrap}
+ .mobile-decks .board-tools button,.mobile-decks .match-actions button,.mobile-decks .grave-choice,.mobile-decks .hud-settings label{min-height:44px}
+ .mobile-decks .board-zone .turn-transmission{width:auto;min-width:0;white-space:normal;text-align:center}
+ .mobile-arsenals details[open]{grid-column:1/-1}
+ .mobile-arsenals:has(details[open]) details:not([open]){grid-column:1/-1}
+ .mobile-arsenals .duel-info-trigger{min-width:44px;min-height:44px}
+ .mobile-arsenals .duel-info-wrap>.power{padding-inline-end:3.2rem}
+ .mobile-arsenals .camp-arsenal .power .details{display:block;overflow-wrap:break-word}
+ .mobile-arsenals .camp-arsenal .power .details{color:var(--dim)}
+}
+/* State shapes survive color-vision differences without obscuring pieces or the
+   Academy's own gold/cyan perimeter. Targets already have a dot/ring. */
+.square.source:not(.selected):not(.target):not(.tutorial-guide):not(:focus-visible){outline:2px dashed #eee2ff;outline-offset:-5px}
+.square.check:not(.tutorial-guide):not(:focus-visible){outline:4px double #fff4d7;outline-offset:-5px}
+.square.selected:not(.tutorial-guide):not(:focus-visible):not(.check){outline:2px solid #2a2420;outline-offset:-6px}
+.square.spell-target:not(.occupied):not(.tutorial-guide)::after{border-radius:1px;transform:rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.mobile-arsenals *,.mobile-arsenals *::before,.mobile-arsenals *::after{animation:none!important;transition:none!important}}
+@media(forced-colors:active){
+ .mobile-arsenals details{border-color:CanvasText;background:Canvas;color:CanvasText}
+ .mobile-arsenals summary{color:ButtonText}
+ .mobile-arsenals summary:focus-visible{outline-color:Highlight}
+ .square.source:not(.selected):not(.target):not(.tutorial-guide):not(:focus-visible){outline-color:Highlight}
+ .square.check:not(.tutorial-guide):not(:focus-visible){outline-color:Mark}
+ .square.selected:not(.tutorial-guide):not(:focus-visible):not(.check){outline-color:Highlight}
+}
+
+/* Native archive disclosures and tactical cards remain touch/keyboard usable. */
+@media(pointer:coarse){
+ .tier-frame-trigger,.codex-card-close,.archive-terminal .preview-spell-trigger,.archive-spell-panel .overlay-close{min-height:44px}
+ .codex-card-close,.archive-spell-panel .overlay-close{min-width:44px}
+}
+@media(prefers-reduced-motion:reduce){
+ .board .square,.player,.power,.quick-power{animation:none!important;transition:none!important}
+}
+.hud-reduced-motion :is(.square,.player,.power,.quick-power){animation:none!important;transition:none!important}
+
+/* Short landscape screens can show the complete board at once. Keep the
+   surrounding controls in their regular, scrollable flow; no sticky overlay. */
+@media(max-width:1050px) and (max-height:500px) and (orientation:landscape){
+ body.playing .arena.mobile-decks .board-surround{
+  width:min(100%,calc(100vh - 1rem));
+  width:min(100%,calc(100dvh - 1rem));
+  justify-self:center;
+ }
+ /* Classical glyphs scale with the bounded board too, not the wide viewport. */
+ body.playing .arena.mobile-decks .square:not(.balloon-reserved) .piece{
+  font-size:clamp(1rem,8.5vh,3rem);
+  font-size:clamp(1rem,8.5dvh,3rem);
+ }
+}

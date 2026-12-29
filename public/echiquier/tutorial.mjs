@@ -11,8 +11,10 @@ import {
   playSpell,
   isCheck,
   stunnedAt,
-} from './engine.mjs?v=21.1';
-import {createAcademyProgress,loadAcademyRegistry,evaluateAcademyStep} from './academy-core.mjs?v=21.1';
+} from './engine.mjs?v=22.0';
+import {createAcademyProgress,loadAcademyRegistry,evaluateAcademyStep,resolveAcademyPower} from './academy-core.mjs?v=22.0';
+import {filterGuidedActions} from './tutorial-guidance.mjs?v=22.0';
+import {AUTONOMY_STORAGE_KEY,AUTONOMY_PUZZLES,AUTONOMY_LEVELS,getAutonomyPuzzle,createAutonomyProgress,evaluateAutonomyPosition,chooseAutonomyReply} from './academy-autonomy.mjs?v=22.0';
 
 const STARTER_IDS = Object.freeze(['mag', 'volt', 'excalibur']);
 
@@ -326,8 +328,12 @@ export function evaluateTutorialStep(lesson, stepIndex, game) {
 
 // A23c: one vocabulary for the exercise and the locked board, independent
 // of the engine's turn or terminal state.
-export function tutorialLockPresentation(status){
+export function tutorialLockPresentation(status,mode){
+  if(mode==='autonomy'&&status==='retry')return ['Académie · Objectif non atteint','Réessaie la position.'];
+  if(mode==='autonomy'&&status==='waiting_reply')return ['Académie · Réponse noire','Attends le coup noir de démonstration.'];
   switch(status){
+    case 'autonomy_done':return ['Académie · Épreuve réussie','Observe le plateau final ou retourne aux épreuves.'];
+    case 'power_done':return ['Académie · Exercice validé','Observe le résultat puis retourne à l’Académie.'];
     case 'module_done':return ['Académie · Module validé','Retourne à l’Académie pour choisir un autre module, ou rejoue celui-ci.'];
     case 'step_done':return ['Académie · Étape validée','Observe le résultat puis passe à l’étape suivante.'];
     case 'retry':return ['Tutoriel · Étape à réinitialiser','Réinitialise l’étape pour réessayer.'];
@@ -364,7 +370,9 @@ export function createTutorialController({
   const $ = id => doc?.getElementById(id) || null;
   let active = false;
   let mode = 'fundamentals';
-  let confirmModuleReset=false;
+  let confirmModuleReset=false,directPower=false;
+  let puzzle=null,hintLevel=0;
+  const autonomyProgress=createAutonomyProgress(academyStorage);
   let moduleId = null, registry = academyRegistry, progress = registry?createAcademyProgress(registry,academyStorage):null, loading = null, loadError = '';
   let lessonIndex = 0;
   let stepIndex = 0;
@@ -383,6 +391,7 @@ export function createTutorialController({
   }
 
   function currentLesson() {
+    if(mode==='autonomy')return {id:puzzle.frameId,steps:[puzzle],tagline:AUTONOMY_LEVELS[puzzle.level],cooldownNote:'Pouvoirs débloqués dès le départ pour ces positions. Recharge et charges habituelles, réponses noires déterministes.'};
     return mode==='academy'?registry.get(moduleId):TUTORIAL_LESSONS[lessonIndex];
   }
 
@@ -392,7 +401,16 @@ export function createTutorialController({
 
   function isInputLocked() {
     if (!active) return false;
-    return status === 'waiting_reply' || status === 'retry' || status === 'step_done' || status === 'module_done' || status === 'lesson_done' || status === 'all_done';
+    return status === 'waiting_reply' || status === 'retry' || status === 'step_done' || status === 'module_done' || status === 'lesson_done' || status === 'all_done' || status==='autonomy_done' || status==='power_done';
+  }
+
+  // Keep the engine's own actions and identities; the guide gates only
+  // learner choices, never the demo reply or the independent verifier.
+  function allowedActions(kind,id,actions){
+    if(!active)return actions;
+    if(status!=='playing')return [];
+    if(mode==='autonomy')return actions;
+    return filterGuidedActions(currentStep(),mode,kind,id,actions);
   }
 
   function syncEntry() {
@@ -409,7 +427,7 @@ export function createTutorialController({
         ? ''
         : 'Tutoriel disponible en mode Découverte uniquement (solo, sans gain de Vestiges).';
     }
-    renderAcademySelection();
+    renderAcademySelection();renderAutonomySelection();
   }
 
   function renderAcademySelection() {
@@ -439,12 +457,51 @@ export function createTutorialController({
 
   // Each module step owns its own fixture. Never replay a previous exercise or
   // let a successful action silently replace the observed result on the board.
-  function startModule(id,{restart=false}={}){
+  function startModule(id,{restart=false,stepAt=null,targeted=false}={}){
     const lesson=registry?.get(id);if(!isAcademyTrack()||!lesson)return false;
-    const next=restart?0:progress.firstUnfinished(id),index=next<0?0:next;
+    const next=restart?0:progress.firstUnfinished(id),index=stepAt??(next<0?0:next);
+    if(!Number.isInteger(index)||index<0||index>=lesson.steps.length)return false;
     let g;try{g=createModuleStep(lesson,index);}catch{const message=$('academyProgress');if(message)message.textContent='Exercice indisponible : '+FRAMES[id].name;return false;}
-    clearReplyTimer();confirmModuleReset=false;active=true;mode='academy';moduleId=id;stepIndex=index;status='playing';feedback='';stepHistory=[];
+    clearReplyTimer();confirmModuleReset=false;directPower=targeted;active=true;mode='academy';moduleId=id;stepIndex=index;status='playing';feedback='';stepHistory=[];
     loadGame(g,currentStep().focusSquare);renderBar();return true;
+  }
+
+  async function openAcademyPower(frameId,spellId){
+    if(active||!isAcademyTrack())return false;
+    const r=registry??await prepareAcademy();
+    if(active||!isAcademyTrack())return false;
+    const target=resolveAcademyPower(r,frameId,spellId);
+    return !!target&&startModule(frameId,{stepAt:target.index,targeted:true});
+  }
+
+  function renderAutonomySelection(){
+    const list=$('autonomyList'),summary=$('autonomyProgress');
+    if(summary)summary.textContent=autonomyProgress.snapshot().length+'/'+AUTONOMY_PUZZLES.length+' épreuves réussies'+(autonomyProgress.storageIssue()?' · Stockage local indisponible':'');
+    if(!list)return;
+    const focused=doc?.activeElement?.dataset?.autonomyPuzzle;
+    const buttons=AUTONOMY_PUZZLES.map(p=>{
+      const b=make(doc,'button','academy-module',FRAMES[p.frameId].name+' · '+p.title+' · '+AUTONOMY_LEVELS[p.level]+(autonomyProgress.has(p.id)?' · Réussie':''));
+      b.type='button';b.id='autonomy-'+p.id;b.dataset.autonomyPuzzle=p.id;b.disabled=!isAcademyTrack();
+      b.classList.toggle('is-done',autonomyProgress.has(p.id));b.addEventListener('click',()=>startAutonomy(p.id));
+      return b;
+    });
+    list.replaceChildren(...buttons);
+    if(focused)buttons.find(b=>b.dataset.autonomyPuzzle===focused)?.focus({preventScroll:true});
+  }
+
+  function startAutonomy(id){
+    const candidate=getAutonomyPuzzle(id);if(!candidate||!isAcademyTrack())return false;
+    let g;try{g=candidate.createGame();}catch{return false;}
+    clearReplyTimer();active=true;mode='autonomy';puzzle=candidate;stepIndex=0;directPower=false;confirmModuleReset=false;moduleId=null;
+    status='playing';feedback='';stepHistory=[];hintLevel=0;
+    loadGame(g,null);renderBar();$('tutorialHeading')?.focus();return true;
+  }
+  function revealAutonomyHint(){
+    if(!active||mode!=='autonomy'||status!=='playing'||hintLevel>=puzzle.hints.length)return false;
+    const focusedHint=doc?.activeElement===$('autonomyHint');
+    hintLevel++;renderBar();
+    if(focusedHint&&hintLevel===puzzle.hints.length)$('autonomyHintText')?.focus({preventScroll:true});
+    return true;
   }
 
   function renderMemo(lesson, game) {
@@ -494,28 +551,37 @@ export function createTutorialController({
 
     bar.style.setProperty('--frame', briefing.color);
 
+    const eyebrow=$('tutorialModeLabel');if(eyebrow)eyebrow.textContent=mode==='autonomy'?'ÉPREUVE D’AUTONOMIE · SANS VESTIGES':'TUTORIEL INTERACTIF · SOLO DÉCOUVERTE';
     const heading = $('tutorialHeading');
     if (heading) {
-      heading.textContent = `${mode==='academy'?'Académie':'Tutoriel'} · ${briefing.name} (${stepIndex + 1}/${lesson.steps.length})`;
+      heading.textContent = mode==='autonomy'?`Épreuve · ${briefing.name}`:`${mode==='academy'?'Académie':'Tutoriel'} · ${briefing.name} (${stepIndex + 1}/${lesson.steps.length})`;
     }
     const subtitle = $('tutorialSubtitle');
-    if (subtitle) subtitle.textContent=lesson.tagline+(mode==='academy'&&step.learnerSide==='b'?' · Observation : tu joues les Noirs':'');
+    if(subtitle){
+      if(mode==='autonomy'){
+        const remain=Math.max(0,puzzle.maxTurns-(game?.log.filter(x=>x.color==='w').length??0)),plural=remain===1?'':'s';
+        subtitle.textContent=lesson.tagline+` · ${remain} coup${plural} blanc${plural} restant${plural}`;
+      }else subtitle.textContent=lesson.tagline+(mode==='academy'&&step.learnerSide==='b'?' · Observation : tu joues les Noirs':'');
+    }
 
     const stepTitle = $('tutorialStepTitle');
     if (stepTitle) stepTitle.textContent = step.title;
 
     const objective = $('tutorialObjective');
-    if (objective) objective.textContent = isInputLocked() ? tutorialLockPresentation(status)[1] : step.objective;
+    if (objective) objective.textContent = mode==='autonomy'?step.objective:isInputLocked() ? tutorialLockPresentation(status)[1] : step.objective;
+    const hintButton=$('autonomyHint'),hintText=$('autonomyHintText');
+    if(hintButton){hintButton.hidden=mode!=='autonomy';hintButton.disabled=status!=='playing'||hintLevel>=2;hintButton.textContent=hintLevel===0?'Indice 1 (facultatif)':hintLevel===1?'Indice 2 (facultatif)':'Indices affichés';}
+    if(hintText){hintText.hidden=mode!=='autonomy'||hintLevel===0;hintText.textContent=mode==='autonomy'?puzzle.hints.slice(0,hintLevel).join(' — '):'';}
 
     const fb = $('tutorialFeedback');
     if (fb) {
       fb.textContent=confirmModuleReset?'Effacer uniquement les validations de '+briefing.name+' ? Clique de nouveau pour confirmer, ou choisis une autre action.':feedback;
-      fb.dataset.tone = confirmModuleReset?'warn':status === 'retry' ? 'warn' : (status === 'step_done' || status === 'module_done' || status === 'lesson_done' || status === 'all_done') ? 'ok' : 'info';
+      fb.dataset.tone = confirmModuleReset?'warn':status === 'retry' ? 'warn' : (status === 'step_done' || status === 'module_done' || status === 'lesson_done' || status === 'all_done' || status==='autonomy_done'||status==='power_done') ? 'ok' : 'info';
       fb.hidden = !feedback&&!confirmModuleReset;
     }
 
     for (const btn of doc?.querySelectorAll('[data-tutorial-switch]') || []) {
-      btn.hidden=mode==='academy';
+      btn.hidden=mode!=='fundamentals';
       const id = btn.dataset.tutorialSwitch;
       const done = completed.has(id);
       const isCurrent = id === lesson.id;
@@ -528,9 +594,11 @@ export function createTutorialController({
 
     const nextBtn = $('tutorialNext');
     if (nextBtn) {
-      const showNext = status === 'step_done' || status === 'module_done' || status === 'lesson_done' || status === 'all_done';
+      const showNext = status === 'step_done' || status === 'module_done' || status === 'lesson_done' || status === 'all_done'||status==='autonomy_done'||status==='power_done';
       nextBtn.hidden = !showNext;
-      if(mode==='academy'){nextBtn.textContent=status==='step_done'?'Étape suivante →':'Retour à l’Académie';}
+      if(mode==='autonomy'){nextBtn.textContent='Retour aux épreuves';}
+      else if(directPower&&mode==='academy'){nextBtn.textContent='Retour à l’Académie';}
+      else if(mode==='academy'){nextBtn.textContent=status==='step_done'?'Étape suivante →':'Retour à l’Académie';}
       else if (status === 'all_done') {
         nextBtn.textContent = 'Rejouer depuis Mag ↺';
       } else {
@@ -544,14 +612,16 @@ export function createTutorialController({
     const resetStepBtn = $('tutorialResetStep');
     if (resetStepBtn) {
       resetStepBtn.disabled = status === 'waiting_reply';
+      resetStepBtn.textContent=mode==='autonomy'?'Réinitialiser la position':"Réinitialiser l'étape";
       resetStepBtn.classList.toggle('is-emphasized', status === 'retry');
     }
 
+    const replayBtn=$('tutorialReplay');if(replayBtn)replayBtn.hidden=mode==='autonomy';
     const resetAllBtn = $('tutorialResetAll');
     if (resetAllBtn) {
       resetAllBtn.textContent=mode==='academy'?(confirmModuleReset?'Confirmer la remise à zéro de '+briefing.name:'Effacer les validations de '+briefing.name):'Tout réinitialiser';
       resetAllBtn.classList.toggle('is-emphasized',mode==='academy'&&confirmModuleReset);
-      resetAllBtn.hidden=mode==='academy'?progress.count(moduleId)===0:completed.size===0&&lessonIndex===0&&stepIndex===0&&status==='playing';
+      resetAllBtn.hidden=mode==='autonomy'||directPower?true:mode==='academy'?progress.count(moduleId)===0:completed.size===0&&lessonIndex===0&&stepIndex===0&&status==='playing';
     }
 
     renderMemo(lesson, game);
@@ -566,7 +636,7 @@ export function createTutorialController({
     if (idx < 0) return false;
     clearReplyTimer();
     active = true;
-    mode='fundamentals';moduleId=null;confirmModuleReset=false;
+    mode='fundamentals';moduleId=null;confirmModuleReset=false;directPower=false;
     lessonIndex = idx;
     stepIndex = 0;
     status = 'playing';
@@ -581,6 +651,7 @@ export function createTutorialController({
 
   function resetCurrentStep() {
     if (!active || status === 'waiting_reply') return false;
+    if(mode==='autonomy')return startAutonomy(puzzle.id);
     clearReplyTimer();
     confirmModuleReset=false;
     status = 'playing';
@@ -594,13 +665,14 @@ export function createTutorialController({
 
   function replayCurrentLesson() {
     if (!active) return false;
-    if(mode==='academy')return startModule(moduleId,{restart:true});
+    if(mode==='autonomy')return startAutonomy(puzzle.id);
+    if(mode==='academy')return startModule(moduleId,directPower?{stepAt:stepIndex,targeted:true}:{restart:true});
     completed.delete(currentLesson().id);
     return startLesson(currentLesson().id);
   }
 
   function resetAll() {
-    if (!active) return false;
+    if (!active||mode==='autonomy'||directPower) return false;
     if(mode==='academy'){
       if(progress.count(moduleId)===0)return false;
       if(!confirmModuleReset){confirmModuleReset=true;renderBar();return false;}
@@ -612,6 +684,7 @@ export function createTutorialController({
 
   function goNext() {
     if (!active) return false;
+    if(mode==='autonomy'||directPower){if(status!=='autonomy_done'&&status!=='power_done')return false;exit();return true;}
     if(mode==='academy'){
       if(confirmModuleReset){confirmModuleReset=false;renderBar();}
       if(status==='module_done'){exit();return true;}
@@ -632,9 +705,9 @@ export function createTutorialController({
 
   function exit() {
     if (!active) return;
-    const wasModule=mode==='academy';cleanup();
+    const wasModule=mode==='academy',wasAutonomy=mode==='autonomy',previousPuzzle=puzzle?.id;cleanup();
     onExit();
-    (wasModule?$('openAcademyLesson'):$('openTutorial'))?.focus();
+    (wasAutonomy?doc?.querySelector('[data-autonomy-puzzle="'+previousPuzzle+'"]'):wasModule?$('openAcademyLesson'):$('openTutorial'))?.focus();
   }
 
   function cleanup() {
@@ -644,7 +717,7 @@ export function createTutorialController({
     status = 'idle';
     feedback = '';
     stepHistory = [];
-    applyingReply = false;
+    applyingReply = false;directPower=false;hintLevel=0;
     const bar = $('tutorialBar');
     if (bar) bar.hidden = true;
     doc?.body?.classList.remove('tutorial-active');
@@ -654,11 +727,36 @@ export function createTutorialController({
     if (!active || applyingReply || status!=='playing'||game!==getGame()) return;
     const lesson = currentLesson();
     const step = currentStep();
+    if(mode==='autonomy'){
+      const v=evaluateAutonomyPosition(puzzle,game);
+      if(v.status==='success'){
+        status='autonomy_done';feedback='Épreuve réussie : objectif atteint sur le plateau.';autonomyProgress.mark(puzzle.id);renderAutonomySelection();
+      }else if(v.status==='retry'){status='retry';feedback='Objectif non atteint. Réessaie cette position quand tu veux.';}
+      else if(game.chess.turn()==='b'){
+        const reply=chooseAutonomyReply(puzzle,game);
+        if(!reply){status='retry';feedback='Aucune réponse classique disponible pour cette position. Réessaie.';}
+        else{
+          status='waiting_reply';feedback='Réponse noire de démonstration.';renderBar();onLockChange?.();
+          const finish=()=>{
+            replyTimer=null;if(!active||mode!=='autonomy'||getGame()!==game||status!=='waiting_reply')return;
+            applyingReply=true;const ok=applyReply(reply);applyingReply=false;
+            const continuation=ok?evaluateAutonomyPosition(puzzle,game):{status:'retry'};
+            status=ok&&continuation.status==='continue'&&game.chess.turn()==='w'?'playing':'retry';
+            feedback=status==='playing'?'À toi de jouer.':'La position est terminée sans atteindre l’objectif. Réessaie.';
+            renderBar();onLockChange?.();
+          };
+          const delay=reducedMotion()?0:replyDelayMs;
+          if(delay<=0)finish();else replyTimer=setTimeout(finish,delay);
+          return;
+        }
+      }
+      renderBar();onLockChange?.();return;
+    }
     if(mode==='academy'){
       confirmModuleReset=false;
       const verdict=evaluateAcademyStep(step,game);
       if(!verdict.ok){status='retry';feedback=verdict.reason;}
-      else{progress.mark(moduleId,step.id);status=stepIndex+1<lesson.steps.length?'step_done':'module_done';feedback=verdict.message+(status==='module_done'?' Module terminé !':'');renderAcademySelection();}
+      else{progress.mark(moduleId,step.id);status=directPower?'power_done':stepIndex+1<lesson.steps.length?'step_done':'module_done';feedback=verdict.message+(status==='module_done'?' Module terminé !':'');renderAcademySelection();}
       renderBar();onLockChange?.();return;
     }
     const verdict = evaluateTutorialStep(lesson, stepIndex, game);
@@ -713,6 +811,7 @@ export function createTutorialController({
         status = 'playing';
         feedback = verdict.message;
         renderBar();
+        onLockChange?.();
         if (focusOn && currentStep()?.focusSquare) focusOn(currentStep().focusSquare);
       }
       return;
@@ -743,6 +842,12 @@ export function createTutorialController({
     for (const btn of doc?.querySelectorAll('[data-tutorial-switch]') || []) {
       btn.addEventListener('click', () => startLesson(btn.dataset.tutorialSwitch));
     }
+    $('autonomyHint')?.addEventListener('click',revealAutonomyHint);
+    doc?.defaultView?.addEventListener?.('storage',e=>{
+      if((e.key===AUTONOMY_STORAGE_KEY||e.key===null)&&e.storageArea===academyStorage){
+        autonomyProgress.syncStorage(e.key===null?null:e.newValue,e.oldValue);renderAutonomySelection();
+      }
+    });
     $('tutorialResetStep')?.addEventListener('click', resetCurrentStep);
     $('tutorialReplay')?.addEventListener('click', replayCurrentLesson);
     $('tutorialResetAll')?.addEventListener('click', resetAll);
@@ -754,9 +859,11 @@ export function createTutorialController({
   return {
     bindUi,
     syncEntry,
-    startLesson,startModule,prepareAcademy,renderAcademySelection,
+    startLesson,startModule,prepareAcademy,renderAcademySelection,openAcademyPower,startAutonomy,revealAutonomyHint,
     getLearnerSide:()=>active&&mode==='academy'?(currentStep()?.learnerSide??'w'):'w',
     getAcademyProgress:()=>progress?.snapshot()??{},
+    getAutonomyProgress:()=>autonomyProgress.snapshot(),
+    isGuided:()=>active&&mode!=='autonomy',
     resetCurrentStep,
     replayCurrentLesson,
     resetAll,
@@ -765,14 +872,14 @@ export function createTutorialController({
     cleanup,
     onActionCommitted,
     isActive: () => active,
-    isInputLocked,
+    isInputLocked,allowedActions,
     getState: () => ({
       active,
       lessonId: active ? currentLesson().id : null,
       stepIndex,
       status,
-      mode,resetConfirmation:confirmModuleReset,completed: mode==='academy'?(progress?.completed()??[]):[...completed],
-      feedback,
+      mode,resetConfirmation:confirmModuleReset,completed: mode==='autonomy'?autonomyProgress.snapshot():mode==='academy'?(progress?.completed()??[]):[...completed],
+      feedback,hintLevel:mode==='autonomy'?hintLevel:0,puzzleId:mode==='autonomy'?puzzle?.id:null,
     }),
   };
 }

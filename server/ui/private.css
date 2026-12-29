@@ -128,3 +128,23 @@ body.playing .private-navigation a{min-height:30px}
 #board .live-board-cell>.square{width:100%;height:100%}
 
 .side-choice{border:0;padding:0;margin:0 0 .75rem;min-width:0}.side-choice legend{color:var(--gold,#efc47c);font-weight:600}.side-choice label{display:flex;align-items:center;gap:.45rem;min-height:48px;cursor:pointer}.side-choice input[type=radio]{width:auto;accent-color:#e5b966}.side-choice input[type=radio]:focus-visible{outline:2px solid #e5b966;outline-offset:3px}#hostSide{margin:.75rem 0}#hostSide[hidden]{display:none}
+
+/* Conclave spectator: no interactive squares or legal-target affordances. */
+#spectatorBoard{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));width:100%;max-width:620px;aspect-ratio:1;border:4px solid #4f5846;border-radius:5px;overflow:hidden;margin:auto}
+#spectatorBoard .square{pointer-events:none}
+
+.private-connection-row{display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap}
+.private-connection-row p{margin:.5rem 0;font-size:.86rem}
+body.playing .private-connection-row p{margin:.175rem 0}
+#spectatorShortcut{min-height:24px;padding:.1rem .45rem;margin-inline-start:auto;font-size:.79rem;line-height:1.2}
+@media(pointer:coarse){#spectatorShortcut{min-height:44px}}
+@media(max-width:580px){#spectatorShortcut{margin-inline-start:0}}
+#spectatorConsent{padding:.35rem .7rem;margin-bottom:.6rem}
+#spectatorSummary{cursor:pointer;color:var(--gold);font-size:.84rem;font-weight:650;line-height:1.75}
+#spectatorConsent .sectionhead{margin-top:.4rem}
+
+.duel-clocks{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;font-size:.86rem}
+.duel-clocks>span{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--line);border-radius:4px;padding:.2rem .4rem;color:var(--dim)}
+.duel-clocks>span.clock-active{border-color:var(--gold);color:var(--ink)}
+.duel-clocks strong{font:700 1.05rem var(--mono,monospace);font-variant-numeric:tabular-nums;color:var(--gold)}
+.duel-clocks small{font-size:.76rem;color:var(--dim)}

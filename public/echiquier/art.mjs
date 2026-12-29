@@ -1,7 +1,7 @@
 // Display-only asset registry. Never derives a legal action or changes engine state.
-import {pieceKind} from './terrain.mjs?v=21.1';
-import {pieceArt,isOrthodoxPiece} from './art-catalog.mjs?v=21.1';
-export {pieceArt,isOrthodoxPiece,bindPieceTheme,terrainArt,statusArt,resourceArt} from './art-catalog.mjs?v=21.1';
+import {pieceKind} from './terrain.mjs?v=22.0';
+import {pieceArt,isOrthodoxPiece} from './art-catalog.mjs?v=22.0';
+export {pieceArt,isOrthodoxPiece,bindPieceTheme,terrainArt,statusArt,resourceArt} from './art-catalog.mjs?v=22.0';
 export const detachedKind=({p,fx={}})=>pieceKind({ids:{a1:'virtual'},fx:{virtual:fx}},'a1',p);
 export const artURL=(key,size=96)=>new URL('./art/'+key+'-'+size+'.webp',import.meta.url).href;
 export function artImage(key,className){const image=document.createElement('img');image.className=className;image.alt='';image.setAttribute('aria-hidden','true');image.draggable=false;image.decoding='async';image.addEventListener('load',()=>{image.hidden=false;image.classList.add('art-loaded');},{once:true});image.addEventListener('error',()=>{image.hidden=true;image.classList.remove('art-loaded');},{once:true});image.srcset=artURL(key,96)+' 1x, '+artURL(key,192)+' 2x';image.src=artURL(key,96);return image;}

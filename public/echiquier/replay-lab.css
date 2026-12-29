@@ -1,0 +1,28 @@
+/* Scoped to the isolated local replay modal. */
+.replay-lab{width:min(calc(100% - 1rem),72rem);max-height:calc(100dvh - 1rem);padding:clamp(.65rem,2vw,1.2rem);background:var(--surface);color:var(--ink);border:1px solid var(--gold);border-radius:14px;box-shadow:0 12px 50px #000b;overflow:auto;scrollbar-gutter:stable;box-sizing:border-box}
+.replay-lab:modal{overscroll-behavior:contain}
+.replay-lab::backdrop{background:#0b0e0bdb;overflow:hidden;overscroll-behavior:contain}
+.replay-lab h1{font-size:clamp(1.45rem,3vw,2.1rem);line-height:1.15;margin:.25rem 0}.replay-lab h2{font-size:1.1rem;margin:0 0 .45rem}.replay-lab h3{font-size:.92rem;margin:0 0 .4rem}.replay-lab p{margin:.25rem 0;overflow-wrap:anywhere}
+.lab-header{display:flex;align-items:flex-start;justify-content:space-between;gap:.7rem}.lab-header form{flex-shrink:0}.lab-header>div{min-width:0}.lab-note{font-size:.85rem;color:var(--dim)}.lab-navigation{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:.75rem 0}.lab-position{flex-basis:100%;font-weight:700;color:var(--gold)}.lab-range{display:grid;min-width:5rem;flex:1;font-size:.78rem;color:var(--dim)}.lab-range input{width:100%;accent-color:var(--gold);min-height:32px}
+.lab-moments{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;padding:.5rem .65rem;margin-bottom:.75rem;border-radius:8px;background:#1a1f18;border:1px solid var(--line);font-size:.85rem}.lab-moments strong{color:var(--gold)}
+.lab-columns{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1rem;align-items:start}.lab-board-section,.lab-journal-section{min-width:0}.lab-turn{font-weight:700}.lab-board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));aspect-ratio:1;border:3px solid #6b6952;border-radius:5px;width:min(100%,36rem);background:#d3d0b4;isolation:isolate}.lab-cell{position:relative;display:grid;place-items:center;aspect-ratio:1;min-width:0;min-height:0;padding:0;border:0;border-radius:0;color:#141813;background:#ddd9bc;overflow:clip;line-height:1}.lab-cell.lab-dark{background:#8c967f}
+.lab-cell.lab-changed{outline:3px solid #a34904;outline-offset:-3px}.lab-cell.lab-legal{box-shadow:inset 0 0 0 2px #111;border:3px dashed #12545b}.lab-cell.lab-selected{border:3px double #12545b;box-shadow:inset 0 0 0 3px #f4e3a8}.lab-cell:focus-visible{outline:3px solid #0a4057;outline-offset:-4px;z-index:2}.lab-cell:focus-visible::after{content:'';position:absolute;inset:4px;border:2px solid #fff;pointer-events:none}
+.lab-coordinate{position:absolute;left:2px;top:2px;font:700 clamp(.55rem,1.15vw,.72rem) var(--mono);pointer-events:none}.lab-glyph{font:clamp(1.05rem,3vw,2.75rem)/1 'Segoe UI Symbol','DejaVu Sans',serif;font-weight:700;pointer-events:none}.lab-white{color:#fffce8;text-shadow:-1px -1px 1px #18201d,1px 1px 1px #18201d}.lab-black{color:#161e19}.lab-camp,.lab-effect{position:absolute;color:#fff4d3;background:#242a23;font:700 clamp(.55rem,1vw,.68rem) var(--mono);border-radius:3px;padding:1px 3px;pointer-events:none}.lab-camp{bottom:2px;right:2px}.lab-effect{right:2px;top:2px}.lab-unit-art{width:75%;height:75%;object-fit:contain;position:absolute;pointer-events:none;visibility:hidden}.lab-unit-art.art-loaded{visibility:visible}.lab-cell:has(.lab-unit-art.art-loaded) .lab-glyph{visibility:hidden}
+.lab-inspector,.lab-player,.lab-journal,.lab-sandbox{padding:.75rem;background:#1b2019;border:1px solid var(--line);border-radius:9px;margin:.65rem 0;overflow-wrap:anywhere}.lab-arsenals{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.lab-player{margin:0;font-size:.78rem;min-width:0}.lab-player h3,.lab-event-title{color:var(--gold)}.lab-changes{padding-left:1.25rem;font-size:.88rem;margin:.65rem 0 0}.lab-changes li+li{margin-top:.45rem}
+.lab-sandbox-toolbar{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}.lab-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.5rem;margin:.5rem 0}.lab-field{display:grid;gap:.2rem;font-size:.85rem;color:var(--dim);min-width:0}.lab-field select{min-width:0;color:var(--ink)}
+@media(max-width:700px){.lab-columns{grid-template-columns:minmax(0,1fr);gap:.45rem}.lab-navigation .primary{width:100%}.lab-range{flex-basis:40%}.lab-board{margin:auto}.lab-header form button{padding:.4rem .55rem}.lab-glyph{font-size:clamp(1.2rem,6vw,2.2rem)}.lab-moments button{font-size:.82rem}}
+@media(forced-colors:active){.lab-cell{border:1px solid CanvasText}.lab-cell.lab-changed{outline:3px solid Mark;outline-offset:-3px}.lab-cell.lab-legal{border:3px dashed Highlight}.lab-cell.lab-selected{border:4px double Highlight}.lab-cell:focus-visible{outline:3px solid HighlightText}}
+
+/* Keep the whole replay board inspectable on short landscape displays.
+   Controls and journal retain their ordinary scroll flow, as in portrait. */
+@media(max-width:1050px) and (max-height:500px) and (orientation:landscape){
+ .replay-lab .lab-board{
+  width:min(100%,36rem,calc(100vh - 2.5rem));
+  width:min(100%,36rem,calc(100dvh - 2.5rem));
+  margin-inline:auto;
+ }
+ .replay-lab .lab-glyph{
+  font-size:clamp(1rem,8.5vh,2.2rem);
+  font-size:clamp(1rem,8.5dvh,2.2rem);
+ }
+}

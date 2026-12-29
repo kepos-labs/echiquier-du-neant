@@ -1,4 +1,4 @@
-import {immolationActive} from './terrain.mjs?v=21.1';
+import {immolationActive} from './terrain.mjs?v=22.0';
 // Interpret observed transitions only. The caller excludes random actions before simulation.
 // Shared terminology for the Inspector, previews and tactical focus.
 export const EFFECT_LABELS=Object.freeze({

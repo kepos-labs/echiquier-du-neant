@@ -20,8 +20,23 @@ assert.equal(academyUiScope.file,'public/echiquier/game.mjs');
 const setupUiScope=JSON.parse(readFileSync(new URL('./fixtures/alpha-0211-ui-scope.json',import.meta.url),'utf8'));
 assert.equal(setupUiScope.baseline,'900d2374b7fed4c590b280bf5414435650ee5f7c');
 assert.equal(setupUiScope.file,academyUiScope.file);
+const guidedUiScope=JSON.parse(readFileSync(new URL('./fixtures/alpha-0212-ui-scope.json',import.meta.url),'utf8'));
+assert.equal(guidedUiScope.baseline,'9e61ef4ef5c7fac24c26dcd2e0d6142aa42a0d5b');
+assert.equal(guidedUiScope.file,academyUiScope.file);
+const alpha022Scope=JSON.parse(readFileSync(new URL('./fixtures/alpha-022-ui-scope.json',import.meta.url),'utf8'));
+assert.equal(alpha022Scope.baseline,'dba04b4f5d51b30117225a4dd88b9df9442df370');
+assert.deepEqual(Object.keys(alpha022Scope.files).sort(),['public/echiquier/game.mjs','public/echiquier/hud.mjs']);
 function reverseAcademyUI(path,text){
+ const upgrade=alpha022Scope.files[path];
+ if(upgrade){
+  assert.equal(sha(text),upgrade.currentSHA256,'Reviewed 0.22 UI digest '+path);
+  for(const [current,previous] of upgrade.hunks){assert.equal(text.split(current).length,2,'Exact 0.22 UI delta '+path);text=text.replace(current,previous);}
+  assert.equal(sha(text),upgrade.baselineSHA256,'Exact pre-0.22 UI restored '+path);
+ }
  if(path!==academyUiScope.file)return text;
+ assert.equal(sha(text),guidedUiScope.currentSHA256,'Reviewed guided Academy UI digest');
+ for(const [current,previous] of guidedUiScope.hunks){assert.equal(text.split(current).length,2,'Exact guided Academy delta');text=text.replace(current,previous);}
+ assert.equal(sha(text),guidedUiScope.baselineSHA256,'Exact pre-guide setup UI restored');
  assert.equal(sha(text),setupUiScope.currentSHA256,'Reviewed streamlined setup UI digest');
  for(const [current,previous] of setupUiScope.hunks){assert.equal(text.split(current).length,2,'Exact streamlined setup delta');text=text.replace(current,previous);}
  assert.equal(sha(text),setupUiScope.baselineSHA256,'Exact pre-setup UI restored');
@@ -30,7 +45,16 @@ function reverseAcademyUI(path,text){
  assert.equal(sha(text),academyUiScope.baselineSHA256,'Exact pre-Academy UI restored');
  return text;
 }
+const alpha023Scope=JSON.parse(readFileSync(new URL('./fixtures/alpha-023-conclave-scope.json',import.meta.url),'utf8'));
+assert.equal(alpha023Scope.baseline,'dba04b4f5d51b30117225a4dd88b9df9442df370');
+assert.deepEqual(Object.keys(alpha023Scope.files),['server/ui/private-client.mjs']);
 function reverseAudit020Round4Source(path,text){
+ const upgrade=alpha023Scope.files[path];
+ if(upgrade){
+  assert.equal(sha(text),upgrade.currentSHA256,'Reviewed Conclave 0.23 UI digest '+path);
+  for(const [current,previous] of upgrade.hunks){assert.equal(text.split(current).length,2,'Exact Conclave 0.23 UI delta '+path);text=text.replace(current,previous);}
+  assert.equal(sha(text),upgrade.baselineSHA256,'Exact pre-0.23 UI restored '+path);
+ }
  text=reverseAcademyUI(path,text);
  const entry=audit020Round4Scope.files[path];assert.ok(entry,'Missing frozen 0.14.6 rule/codec source '+path);
  for(const [current,previous] of entry.hunks){assert.equal(text.split(current).length,2,'Exact round-four decision in '+path);text=text.replace(current,previous);}
@@ -46,7 +70,7 @@ for(const {frame,id,previous,current} of audit020Round4Scope.descriptions){
 test('R4 exact source reversals include engine, presentation and canonical schema',()=>{
  const root=new URL('../',import.meta.url);
  for(const path of Object.keys(audit020Round4Scope.files)){
-  const text=readFileSync(new URL(path,root),'utf8').replace(/\r\n/g,'\n').replace(/(\.mjs\?v=)(?:19\.0|20\.0|21\.[01])(?=['"])/g,(_,p)=>p+'17.0');
+  const text=readFileSync(new URL(path,root),'utf8').replace(/\r\n/g,'\n').replace(/(\.mjs\?v=)(?:19\.0|20\.0|21\.[012]|22\.0)(?=['"])/g,(_,p)=>p+'17.0');
   reverseAudit020Round4Source(path,text);
  }
 });
@@ -171,7 +195,7 @@ test('all 268 descriptions, tiers and earlier mechanics digest preserved outside
  const texts=Object.values(FRAMES).flatMap(f=>[f.desc,...f.spells.map(p=>p.desc)]).map(t=>currentToHistoricalDescription.get(t)??t);
  assert.deepEqual(FRAME_TIERS.map(t=>t.keys.length),[3,14,24,21,5]);assert.equal(texts.length,268);assert.equal(new Set(texts).size,268);
  const found=new Set();let data='';
- for(const file of files){let t=readFileSync(new URL(file,dir),'utf8').replace(/\r\n/g,'\n').replace(/(\.mjs\?v=)(?:20\.0|21\.[01])(?=['"])/g,(_,prefix)=>prefix+'17.0');t=originalFormationSource(file,reverseAudit020Source(file,t));for(const desc of texts){for(const q of ['"',"'"]){const lit=q+desc.replaceAll('\\','\\\\').replaceAll(q,'\\'+q)+q;if(t.includes(lit)){assert.equal(t.split(lit).length,2,desc);t=t.replace(lit,'<DESC>');found.add(desc);}}}data+=file+'\0'+t+'\0';}
+ for(const file of files){let t=readFileSync(new URL(file,dir),'utf8').replace(/\r\n/g,'\n').replace(/(\.mjs\?v=)(?:20\.0|21\.[012]|22\.0)(?=['"])/g,(_,prefix)=>prefix+'17.0');t=originalFormationSource(file,reverseAudit020Source(file,t));for(const desc of texts){for(const q of ['"',"'"]){const lit=q+desc.replaceAll('\\','\\\\').replaceAll(q,'\\'+q)+q;if(t.includes(lit)){assert.equal(t.split(lit).length,2,desc);t=t.replace(lit,'<DESC>');found.add(desc);}}}data+=file+'\0'+t+'\0';}
  assert.equal(found.size,268);assert.equal(sha(data),'6bf384b59a2888540df35f3adb5eee6933f325c62b5e0f4738721685647f22df');
  const projection=Object.entries(FRAMES).map(([id,f])=>[id,{...f,desc:undefined,spells:f.spells.map(p=>({...p,desc:undefined}))}]);const immolate=projection.find(([id])=>id==='ember')[1].spells.find(p=>p.id==='immolate');assert.equal(immolate.uses,3);assert.equal(immolate.unlock,8);immolate.uses=8;immolate.unlock=1;assert.equal(sha(JSON.stringify(projection)),'10207d6111dd6eaec3353b12aa0accbb6d3e93e221c817f6e530e7062e90fed9');
 });
@@ -191,11 +215,11 @@ const l20ActionScope=JSON.parse(readFileSync(new URL('./fixtures/l20-action-scop
 test('all wave action sources preserve the historical L20 digest after exact audited fixes',()=>{
  const dir=new URL('../public/echiquier/',import.meta.url);
  assert.deepEqual(Object.keys(l20ActionScope.hashes).sort(),readdirSync(dir).filter(x=>/^wave\d+-actions\.mjs$/.test(x)).sort());
- for(const [file,expected] of Object.entries(l20ActionScope.hashes)){let text=readFileSync(new URL(file,dir),'utf8').replace(/\r\n/g,'\n').replace(/(\.mjs\?v=)(?:19\.0|20\.0|21\.[01])(?=['"])/g,(_,p)=>p+'17.0');text=reverseAudit020Source(file,text);for(const [name,current,original] of l20ActionScope.approved)if(name===file){assert.equal(text.split(current).length,2,'Exact authorized duration: '+current);text=text.replace(current,original);}assert.equal(sha(text),expected,file);}
+ for(const [file,expected] of Object.entries(l20ActionScope.hashes)){let text=readFileSync(new URL(file,dir),'utf8').replace(/\r\n/g,'\n').replace(/(\.mjs\?v=)(?:19\.0|20\.0|21\.[012]|22\.0)(?=['"])/g,(_,p)=>p+'17.0');text=reverseAudit020Source(file,text);for(const [name,current,original] of l20ActionScope.approved)if(name===file){assert.equal(text.split(current).length,2,'Exact authorized duration: '+current);text=text.replace(current,original);}assert.equal(sha(text),expected,file);}
 });
 
 // Terrain was unchanged in round one, and has exactly the audited protection-purge edits in round two.
 test('terrain source restores exact first audit digest after approved purge fixes',()=>{
- const t=readFileSync(new URL('../public/echiquier/terrain.mjs',import.meta.url),'utf8').replace(/\r\n/g,'\n').replace(/(\.mjs\?v=)(?:19\.0|20\.0|21\.[01])(?=['"])/g,(_,p)=>p+'17.0');
+ const t=readFileSync(new URL('../public/echiquier/terrain.mjs',import.meta.url),'utf8').replace(/\r\n/g,'\n').replace(/(\.mjs\?v=)(?:19\.0|20\.0|21\.[012]|22\.0)(?=['"])/g,(_,p)=>p+'17.0');
  reverseAudit020Round2Source('terrain.mjs',t);
 });

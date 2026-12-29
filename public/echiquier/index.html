@@ -4,13 +4,14 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#161813"><meta name="description" content="Échecs tactiques inspirés de Warframe : choisissez une Warframe, jouez ses pouvoirs à la place d’un coup. Prototype communautaire.">
 <meta property="og:title" content="Échiquier du Néant · Le Relais"><meta property="og:description" content="67 Warframes en laboratoire : pouvoirs, terrain, résurrection et formations."><meta property="og:url" content="https://archimedean.pages.dev/echiquier/"><meta property="og:image" content="https://archimedean.pages.dev/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
-<title>Échiquier du Néant · Le Relais</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./game.css?v=21.1">
-<script type="module" src="./game.mjs?v=21.1"></script>
+<title>Échiquier du Néant · Le Relais</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./game.css?v=22.0">
+<link rel="stylesheet" href="./solo-codex.css?v=22.0">
+<script type="module" src="./game.mjs?v=22.0"></script>
 </head>
 <body>
 <a class="skip" href="#main">Aller au jeu</a>
 <div class="shell">
-<header class="top"><a href="/" class="brand"><span aria-hidden="true">◆</span> TAU // LE RELAIS</a><span class="code">SIMULATION 01 · ALPHA 0.21.1</span></header>
+<header class="top"><a href="/" class="brand"><span aria-hidden="true">◆</span> TAU // LE RELAIS</a><span class="code">SIMULATION 01 · ALPHA 0.22.0</span></header>
 <main id="main">
 <div class="mast"><div><p class="eyebrow">RELAIS / LABORATOIRE TACTIQUE</p><h1>Échiquier du Néant</h1><p>Le jeu des rois, réinventé par les Tenno.</p></div><span class="badge">LABORATOIRE · NON CLASSÉ</span></div>
 <section id="setup" class="setup">
@@ -46,11 +47,17 @@
  </section>
   <section class="academy-catalog" aria-labelledby="academyCatalogTitle"><div class="academy-catalog-head"><div><p class="eyebrow">MODULES // 67 WARFRAMES</p><h3 id="academyCatalogTitle">Sélectionner un module</h3></div><output id="academyProgress" role="status" aria-live="polite"></output></div><p>Découvre le passif, la formation et les pouvoirs dans des positions dédiées. Chaque exercice se joue sur le plateau normal.</p>
    <div class="academy-filters"><label>Rechercher<input id="academySearch" type="search" placeholder="Mag, Nidus, Koumei…"></label><label>Palier<select id="academyTier" class="orokin-select"><option value="all">Tous les paliers</option><option value="1">P1 · Starters</option><option value="2">P2 · Directes</option><option value="3">P3 · Spécialistes</option><option value="4">P4 · Asymétriques</option><option value="5">P5 · Anomalies</option></select></label><label>Warframe<select id="academyFrame" class="orokin-select"><option value="">Sélectionner une Warframe</option></select></label><button id="openAcademyLesson" class="primary" type="button" disabled>Commencer le module →</button></div><div id="academyModuleList" class="academy-module-list"></div></section>
+  <section class="academy-catalog" aria-labelledby="autonomyTitle"><div class="academy-catalog-head"><div><p class="eyebrow">ÉPREUVES // AUTONOMIE</p><h3 id="autonomyTitle">À toi de trouver la solution</h3></div><output id="autonomyProgress" aria-live="polite"></output></div><p>12 positions indépendantes de Mag, Volt et Excalibur, en trois niveaux. Tous les coups légaux sont permis, sans surlignage pédagogique ; deux indices facultatifs aident en cas de besoin. Les réponses noires sont déterministes, pas une IA compétitive. Pouvoirs débloqués, charges et recharge normales, aucun Vestige.</p><div id="autonomyList" class="academy-module-list"></div></section>
  </section>
  <section id="duelSetup" class="duel-configuration" aria-labelledby="duelSetupTitle" hidden>
  <div id="profileStrip" class="profile-strip" hidden><div><p class="eyebrow">VESTIGES DU NÉANT / PROFIL LOCAL</p><strong><span id="profileBalance">0</span> Vestiges</strong><p id="profileWarning" role="alert" hidden></p></div><label class="track-label" hidden>Mode de jeu<select id="playTrack" name="playTrack" class="orokin-select"><option value="discovery">Découverte · Arsenal complet, libre</option><option value="progression">Progression · CÉPHALON Normal</option></select></label><button id="openShop" type="button" class="primary">Boutique &amp; maîtrise ↗</button></div><p id="trackHint" class="track-hint" hidden></p>
 
   <div class="setup-intro"><div><h2 id="duelSetupTitle" tabindex="-1">Choisir ses Warframes</h2></div><label class="mode-label" for="mode" hidden>Mode de duel<select id="mode" name="mode" class="orokin-select"><option value="cpu">Entraînement solo · contre le Céphalon</option><option value="local">Duel local · deux joueurs</option></select></label></div>
+  <fieldset id="soloPresets" class="solo-presets" hidden disabled>
+   <legend>Entraînement ciblé</legend>
+   <div class="solo-preset-controls"><label for="presetFrame">Warframe ciblée<select id="presetFrame" class="orokin-select" name="presetFrame"></select></label><button id="presetLearn" type="button">Apprendre</button><button id="presetCounter" type="button">Contrer</button><button id="presetRules" type="button">Conditions de duel</button></div>
+   <p>Apprendre : joue la Warframe ciblée, en Facile. Contrer : confie-la au Céphalon Normal. Conditions de duel : garde les Warframes et règle l'IA sur Normal. Tous les presets respectent les déblocages habituels.</p><p id="presetFeedback" role="status" aria-live="polite"></p>
+  </fieldset>
   <fieldset id="cpuDifficulty" class="cpu-difficulty"><legend>Difficulté du Céphalon</legend>
    <div class="cpu-difficulty-options">
     <div class="difficulty-choice"><input type="radio" id="difficultyEasy" name="cpuDifficulty" value="easy"><label class="cpu-difficulty-card" for="difficultyEasy"><span class="difficulty-signal easy" aria-hidden="true"><i></i><i></i><i></i></span><strong>Facile</strong><small>Pour apprendre</small></label></div>
@@ -64,19 +71,24 @@
   </div>
 
   <div class="start-row">
-   <label class="lab-toggle seed-field" id="seedField" hidden>Graine (Koumei)<input type="number" id="gameSeed" min="0" max="4294967295" step="1" placeholder="Aléatoire"></label>
+   <label class="lab-toggle seed-field" id="seedField" hidden>Graine (Koumei)<input type="number" id="gameSeed" min="0" max="4294967295" step="1" placeholder="Aléatoire" aria-describedby="gameSeedError"></label>
    <button id="start" class="primary">Lancer le duel <span aria-hidden="true">↗</span></button>
   </div>
+  <p id="gameSeedError" class="track-hint" role="alert" hidden></p>
   <!-- Isolated QA hooks retain the old setup flags; neither is exposed in the public interface. -->
   <input type="checkbox" id="allowAnomalies" checked hidden>
   <span id="rapidField" hidden><input type="checkbox" id="labUnlock" hidden></span>
   <details id="aiReplayPanel" class="ai-replay-panel"><summary id="aiReplaySummary">Journal local des matchs IA (0 / 20)</summary><div class="ai-replay-body"><p class="ai-replay-hint">Enregistre uniquement les parties contre le Céphalon (Découverte et Progression), hors duel local et PvP. Stockage local borné, aucune donnée de profil, aucune collecte réseau.</p><p id="aiReplayDiagnosticHint" class="ai-replay-hint">Un signalement JSON remplace l’identifiant local et les dates, conserve les coups et la graine nécessaires au rejeu. Le fichier reste sur ton appareil : partage-le uniquement si tu le souhaites.</p><div class="ai-replay-toolbar"><button id="aiReplayExportAll" type="button" disabled>Exporter tout (JSON)</button><button id="aiReplayClear" type="button" disabled>Tout supprimer</button></div><p id="aiReplayNotice" class="ai-replay-notice" role="status" aria-live="polite"></p><ul id="aiReplayList" class="ai-replay-list"></ul></div></details>
  </section>
   <section class="roster-overview" aria-labelledby="rosterHeading">
-    <div class="roster-head"><div><p class="eyebrow">CODEX // ARSENAL DU NÉANT</p><h3 id="rosterHeading">67 Warframes · 201 pouvoirs</h3></div><span class="badge">ALPHA 0.21.1</span></div>
+    <div class="roster-head"><div><p class="eyebrow">CODEX // ARSENAL DU NÉANT</p><h3 id="rosterHeading">67 Warframes · 201 pouvoirs</h3></div><span class="badge">ALPHA 0.22.0</span></div>
     <ul id="rosterTiers" class="roster-tiers" aria-label="Répartition du roster par palier"></ul>
     <section id="tierRoster" class="tier-roster" aria-labelledby="tierRosterTitle" hidden><div class="tier-roster-head"><h4 id="tierRosterTitle"></h4><span id="tierRosterCount" class="code"></span></div><ul id="tierFrames" class="tier-frames"></ul></section>
     <p>Survole un palier pour consulter son roster, ou clique pour conserver la liste. Les paliers distinguent la complexité des kits, pas leur puissance. Les formations, passifs et pouvoirs sont détaillés dans chaque archive Orokin.</p>
+    <details id="codexCompare" class="codex-compare"><summary id="codexCompareSummary">Comparer deux archives Orokin</summary>
+     <p>Comparaison en lecture seule : formations blanches initiales, passifs et pouvoirs dans leur configuration complète. T = tour personnel de déblocage, CD = recharge. Aucun classement de puissance.</p>
+     <div class="compare-grid"><div class="compare-column"><label for="compareFrameA">Archive A</label><select id="compareFrameA" class="orokin-select" name="compareFrameA"></select><article id="compareCardA" class="compare-card"></article></div><div class="compare-column"><label for="compareFrameB">Archive B</label><select id="compareFrameB" class="orokin-select" name="compareFrameB"></select><article id="compareCardB" class="compare-card"></article></div></div>
+    </details>
   </section>
 </section>
 <section id="shop" class="shop" hidden aria-label="Boutique des Warframes">
@@ -94,13 +106,13 @@
 <section id="game" hidden aria-label="Partie d’échecs">
  <section id="tutorialBar" class="tutorial-bar" hidden aria-labelledby="tutorialHeading">
   <div class="tutorial-bar-top">
-   <div class="tutorial-bar-head"><p class="eyebrow">TUTORIEL INTERACTIF · SOLO DÉCOUVERTE</p><h2 id="tutorialHeading">Tutoriel</h2><p id="tutorialSubtitle" class="tutorial-subtitle"></p></div>
+   <div class="tutorial-bar-head"><p id="tutorialModeLabel" class="eyebrow">TUTORIEL INTERACTIF · SOLO DÉCOUVERTE</p><h2 id="tutorialHeading" tabindex="-1">Tutoriel</h2><p id="tutorialSubtitle" class="tutorial-subtitle"></p></div>
    <nav class="tutorial-tabs" aria-label="Warframes du tutoriel"><button type="button" data-tutorial-switch="mag">Mag</button><button type="button" data-tutorial-switch="volt">Volt</button><button type="button" data-tutorial-switch="excalibur">Excalibur</button></nav>
    <div class="tutorial-bar-controls"><button id="tutorialResetStep" type="button">Réinitialiser l’étape</button><button id="tutorialReplay" type="button">Rejouer</button><button id="tutorialResetAll" type="button" hidden>Tout réinitialiser</button><button id="tutorialExit" type="button">Quitter</button></div>
   </div>
   <div class="tutorial-step-body">
-   <div class="tutorial-step-main"><strong id="tutorialStepTitle"></strong><p id="tutorialObjective"></p><p id="tutorialFeedback" class="tutorial-feedback" role="status" aria-live="polite" hidden></p></div>
-   <div class="tutorial-step-cta"><button id="tutorialNext" type="button" class="primary" hidden>Warframe suivante →</button></div>
+   <div class="tutorial-step-main"><strong id="tutorialStepTitle"></strong><p id="tutorialObjective"></p><p id="tutorialFeedback" class="tutorial-feedback" role="status" aria-live="polite" hidden></p><p id="autonomyHintText" tabindex="-1" class="tutorial-feedback" role="status" aria-live="polite" hidden></p></div>
+   <div class="tutorial-step-cta"><button id="autonomyHint" type="button" aria-controls="autonomyHintText" hidden>Indice 1 (facultatif)</button><button id="tutorialNext" type="button" class="primary" hidden>Warframe suivante →</button></div>
   </div>
   <details id="tutorialMemo" class="tutorial-memo"><summary>Pouvoirs, délais (T) et temps de recharge (CD) de cette Warframe</summary><div class="tutorial-memo-body"><p id="tutorialPassiveText" class="tutorial-passive"></p><p id="tutorialCooldownNote" class="tutorial-cd-note"></p><ul id="tutorialSpellList" class="tutorial-spell-list"></ul></div></details>
  </section>
@@ -114,7 +126,7 @@
    </div>
    <div class="player" id="playerW"></div>
    <div class="board-tools"><button id="flip" type="button">↻ Retourner</button><button id="normal" type="button">Coup classique</button><button id="restart" type="button">Nouvelle partie</button></div>
-   <section class="match-controls" aria-labelledby="matchControlsTitle"><div class="power-head"><h2 id="matchControlsTitle">Fin de partie</h2></div><div class="match-actions"><button id="drawOffer" type="button">Proposer la nulle</button><button id="abandon" type="button">Abandonner</button></div><p id="cpuStatus" class="cpu-status" role="status" aria-live="polite" hidden></p><p id="drawNotice" role="status" aria-live="polite"></p></section>
+   <section class="match-controls" aria-labelledby="matchControlsTitle"><div class="power-head"><h2 id="matchControlsTitle">Fin de partie</h2></div><div class="match-actions"><button id="drawOffer" type="button">Proposer la nulle</button><button id="abandon" type="button">Abandonner</button><button id="soloRematch" type="button" class="primary" hidden>Rejouer contre le Céphalon →</button></div><p id="cpuStatus" class="cpu-status" role="status" aria-live="polite" hidden></p><p id="drawNotice" role="status" aria-live="polite"></p></section>
    <section id="matchReward" class="match-reward" hidden><p class="eyebrow">PROGRESSION LOCALE</p><p id="rewardText" role="status"></p><button id="retryReward" type="button" hidden>Réessayer la sauvegarde</button></section>
    <div class="hud-settings"><label class="piece-theme-label">Pièces <select id="pieceTheme"><option value="orokin">Orokin</option><option value="classic">Classiques</option></select></label><label><input id="streamMode" type="checkbox"> Mode stream</label><label><input id="contrastMode" type="checkbox"> Contraste renforcé</label><label><input id="reducedFx" type="checkbox"> Effets réduits</label></div>
    <section id="aiReplayBar" class="ai-replay-bar" hidden aria-label="Journal local IA"><p id="aiReplayBarStatus" role="status" aria-live="polite"></p><div class="ai-replay-bar-actions"><button id="aiReplayVerifyCurrent" type="button" disabled>Vérifier</button><button id="aiReplayExportCurrent" type="button" disabled>Exporter JSON</button><button id="aiReplayDiagnosticCurrent" type="button" aria-description="Téléchargement local : identifiant et dates remplacés, coups et graine conservés, aucun envoi." disabled>Signalement sans identité (JSON)</button></div></section>

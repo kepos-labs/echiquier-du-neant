@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';import os from 'node:os';import path from 'node:path';import {spawn} from 'node:child_process';import {createServer} from 'node:http';import assert from 'node:assert/strict';
 import {freshProfile,settleMatch,beginMatch,purchase,PROFILE_KEY} from '../public/echiquier/progression.mjs';
-import {newGame} from '../public/echiquier/engine.mjs?v=21.1';
+import {newGame} from '../public/echiquier/engine.mjs?v=22.0';
 const root=path.resolve('public'),wait=ms=>new Promise(r=>setTimeout(r,ms));
 const server=createServer(async(req,res)=>{try{let u=new URL(req.url,'http://127.0.0.1');if(u.pathname==='/echiquier/profile-gates.mjs'){res.setHeader('content-type','text/javascript');res.end('export const PROFILE_AUTHORITY_ENABLED=false;export const PROFILE_IMPORT_ENABLED=false;');return;}let p=path.resolve(root,'.'+u.pathname);if(!p.startsWith(root+path.sep)&&p!==root){res.writeHead(403);res.end();return;}if((await fs.stat(p)).isDirectory())p=path.join(p,'index.html');const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.txt':'text/plain; charset=utf-8'};res.setHeader('content-type',mime[path.extname(p)]||'application/octet-stream');res.end(await fs.readFile(p))}catch{res.writeHead(404);res.end()}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
@@ -64,7 +64,7 @@ try{
   await until("document.getElementById('rewardText').textContent.includes('Le profil local a changé')");
   assert.equal(await ev('localStorage.getItem('+JSON.stringify(PROFILE_KEY)+')'),raw);
   assert.equal(await ev("document.getElementById('retryReward').hidden"),true);
-  assert.equal(await ev("(async()=>{const {exportProfile}=await import('./profile-transfer.mjs?v=21.1');return JSON.parse(exportProfile(localStorage)).profile.balance})()"),0);
+  assert.equal(await ev("(async()=>{const {exportProfile}=await import('./profile-transfer.mjs?v=22.0');return JSON.parse(exportProfile(localStorage)).profile.balance})()"),0);
   await ev2("document.getElementById('closeShop').click()");
  }
  // A normal legitimate settlement remains available while the second tab cannot initiate import.
@@ -82,7 +82,7 @@ try{
  await until2("JSON.parse(localStorage.getItem("+JSON.stringify(PROFILE_KEY)+")).ledger.length==="+(valkyr.ledger.length+1));
  const finalProfile=JSON.parse(await ev('localStorage.getItem('+JSON.stringify(PROFILE_KEY)+')'));
  assert.equal(finalProfile.ledger.length,valkyr.ledger.length+1);assert.equal(finalProfile.kits.valkyr,1);
- assert.equal(await ev("(async()=>{const {exportProfile}=await import('./profile-transfer.mjs?v=21.1');return !!exportProfile(localStorage)})()"),true);
+ assert.equal(await ev("(async()=>{const {exportProfile}=await import('./profile-transfer.mjs?v=22.0');return !!exportProfile(localStorage)})()"),true);
  assert.deepEqual(errors,[]);
  console.log('PASS A23f two real tabs: import unavailable, known external replacement guard, no import queued, normal settlement and export');
 }finally{socket?.close();other?.close();chrome.kill();server.close();await fs.rm(profile,{recursive:true,force:true}).catch(()=>{});}

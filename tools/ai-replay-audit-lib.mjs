@@ -34,6 +34,7 @@ import {
   findForbiddenPrivacyKey
 } from '../public/echiquier/ai-replay-verifier.mjs';
 import {createAiReplaySession} from '../public/echiquier/ai-replay.mjs';
+import {AI_DIAGNOSTIC_SCHEMA,AI_DIAGNOSTIC_VERSION,verifyAiDiagnostic} from '../public/echiquier/ai-diagnostic.mjs';
 
 export const AUDIT_SCOPE='same-engine-replay+independent-invariants';
 export const EPISTEMIC_DISCLAIMER=
@@ -1026,7 +1027,11 @@ export function auditAiReplayBatch(items,{limits={},onAfterStep=null}={}){
     if(item.precomputedFailure){raw=item.precomputedFailure;}
     else if(++matchCount>cfg.maxMatches){raw=makeInputFailureRecord({category:AUDIT_CATEGORIES.CORRUPT_INPUT,code:'INPUT_LIMIT_EXCEEDED'});stop=true;}
     else if(Array.isArray(item.match?.actions)&&(item.match.actions.length>cfg.maxActionsPerMatch||actionsQueued+item.match.actions.length>cfg.maxTotalActions)){raw=makeInputFailureRecord({category:AUDIT_CATEGORIES.CORRUPT_INPUT,code:'INPUT_LIMIT_EXCEEDED'});}
-    else {actionsQueued+=Array.isArray(item.match?.actions)?item.match.actions.length:0;raw=runAuditMatch(item.match,onAfterStep);}
+    else {
+      actionsQueued+=Array.isArray(item.match?.actions)?item.match.actions.length:0;
+      if(item.diagnostic&&!verifyAiDiagnostic(item.diagnostic).ok)raw=makeInputFailureRecord({category:AUDIT_CATEGORIES.CORRUPT_INPUT,code:'INVALID_DIAGNOSTIC'});
+      else raw=runAuditMatch(item.match,onAfterStep);
+    }
     evaluated++;if(item.precomputedFailure||raw.primaryCode==='INPUT_LIMIT_EXCEEDED')inputFailureRecords++;
     const ref=typeof item.sourceRef==='string'&&/^file#[1-9]\d{0,2}(?:\/match#[1-9]\d{0,2})?$/.test(item.sourceRef)?item.sourceRef:'lot#'+evaluated;
     const res=minimizedResult(raw,ref);
@@ -1227,7 +1232,13 @@ export async function auditJsonInputs(inputPaths,{limits={},onAfterStep=null}={}
   if(read.invalid){failure('INVALID_JSON');continue;}
   const parsed=read.parsed;
   if(!isPlainRecord(parsed)){failure('INVALID_SCHEMA');continue;}
-  if(parsed.schema===AI_REPLAY_BUNDLE_SCHEMA){
+  if(parsed.schema===AI_DIAGNOSTIC_SCHEMA){
+   if(findForbiddenPrivacyKey(parsed)){failure('PRIVACY_FIELD_FORBIDDEN');continue;}
+   if(parsed.version!==AI_DIAGNOSTIC_VERSION||versionKey(parsed.replay)!=='current-replay'){
+    failure('UNSUPPORTED_VERSION',AUDIT_CATEGORIES.UNSUPPORTED_VERSION);continue;
+   }
+   matchCount++;items.push({match:parsed.replay,diagnostic:parsed,sourceRef});
+  }else if(parsed.schema===AI_REPLAY_BUNDLE_SCHEMA){
    if(findForbiddenPrivacyKey(parsed)){failure('PRIVACY_FIELD_FORBIDDEN');continue;}
    if(parsed.schemaVersion!==AI_REPLAY_VERSION||parsed.engineVersion!==AI_REPLAY_ENGINE_VERSION){
     failure('UNSUPPORTED_VERSION',AUDIT_CATEGORIES.UNSUPPORTED_VERSION);continue;

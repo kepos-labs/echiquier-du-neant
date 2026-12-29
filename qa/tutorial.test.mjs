@@ -526,6 +526,20 @@ try {
     assert.equal(ui.activeDock,false,label+' no active dock');
   }
 
+  // Active guidance is a partial interaction lock. The old full-lock and
+  // controller retry assertions above remain valid for post-commit phases.
+  async function guideSquares(expected,label,cancel=[]){
+    const ui=await ev("([...document.querySelectorAll('#board .square')].map(b=>({sq:b.dataset.square,guide:b.classList.contains('tutorial-guide'),blocked:b.classList.contains('tutorial-blocked'),aria:b.getAttribute('aria-disabled')==='true'})))");
+    const allowed=[...expected].sort();assert.deepEqual(ui.filter(b=>b.guide).map(b=>b.sq).sort(),allowed,label+' only next squares guided');
+    assert.equal(ui.length,64);for(const b of ui){assert.equal(b.blocked,!allowed.includes(b.sq)&&!cancel.includes(b.sq),label+' blocked '+b.sq);assert.equal(b.aria,b.blocked,label+' accessibility '+b.sq);}
+  }
+  async function guidePower(id,label){const ui=await ev("([...document.querySelectorAll('#powers button[data-spell],#quickbar button[data-spell]')].map(b=>({id:b.dataset.spell,enabled:!b.disabled,guide:!!b.closest('.tutorial-guide')})))");assert.deepEqual([...new Set(ui.filter(x=>x.enabled).map(x=>x.id))].sort(),id?[id]:[],label+' only expected power enabled');if(id)assert.ok(ui.some(x=>x.id===id&&x.guide),label+' spell card guidance');}
+  const boardEvidence=()=>ev("({heading:document.getElementById('tutorialHeading').textContent,history:document.getElementById('history').textContent,progress:localStorage.getItem('echiquier-du-neant.academy.v1'),pieces:[...document.querySelectorAll('#board .square')].map(b=>[b.dataset.square,b.querySelector('.piece')?.dataset.kind||null,b.querySelector('.piece')?.classList.contains('w'),b.querySelector('.piece')?.classList.contains('b'),[...b.classList].filter(x=>x.startsWith('terrain-')||['occupied','stunned','shield','balloon-reserved','burned','rift','no-capture'].includes(x)).sort()])})");
+  async function unchanged(before,label){assert.deepEqual(await boardEvidence(),before,label+' no mutation or commit');assert.equal(await ev("document.getElementById('tutorialResetStep').classList.contains('is-emphasized')"),false,label+' no forced reset');assert.equal(await ev("document.getElementById('tutorialNext').hidden"),true,label+' no progress');}
+  async function key(key,code=key){await cdp('Input.dispatchKeyEvent',{type:'keyDown',key,code});await cdp('Input.dispatchKeyEvent',{type:'keyUp',key,code});}
+  async function touch(sel){const p=await ev("(()=>{const e=document.querySelector("+JSON.stringify(sel)+");e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()");await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[p]});await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await wait(60);}
+  const touchSquare=s=>touch('#board [data-square="'+s+'"]');
+  async function touchTarget(s){const before=await ev("document.getElementById('history').textContent");await touchSquare(s);if(await ev("document.getElementById('history').textContent")===before)await touchSquare(s);}
   // 3a. Progression must not expose the tutorial. The 0.21 Academy is a
   // separate journey; on earlier candidates retain their Discovery setup path.
   const journeys=await ev("!!document.getElementById('journeyAcademy')");
@@ -547,47 +561,38 @@ try {
   }
   assert.equal(await ev("document.getElementById('openTutorial').disabled"), false);
 
-  // 3b. Mag interactive tutorial flow (wrong move -> reset step -> valid T1 move -> scripted reply -> Attraction -> CD 3 + Polarité)
+  // 3b. Mag: a guided opening cannot commit any plausible but unrelated move.
   await click('openTutorial');
   await until("!document.getElementById('tutorialBar').hidden && document.querySelectorAll('.square').length === 64");
   assert.equal(await ev("document.body.classList.contains('tutorial-active')"), true);
   assert.equal(await ev("document.getElementById('aiReplayBar').hidden"), true);
   assert.ok(await ev("document.querySelector('[data-spell=pull]').disabled && document.querySelector('[data-spell=pull]').textContent.includes('T2')"));
 
-  // Open power/cooldown memo and verify authentic Mag data
   await ev("document.querySelector('#tutorialMemo summary').click()");
   assert.ok(await ev("document.getElementById('tutorialMemo').open && document.getElementById('tutorialSpellList').textContent.includes('CD 3') && document.getElementById('tutorialPassiveText').textContent.includes('Polarité')"));
-
-  // Deliberate wrong move c5->c6 triggers retry warning + locks further moves until reset
-  await square('c5');
-  await square('c6');
-  assert.equal(await ev("document.getElementById('tutorialFeedback').dataset.tone"), 'warn');
-  assert.equal(await ev("document.getElementById('tutorialResetStep').classList.contains('is-emphasized')"), true);
-  await assertTutorialLock('Mag',/réinitialiser/i,'retry step 1');
-  await click('tutorialResetStep');
-  assert.ok(await ev("document.querySelector('[data-square=c5] .piece.w')?.textContent === '♟'"));
-
+  await guideSquares(['d2'],'Mag T1 source');await guidePower(null,'Mag T1 movement');
+  const magStart=await boardEvidence();
+  await square('c5');await square('c6');await key('1','Digit1');
+  await ev("document.querySelector('[data-square=e5]').focus()");await key('Enter');
+  await unchanged(magStart,'Mag unrelated legal move and wrong hotkey');
+  await guideSquares(['d2'],'Mag blocked source still awaiting d2');
+  await square('d2');await guideSquares(['d3','d4'],'Mag two accepted advances',['d2']);await square('d5');await unchanged(magStart,'Mag wrong destination');
+  await square('d2');await guideSquares(['d2'],'Mag selected source cancellation');await square('d2');await key('Escape');await guideSquares(['d2'],'Mag Escape cancellation');
   // Valid Turn 1 move d2->d3 -> scripted black reply a7->a6 -> Attraction unlocks
   await square('d2');
   await square('d3');
   await assertTutorialLock('Mag',/réponse de démonstration/i,'scripted reply waiting');
   await until("document.querySelector('[data-square=a6] .piece.b')?.textContent === '♟' && !document.querySelector('[data-spell=pull]').disabled");
   assert.ok(await ev("document.getElementById('tutorialHeading').textContent.includes('2/2')"));
-  // Incorrect legal action in step 2: the board is at black's turn, but the exercise awaits reset.
-  await square('d3');await square('d4');
-  await assertTutorialLock('Mag',/réinitialiser/i,'retry step 2');
-  const retryHistory=await ev("document.getElementById('history').textContent");
-  await square('d7');await square('d6');assert.equal(await ev("document.getElementById('history').textContent"),retryHistory);
-  await click('tutorialResetStep');
-  assert.ok(await ev("document.querySelector('#arsenalW [data-spell=pull]')&&!document.querySelector('#arsenalW [data-spell=pull]').disabled"));
-  assert.equal(await ev("document.querySelectorAll('.square[aria-disabled=true]').length"),0);
-
-  // Use keyboard shortcut '1' to arm Attraction and pull d7->d5
-  await cdp('Input.dispatchKeyEvent', { type: 'keyDown', key: '1', code: 'Digit1' });
-  await cdp('Input.dispatchKeyEvent', { type: 'keyUp', key: '1', code: 'Digit1' });
+  await guideSquares([],'Mag T2 awaits power card');await guidePower('pull','Mag Attraction card');
+  const magPull=await boardEvidence();await square('d3');await square('d4');await key('2','Digit2');await unchanged(magPull,'Mag T2 wrong legal classical move');
+  // Use keyboard shortcut 1, check source/destination stages, cancel once.
+  await key('1','Digit1');
   await until("document.querySelector('[data-spell=pull]')?.getAttribute('aria-pressed') === 'true'");
-  await square('d7');
-  await square('d5');
+  await guideSquares(['d7'],'Mag pull source');await square('d7');await guideSquares(['d5'],'Mag pull destination',['d7']);
+  await square('d6');await unchanged(magPull,'Mag wrong pull target');await key('Escape');
+  await guideSquares([],'Mag pull cancellation restores card');await guidePower('pull','Mag pull card restored');
+  await key('1','Digit1');await square('d7');await square('d5');
   await until("document.getElementById('tutorialFeedback').dataset.tone === 'ok'");
   assert.ok(await ev("document.querySelector('[data-square=d5] .piece.b')?.textContent === '♟'"));
   assert.ok(await ev("document.querySelector('#arsenalW [data-spell=pull]').textContent.includes('CD 3') && document.querySelector('#arsenalW [data-spell=pull]').textContent.includes('2/3')"));
@@ -599,13 +604,17 @@ try {
   await until("document.getElementById('tutorialHeading').textContent.includes('Volt (1/2)')");
   assert.ok(await ev("document.querySelector('[data-square=e1]').classList.contains('check')"));
   assert.ok(await ev("!document.querySelector('[data-spell=speed]').disabled && document.querySelector('[data-spell=shield]').textContent.includes('T5') && document.querySelector('[data-spell=discharge]').textContent.includes('T10')"));
-  await power('speed');
-  await square('d2');
+  await guideSquares([],'Volt awaits Vitesse card');await guidePower('speed','Volt speed card');
+  const voltStart=await boardEvidence();await square('e1');await square('f1');await unchanged(voltStart,'Volt unrelated legal king evasion');
+  await power('speed');await guideSquares(['d2'],'Volt speed source');
+  await square('d2');await guideSquares(['e3','e4'],'Volt both accepted interpositions',['d2']);
+  await square('f3');await unchanged(voltStart,'Volt incorrect speed target');
   await square('e4');
   await until("document.querySelector('[data-square=h5] .piece.b')?.textContent === '♛' && document.getElementById('tutorialHeading').textContent.includes('2/2')");
   assert.ok(await ev("!document.querySelector('[data-square=e1]').classList.contains('check')"));
   assert.ok(await ev("document.querySelector('[data-spell=speed]').disabled && document.querySelector('[data-spell=speed]').textContent.includes('CD 3')"));
-  await square('a1');
+  await guideSquares(['a1'],'Volt Surcharge source');await guidePower(null,'Volt classical surcharge');
+  await square('a1');await guideSquares(['a3','a4','a5','a6'],'Volt free Surcharge arrivals',['a1']);
   await square('a5');
   await until("document.getElementById('tutorialFeedback').dataset.tone === 'ok'");
   assert.ok(await ev("document.querySelector('[data-square=a5] .piece.w')?.textContent === '♜' && document.querySelector('[data-square=a2] .piece.w')?.textContent === '♟'"));
@@ -614,14 +623,15 @@ try {
   // 3d. Excalibur interactive tutorial flow (Radial Blind d4->d6 -> CD 4 -> Exalted Blade d4->d6 -> 0/1)
   await click('tutorialNext');
   await until("document.getElementById('tutorialHeading').textContent.includes('Excalibur (1/2)')");
-  await power('blind');
-  await square('d4');
-  await square('d6');
+  await guideSquares([],'Excalibur awaits Blind');await guidePower('blind','Excalibur blind card');
+  const excStart=await boardEvidence();await power('blade');await key('1','Digit1');await unchanged(excStart,'Excalibur other powers disabled');
+  await power('blind');await guideSquares(['d4'],'Excalibur blind source');
+  await square('d4');await guideSquares(['d6'],'Excalibur blind destination',['d4']);await square('d6');
   await until("document.querySelector('[data-square=a6] .piece.b')?.textContent === '♟' && document.getElementById('tutorialHeading').textContent.includes('2/2')");
   assert.ok(await ev("document.querySelector('[data-spell=blind]').disabled && document.querySelector('[data-spell=blind]').textContent.includes('CD 4')"));
-  await power('blade');
-  await square('d4');
-  await square('d6');
+  await guideSquares([],'Excalibur awaits Blade');await guidePower('blade','Excalibur blade card');
+  await power('blade');await guideSquares(['d4'],'Excalibur blade source');
+  await square('d4');await guideSquares(['d6'],'Excalibur blade destination',['d4']);await square('d6');
   await until("document.getElementById('tutorialFeedback').dataset.tone === 'ok'");
   assert.ok(await ev("!document.querySelector('[data-square=d6] .piece.b') && document.querySelector('[data-square=d4] .piece.w')?.textContent === '♞'"));
   assert.ok(await ev("document.getElementById('tutorialFeedback').textContent.includes('Parcours complet')"));
@@ -644,6 +654,18 @@ try {
   await until("document.getElementById('tutorialHeading').textContent.includes('Mag (1/2)')");
   assert.equal(await ev("[...document.querySelectorAll('[data-tutorial-switch].is-done')].length"), 0);
 
+  // Replay the other accepted Mag and Volt branches with actual touch input.
+  await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await cdp('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
+  await guideSquares(['d2'],'mobile Mag source');const mobileMag=await boardEvidence();
+  await touchSquare('c5');await touchSquare('c6');await unchanged(mobileMag,'mobile blocked move');
+  await touchSquare('d2');await guideSquares(['d3','d4'],'mobile Mag destination choices',['d2']);await touchTarget('d4');
+  await until("document.getElementById('tutorialHeading').textContent.includes('Mag (2/2)')");assert.ok(await ev("document.querySelector('[data-square=d4] .piece.w')"));
+  await ev("document.querySelector('[data-tutorial-switch=volt]').click()");
+  await until("document.getElementById('tutorialHeading').textContent.includes('Volt (1/2)')");await guideSquares([],'mobile Volt awaits Vitesse card');
+  await touch('#quickbar button[data-spell=speed]');await guideSquares(['d2'],'mobile Volt source');
+  await touchSquare('d2');await guideSquares(['e3','e4'],'mobile Volt destination choices',['d2']);await touchTarget('e3');
+  await until("document.getElementById('tutorialHeading').textContent.includes('Volt (2/2)')");assert.ok(await ev("document.querySelector('[data-square=e3] .piece.w')"));
+  await cdp('Emulation.setTouchEmulationEnabled',{enabled:false});await cdp('Emulation.clearDeviceMetricsOverride');
   await click('tutorialExit');
   await until("document.getElementById('game').hidden && !document.getElementById('setup').hidden");
   assert.equal(await ev("document.getElementById('tutorialBar').hidden"), true);
@@ -668,6 +690,7 @@ try {
   await square('e2');await square('e4');
   assert.equal(await ev("document.querySelector('#powers').closest('[data-camp]').dataset.camp"),'b');
   assert.equal(await ev("document.querySelectorAll('.square[aria-disabled=true]').length"),0);
+  assert.equal(await ev("document.querySelectorAll('.tutorial-guide,.tutorial-blocked').length"),0,'no tutorial guidance leaks into normal duel');
   assert.match(await ev("document.getElementById('status').textContent"),/^Noirs/);
   await click('restart');
   await click('yesReset');

@@ -90,22 +90,73 @@ function duelCaptureLines(graves,nameFor){
 }
 
 let meta={},session=null,state=null,busy=false,polling=false,online=true,ability=null,source=null,chosen=null,storedSource=null,promotionChoice=null,inspectedSquare=null;const key='void-chess.private.session.v1';
+let modeTransition=false,roomSampleSerial=0,lastRoomSample=0,clockSample=null,clockReceivedAt=0,clockDisplayTimer=null;
+const clockNow=()=>globalThis.performance?.now?.()??Date.now();
+function clockText(ms){const sec=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');}
+function validClock(value,preset,turn,status){
+ if(value===undefined)return preset===undefined;
+ if(value===null)return preset==='unlimited'||status==='lobby';
+ return ['5+3','15+10'].includes(preset)&&value&&typeof value==='object'&&value.remaining&&seats.every(c=>Number.isSafeInteger(value.remaining[c])&&value.remaining[c]>=0)&&value.active===(status==='playing'?turn:null)&&status!=='lobby';
+}
+function renderClock(){
+ clearTimeout(clockDisplayTimer);clockDisplayTimer=null;
+ const prefix=spectatorMode?'spectatorClock':'clock',node=$(spectatorMode?'spectatorClock':'matchClock');
+ node.hidden=!clockSample;if(!clockSample)return;
+ const elapsed=Math.max(0,clockNow()-clockReceivedAt);
+ for(const c of seats){const n=$(prefix+c.toUpperCase()),ms=clockSample.remaining[c]-(clockSample.active===c?elapsed:0),text=clockText(ms);if(n.textContent!==text)n.textContent=text;n.parentElement?.classList.toggle('clock-active',clockSample.active===c);}
+ const active=clockSample.active;
+ const status=active?'Horloge des '+names[active]+(clockSample.remaining[active]<=elapsed?' · validation par l’arbitre en attente':''):'Horloges arrêtées.';
+ if($(prefix+'Status').textContent!==status)$(prefix+'Status').textContent=status;
+ if(active)clockDisplayTimer=setTimeout(renderClock,250);
+}
+function applyClockSample(value){clockSample=value??null;clockReceivedAt=clockNow();renderClock();}
 function message(t){$('message').textContent=t;}
-function connectivity(ok){if(ok&&Date.now()<rateLimitUntil)ok=false;const changed=online!==ok;online=ok;const text=ok?'Arbitre connecté':(lastErrorKind==='rate_limit'?'Arbitre temporairement saturé · reprise automatique':lastErrorKind==='maintenance'?'Maintenance du Conclave · réouverture automatique':'Connexion à l’arbitre interrompue · reprise automatique')+(session?' · siège conservé':'');if($('connection').textContent!==text)$('connection').textContent=text;$('connection').classList.toggle('offline',!ok);if(changed)render();}
+function renderSpectatorConsent(){
+ const node=$('spectatorConsent'),consent=state?.spectator,shortcut=$('spectatorShortcut');
+ if(!node)return;
+ node.hidden=!consent||!session;
+ shortcut.hidden=node.hidden||state?.status==='lobby';
+ if(node.hidden)return;
+ // Keep the board's above-the-fold geometry independent of consent text and
+ // whether a details disclosure was left open from the lobby.
+ const mount=$(state.status==='lobby'?'lobbySpectatorMount':'matchSpectatorMount');
+ if(node.parentElement!==mount)mount.append(node);
+ const mine=!!consent[session.seat],op=session.seat==='w'?'b':'w';
+ const description='Observation privée · '+(consent.token?'lien actif':mine||consent[op]?'accord en attente':'désactivée');
+ $('spectatorSummary').textContent=description;shortcut.textContent=description;
+ $('spectatorToggle').textContent=mine?'Retirer mon accord':'Autoriser les spectateurs';
+ $('spectatorToggle').disabled=busy||!online||!!historyPreview;
+ $('spectatorToggle').setAttribute('aria-pressed',String(mine));
+ const text=consent.token?'Les deux joueurs ont donné leur accord. Le lien donne accès à cette manche uniquement.':mine?'Ton accord est enregistré. En attente de l’autre joueur.':consent[op]?'Ton adversaire est d’accord. À toi de choisir.':'Personne ne peut observer sans l’accord des deux joueurs.';
+ if($('spectatorConsentStatus').textContent!==text)$('spectatorConsentStatus').textContent=text;
+ $('spectatorLinkWrap').hidden=!consent.token;
+ $('spectatorLink').value=consent.token?location.origin+'/?room='+state.roomCode+'#spectator='+consent.token:'';
+}
+function renderPresence(){
+ const node=$('opponentPresence'),presence=state?.presence;
+ if(!node)return;
+ node.hidden=!presence||!session;
+ if(node.hidden)return;
+ const op=session.seat==='w'?'b':'w';
+ const labels={waiting:'Adversaire : place libre.',connected:'Adversaire : répond à l’arbitre.',reconnecting:'Adversaire : reconnexion possible (60 s après le dernier contact). Siège conservé.',away:'Adversaire absent : peut reprendre son siège. Aucun forfait automatique pour absence.'};
+ const text=!online?'Présence non actualisée : connexion à l’arbitre interrompue.':labels[presence[op]];
+ if(node.textContent!==text)node.textContent=text;
+}
+function connectivity(ok){if(spectatorMode)return;if(ok&&Date.now()<rateLimitUntil)ok=false;const changed=online!==ok;online=ok;const text=ok?'Arbitre connecté':(lastErrorKind==='rate_limit'?'Arbitre temporairement saturé · reprise automatique':lastErrorKind==='maintenance'?'Maintenance du Conclave · réouverture automatique':'Connexion à l’arbitre interrompue · reprise automatique')+(session?' · siège conservé':'');if($('connection').textContent!==text)$('connection').textContent=text;$('connection').classList.toggle('offline',!ok);if(changed)render();renderPresence();}
 class HttpError extends Error{constructor(status,error,arbiter=false,retryAfterMs=null){super(error);this.status=status;this.arbiter=arbiter;this.retryAfterMs=retryAfterMs;}}
 const SYNC_POLICY=Object.freeze({opponentTurnMs:1250,drawWaitMs:1500,localTurnMs:3000,lobbyFullMs:2000,lobbyWaitMs:3000,pendingMs:1500,hiddenLobbyMs:8000,hiddenMatchMs:10000,finishedMs:5000,hiddenFinishedMs:15000,networkBackoffMs:Object.freeze([2000,2500,3000,3500,6000,10000]),rateLimitBackoffMs:Object.freeze([3000,6000,10000,15000]),minRetryAfterMs:2000,maxRetryAfterMs:15000,visibilityWakeGapMs:300,focusWakeGapMs:1000,rateLimitWakeGapMs:2000});
 let pollTimer=null,pollDelayMs=null,pollTimerGen=0,inIntervalTick=false,errorStreak=0,lastErrorKind=null,lastRetryAfterMs=null,rateLimitUntil=0,lastSyncAttemptAt=0,wasHidden=false;
-function parseRetryAfter(value){
+function parseRetryAfter(value,maxMs=SYNC_POLICY.maxRetryAfterMs){
  if(!value)return null;
  const trimmed=String(value).trim();
  if(/^\d+(?:\.\d+)?$/.test(trimmed)){
   const ms=Math.round(Number(trimmed)*1000);
-  if(Number.isFinite(ms)&&ms>0)return Math.min(SYNC_POLICY.maxRetryAfterMs,Math.max(SYNC_POLICY.minRetryAfterMs,ms));
+  if(Number.isFinite(ms)&&ms>0)return Math.min(maxMs,Math.max(SYNC_POLICY.minRetryAfterMs,ms));
  }
  const dateMs=Date.parse(trimmed);
  if(Number.isFinite(dateMs)){
   const delta=dateMs-Date.now();
-  if(delta>0)return Math.min(SYNC_POLICY.maxRetryAfterMs,Math.max(SYNC_POLICY.minRetryAfterMs,delta));
+  if(delta>0)return Math.min(maxMs,Math.max(SYNC_POLICY.minRetryAfterMs,delta));
  }
  return null;
 }
@@ -116,7 +167,7 @@ function noteSyncError(e){
  if(isRateLimit){errorStreak=lastErrorKind==='rate_limit'?errorStreak+1:1;lastErrorKind='rate_limit';lastRetryAfterMs=e.retryAfterMs??null;const table=SYNC_POLICY.rateLimitBackoffMs;rateLimitUntil=Date.now()+Math.max(table[Math.min(errorStreak-1,table.length-1)],lastRetryAfterMs||0);}
  else{if(Date.now()<rateLimitUntil)return;const kind=e instanceof HttpError&&!e.arbiter&&e.status===503&&e.message==='MAINTENANCE'?'maintenance':'network';errorStreak=lastErrorKind===kind?errorStreak+1:1;lastErrorKind=kind;lastRetryAfterMs=null;}
 }
-function shouldPoll(){return !rosterReady||!!pending||(!!session&&(state?.status!=='finished'||!!state.rematch));}
+function shouldPoll(){return !modeTransition&&!spectatorMode&&(!rosterReady||!!pending||(!!session&&(state?.status!=='finished'||!!state.rematch)));}
 function computePollDelay(){
  if(!shouldPoll())return null;
  const hidden=isHidden();
@@ -163,14 +214,27 @@ function triggerImmediateSync(reason){
  applyPollTimer(true);
  return startOrSync();
 }
+// Observation is a bounded DTO, not a bulk-download channel. No effect on
+// historical player or replay transports; the spectator bearer is explicit.
+async function readSpectatorJson(res){
+ const ceiling=8*1024*1024,length=res.headers.get('content-length');
+ if(length!==null&&(!/^\d+$/.test(length)||Number(length)>ceiling)){await res.body?.cancel();throw Error('spectator response size');}
+ if(!res.body)throw Error('spectator response body');
+ const reader=res.body.getReader(),decoder=new TextDecoder('utf-8',{fatal:true});
+ let bytes=0,text='';
+ try{
+  for(;;){const {done,value}=await reader.read();if(done)break;bytes+=value.byteLength;if(bytes>ceiling){await reader.cancel();throw Error('spectator response size');}text+=decoder.decode(value,{stream:true});}
+  return JSON.parse(text+decoder.decode());
+ }finally{reader.releaseLock();}
+}
 async function request(path,body,auth=!!session,signal=null){
- const res=await fetch(path,{method:body===undefined?'GET':'POST',headers:{...(body===undefined?{}:{'content-type':'application/json'}),...(auth&&session?{authorization:'Bearer '+session.token}:{})},...(body===undefined?{}:{body:JSON.stringify(body)}),credentials:'same-origin',redirect:'manual',cache:'no-store',signal:signal?AbortSignal.any([signal,AbortSignal.timeout(8000)]):AbortSignal.timeout(8000)});
+ const res=await fetch(path,{method:body===undefined?'GET':'POST',headers:{...(body===undefined?{}:{'content-type':'application/json'}),...(typeof auth==='string'?{authorization:'Bearer '+auth}:auth&&session?{authorization:'Bearer '+session.token}:{})},...(body===undefined?{}:{body:JSON.stringify(body)}),credentials:'same-origin',redirect:'manual',cache:'no-store',signal:signal?AbortSignal.any([signal,AbortSignal.timeout(8000)]):AbortSignal.timeout(8000)});
  if(res.type==='opaqueredirect'||(res.status>=300&&res.status<400))throw new HttpError(401,'ACCESS_BARRIER',false);
  const arbiter=res.headers.get('x-private-arbiter')==='1';
- const retryAfterMs=res.status===429?parseRetryAfter(res.headers.get('retry-after')):null;
+ const retryAfterMs=res.status===429?parseRetryAfter(res.headers.get('retry-after'),typeof auth==='string'?60_000:SYNC_POLICY.maxRetryAfterMs):null;
  const mime=(res.headers.get('content-type')||'').split(';',1)[0].trim().toLowerCase(),badGatewayStatus=res.ok?502:res.status;
  if(mime!=='application/json'){if(res.status===401||res.status===403)throw new HttpError(res.status,'ACCESS_BARRIER',false);throw new HttpError(badGatewayStatus,'PROXY_RESPONSE',false,retryAfterMs);}
- let result;try{result=await res.json();}catch{throw new HttpError(badGatewayStatus,'PROXY_RESPONSE',false,retryAfterMs);}
+ let result;try{result=typeof auth==='string'?await readSpectatorJson(res):await res.json();}catch{throw new HttpError(badGatewayStatus,'PROXY_RESPONSE',false,retryAfterMs);}
  if(!result||typeof result!=='object'||Array.isArray(result))throw new HttpError(badGatewayStatus,'PROXY_RESPONSE',false,retryAfterMs);
  if(!res.ok){if(!arbiter&&(res.status===401||res.status===403))throw new HttpError(res.status,'ACCESS_BARRIER',false);throw new HttpError(res.status,typeof result.error==='string'&&result.error?result.error:'PROXY_RESPONSE',arbiter,retryAfterMs);}
  if(!arbiter)throw new HttpError(502,'PROXY_RESPONSE',false);
@@ -179,13 +243,16 @@ async function request(path,body,auth=!!session,signal=null){
 function saveSession(value){session=value;try{if(value)sessionStorage.setItem(key,JSON.stringify(value));else sessionStorage.removeItem(key);}catch{if(value)message('La sauvegarde de reconnexion est indisponible dans ce navigateur.');}}
 function restore(){try{const s=JSON.parse(sessionStorage.getItem(key));if(s&&gameCode.test(s.code)&&tokenPattern.test(s.token)&&seats.includes(s.seat))return s;}catch{}return null;}
 const route=()=>'/rooms/'+session.code;const frameName=id=>meta[id]?.name||id||'Non choisie';const actionName=id=>{for(const f of Object.values(meta)){const sp=f.spells.find(s=>s.id===id);if(sp)return sp.name;}return ({balloonPop:'Éclater les ballons',orbmove:'Déplacer l’orbe',anchorRecall:'Rappel temporel',willoRecall:'Rappel du feu follet',thornstep:"Pas d'épines"})[id]||id;};
-function forget(){resetJournal();boardRenderKey=null;previousBoard=null;lastTurnKey=null;boardFocusSquare=null;rateLimitUntil=0;noteSyncSuccess();saveSession(null);state=null;busy=false;ability=null;source=null;chosen=null;storedSource=null;promotionChoice=null;history.replaceState(null,'','/');connectivity(online);render();applyPollTimer();}
-function accept(next){if(!session||next.roomCode!==session.code||state&&next.roomVersion<state.roomVersion)return;if(!state||next.roomVersion!==state.roomVersion){if(next.localSeat!==session.seat){session.seat=next.localSeat;saveSession(session);}if(state&&(next.round||1)!==(state.round||1)){resetJournal();boardRenderKey=null;previousBoard=null;lastTurnKey=null;boardFocusSquare=null;inspectedSquare=null;duelInfoClose();$('inspect').textContent='Sélectionne une case.';}state=next;ability=null;source=null;chosen=null;storedSource=null;promotionChoice=null;$('resignConfirm').hidden=true;render();}}
-const errors={SIDE_UNCHANGED:'Tu occupes déjà ce camp.',HOST_ONLY:'Seul le créateur du salon peut échanger les camps.',REMATCH_UNCHANGED:'Demande de revanche déjà enregistrée.',NOT_FINISHED:'La manche a changé, synchronisation en cours.',ROOM_COMMAND_LIMIT:'Limite de commandes atteinte. Crée une nouvelle salle.',ROOM_CAPACITY:'Capacité de salons atteinte. Réessaie plus tard ou rejoins une salle existante.',ROOM_CREATE_LIMIT:'Trop de salons créés récemment. Réessaie dans quelques minutes ou rejoins une salle existante.',ROOM_FULL:'La salle est complète.',ROOM_NOT_FOUND:'Cette salle a expiré ou n’existe plus.',UNAUTHENTICATED:'Ce siège n’est plus disponible.',STALE_STATE:'La salle a changé, synchronisation en cours.',STALE_SEQUENCE:'Le dernier coup a déjà changé.',ILLEGAL_ACTION:'Cette action n’est pas légale.',NOT_YOUR_TURN:'Ce n’est pas ton tour.',FRAME_UNAVAILABLE:'Warframe indisponible dans ce roster.',RATE_LIMIT:'Trop de requêtes. Réessaie dans un instant.',ACCESS_BARRIER:'Accès privé requis ou expiré : authentifie-toi sur la passerelle puis recharge la page (ton siège reste conservé).',PROXY_RESPONSE:'Réponse inattendue de la passerelle (hors JSON). Réessaie dans un instant.'};
+function forget(){lastRoomSample=0;applyClockSample(null);resetJournal();boardRenderKey=null;previousBoard=null;lastTurnKey=null;boardFocusSquare=null;rateLimitUntil=0;noteSyncSuccess();saveSession(null);state=null;busy=false;ability=null;source=null;chosen=null;storedSource=null;promotionChoice=null;history.replaceState(null,'','/');connectivity(online);render();applyPollTimer();}
+function accept(next,sample=++roomSampleSerial){if(modeTransition||!session||next.roomCode!==session.code||state&&next.roomVersion<state.roomVersion||state&&next.roomVersion===state.roomVersion&&sample<lastRoomSample)return;lastRoomSample=Math.max(lastRoomSample,sample);if(!state||next.roomVersion!==state.roomVersion){const samePlay=state?.status==='playing'&&next.status==='playing'&&state.round===next.round&&state.seq===next.seq&&state.turn===next.turn&&state.localSeat===next.localSeat&&JSON.stringify(state.legal)===JSON.stringify(next.legal);if(next.localSeat!==session.seat){session.seat=next.localSeat;saveSession(session);}if(state&&(next.round||1)!==(state.round||1)){resetJournal();boardRenderKey=null;previousBoard=null;lastTurnKey=null;boardFocusSquare=null;inspectedSquare=null;duelInfoClose();$('inspect').textContent='Sélectionne une case.';}state=next;if(!samePlay){ability=null;source=null;chosen=null;storedSource=null;promotionChoice=null;$('resignConfirm').hidden=true;}render();}else{state={...state,presence:next.presence,clock:next.clock};renderPresence();}applyClockSample(next.clock);}
+const errors={CLOCK_CONFIRM_REQUIRED:'Recharge cette page : la cadence doit être confirmée par les deux joueurs.',CLOCK_PRESET_UNAVAILABLE:'Cadence inconnue.',CLOCK_UNCHANGED:'Cette cadence est déjà sélectionnée.',SPECTATOR_LIMIT:'Plus de nouvelles invitations spectateur pour cette manche. Tu peux toujours retirer ton accord.',SPECTATOR_UNCHANGED:'Ton accord est déjà enregistré.',SPECTATOR_UNAVAILABLE:'Ce salon ne prend pas en charge les spectateurs.',SIDE_UNCHANGED:'Tu occupes déjà ce camp.',HOST_ONLY:'Seul le créateur du salon peut échanger les camps.',REMATCH_UNCHANGED:'Demande de revanche déjà enregistrée.',NOT_FINISHED:'La manche a changé, synchronisation en cours.',ROOM_COMMAND_LIMIT:'Limite de commandes atteinte. Crée une nouvelle salle.',ROOM_CAPACITY:'Capacité de salons atteinte. Réessaie plus tard ou rejoins une salle existante.',ROOM_CREATE_LIMIT:'Trop de salons créés récemment. Réessaie dans quelques minutes ou rejoins une salle existante.',ROOM_FULL:'La salle est complète.',ROOM_NOT_FOUND:'Cette salle a expiré ou n’existe plus.',UNAUTHENTICATED:'Ce siège n’est plus disponible.',STALE_STATE:'La salle a changé, synchronisation en cours.',STALE_SEQUENCE:'Le dernier coup a déjà changé.',ILLEGAL_ACTION:'Cette action n’est pas légale.',NOT_YOUR_TURN:'Ce n’est pas ton tour.',FRAME_UNAVAILABLE:'Warframe indisponible dans ce roster.',RATE_LIMIT:'Trop de requêtes. Réessaie dans un instant.',ACCESS_BARRIER:'Accès privé requis ou expiré : authentifie-toi sur la passerelle puis recharge la page (ton siège reste conservé).',PROXY_RESPONSE:'Réponse inattendue de la passerelle (hors JSON). Réessaie dans un instant.'};
 function showError(e){message(errors[e.message]||'Action non appliquée : '+e.message);}
 function assertRoomView(next,target){
  const record=x=>!!x&&typeof x==='object'&&!Array.isArray(x),natural=x=>Number.isSafeInteger(x)&&x>=0;
  const seat=x=>record(x)&&typeof x.ready==='boolean'&&(x.frame===null||typeof x.frame==='string');
+ if(next?.clockPreset!==undefined&&(!['unlimited','15+10','5+3'].includes(next.clockPreset)||!validClock(next.clock,next.clockPreset,next.turn,next.status)))throw new HttpError(502,'PROXY_RESPONSE',false);
+ if(next?.spectator!==undefined&&(!record(next.spectator)||!seats.every(c=>typeof next.spectator[c]==='boolean')||(next.spectator.token!==null&&(!tokenPattern.test(next.spectator.token)||!next.spectator.w||!next.spectator.b))))throw new HttpError(502,'PROXY_RESPONSE',false);
+ if(next?.presence!==undefined&&(!record(next.presence)||!seats.every(c=>['waiting','connected','reconnecting','away'].includes(next.presence[c]))))throw new HttpError(502,'PROXY_RESPONSE',false);
  if(!record(next)||next.version!==1||next.roomCode!==target.code||!seats.includes(next.localSeat)||(next.localSeat!==target.seat&&!seats.includes(next.hostSeat))||!natural(next.roomVersion)||!natural(next.seq)||next.seq>800||!natural(next.round)||next.round<1||!['lobby','playing','finished'].includes(next.status)||!Array.isArray(next.roster)||!Array.isArray(next.legal)||!record(next.seats)||seats.some(c=>next.seats[c]!==null&&!seat(next.seats[c]))||!seat(next.seats[next.localSeat])||(next.hostSeat!==undefined&&(!seats.includes(next.hostSeat)||!seat(next.seats[next.hostSeat])))||(next.hostSeat===undefined&&!seat(next.seats.w)))throw new HttpError(502,'PROXY_RESPONSE',false);
  // A colour can change, but the authenticated participant's host/guest role cannot.
  if(state?.roomCode===target.code&&((state.hostSeat!==undefined)!==(next.hostSeat!==undefined)||state.hostSeat!==undefined&&(state.hostSeat===state.localSeat)!==(next.hostSeat===next.localSeat)))throw new HttpError(502,'PROXY_RESPONSE',false);
@@ -193,10 +260,13 @@ function assertRoomView(next,target){
  const g=next.game;
  if(!seat(next.seats.w)||!seat(next.seats.b)||!record(g)||g.seq!==next.seq||g.toMove!==next.turn||!seats.includes(next.turn)||!['board','terrain','offboard','log'].every(k=>Array.isArray(g[k]))||!record(g.players)||!seats.every(c=>record(g.players[c])&&Object.hasOwn(meta,g.players[c].frame)&&Array.isArray(g.players[c].spells)&&Array.isArray(g.players[c].grave)))throw new HttpError(502,'PROXY_RESPONSE',false);
 }
-async function sync(force=false){if(!session||polling||busy&&!force)return;const target=session;polling=true;lastSyncAttemptAt=Date.now();try{const next=await request(route());if(session!==target)return;assertRoomView(next,target);const recovered=!online;noteSyncSuccess();connectivity(true);if(recovered)message('');accept(next);}catch(e){if(session!==target)return;if(e instanceof HttpError&&e.arbiter&&((e.status===401&&e.message==='UNAUTHENTICATED')||(e.status===404&&e.message==='ROOM_NOT_FOUND'))){showError(e);forget();connectivity(true);}else{noteSyncError(e);connectivity(false);if(force||(e instanceof HttpError&&!e.arbiter))showError(e);}}finally{polling=false;applyPollTimer();}}
+async function sync(force=false){if(modeTransition||!session||polling||busy&&!force)return;const target=session,sample=++roomSampleSerial;polling=true;lastSyncAttemptAt=Date.now();try{const next=await request(route());if(modeTransition||session!==target)return;assertRoomView(next,target);const recovered=!online;noteSyncSuccess();connectivity(true);if(recovered)message('');accept(next,sample);}catch(e){if(modeTransition||session!==target)return;if(e instanceof HttpError&&e.arbiter&&((e.status===401&&e.message==='UNAUTHENTICATED')||(e.status===404&&e.message==='ROOM_NOT_FOUND'))){showError(e);forget();connectivity(true);}else{noteSyncError(e);connectivity(false);if(force||(e instanceof HttpError&&!e.arbiter))showError(e);}}finally{polling=false;applyPollTimer();}}
 const pendingKey=key+'.pending';
 const currentInvite=()=>new URL(location.href).searchParams.get('room')?.toUpperCase()||'';
 const invite=currentInvite();
+const spectatorHash=new URL(location.href).hash;
+const spectatorMode=spectatorHash.startsWith('#spectator=');
+const spectatorSecret=spectatorMode?spectatorHash.slice(11):null;
 let rosterReady=false,starting=false,pending=null;
 function storePending(value){
  pending=value;
@@ -215,7 +285,7 @@ function restorePending(){
  return null;
 }
 async function enter(create){
- if(busy||!rosterReady||session)return;
+ if(modeTransition||spectatorMode||busy||!rosterReady||session)return;
  message('');
  const hadPending=!!pending;
  if(!pending){
@@ -226,8 +296,9 @@ async function enter(create){
  const {code,claim,preset,hostColor}=pending;
  busy=true;render();
  try{
-  lastSyncAttemptAt=Date.now();
+  lastSyncAttemptAt=Date.now();const sample=++roomSampleSerial;
   const reply=await request(code?'/rooms/'+code+'/join':'/rooms',code?{version:1,claim}:{version:1,claim,preset,...(hostColor?{hostColor}:{})},false);
+  if(modeTransition)return;
   if(!gameCode.test(reply.roomCode)||!seats.includes(reply.seat)||!tokenPattern.test(reply.seatToken)||(code&&reply.roomCode!==code))throw new HttpError(502,'PROXY_RESPONSE',false);
   assertRoomView(reply.state,{code:reply.roomCode,seat:reply.seat});
   // Admission itself is atomic: envelope and view must name the same seat.
@@ -236,18 +307,19 @@ async function enter(create){
   if(reply.state.localSeat!==reply.seat||admittedAsHost!==!code||!code&&!!hostColor!==(reply.state.hostSeat!==undefined))throw new HttpError(502,'PROXY_RESPONSE',false);
   noteSyncSuccess();message('');saveSession({code:reply.roomCode,seat:reply.seat,token:reply.seatToken});
   storePending(null);history.replaceState(null,'','/?room='+encodeURIComponent(reply.roomCode));
-  state=null;connectivity(true);accept(reply.state);
+  state=null;lastRoomSample=0;connectivity(true);accept(reply.state,sample);
 
  }catch(e){
+  if(modeTransition)return;
   if(e instanceof HttpError&&e.arbiter&&(e.message==='ROOM_CAPACITY'||e.message==='ROOM_CREATE_LIMIT')){storePending(null);noteSyncSuccess();connectivity(true);showError(e);}
   else if(e instanceof HttpError&&e.arbiter&&e.status<500&&e.status!==429){storePending(null);noteSyncSuccess();showError(e);}
   else if(e instanceof HttpError&&!e.arbiter&&(e.status===401||e.status===403||e.status<500&&e.status!==429)){if(!hadPending){storePending(null);noteSyncSuccess();}else noteSyncError(e);connectivity(false);showError(e);}
   else{noteSyncError(e);connectivity(false);message(lastErrorKind==='maintenance'?'Création temporairement suspendue pour maintenance. Reprise automatique pendant cinq minutes.':'Attribution du siège en attente. Reprise automatique pendant cinq minutes.');}
  }finally{busy=false;render();applyPollTimer(true);}
 }
-async function command(type,payload={}){if(!session||!state||busy||!online||historyPreview||Date.now()<rateLimitUntil)return;const target=session,path=route()+'/commands';busy=true;render();message('');const body={version:1,actionId:crypto.randomUUID(),expectedVersion:state.roomVersion,type,...payload};let resetTimer=false;try{let next;try{next=await request(path,body);}catch(e){if(session!==target)return;if(e instanceof HttpError)throw e; // retry once with the ORIGINAL actionId, never generate a second request id
- next=await request(path,body);}if(session!==target)return;assertRoomView(next,target);noteSyncSuccess();connectivity(true);accept(next);resetTimer=true;}catch(e){if(session!==target)return;showError(e);if(e instanceof HttpError&&e.arbiter&&e.status===429&&['ROOM_CAPACITY','ROOM_COMMAND_LIMIT'].includes(e.message)){noteSyncSuccess();connectivity(true);if(type==='SET_REMATCH'&&e.message==='ROOM_CAPACITY')message('Capacité de salons atteinte. Ton vote n’a pas été enregistré : réessaie la revanche dans un instant.');resetTimer=true;}else if(e instanceof HttpError&&e.status===429){noteSyncError(e);connectivity(false);resetTimer=true;}else{if(!(e instanceof HttpError)||!e.arbiter){noteSyncError(e);connectivity(false);}if(!(e instanceof HttpError)||e.arbiter)await sync(true);}}finally{if(session===target){busy=false;render();applyPollTimer(resetTimer);}}}
-function render(){const entered=!!state;document.body.classList.toggle('playing',entered&&state.status!=='lobby');$('entry').hidden=entered;$('lobby').hidden=!entered||state.status!=='lobby';$('match').hidden=!entered||state.status==='lobby';$('create').disabled=$('join').disabled=busy||!rosterReady||!!pending||!!session;if(!entered)return;if(state.status==='lobby')renderLobby();else renderMatch();}
+async function command(type,payload={}){if(modeTransition||!session||!state||busy||!online||historyPreview||Date.now()<rateLimitUntil)return;const target=session,path=route()+'/commands',sample=++roomSampleSerial;busy=true;render();message('');const body={version:1,actionId:crypto.randomUUID(),expectedVersion:state.roomVersion,type,...(state.clockPreset&&state.clockPreset!=='unlimited'&&['SET_READY','SUBMIT_ACTION'].includes(type)?{clockPreset:state.clockPreset}:{}),...payload};let resetTimer=false;try{let next;try{next=await request(path,body);}catch(e){if(modeTransition||session!==target)return;if(e instanceof HttpError)throw e; // retry once with the ORIGINAL actionId, never generate a second request id
+ next=await request(path,body);}if(modeTransition||session!==target)return;assertRoomView(next,target);noteSyncSuccess();connectivity(true);accept(next,sample);resetTimer=true;}catch(e){if(modeTransition||session!==target)return;showError(e);if(e instanceof HttpError&&e.arbiter&&e.status===429&&['ROOM_CAPACITY','ROOM_COMMAND_LIMIT'].includes(e.message)){noteSyncSuccess();connectivity(true);if(type==='SET_REMATCH'&&e.message==='ROOM_CAPACITY')message('Capacité de salons atteinte. Ton vote n’a pas été enregistré : réessaie la revanche dans un instant.');resetTimer=true;}else if(e instanceof HttpError&&e.status===429){noteSyncError(e);connectivity(false);resetTimer=true;}else{if(!(e instanceof HttpError)||!e.arbiter){noteSyncError(e);connectivity(false);}if(!(e instanceof HttpError)||e.arbiter)await sync(true);}}finally{if(session===target){busy=false;render();applyPollTimer(resetTimer);}}}
+function render(){if(modeTransition||spectatorMode)return;renderPresence();renderSpectatorConsent();const entered=!!state;document.body.classList.toggle('playing',entered&&state.status!=='lobby');$('entry').hidden=entered;$('lobby').hidden=!entered||state.status!=='lobby';$('match').hidden=!entered||state.status==='lobby';$('create').disabled=$('join').disabled=busy||!rosterReady||!!pending||!!session;if(!entered)return;if(state.status==='lobby')renderLobby();else renderMatch();}
 const tierLabels=['Starters','Directes','Spécialistes','Asymétriques','Anomalies'];
 // Browse only the room's public roster, without mutating seat selection or readiness.
 let browseRoom=null,browseRoster=[],browseFrame=null;
@@ -296,15 +368,19 @@ function renderLobby(){
  $('hostSide').hidden=state.hostSeat!==session.seat;
  $('swapSide').disabled=busy||!online||state.hostSeat!==session.seat;
  $('swapSide').textContent='Jouer les '+(session.seat==='w'?'Noirs':'Blancs');
+ $('clockSettings').hidden=state.clockPreset===undefined;
+ $('clockPreset').value=state.clockPreset??'unlimited';
+ $('clockPreset').disabled=busy||!online||state.hostSeat!==session.seat;
+
 
  $('roomCode').textContent=state.roomCode;$('localSeat').textContent='Ta place : '+names[session.seat];$('invite').value=location.origin+'/?room='+state.roomCode;$('lobbyHint').textContent=state.seats.w&&state.seats.b?(state.seats[session.seat]?.ready?'Les deux places sont occupées. Tu es prêt : attente de ton adversaire.':'Les deux places sont occupées. Choisis ta Warframe puis confirme Prêt.'):'En attente de ton adversaire. Garde cette page active : invitation disponible au plus 10 min si tu attends seul ; salon vide libéré après 30 s.';
  $('seats').replaceChildren(...seats.map(c=>{const seat=state.seats[c],card=el('section','','seat-archive');card.append(el('strong',names[c]+(c===session.seat?' · Toi':' · Adversaire')),el('p',seat?frameName(seat.frame)+(seat.ready?' · Prêt':' · En préparation'):'Place libre'));const f=meta[seat?.frame];if(f){card.style.setProperty('--frame',f.color);card.append(el('p',f.sigil+'  '+f.role,'archive-role'),el('p',f.desc,'archive-passive'));for(const sp of f.spells){const detail=el('details','','archive-ability'),summary=el('summary',sp.name+' · '+sp.uses+' ch.'+(sp.unlock?' · T'+sp.unlock:'')+(sp.cd?' · CD '+sp.cd:''));detail.append(summary,el('p',sp.desc));card.append(detail);}}return card;}));
- const select=$('frame'),mine=state.seats[session.seat],groups=[];for(let i=1;i<=5;i++){const items=state.roster.filter(id=>meta[id]?.tier===i);if(!items.length)continue;const group=el('optgroup');group.label='Palier '+i+' · '+tierLabels[i-1];for(const id of items){const o=new Option(frameName(id)+' · '+meta[id].role,id);o.style.setProperty('--frame',meta[id].color);group.append(o);}groups.push(group);}select.replaceChildren(new Option('Choisir une Warframe',''),...groups);select.value=mine.frame||'';select.disabled=busy||!online;$('ready').textContent=mine.ready?'Annuler Prêt':'Prêt';$('ready').disabled=busy||!online||!mine.frame;
+ const select=$('frame'),mine=state.seats[session.seat],groups=[];for(let i=1;i<=5;i++){const items=state.roster.filter(id=>meta[id]?.tier===i);if(!items.length)continue;const group=el('optgroup');group.label='Palier '+i+' · '+tierLabels[i-1];for(const id of items){const o=new Option(frameName(id)+' · '+meta[id].role,id);o.style.setProperty('--frame',meta[id].color);group.append(o);}groups.push(group);}select.replaceChildren(new Option('Choisir une Warframe',''),...groups);select.value=mine.frame||'';select.disabled=busy||!online;$('ready').textContent=mine.ready?'Annuler Prêt':state.clockPreset&&state.clockPreset!=='unlimited'?'Prêt · '+state.clockPreset:'Prêt';$('ready').disabled=busy||!online||!mine.frame;
  renderFrameCatalog();
 }
 function allowedActions(){return (state?.legal||[]).filter(i=>ability?i.kind==='spell'&&i.spellId===ability:i.kind==='move');}
 function currentChoice(){const all=allowedActions();return chosen!==null?all.find(i=>JSON.stringify(i)===chosen):null;}
-const canAct=()=>!!(session&&state?.status==='playing'&&state.turn===session.seat&&online&&!busy&&!historyPreview);
+const canAct=()=>!!(!modeTransition&&session&&state?.status==='playing'&&state.turn===session.seat&&online&&!busy&&!historyPreview);
 const launchSquare=from=>storedSource&&from?.startsWith(storedSource)?from.slice(storedSource.length):null;
 let boardFocusSquare=null;
 const liveBoardButtons=()=>[...$('board').querySelectorAll('.square')];
@@ -749,12 +825,100 @@ function renderMatch(){
 }
 function submit(i){if(i&&canAct()&&allowedActions().some(a=>JSON.stringify(a)===JSON.stringify(i)))command('SUBMIT_ACTION',{expectedSeq:state.seq,intent:i});}
 $('createForm').onsubmit=e=>{e.preventDefault();enter(true);};$('joinForm').onsubmit=e=>{e.preventDefault();const valid=gameCode.test($('code').value.trim().toUpperCase());$('code').setAttribute('aria-invalid',String(!valid));if(valid)enter(false);};$('code').oninvalid=()=>$('code').setAttribute('aria-invalid','true');$('code').oninput=()=>$('code').setAttribute('aria-invalid',String(!$('code').validity.valid&&$('code').matches(':user-invalid')));
-$('swapSide').onclick=()=>command('SET_SIDE',{color:session.seat==='w'?'b':'w'});$('frame').onchange=()=>command('SELECT_FRAME',{frame:$('frame').value});$('ready').onclick=()=>command('SET_READY',{ready:!state.seats[session.seat].ready});$('leaveLobby').onclick=()=>{if(!busy&&confirm('Quitter ce salon et oublier ta place sur ce navigateur ? Tu ne pourras plus reprendre ce siège.'))forget();};$('leaveMatch').onclick=()=>{if(!busy)forget();};
+$('clockPreset').onchange=()=>command('SET_CLOCK',{preset:$('clockPreset').value});$('swapSide').onclick=()=>command('SET_SIDE',{color:session.seat==='w'?'b':'w'});$('frame').onchange=()=>command('SELECT_FRAME',{frame:$('frame').value});$('ready').onclick=()=>command('SET_READY',{ready:!state.seats[session.seat].ready});$('leaveLobby').onclick=()=>{if(!busy&&confirm('Quitter ce salon et oublier ta place sur ce navigateur ? Tu ne pourras plus reprendre ce siège.'))forget();};$('leaveMatch').onclick=()=>{if(!busy)forget();};
 $('rematch').onclick=()=>{if(state?.status==='finished'&&state.rematch)command('SET_REMATCH',{accept:!state.rematch[session.seat]});};
 let copyTimer;async function copy(){clearTimeout(copyTimer);try{await navigator.clipboard.writeText($('invite').value);$('copyStatus').textContent='Lien copié.';}catch{$('invite').select();$('copyStatus').textContent='Copie manuelle : sélection prête.';}copyTimer=setTimeout(()=>$('copyStatus').textContent='',3000);}if('CommandEvent' in window)document.addEventListener('command',e=>{if(e.command==='--copy'&&e.target===$('invite'))copy();},true);else $('copy').onclick=copy;
 $('intents').onchange=()=>{if(!canAct()){$('intents').value=chosen||'';return;}promotionChoice=null;$('promotionPanel').hidden=true;chosen=$('intents').value||null;if(compositeStage()){const choice=currentChoice();source=choice?.from??null;renderBoard(state.game,session.seat);}else if(ability==='virulence')renderBoard(state.game,session.seat);$('submitIntent').disabled=!canAct()||!currentChoice();renderHint(canAct());};$('submitIntent').onclick=()=>submit(currentChoice());$('offerDraw').onclick=()=>command('OFFER_DRAW');$('acceptDraw').onclick=()=>command('RESPOND_DRAW',{accept:true});$('rejectDraw').onclick=()=>command('RESPOND_DRAW',{accept:false});$('resign').onclick=()=>$('resignConfirm').hidden=false;$('noResign').onclick=()=>$('resignConfirm').hidden=true;$('yesResign').onclick=()=>command('RESIGN');
+$('spectatorShortcut').onclick=()=>{const details=$('spectatorConsent');if(details.hidden)return;details.open=true;details.scrollIntoView?.({block:'nearest'});$('spectatorSummary').focus?.({preventScroll:true});};
+$('spectatorToggle').onclick=()=>{if(state?.spectator)void command('SET_SPECTATOR',{accept:!state.spectator[session.seat]});};
+$('spectatorCopy').onclick=async()=>{if(!state?.spectator?.token)return;try{await navigator.clipboard.writeText($('spectatorLink').value);$('spectatorCopyStatus').textContent='Lien spectateur copié.';}catch{$('spectatorLink').select();$('spectatorCopyStatus').textContent='Sélection prête pour une copie manuelle.';}};
+let spectatorTimer=null,spectatorBusy=false,spectatorClosed=false,spectatorVersion=-1,spectatorAccepted=null,spectatorLastAt=0,spectatorRetryAt=0,spectatorErrorStreak=0;
+function scheduleSpectator(){clearTimeout(spectatorTimer);spectatorTimer=null;if(modeTransition||spectatorClosed||spectatorBusy)return;const nextAt=Math.max(spectatorLastAt+(isHidden()?20000:5000),spectatorRetryAt);spectatorTimer=setTimeout(pollSpectator,Math.max(100,nextAt-Date.now()));}
+function spectatorBoard(view){
+ const board=$('spectatorBoard'),g=view.game;
+ if(!g){board.replaceChildren();board.hidden=true;return;}
+ const squares=Array.from({length:64},(_,i)=>'abcdefgh'[i%8]+(8-Math.floor(i/8)));
+ const bySquare=new Map(g.board.map(p=>[p.square,p]));
+ const children=squares.map(s=>{
+  const p=bySquare.get(s),terrains=g.terrain.filter(t=>t.square===s),balloon=g.offboard.find(e=>e.container==='balloon'&&e.origin===s);
+  const cell=el('div','','square');cell.dataset.square=s;
+  cell.classList.toggle('dark',(s.charCodeAt(0)-97+Number(s[1]))%2===1);
+  cell.classList.toggle('occupied',!!p);cell.classList.toggle('last',g.last?.from===s||g.last?.to===s);cell.classList.toggle('check',!!(view.check&&p?.type==='k'&&p.color===view.turn));
+  const name=p?(labels[p.logicalKind]||labels[p.type]||'Pièce')+' · '+names[p.color]:'Vide';
+  cell.setAttribute('role','img');cell.setAttribute('aria-label',s+' · '+name+[...terrains,...(p?.statuses||[])].map(t=>' · '+t.label).join(''));
+  const piece=el('span',p?(glyph[p.type]||'◇'):'','piece '+(p?.color||''));piece.setAttribute('aria-hidden','true');
+  if(p&&pieceArt(p.logicalKind)){piece.classList.add('piece-art');piece.classList.add(isOrthodoxPiece(p.logicalKind)?'orthodox':'special');appendPrivateArt(piece,pieceArt(p.logicalKind),'unit-art',()=>piece.classList.add('loaded'),()=>piece.classList.remove('loaded'));}
+  cell.append(piece);decoratePrivateEffects(cell,p,terrains,balloon);
+  if(s[0]==='a')cell.append(el('span',s[1],'coord rank'));if(s[1]==='1')cell.append(el('span',s[0],'coord file'));
+  if(terrains.length){cell.dataset.terrain=terrains[0].kind;cell.append(el('span',terrains.map(t=>t.icon+(t.turns??'')).join(' '),'terrain'));}
+  if(balloon&&!terrains.length)cell.append(el('span','◇ '+balloon.turnsLeft,'terrain'));
+  if(p?.statuses.length)cell.append(el('span',p.statuses.slice(0,2).map(t=>t.icon+(t.count??t.turns??'')).join(' '),'badge'));
+  return cell;
+ });
+ board.replaceChildren(...children);board.hidden=false;
+}
+function spectatorStatus(text){const node=$('spectatorStatus');if(node.textContent!==text)node.textContent=text;}
+// Validate the full spectator rendering contract before touching the board,
+// clocks, labels or accepted version. The previously accepted projection
+// remains visibly stale on a malformed sample and may recover at the same
+// incoming version.
+function assertSpectatorView(v){
+ const record=x=>!!x&&typeof x==='object'&&!Array.isArray(x),natural=x=>Number.isSafeInteger(x)&&x>=0;
+ const square=x=>typeof x==='string'&&/^[a-h][1-8]$/.test(x),str=x=>typeof x==='string'&&x.length<=2048,nullableStr=x=>x==null||str(x),nullableCount=x=>x==null||Number.isFinite(x);
+ const invalid=()=>{throw new HttpError(502,'PROXY_RESPONSE');};
+ const seat=x=>x===null||record(x)&&nullableStr(x.frame)&&typeof x.ready==='boolean';
+ if(!record(v)||v.roomCode!==invite||v.version!==1||!natural(v.roomVersion)||!natural(v.round)||v.round<1||!['lobby','playing','finished'].includes(v.status)||!record(v.seats)||!seats.every(c=>seat(v.seats[c]))||!Object.hasOwn(v,'clockPreset')||!Object.hasOwn(v,'clock')||!['unlimited','5+3','15+10'].includes(v.clockPreset)||!validClock(v.clock,v.clockPreset,v.turn,v.status))invalid();
+ if(v.status==='lobby'){if(v.game!==null||v.turn!==null||v.result!=null)invalid();return;}
+ if(!seats.includes(v.turn)||typeof v.check!=='boolean'||seats.some(c=>v.seats[c]===null||!str(v.seats[c].frame)))invalid();
+ if(v.status==='finished'){if(!record(v.result)||!['win','draw'].includes(v.result.type)||!nullableStr(v.result.reason)||v.result.type==='win'&&!seats.includes(v.result.winner))invalid();}
+ else if(v.result!=null)invalid();
+ const g=v.game;
+ if(!record(g)||!natural(g.version)||!str(g.engineVersion)||!natural(g.seq)||g.seq>800||!natural(g.ply)||g.toMove!==v.turn||!str(g.fen)||!record(g.players)||!seats.every(c=>record(g.players[c])&&g.players[c].frame===v.seats[c].frame&&natural(g.players[c].turn)&&['spells','resources','grave'].every(k=>Array.isArray(g.players[c][k]))&&g.players[c].spells.length<=3&&g.players[c].resources.length<=32&&g.players[c].grave.length<=4096)||!['board','terrain','offboard','log'].every(k=>Array.isArray(g[k])))invalid();
+ const effect=x=>record(x)&&str(x.kind)&&str(x.icon)&&str(x.label)&&nullableCount(x.turns)&&nullableCount(x.count)&&nullableStr(x.rule);
+ const piece=x=>record(x)&&str(x.type)&&seats.includes(x.color)&&str(x.logicalKind);
+ if(g.board.length>64||!g.board.every(p=>piece(p)&&square(p.square)&&Array.isArray(p.statuses)&&p.statuses.length<=64&&p.statuses.every(effect))||new Set(g.board.map(p=>p.square)).size!==g.board.length)invalid();
+ if(g.terrain.length>128||!g.terrain.every(t=>effect(t)&&square(t.square)&&str(t.terrainKind)&&nullableStr(t.mode))||g.offboard.length>4||!g.offboard.every(p=>piece(p)&&square(p.origin)&&str(p.container)&&seats.includes(p.owner)&&natural(p.turnsLeft)))invalid();
+ const tileCount=new Map();for(const t of g.terrain){const n=(tileCount.get(t.square)||0)+1;if(n>2)invalid();tileCount.set(t.square,n);}
+ if(g.last!==null&&(!record(g.last)||!str(g.last.from)||!str(g.last.to)||!nullableStr(g.last.spellId)))invalid();
+ if(g.log.length!==g.seq||!g.log.every((e,i)=>record(e)&&e.seq===i+1&&seats.includes(e.seat)&&['move','spell'].includes(e.kind)&&natural(e.ply)&&typeof e.bonus==='boolean'&&nullableStr(e.spellId)&&nullableStr(e.decree)&&(e.dice===undefined||Array.isArray(e.dice)&&e.dice.length===3&&e.dice.every(n=>Number.isSafeInteger(n)&&n>=1&&n<=6))))invalid();
+}
+function assertSpectatorContinuity(v){
+ const prev=spectatorAccepted;if(!prev)return;
+ const invalid=()=>{throw new HttpError(502,'PROXY_RESPONSE');};
+ if(v.round<prev.round)invalid();
+ if(v.roomVersion===spectatorVersion&&(v.round!==prev.round||v.status!==prev.status||v.clockPreset!==prev.clockPreset||v.turn!==prev.turn||v.game?.seq!==prev.seq))invalid();
+ // A host can change cadence while preparing a round; after readiness and
+ // start it cannot disappear or change until a new round's lobby.
+ if(v.round===prev.round&&prev.status!=='lobby'&&(v.clockPreset!==prev.clockPreset||v.status==='lobby'||prev.status==='finished'&&v.status!=='finished'))invalid();
+}
+async function pollSpectator(){
+ if(modeTransition||spectatorClosed||spectatorBusy)return;spectatorBusy=true;spectatorLastAt=Date.now();
+ try{
+  const v=await request('/rooms/'+invite+'/spectate',undefined,spectatorSecret);
+  if(modeTransition)return;
+  assertSpectatorView(v);
+  if(v.roomVersion<spectatorVersion)return;
+  assertSpectatorContinuity(v);
+  if(v.roomVersion!==spectatorVersion){spectatorBoard(v);spectatorVersion=v.roomVersion;}
+  spectatorAccepted={round:v.round,status:v.status,clockPreset:v.clockPreset,turn:v.turn,seq:v.game?.seq};
+  applyClockSample(v.clock);
+  spectatorErrorStreak=0;spectatorRetryAt=0;
+  $('connection').textContent='Spectateur connecté · lecture seule';
+  $('spectatorFrames').textContent=frameName(v.seats.w?.frame)+' / '+frameName(v.seats.b?.frame);
+  spectatorStatus(v.status==='lobby'?'En attente du début de la manche.':v.status==='finished'?(v.result?.type==='win'?names[v.result.winner]+' victorieux':'Partie nulle')+' · '+(v.result?.reason||''):'Manche '+v.round+' · Action '+v.game.seq+' · Tour '+names[v.turn]+(v.check?' · Échec !':''));
+ }catch(e){
+  if(e instanceof HttpError&&e.arbiter&&(e.status===401||e.status===404)){spectatorClosed=true;clearTimeout(spectatorTimer);spectatorTimer=null;spectatorBoard({game:null});applyClockSample(null);$('spectatorFrames').textContent='';$('connection').textContent='Spectateur déconnecté';spectatorStatus('Lien spectateur révoqué ou salon expiré. Demande un nouveau lien aux joueurs.');}
+  else{spectatorErrorStreak++;const rateLimited=e instanceof HttpError&&e.status===429;const delay=Math.min(60000,(rateLimited?15000:5000)*2**Math.min(3,spectatorErrorStreak-1));spectatorRetryAt=Date.now()+Math.max(delay,e?.retryAfterMs??0);$('connection').textContent=rateLimited?'Spectateur : arbitre saturé':'Spectateur : connexion interrompue';spectatorStatus('Dernière position connue, reprise automatique.');}
+ }finally{spectatorBusy=false;scheduleSpectator();}
+}
+async function startSpectator(){
+ $('entry').hidden=$('lobby').hidden=$('match').hidden=$('spectatorConsent').hidden=$('opponentPresence').hidden=true;$('spectatorPanel').hidden=false;
+ if(!gameCode.test(invite)||!tokenPattern.test(spectatorSecret)){spectatorStatus('Lien spectateur invalide.');$('connection').textContent='Spectateur déconnecté';return;}
+ try{meta=await request('/roster',undefined,false);}catch{}
+ await pollSpectator();
+}
 async function startOrSync(){
- if(starting||busy||polling)return;
+ if(modeTransition||spectatorMode||starting||busy||polling)return;
  starting=true;
  try{
   if(!rosterReady){
@@ -785,10 +949,22 @@ document?.addEventListener?.('visibilitychange',()=>{
 window?.addEventListener?.('focus',()=>{void triggerImmediateSync('focus');});
 window?.addEventListener?.('online',()=>{void triggerImmediateSync('online');});
 window?.addEventListener?.('offline',()=>{connectivity(false);applyPollTimer();});
-if(gameCode.test(invite))$('code').value=invite;
-pending=restorePending();
-const cached=restore();
-if(!pending&&cached&&(!invite||cached.code===invite))session=cached;
-render();
-await startOrSync();
-applyPollTimer();
+document?.addEventListener?.('visibilitychange',()=>{if(spectatorMode)scheduleSpectator();});
+window?.addEventListener?.('hashchange',()=>{
+ if(!spectatorMode&&!new URL(location.href).hash.startsWith('#spectator='))return;
+ // A hash-only navigation must not leave the previous player controls live.
+ // Suspend requests synchronously; the next document interprets the fragment
+ // and never restores a seat in spectator mode.
+ modeTransition=true;clearInterval(pollTimer);pollTimer=null;clearTimeout(spectatorTimer);spectatorTimer=null;applyClockSample(null);
+ for(const id of ['entry','lobby','match','spectatorConsent','spectatorPanel','spectatorShortcut'])$(id).hidden=true;
+ location.reload();
+});
+
+if(spectatorMode)await startSpectator();
+else{
+ if(gameCode.test(invite))$('code').value=invite;
+ pending=restorePending();
+ const cached=restore();
+ if(!pending&&cached&&(!invite||cached.code===invite))session=cached;
+ render();await startOrSync();applyPollTimer();
+}

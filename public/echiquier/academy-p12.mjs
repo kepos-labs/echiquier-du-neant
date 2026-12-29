@@ -1,6 +1,6 @@
 // Académie, Paliers 1 et 2 : positions isolées et déterministes.
 // Le moteur public reste seul arbitre ; les solutions servent à la recette QA.
-import {FRAMES,FRAME_TIERS,newGame,normalMoves,spellActions,stunnedAt,isCheck,playMove,playSpell,privateRepetitionKey} from './engine.mjs?v=21.1';
+import {FRAMES,FRAME_TIERS,newGame,normalMoves,spellActions,stunnedAt,isCheck,playMove,playSpell,privateRepetitionKey} from './engine.mjs?v=22.0';
 
 const fx=(g,s)=>g.fx[g.ids[s]]||{};
 const patch=(g,s,fields)=>{g.fx[g.ids[s]]={...fx(g,s),...fields};};

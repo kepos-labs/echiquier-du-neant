@@ -1,6 +1,6 @@
 // Optional Discovery-only CPU policies. Normal and Progression keep the
 // historical chooser (no change to engine rules, economy or replay protocol).
-import {cpuChoice,normalMoves,spellActions,availableSpells,simulateLegalOption,isCheck,outcome} from './engine.mjs?v=21.1';
+import {cpuChoice,normalMoves,spellActions,availableSpells,simulateLegalOption,isCheck,outcome} from './engine.mjs?v=22.0';
 
 // Deterministic work limits: at most this many root simulations; a selected
 // bonus root may examine one consuming continuation. Raw legal generation is

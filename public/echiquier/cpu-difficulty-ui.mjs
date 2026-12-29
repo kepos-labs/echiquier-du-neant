@@ -1,4 +1,4 @@
-import {createCpuWorkerClient} from './cpu-worker-client.mjs?v=21.1';
+import {createCpuWorkerClient} from './cpu-worker-client.mjs?v=22.0';
 const names={easy:'Facile',normal:'Normal',hard:'Difficile'};
 export function bindCpuDifficulty({field,track,mode,status}){
  const client=createCpuWorkerClient();
