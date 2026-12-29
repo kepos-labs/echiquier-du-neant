@@ -1,9 +1,9 @@
-import {artImage,artURL,decorateArt,detachedKind,pieceArt,isOrthodoxPiece,resourceArt,statusArt,terrainArt} from './art.mjs?v=20.0';
-import {pieceCategoryText,readableTacticalText} from './art-catalog.mjs?v=20.0';
-import {pieceKind} from './terrain.mjs?v=20.0';
-import {FRAMES} from './engine.mjs?v=20.0';
-import {prioritizeStatuses,selectStatusChips,selectStatusOverlays,formatDurationLong,formatCompactTerrain} from './hud-visuals.mjs?v=20.0';
-import {actionPreview,zoneEdges,xy,terrainTokens,geometryInfo,pieceLabel,pieceKindLabel,pieceStatuses,abilitySummary,resourceWidgets,classifyFrame,checkPaths} from './presentation.mjs?v=20.0';
+import {artImage,artURL,decorateArt,detachedKind,pieceArt,isOrthodoxPiece,resourceArt,statusArt,terrainArt} from './art.mjs?v=21.0';
+import {pieceCategoryText,readableTacticalText} from './art-catalog.mjs?v=21.0';
+import {pieceKind} from './terrain.mjs?v=21.0';
+import {FRAMES} from './engine.mjs?v=21.0';
+import {prioritizeStatuses,selectStatusChips,selectStatusOverlays,formatDurationLong,formatCompactTerrain} from './hud-visuals.mjs?v=21.0';
+import {actionPreview,zoneEdges,xy,terrainTokens,geometryInfo,pieceLabel,pieceKindLabel,pieceStatuses,abilitySummary,resourceWidgets,classifyFrame,checkPaths} from './presentation.mjs?v=21.0';
 const ns='http://www.w3.org/2000/svg';
 const el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!=null)a.textContent=text;return a;};
 const svg=(tag,attrs)=>{const a=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))a.setAttribute(k,v);return a;};

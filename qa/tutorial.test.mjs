@@ -526,13 +526,25 @@ try {
     assert.equal(ui.activeDock,false,label+' no active dock');
   }
 
-  // 3a. Discovery-only enforcement on setup screen
-  assert.equal(await ev("document.getElementById('openTutorial').disabled"), false);
-  await select('playTrack', 'progression');
-  assert.equal(await ev("document.getElementById('openTutorial').disabled"), true);
-  assert.equal(await ev("[...document.querySelectorAll('[data-tutorial-frame]')].every(b => b.disabled)"), true);
-  assert.equal(await ev("document.getElementById('tutorialEntryHint').hidden"), false);
-  await select('playTrack', 'discovery');
+  // 3a. Progression must not expose the tutorial. The 0.21 Academy is a
+  // separate journey; on earlier candidates retain their Discovery setup path.
+  const journeys=await ev("!!document.getElementById('journeyAcademy')");
+  if(journeys){
+    await click('journeySolo');await click('chooseProgression');
+    assert.equal(await ev("document.getElementById('academyJourney').hidden"),true);
+    assert.equal(await ev("document.getElementById('openTutorial').disabled"),true);
+    await click('journeyBack');await click('journeyBack');await click('journeyAcademy');
+    assert.equal(await ev("document.getElementById('academyJourney').hidden"),false);
+    assert.equal(await ev("document.getElementById('duelSetup').hidden"),true);
+    assert.equal(await ev("document.getElementById('playTrack').value"),'discovery');
+  }else{
+    assert.equal(await ev("document.getElementById('openTutorial').disabled"), false);
+    await select('playTrack', 'progression');
+    assert.equal(await ev("document.getElementById('openTutorial').disabled"), true);
+    assert.equal(await ev("[...document.querySelectorAll('[data-tutorial-frame]')].every(b => b.disabled)"), true);
+    assert.equal(await ev("document.getElementById('tutorialEntryHint').hidden"), false);
+    await select('playTrack', 'discovery');
+  }
   assert.equal(await ev("document.getElementById('openTutorial').disabled"), false);
 
   // 3b. Mag interactive tutorial flow (wrong move -> reset step -> valid T1 move -> scripted reply -> Attraction -> CD 3 + Polarité)
@@ -647,7 +659,8 @@ try {
   // 3g. Isolation checks: zero localStorage profile/replay mutations, zero runtime errors, normal duel unaffected
   assert.equal(await ev("localStorage.getItem('echiquier-du-neant.profile.v1')"), null, 'Tutorial must never write progression profile');
   assert.equal(await ev("localStorage.getItem('echiquier-du-neant.ai-replay.v1')"), null, 'Tutorial must never write AI replay journal');
-  await select('mode', 'local');
+  if(journeys){await click('journeyBack');await click('journeyMulti');await click('chooseLocal');await until("!document.getElementById('duelSetup').hidden");}
+  else await select('mode', 'local');
   await click('start');
   await until("!document.getElementById('game').hidden && document.querySelectorAll('.square').length === 64");
   assert.equal(await ev("document.getElementById('tutorialBar').hidden"), true);

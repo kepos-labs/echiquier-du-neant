@@ -4,7 +4,7 @@
 
 [**Jouer à l’alpha publique 0.19**](https://archimedean.pages.dev/echiquier/) · [Feuille de route](docs/ROADMAP.md) · [Roster complet](docs/ROSTER-0.20.md)
 
-Le dépôt présente **Alpha 0.20 (moteur 0.14.7)**, publiée le 29 décembre 2026 et vérifiée sur le jeu public et le Conclave.
+Le dépôt présente **Alpha 0.21 (moteur 0.14.7)**, avec le nouvel accueil et l'Académie.
 
 ## Jouer aujourd’hui
 
@@ -39,7 +39,9 @@ Le palier exprime la complexité, pas une hiérarchie de puissance.
 
 ## Dernières versions
 
-- **0.20 - Alpha publique auditée :** pièces Orokin/obsidienne pour les deux camps, historique interactif, choix du camp et revanche dans le même lobby ; audit individuel des 201 pouvoirs, 839 tests d'audit réussis, moteur 0.14.7. Six arbitrages cohérents documentés dans [Règles 0.20](docs/AUDIT-020-R4-ARBITRAGES.md).
+- **0.21 - Académie et accueil :** trois parcours distincts, 341 exercices interactifs pour les 67 Warframes, progression pédagogique indépendante. Moteur et codec inchangés.
+
+- **0.20 - Version précédente auditée :** pièces Orokin/obsidienne pour les deux camps, historique interactif, choix du camp et revanche dans le même lobby ; audit individuel des 201 pouvoirs, 839 tests d'audit réussis, moteur 0.14.7. Six arbitrages cohérents documentés dans [Règles 0.20](docs/AUDIT-020-R4-ARBITRAGES.md).
 
 - **0.19 - Version précédente :** équilibrages, lisibilité et stabilité du Conclave, révision 0.14.2.
 

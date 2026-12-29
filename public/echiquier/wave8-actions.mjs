@@ -1,4 +1,4 @@
-import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,tokenAt,forceImmune,inRift,allowedLanding,pieceKind,cheb,noStop,cageAllows,protectionPurge,minorKind,enemyHalf,stoppingTile,sourceCanAct} from './terrain.mjs?v=20.0';
+import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,tokenAt,forceImmune,inRift,allowedLanding,pieceKind,cheb,noStop,cageAllows,protectionPurge,minorKind,enemyHalf,stoppingTile,sourceCanAct} from './terrain.mjs?v=21.0';
 const DIR=[[0,1],[0,-1],[1,0],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]],CENTER=['d4','e4','d5','e5'];
 export const WAVE8_SINGLE=new Set(['omikuji','bunraku']);
 const DECREES=['fortune','silk','aegis'],CHALLENGES=['pawn','minor','center','check'];

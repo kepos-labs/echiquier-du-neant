@@ -1,24 +1,25 @@
-import {PROFILE_AUTHORITY_ENABLED} from './profile-gates.mjs?v=20.0';
-import {cpuAcceptsDraw} from './match-end.mjs?v=20.0';
-import {renderPieceArt,artImage,bindPieceTheme} from './art.mjs?v=20.0';
-import {snapshotImpactState,deriveImpactEvent,impactArt} from './impact-events.mjs?v=20.0';
-import {pieceKind,defyCaptureBlocked} from './terrain.mjs?v=20.0';
-import {pieceLabel,pieceKindLabel,refusalHint,actionPreview} from './presentation.mjs?v=20.0';
-import {beginMatch,settleMatch,kitLevel,mastery,PROFILE_KEY,noteProfileStorageChange,invalidateProfileMatch,PROFILE_MATCH_CHANGED} from './progression.mjs?v=20.0';
-import {bindShop,loadProfile,currentProfile,storageError,profileTransaction,currentProfileRevision} from './shop.mjs?v=20.0';
-import {decorateSquare,drawPreview,inspect,addPlayerWidgets,updateRail,resetInspector,inspectAbility,drawOpponentArsenal,powerInfoCard} from './hud.mjs?v=20.0';
-import {createAiReplaySession} from './ai-replay.mjs?v=20.0';
-import {aiReplayStore,bindAiReplayUi,syncAiReplayUi} from './ai-replay-ui.mjs?v=20.0';
-import {bindCpuDifficulty} from './cpu-difficulty-ui.mjs?v=20.0';
-import {createDraftOverlays,renderFormationSquares,FORMATION_NOTES} from './draft-overlays.mjs?v=20.0';
-import {createTutorialController,tutorialLockPresentation} from './tutorial.mjs?v=20.0';
-import {FRAMES,FORMATIONS,FRAME_TIERS,anomalyFlags,SQ,newGame,info,normalMoves,spellActions,playMove,playSpell,outcome,cpuChoice,isCheck,stunnedAt,burnedAt,RES_COST,isSingleSpell,availableSpells,GLOBAL,MODES} from './engine.mjs?v=20.0';
+import {PROFILE_AUTHORITY_ENABLED} from './profile-gates.mjs?v=21.0';
+import {cpuAcceptsDraw} from './match-end.mjs?v=21.0';
+import {renderPieceArt,artImage,bindPieceTheme} from './art.mjs?v=21.0';
+import {snapshotImpactState,deriveImpactEvent,impactArt} from './impact-events.mjs?v=21.0';
+import {pieceKind,defyCaptureBlocked} from './terrain.mjs?v=21.0';
+import {pieceLabel,pieceKindLabel,refusalHint,actionPreview} from './presentation.mjs?v=21.0';
+import {beginMatch,settleMatch,kitLevel,mastery,PROFILE_KEY,noteProfileStorageChange,invalidateProfileMatch,PROFILE_MATCH_CHANGED} from './progression.mjs?v=21.0';
+import {bindShop,loadProfile,currentProfile,storageError,profileTransaction,currentProfileRevision} from './shop.mjs?v=21.0';
+import {decorateSquare,drawPreview,inspect,addPlayerWidgets,updateRail,resetInspector,inspectAbility,drawOpponentArsenal,powerInfoCard} from './hud.mjs?v=21.0';
+import {createAiReplaySession} from './ai-replay.mjs?v=21.0';
+import {aiReplayStore,bindAiReplayUi,syncAiReplayUi} from './ai-replay-ui.mjs?v=21.0';
+import {bindCpuDifficulty} from './cpu-difficulty-ui.mjs?v=21.0';
+import {createDraftOverlays,renderFormationSquares,FORMATION_NOTES} from './draft-overlays.mjs?v=21.0';
+import {createTutorialController,tutorialLockPresentation} from './tutorial.mjs?v=21.0';
+import {FRAMES,FORMATIONS,FRAME_TIERS,anomalyFlags,SQ,newGame,info,normalMoves,spellActions,playMove,playSpell,outcome,cpuChoice,isCheck,stunnedAt,burnedAt,RES_COST,isSingleSpell,availableSpells,GLOBAL,MODES} from './engine.mjs?v=21.0';
 const $=id=>document.getElementById(id);
 bindPieceTheme($('pieceTheme'),document);
 const pieces={p:'♟',n:'♞',b:'♝',r:'♜',q:'♛',k:'♚'};
 const titles={p:'pion',n:'cavalier',b:'fou',r:'tour',q:'dame',k:'roi'};
 const colors={w:'Blancs',b:'Noirs'};
 let game=null,mode='cpu',spell=null,source=null,flipped=false,focusSquare='e2',boardButtons=new Map(),pendingPromo=null,timer=null,lastResult=null,available=new Map(),normalAvailable=[],touchCandidate=null,touchConfirmed=null,progressMatch=null,progressRevision=null,settlementKind=null,aiReplay=null,startPending=false,startGeneration=0;
+let journey='home',academyReturnFocus=null;
 function cancelPendingStart(){if(!startPending)return false;startPending=false;startGeneration++;return true;}
 let pendingImpact=null,keyboardGlobal=null;
 const cpuDifficulty=bindCpuDifficulty({field:$('cpuDifficulty'),track:$('playTrack'),mode:$('mode'),status:$('cpuStatus')});
@@ -64,23 +65,55 @@ function populateRoster(){const allow=$('allowAnomalies').checked,progress=$('pl
   element.replaceChildren(...groups);element.value=FRAMES[selected]&&(allow||!anomalyFlags(selected).length)&&(!progress||((id!=='whiteFrame'||kitLevel(currentProfile(),selected))&&(!anomalyFlags(selected).length||mastery(currentProfile())>=3)))?selected:(id==='whiteFrame'?'mag':'volt');
  }refreshDraft();
 }
-function syncTrack(){const progress=$('playTrack').value==='progression';if(progress){$('mode').value='cpu';$('labUnlock').checked=false;}$('mode').disabled=progress;$('labUnlock').disabled=progress;$('start').disabled=progress&&(startPending||!!storageError());$('trackHint').textContent=progress?'Progression solo · difficulté Normal · ton adversaire utilise le même nombre de pouvoirs débloqués. Aucun test rapide ni duel local ne rapporte de Vestiges.':'Découverte : toutes les Warframes et tous les pouvoirs accessibles, sans gain de Vestiges.';cpuDifficulty.sync();populateRoster();tutorial.syncEntry();}
+const duelJourneys=new Set(['discovery','progression','local']);
+const routeFromControls=()=>$('playTrack').value==='progression'?'progression':$('mode').value==='local'?'local':'discovery';
+const journeyParents={solo:'home',multi:'home',academy:'home',discovery:'solo',progression:'solo',local:'multi'};
+const journeyHeadings={home:'journeyLandingTitle',solo:'soloJourneyTitle',multi:'multiplayerJourneyTitle',academy:'academyJourneyTitle',discovery:'duelSetupTitle',progression:'duelSetupTitle',local:'duelSetupTitle'};
+const journeyLabels={solo:'Accueil / Solo',multi:'Accueil / Multijoueur',academy:'Accueil / Académie',discovery:'Solo / Découverte',progression:'Solo / Progression',local:'Multijoueur / Duel local'};
+const journeyButtons={solo:'journeySolo',multi:'journeyMulti',academy:'journeyAcademy',discovery:'chooseDiscovery',progression:'chooseProgression',local:'chooseLocal'};
+function syncDuelPresentation(){
+ const progress=$('playTrack').value==='progression',solo=$('mode').value==='cpu'||progress;
+ $('profileStrip').hidden=!progress;$('aiReplayPanel').hidden=!solo;$('rapidField').hidden=progress;
+ $('whiteFrameLabel').textContent=solo?'Ta Warframe · Blancs':'Joueur blanc';$('blackFrameLabel').textContent=solo?'Adversaire · Céphalon noir':'Joueur noir';
+ $('duelSetupTitle').textContent=progress?'Configurer la Progression':solo?'Configurer la Découverte':'Configurer le duel local';
+ $('duelLaunchLabel').textContent=progress?'Céphalon Normal · Kit équivalent':solo?'Entraînement libre · Arsenal complet':'Deux joueurs · Arsenal complet';
+ $('duelLaunchHint').textContent=progress?'Les Vestiges et contrats restent enregistrés localement.':solo?'Aucun gain de Vestiges. Difficulté et test rapide disponibles.':'Aucun gain de Vestiges ni journal IA.';
+ $('start').textContent=progress?'Lancer la partie de progression →':solo?'Affronter le Céphalon →':'Lancer le duel local →';
+}
+function showJourney(next,{focus=true,focusId=null}={}){
+ if(game||!Object.hasOwn(journeyHeadings,next))return;
+ const changed=next!==journey;journey=next;draftOverlays.closeAll();if(changed)cancelPendingStart();
+ $('journeyLanding').hidden=next!=='home';$('journeyToolbar').hidden=next==='home';$('soloJourney').hidden=next!=='solo';$('multiplayerJourney').hidden=next!=='multi';$('academyJourney').hidden=next!=='academy';$('duelSetup').hidden=!duelJourneys.has(next);
+ $('journeyBreadcrumb').textContent=journeyLabels[next]||'';
+ if(duelJourneys.has(next)||next==='academy'){
+  const track=next==='progression'?'progression':'discovery',kind=next==='local'?'local':'cpu';
+  $('mode').value=kind;const changedTrack=$('playTrack').value!==track;$('playTrack').value=track;
+  if(changedTrack)$('playTrack').dispatchEvent(new Event('change',{bubbles:true}));else syncTrack();
+ }else syncTrack();
+ if(focus){const target=$(focusId||journeyHeadings[next]);target?.focus({preventScroll:true});if(focusId==='start')target?.scrollIntoView?.({block:'nearest'});else (next==='home'?$('journeyLanding'):$('journeyToolbar')).scrollIntoView?.({block:'start'});}
+}
+function syncTrack(){const progress=$('playTrack').value==='progression';if(progress){$('mode').value='cpu';$('labUnlock').checked=false;}$('mode').disabled=progress;$('labUnlock').disabled=progress;$('start').disabled=progress&&(startPending||!!storageError());$('trackHint').textContent=progress?'Progression solo · difficulté Normal · ton adversaire utilise le même nombre de pouvoirs débloqués. Aucun test rapide ni duel local ne rapporte de Vestiges.':'Découverte : toutes les Warframes et tous les pouvoirs accessibles, sans gain de Vestiges.';cpuDifficulty.sync();populateRoster();syncDuelPresentation();tutorial.syncEntry();}
 const tutorial=createTutorialController({
- isDiscoveryTrack:()=>$('playTrack').value==='discovery',
- loadGame:(nextGame,focusSq)=>{draftOverlays.closeAll();clearMoveEffects();previousPieces.clear();turnKey=null;stopCpu();cpuDifficulty.clear();progressMatch=null;progressRevision=null;settlementKind=null;aiReplay=null;$('matchReward').hidden=true;$('retryReward').hidden=true;document.body.classList.add('playing');resetInspector();game=nextGame;mode='tutorial';flipped=false;source=null;spell=null;lastResult=null;focusSquare=focusSq||'e2';document.querySelector('.board-zone').classList.remove('flipped');$('setup').hidden=true;$('game').hidden=false;drawBoard();render(true);syncAiReplayUi(null);focusOn(focusSquare);},
+ isDiscoveryTrack:()=>journey==='academy'||$('playTrack').value==='discovery',
+ isAcademyTrack:()=>journey==='academy',
+ loadGame:(nextGame,focusSq)=>{draftOverlays.closeAll();clearMoveEffects();previousPieces.clear();turnKey=null;stopCpu();cpuDifficulty.clear();progressMatch=null;progressRevision=null;settlementKind=null;aiReplay=null;$('matchReward').hidden=true;$('retryReward').hidden=true;document.body.classList.add('playing');resetInspector();if(journey!=='academy'){journey='academy';$('journeyLanding').hidden=true;$('journeyToolbar').hidden=false;$('journeyBreadcrumb').textContent=journeyLabels.academy;$('soloJourney').hidden=$('multiplayerJourney').hidden=$('duelSetup').hidden=true;$('academyJourney').hidden=false;}game=nextGame;mode='tutorial';const learner=tutorial.getLearnerSide?.()||'w';flipped=learner==='b';source=null;spell=null;lastResult=null;focusSquare=focusSq||(flipped?'e7':'e2');document.querySelector('.board-zone').classList.toggle('flipped',flipped);$('setup').hidden=true;$('game').hidden=false;drawBoard();render(true);syncAiReplayUi(null);focusOn(focusSquare);},
  applyReply:reply=>{if(!game||!reply)return false;if(!commitMove(reply.from,reply.to,reply.promotion))return false;afterAction();return true;},
  onLockChange:()=>{if(game)render(false);},
  onExit:()=>back(),
  getGame:()=>game,
  focusOn,
 });
-$('playTrack').addEventListener('change',()=>{draftOverlays.closeAll();if($('playTrack').value!=='progression')cancelPendingStart();if(PROFILE_AUTHORITY_ENABLED){syncTrack();if($('playTrack').value==='progression')void loadProfile().then(()=>{if(!$('setup').hidden)syncTrack();});}else{void loadProfile();syncTrack();}});$('allowAnomalies').addEventListener('change',()=>{draftOverlays.closeAll();populateRoster();});$('openShop').addEventListener('click',()=>{draftOverlays.closeAll();if(cancelPendingStart())syncTrack();});bindShop({onClose:syncTrack});bindAiReplayUi();tutorial.bindUi();syncTrack();
+$('playTrack').addEventListener('change',()=>{draftOverlays.closeAll();if($('playTrack').value!=='progression')cancelPendingStart();if(PROFILE_AUTHORITY_ENABLED){syncTrack();if($('playTrack').value==='progression')void loadProfile().then(()=>{if(!$('setup').hidden)syncTrack();});}else{void loadProfile();syncTrack();}});$('allowAnomalies').addEventListener('change',()=>{draftOverlays.closeAll();populateRoster();});$('openShop').addEventListener('click',()=>{draftOverlays.closeAll();if(cancelPendingStart())syncTrack();});bindShop({onClose:syncTrack});bindAiReplayUi();tutorial.bindUi();
+for(const button of document.querySelectorAll('[data-journey]')){button.addEventListener('click',()=>showJourney(button.dataset.journey));button.disabled=false;}
+$('journeyBack').addEventListener('click',()=>{const from=journey,parent=journeyParents[from];if(parent)showJourney(parent,{focusId:journeyButtons[from]});});
+$('academyJourney').addEventListener('click',e=>{const btn=e.target.closest('button');if(btn?.matches('#openTutorial,#openAcademyLesson,[data-tutorial-frame],[data-academy-frame]'))academyReturnFocus=btn.id|| (btn.matches('[data-tutorial-frame]')?'openTutorial':'openAcademyLesson');},true);
+$('mode').addEventListener('change',()=>syncDuelPresentation());syncTrack();
 $('rosterHeading').textContent=Object.keys(FRAMES).length+' Warframes · '+Object.values(FRAMES).reduce((n,f)=>n+f.spells.length,0)+' pouvoirs';
 let previousPieces=new Map(),turnKey=null,moveEffects=[];
 // A23c: tutorial input is unavailable during the scripted black reply and when
 // waiting for a retry/next lesson. This is presentation/input state, not outcome.
-const tutorialLocked=()=>tutorial.isActive()&&(tutorial.isInputLocked()||game?.chess.turn()!=='w');
-const displayCamp=()=>tutorial.isActive()?'w':game.chess.turn();
+const tutorialLocked=()=>tutorial.isActive()&&(tutorial.isInputLocked()||game?.chess.turn()!==(tutorial.getLearnerSide?.()||'w'));
+const displayCamp=()=>tutorial.isActive()?(tutorial.getLearnerSide?.()||'w'):game.chess.turn();
 function dismissTurn(){$('turnTransmission').classList.add('dismissed');}
 function showTurn(){const c=game.chess.turn(),key=c+':'+game.turns[c];if(lastResult||tutorialLocked()){dismissTurn();return;}if(key===turnKey)return;turnKey=key;$('turnTransmission').style.setProperty('--frame',FRAMES[game.frames[c]].color);$('turnTransmission').classList.remove('dismissed');}
 function clearMoveEffects(){for(const a of moveEffects)a.cancel();moveEffects=[];pendingImpact=null;for(const b of boardButtons.values()){b.parentElement.classList.remove('piece-moving','piece-impact');b.parentElement.querySelector(':scope > .verified-impact-art')?.remove();}}
@@ -120,7 +153,7 @@ $('board').addEventListener('keydown',e=>{
  const nx=x+d[0],ny=y+d[1];if(nx<0||nx>7||ny<0||ny>7)return;e.preventDefault();focusOn(order[ny*8+nx]);});
 function player(label,c){let e=$(label),f=FRAMES[game.frames[c]];e.style.setProperty('--frame',f.color);e.classList.toggle('active',game.chess.turn()===c&&!lastResult&&!tutorialLocked());e.replaceChildren();
  const icon=make('span','sigil',f.sigil);icon.setAttribute('aria-hidden','true');
- const ident=make('div');ident.append(make('strong','',f.name+' · '+colors[c]),make('small','',c==='b'&&mode==='cpu'?'Céphalon · IA simple':c==='b'&&mode==='tutorial'?'Cible du tutoriel':f.role));
+ const ident=make('div');ident.append(make('strong','',f.name+' · '+colors[c]),make('small','',c==='b'&&mode==='cpu'?'Céphalon · IA simple':mode==='tutorial'?(c===displayCamp()?f.role:'Cible du tutoriel'):f.role));
  if(game.frames[c]==='jade')ident.append(make('small','protea-resource','Chant : '+(game.team[c].jadeSong==='fury'?'Fureur':'Grâce')));if(game.frames[c]==='uriel')ident.append(make('small','protea-resource','Soufre '+(game.team[c].sulfur||0)+'/3'));if(game.frames[c]==='narin')ident.append(make('small','protea-resource','Glace '+(game.team[c].ice||0)+'/4'));if(game.frames[c]==='caliban'&&game.team[c].adaptUntil>game.ply)ident.append(make('small','protea-resource','Adaptation : '+titles[game.team[c].adaptKind]));if(game.frames[c]==='ember')ident.append(make('small','ember-resource','Flammes '+game.flames[c]+' · Bonus feu '+game.bonus[c]));if(game.frames[c]==='protea')ident.append(make('small','protea-resource','Cadence '+(game.team[c].cadenceReady?'sans charge · tour consommé':(game.team[c].cadenceCount||0)+'/3')));if(game.frames[c]==='siriusorion')ident.append(make('small','protea-resource','Actif : '+(game.team[c].activeBrother==='orion'?'Orion':'Sirius')+' · Étoiles '+(game.team[c].stars||[]).map(x=>x==='sirius'?'☀':'☾').join(' ')+(game.team[c].stars?.length?'':'0')));if(game.frames[c]==='grendel'){const belly=Object.values(game.offboard||{}).filter(x=>x.type==='belly'&&x.owner===c);ident.append(make('small','protea-resource','Ventre '+belly.length+'/2 '+belly.map(x=>pieces[x.p.type]).join(' ')));}if(game.frames[c]==='koumei'){const t=game.team[c],last=[...game.log].reverse().find(x=>x.color===c&&x.dice);ident.append(make('small','protea-resource','Décrets '+(t.decrees||[]).map(x=>({fortune:'Fortune',silk:'Soie',aegis:'Égide'})[x]).join(' · ')+' · Graine '+game.rngSeed));if(last)ident.append(make('small','protea-resource','Dés '+last.dice.join(' / ')+' · '+last.dice.reduce((a,b)=>a+b,0)));if(t.challenge)ident.append(make('small','protea-resource','Défi : '+({pawn:'Finir un coup classique de pion dans la moitié adverse',minor:'Capture par Cavalier/Fou',center:'Non-pion au centre (D4/E4/D5/E5)',check:'Donner échec'})[t.challenge.id]+' ('+(t.challenge.until-game.turns[c])+' tours)'));}if(game.frames[c]==='follie')ident.append(make('small','protea-resource','Ballons '+Object.values(game.offboard||{}).filter(x=>x.owner===c).length));if(game.frames[c]==='baruuk')ident.append(make('small','protea-resource','Retenue '+(game.team[c].restraint??4)+'/4'));if(game.frames[c]==='sevagoth')ident.append(make('small','protea-resource','Âmes '+(game.team[c].souls||0)+'/4'));if(game.frames[c]==='dante')ident.append(make('small','protea-resource','Pages '+(game.team[c].pages||0)+'/2 · '+(game.team[c].lastVerse==='light'?'Triomphe':game.team[c].lastVerse==='dark'?'Tragédie':'Aucun verset')));if(game.frames[c]==='citrine')ident.append(make('small','protea-resource','Éclats '+(game.team[c].shards||0)+'/3'));if(game.frames[c]==='octavia')ident.append(make('small','protea-resource',(game.turns[c]+1)%2?'Temps fort':'Temps faible'));if(game.frames[c]==='temple')ident.append(make('small','protea-resource','Lizzie '+(game.team[c].lizzie||0)+'/3 · '+(game.team[c].lastActionWasMove?'Contre-Temps':'Hors Sync')));if(game.frames[c]==='nokko')ident.append(make('small','protea-resource','Décomposition '+(game.team[c].decompositionUsed?'utilisée':'disponible')));e.append(icon,ident,make('span','turns','Tour '+(game.turns[c]+1)));addPlayerWidgets(game,c,e);}
 function spellOptions(id){return available.get(id)||[]}
 function multiPrefix(id,actions=spellOptions(id)){if(id==='crucible')return 'creuset';if(id==='razorwhirl')return 'whirl';if(id==='mercy')return 'mercy';if(id==='hakchum')return 'frost';if(id==='takedown'&&actions.some(a=>a.from.startsWith('summon:')))return 'summon';return id==='regurgitate'?'belly': id==='grasp'?'copy':id==='chakram'?'chakra':id==='bloodletting'?'blood':['raksh','ulfrun'].includes(id)?'hunt':id==='shatter'&&actions.some(a=>a.from.startsWith('cut:'))?'cut':null;}
@@ -226,7 +259,7 @@ function drawGrave(){
  const show=(spell==='inferno'||spell==='shadows'||spell==='regurgitate'||MODES[spell])&&!lastResult&&!isCpu();tray.hidden=!show;list.replaceChildren();
  if(!show)return;const c=game.chess.turn(),items=game.grave[c];
  if(spell==='regurgitate'){$('trayTitle').textContent='Choisir une proie du Ventre';for(const x of Object.values(game.offboard||{}).filter(x=>x.owner===c&&x.type==='belly')){const key='belly:'+encodeURIComponent(x.id),b=make('button','grave-choice',pieces[x.p.type]+' '+titles[x.p.type]+' · '+x.square);b.type='button';b.disabled=!spellOptions(spell).some(a=>a.from.startsWith(key+':'));b.setAttribute('aria-pressed',String(source?.startsWith(key)));b.addEventListener('click',()=>{source=key;render(false);const first=spellOptions(spell).find(a=>a.from.startsWith(key+':'));if(first)focusOn(first.from.split(':')[2]);});list.append(b);}return;}
- if(MODES[spell]){$('trayTitle').textContent='Choisir le mode';for(const mode of MODES[spell]){const key='mode:'+mode,b=make('button','grave-choice',({left:'Gauche ↶',right:'Droite ↷',haste:'Hâte',vitality:'Vitalité',file:'Colonne',rank:'Rangée',effigy:'Autoportrait',spring:'Tremplin',anvil:'Enclume',sirius:'Sirius',orion:'Orion',light:'Sanctuaire',blackhole:'Ergosphère'})[mode]||mode[0].toUpperCase()+mode.slice(1));b.type='button';b.disabled=!spellOptions(spell).some(a=>a.from===key);b.setAttribute('aria-pressed',String(source===key));b.addEventListener('click',()=>{if(spellOptions(spell).some(a=>a.from===key&&a.to===key)){if(commitSpell(spell,key,key))afterAction();}else{source=key;render(false);const first=spellOptions(spell).find(a=>a.from===key)?.to;if(first)focusOn(first);}});list.append(b);}return;}
+ if(MODES[spell]){$('trayTitle').textContent='Choisir le mode';for(const mode of MODES[spell]){const key='mode:'+mode,b=make('button','grave-choice',({slow:'Ralentir',speed:'Accélérer',retreat:'Retraite (Retreat)',left:'Gauche ↶',right:'Droite ↷',haste:'Hâte',vitality:'Vitalité',file:'Colonne',rank:'Rangée',effigy:'Autoportrait',spring:'Tremplin',anvil:'Enclume',sirius:'Sirius',orion:'Orion',light:'Sanctuaire',blackhole:'Ergosphère'})[mode]||mode[0].toUpperCase()+mode.slice(1));b.type='button';b.dataset.mode=mode;b.disabled=!spellOptions(spell).some(a=>a.from===key);b.setAttribute('aria-pressed',String(source===key));b.addEventListener('click',()=>{if(spellOptions(spell).some(a=>a.from===key&&a.to===key)){if(commitSpell(spell,key,key))afterAction();}else{source=key;render(false);const first=spellOptions(spell).find(a=>a.from===key)?.to;if(first)focusOn(first);}});list.append(b);}return;}
  $('trayTitle').textContent=spell==='shadows'?'Ombres des morts · ressusciter':'Inferno · choisir une pièce capturée';
  for(const p of items){const key='grave:'+p.id,b=make('button','grave-choice',pieces[p.type]+' '+titles[p.type]+(spell==='inferno'?' · '+RES_COST[p.type]+'🔥':''));b.type='button';b.disabled=!spellOptions(spell).some(a=>a.from===key);b.setAttribute('aria-pressed',String(source===key));b.addEventListener('click',()=>{source=key;render(false);const first=spellOptions(spell).find(a=>a.from===key)?.to;if(first)focusOn(first);});list.append(b);}
  if(!items.length)list.append(make('span','','Aucune pièce capturée.'));
@@ -268,7 +301,7 @@ function render(changed=true){
   normalAvailable=normalMoves(game);available=new Map();for(const sp of availableSpells(game))available.set(sp.id,spellActions(game,sp.id));
   lastResult=outcome(game);if(lastResult&&progressMatch)settleProgress('finished');$('drawNotice').textContent='';player('playerB','b');player('playerW','w');drawHistory();updateRail(game);drawOpponentArsenal(game,displayCamp()==='w'?'b':'w');inspect(game,null);
  }
- drawSquares();drawPowers();drawStatus();drawGrave();if(changed){animateCommitted();showTurn();}else if(tutorial.isActive())showTurn();else if(lastResult)dismissTurn();if(tutorial.isActive()){for(const c of ['w','b'])document.getElementById(c==='w'?'playerW':'playerB').classList.toggle('active',game.chess.turn()===c&&!lastResult&&!tutorialLocked());}$('abandon').disabled=!!lastResult;$('drawOffer').disabled=!!lastResult||isCpu();
+ drawSquares();drawPowers();drawStatus();drawGrave();if(changed){animateCommitted();showTurn();}else if(tutorial.isActive())showTurn();else if(lastResult)dismissTurn();if(tutorial.isActive()){for(const c of ['w','b'])document.getElementById(c==='w'?'playerW':'playerB').classList.toggle('active',game.chess.turn()===c&&!lastResult&&!tutorialLocked());}$('abandon').disabled=!!lastResult||tutorial.isActive();$('drawOffer').disabled=!!lastResult||isCpu()||tutorial.isActive();
  if(changed&&!lastResult&&isCpu())queueCpu();
 }
 function queueCpu(){
@@ -346,7 +379,7 @@ function cancelPromotion(){if(!pendingPromo)return;pendingPromo=null;drawPreview
 $('promoCancel').addEventListener('click',()=>{$('promotion').close();cancelPromotion();});
 $('promotion').addEventListener('cancel',cancelPromotion);
 $('promoCancel').addEventListener('focus',()=>{if(pendingPromo){pendingPromo.armed=null;drawPromotionChoice(pendingPromo.options);}});
-function back(){keyboardGlobal=null;pendingPromo=null;tutorial.cleanup();clearMoveEffects();previousPieces.clear();turnKey=null;stopCpu();cpuDifficulty.clear();aiReplay?.markInterrupted();aiReplay=null;game=null;progressMatch=null;progressRevision=null;settlementKind=null;$('matchReward').hidden=true;$('drawNotice').textContent='';source=null;spell=null;document.body.classList.remove('playing');$('game').hidden=true;$('setup').hidden=false;if(PROFILE_AUTHORITY_ENABLED){syncTrack();void loadProfile().then(syncTrack);}else{void loadProfile();syncTrack();}syncAiReplayUi(null);$('start').focus();}
+function back(){const wasTutorial=mode==='tutorial'||tutorial.isActive();keyboardGlobal=null;pendingPromo=null;tutorial.cleanup();clearMoveEffects();previousPieces.clear();turnKey=null;stopCpu();cpuDifficulty.clear();aiReplay?.markInterrupted();aiReplay=null;game=null;progressMatch=null;progressRevision=null;settlementKind=null;$('matchReward').hidden=true;$('drawNotice').textContent='';source=null;spell=null;document.body.classList.remove('playing');$('game').hidden=true;$('setup').hidden=false;if(PROFILE_AUTHORITY_ENABLED){syncTrack();void loadProfile().then(syncTrack);}else{void loadProfile();syncTrack();}syncAiReplayUi(null);if(wasTutorial){showJourney('academy',{focusId:academyReturnFocus||'openTutorial'});}else{showJourney(duelJourneys.has(journey)?journey:routeFromControls(),{focusId:'start'});}}
 $('restart').addEventListener('click',()=>{if(tutorial.isActive()||!game?.log.length||lastResult)back();else{$('resetDialog').querySelector('p').textContent=progressMatch?'Le duel sera annulé sans récompense, quels que soient les tours joués. Utilise Abandonner pour une défaite volontaire.':'La partie locale actuelle sera perdue.';$('resetDialog').showModal();}});
 $('noReset').addEventListener('click',()=>$('resetDialog').close());
 $('yesReset').addEventListener('click',()=>{$('resetDialog').close();back();});
@@ -358,13 +391,13 @@ function finishVoluntary(result,kind){
  player('playerB','b');player('playerW','w');render(false);syncAiReplayUi(aiReplay);
 }
 function resigningSide(){return mode==='cpu'?'w':game.chess.turn();}
-$('abandon').addEventListener('click',()=>{if(!game||lastResult)return;const c=resigningSide();$('abandonText').textContent=colors[c]+' abandonnent leur partie.'+(progressMatch?" Avant huit tours complets, aucun Vestige ; ensuite, défaite et affinité éventuelle, sans contrat.":' Aucun Vestige en Découverte.');$('abandonDialog').showModal();});
+$('abandon').addEventListener('click',()=>{if(!game||lastResult||tutorial.isActive())return;const c=resigningSide();$('abandonText').textContent=colors[c]+' abandonnent leur partie.'+(progressMatch?" Avant huit tours complets, aucun Vestige ; ensuite, défaite et affinité éventuelle, sans contrat.":' Aucun Vestige en Découverte.');$('abandonDialog').showModal();});
 $('noAbandon').addEventListener('click',()=>$('abandonDialog').close());
-$('yesAbandon').addEventListener('click',()=>{$('abandonDialog').close();if(!game||lastResult)return;finishVoluntary({type:'win',winner:resigningSide()==='w'?'b':'w',reason:'Abandon'},'abandon');});
-$('drawOffer').addEventListener('click',()=>{if(!game||lastResult||isCpu())return;const c=game.chess.turn();$('drawNotice').textContent='';$('drawText').textContent=mode==='local'?colors[c]+' proposent la nulle. '+colors[c==='w'?'b':'w']+', acceptez-vous ?':'Envoyer la proposition au Céphalon ?'+(progressMatch?' Une nulle négociée ne rapporte aucun Vestige.':'');$('yesDraw').textContent=mode==='local'?'Accepter la nulle':'Envoyer la proposition';$('drawDialog').showModal();});
+$('yesAbandon').addEventListener('click',()=>{$('abandonDialog').close();if(!game||lastResult||tutorial.isActive())return;finishVoluntary({type:'win',winner:resigningSide()==='w'?'b':'w',reason:'Abandon'},'abandon');});
+$('drawOffer').addEventListener('click',()=>{if(!game||lastResult||isCpu()||tutorial.isActive())return;const c=game.chess.turn();$('drawNotice').textContent='';$('drawText').textContent=mode==='local'?colors[c]+' proposent la nulle. '+colors[c==='w'?'b':'w']+', acceptez-vous ?':'Envoyer la proposition au Céphalon ?'+(progressMatch?' Une nulle négociée ne rapporte aucun Vestige.':'');$('yesDraw').textContent=mode==='local'?'Accepter la nulle':'Envoyer la proposition';$('drawDialog').showModal();});
 $('noDraw').addEventListener('click',()=>{$('drawDialog').close();$('drawNotice').textContent='Proposition annulée ou refusée.';});
-$('yesDraw').addEventListener('click',()=>{$('drawDialog').close();if(!game||lastResult||isCpu())return;if(mode==='cpu'&&!cpuAcceptsDraw(game)){$('drawNotice').textContent='Le Céphalon refuse la nulle.';return;}$('drawNotice').textContent='Proposition acceptée.';finishVoluntary({type:'draw',reason:'Accord mutuel'},'draw');});
-$('start').addEventListener('click',async()=>{if(game||startPending&&$('playTrack').value==='progression')return;cancelPendingStart();const generation=++startGeneration;tutorial.cleanup();draftOverlays.closeAll();clearMoveEffects();previousPieces.clear();turnKey=null;stopCpu();cpuDifficulty.clear();const progress=$('playTrack').value==='progression',w=$('whiteFrame').value,b=$('blackFrame').value;
+$('yesDraw').addEventListener('click',()=>{$('drawDialog').close();if(!game||lastResult||isCpu()||tutorial.isActive())return;if(mode==='cpu'&&!cpuAcceptsDraw(game)){$('drawNotice').textContent='Le Céphalon refuse la nulle.';return;}$('drawNotice').textContent='Proposition acceptée.';finishVoluntary({type:'draw',reason:'Accord mutuel'},'draw');});
+$('start').addEventListener('click',async()=>{if(game||startPending&&$('playTrack').value==='progression')return;if(journey!==routeFromControls())showJourney(routeFromControls(),{focus:false});cancelPendingStart();const generation=++startGeneration;tutorial.cleanup();draftOverlays.closeAll();clearMoveEffects();previousPieces.clear();turnKey=null;stopCpu();cpuDifficulty.clear();const progress=$('playTrack').value==='progression',w=$('whiteFrame').value,b=$('blackFrame').value;
  if(PROFILE_AUTHORITY_ENABLED&&progress){startPending=true;$('start').disabled=true;await loadProfile();if(generation!==startGeneration)return;startPending=false;syncTrack();if($('playTrack').value!=='progression'||$('whiteFrame').value!==w||$('blackFrame').value!==b||$('setup').hidden)return;}
  else if(!PROFILE_AUTHORITY_ENABLED)void loadProfile();
  if(progress&&storageError()){syncTrack();return;}progressMatch=null;progressRevision=null;settlementKind=null;$('matchReward').hidden=true;$('retryReward').hidden=true;if(progress){try{progressMatch=beginMatch(currentProfile(),w,{id:crypto.randomUUID(),opponent:b});progressRevision=currentProfileRevision();}catch(e){$('profileWarning').textContent=e.message;$('profileWarning').hidden=false;return;}}document.body.classList.add('playing');resetInspector();game=newGame(w,b,undefined,{rapid:!progress&&$('labUnlock').checked,seed:progress||$('gameSeed').value===''?undefined:Number($('gameSeed').value),kitLevels:progressMatch?{w:progressMatch.kit,b:progressMatch.kit}:undefined});mode=progress?'cpu':$('mode').value;cpuDifficulty.begin({progress,solo:mode==='cpu'});aiReplay=createAiReplaySession({game,mode,track:progress?'progression':'discovery',store:aiReplayStore});flipped=false;source=null;spell=null;lastResult=null;focusSquare='e2';document.querySelector('.board-zone').classList.remove('flipped');$('setup').hidden=true;$('game').hidden=false;drawBoard();render(true);syncAiReplayUi(aiReplay);focusOn('e2');});

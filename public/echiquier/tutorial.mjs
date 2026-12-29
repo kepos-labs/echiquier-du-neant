@@ -11,7 +11,8 @@ import {
   playSpell,
   isCheck,
   stunnedAt,
-} from './engine.mjs?v=20.0';
+} from './engine.mjs?v=21.0';
+import {createAcademyProgress,loadAcademyRegistry,evaluateAcademyStep} from './academy-core.mjs?v=21.0';
 
 const STARTER_IDS = Object.freeze(['mag', 'volt', 'excalibur']);
 
@@ -327,6 +328,8 @@ export function evaluateTutorialStep(lesson, stepIndex, game) {
 // of the engine's turn or terminal state.
 export function tutorialLockPresentation(status){
   switch(status){
+    case 'module_done':return ['Académie · Module validé','Retourne à l’Académie pour choisir un autre module, ou rejoue celui-ci.'];
+    case 'step_done':return ['Académie · Étape validée','Observe le résultat puis passe à l’étape suivante.'];
     case 'retry':return ['Tutoriel · Étape à réinitialiser','Réinitialise l’étape pour réessayer.'];
     case 'lesson_done':return ['Tutoriel · Leçon validée','Passe à la Warframe suivante ou rejoue la leçon.'];
     case 'all_done':return ['Tutoriel · Parcours terminé','Quitte le tutoriel ou rejoue le parcours.'];
@@ -337,6 +340,10 @@ export function tutorialLockPresentation(status){
 
 export function createTutorialController({
   isDiscoveryTrack,
+  isAcademyTrack = isDiscoveryTrack,
+  academyRegistry = null,
+  academyLoader = loadAcademyRegistry,
+  academyStorage = (()=>{try{return globalThis.localStorage;}catch{return null;}})(),
   loadGame,
   applyReply,
   onExit,
@@ -356,9 +363,12 @@ export function createTutorialController({
 }) {
   const $ = id => doc?.getElementById(id) || null;
   let active = false;
+  let mode = 'fundamentals';
+  let confirmModuleReset=false;
+  let moduleId = null, registry = academyRegistry, progress = registry?createAcademyProgress(registry,academyStorage):null, loading = null, loadError = '';
   let lessonIndex = 0;
   let stepIndex = 0;
-  let status = 'idle'; // 'idle' | 'playing' | 'waiting_reply' | 'retry' | 'lesson_done' | 'all_done'
+  let status = 'idle'; // 'idle' | 'playing' | 'waiting_reply' | 'retry' | 'step_done' | 'module_done' | 'lesson_done' | 'all_done'
   let feedback = '';
   let applyingReply = false;
   let replyTimer = null;
@@ -373,7 +383,7 @@ export function createTutorialController({
   }
 
   function currentLesson() {
-    return TUTORIAL_LESSONS[lessonIndex];
+    return mode==='academy'?registry.get(moduleId):TUTORIAL_LESSONS[lessonIndex];
   }
 
   function currentStep() {
@@ -382,7 +392,7 @@ export function createTutorialController({
 
   function isInputLocked() {
     if (!active) return false;
-    return status === 'waiting_reply' || status === 'retry' || status === 'lesson_done' || status === 'all_done';
+    return status === 'waiting_reply' || status === 'retry' || status === 'step_done' || status === 'module_done' || status === 'lesson_done' || status === 'all_done';
   }
 
   function syncEntry() {
@@ -399,6 +409,42 @@ export function createTutorialController({
         ? ''
         : 'Tutoriel disponible en mode Découverte uniquement (solo, sans gain de Vestiges).';
     }
+    renderAcademySelection();
+  }
+
+  function renderAcademySelection() {
+    const select=$('academyFrame'),btn=$('openAcademyLesson'),summary=$('academyProgress');
+    if(!select&&!btn&&!summary)return;
+    if(!registry){if(btn)btn.disabled=true;if(select)select.disabled=true;if(summary)summary.textContent=loadError||'Chargement des modules de l’Académie…';return;}
+    const tier=$('academyTier')?.value||'all',query=$('academySearch')?.value||'',matches=registry.filter(tier,query);
+    if(select){const old=select.value||moduleId;select.replaceChildren(...matches.map(l=>{
+      const n=progress.count(l.id),option=make(doc,'option','',FRAMES[l.id].name+' · '+n+'/'+l.steps.length);option.value=l.id;return option;
+     }));if(matches.some(l=>l.id===old))select.value=old;else if(matches.length)select.value=matches[0].id;select.disabled=!matches.length;}
+    if(btn)btn.disabled=!isAcademyTrack()||!matches.length;
+    if(summary){const v=progress.summary();summary.textContent=v.complete+'/'+v.total+' modules · '+v.doneSteps+'/'+v.totalSteps+' exercices'+(matches.length?'':' · Aucun résultat')+(v.storageIssue?' · Stockage local indisponible':'');}
+    const list=$('academyModuleList');if(list){list.replaceChildren(...matches.map(l=>{const b=make(doc,'button','academy-module',FRAMES[l.id].name+' · '+progress.count(l.id)+'/'+l.steps.length);b.type='button';b.dataset.academyFrame=l.id;b.disabled=!isAcademyTrack();b.classList.toggle('is-done',progress.complete(l.id));b.addEventListener('click',()=>{if(select)select.value=l.id;startModule(l.id);});return b;}));}
+  }
+
+  function prepareAcademy(){
+    if(registry){renderAcademySelection();return Promise.resolve(registry);}
+    if(!loading){loadError='';loading=Promise.resolve().then(()=>academyLoader()).then(result=>{const restored=createAcademyProgress(result,academyStorage);registry=result;progress=restored;renderAcademySelection();return registry;}).catch(()=>{loadError='Modules indisponibles. Recharge cette page pour réessayer.';renderAcademySelection();return null;});}
+    return loading;
+  }
+
+  function createModuleStep(lesson,index){
+    const step=lesson.steps[index],g=step.createGame();
+    if(g?.frames?.w!==lesson.id||g.chess?.turn()!==(step.learnerSide??'w'))throw Error('État pédagogique invalide : '+lesson.id+':'+step.id);
+    return g;
+  }
+
+  // Each module step owns its own fixture. Never replay a previous exercise or
+  // let a successful action silently replace the observed result on the board.
+  function startModule(id,{restart=false}={}){
+    const lesson=registry?.get(id);if(!isAcademyTrack()||!lesson)return false;
+    const next=restart?0:progress.firstUnfinished(id),index=next<0?0:next;
+    let g;try{g=createModuleStep(lesson,index);}catch{const message=$('academyProgress');if(message)message.textContent='Exercice indisponible : '+FRAMES[id].name;return false;}
+    clearReplyTimer();confirmModuleReset=false;active=true;mode='academy';moduleId=id;stepIndex=index;status='playing';feedback='';stepHistory=[];
+    loadGame(g,currentStep().focusSquare);renderBar();return true;
   }
 
   function renderMemo(lesson, game) {
@@ -450,10 +496,10 @@ export function createTutorialController({
 
     const heading = $('tutorialHeading');
     if (heading) {
-      heading.textContent = `Tutoriel · ${briefing.name} (${stepIndex + 1}/${lesson.steps.length})`;
+      heading.textContent = `${mode==='academy'?'Académie':'Tutoriel'} · ${briefing.name} (${stepIndex + 1}/${lesson.steps.length})`;
     }
     const subtitle = $('tutorialSubtitle');
-    if (subtitle) subtitle.textContent = lesson.tagline;
+    if (subtitle) subtitle.textContent=lesson.tagline+(mode==='academy'&&step.learnerSide==='b'?' · Observation : tu joues les Noirs':'');
 
     const stepTitle = $('tutorialStepTitle');
     if (stepTitle) stepTitle.textContent = step.title;
@@ -463,12 +509,13 @@ export function createTutorialController({
 
     const fb = $('tutorialFeedback');
     if (fb) {
-      fb.textContent = feedback;
-      fb.dataset.tone = status === 'retry' ? 'warn' : (status === 'lesson_done' || status === 'all_done') ? 'ok' : 'info';
-      fb.hidden = !feedback;
+      fb.textContent=confirmModuleReset?'Effacer uniquement les validations de '+briefing.name+' ? Clique de nouveau pour confirmer, ou choisis une autre action.':feedback;
+      fb.dataset.tone = confirmModuleReset?'warn':status === 'retry' ? 'warn' : (status === 'step_done' || status === 'module_done' || status === 'lesson_done' || status === 'all_done') ? 'ok' : 'info';
+      fb.hidden = !feedback&&!confirmModuleReset;
     }
 
     for (const btn of doc?.querySelectorAll('[data-tutorial-switch]') || []) {
+      btn.hidden=mode==='academy';
       const id = btn.dataset.tutorialSwitch;
       const done = completed.has(id);
       const isCurrent = id === lesson.id;
@@ -481,9 +528,10 @@ export function createTutorialController({
 
     const nextBtn = $('tutorialNext');
     if (nextBtn) {
-      const showNext = status === 'lesson_done' || status === 'all_done';
+      const showNext = status === 'step_done' || status === 'module_done' || status === 'lesson_done' || status === 'all_done';
       nextBtn.hidden = !showNext;
-      if (status === 'all_done') {
+      if(mode==='academy'){nextBtn.textContent=status==='step_done'?'Étape suivante →':'Retour à l’Académie';}
+      else if (status === 'all_done') {
         nextBtn.textContent = 'Rejouer depuis Mag ↺';
       } else {
         const nextUnfinished = TUTORIAL_LESSONS.findIndex(l => !completed.has(l.id));
@@ -501,7 +549,9 @@ export function createTutorialController({
 
     const resetAllBtn = $('tutorialResetAll');
     if (resetAllBtn) {
-      resetAllBtn.hidden = completed.size === 0 && lessonIndex === 0 && stepIndex === 0 && status === 'playing';
+      resetAllBtn.textContent=mode==='academy'?(confirmModuleReset?'Confirmer la remise à zéro de '+briefing.name:'Effacer les validations de '+briefing.name):'Tout réinitialiser';
+      resetAllBtn.classList.toggle('is-emphasized',mode==='academy'&&confirmModuleReset);
+      resetAllBtn.hidden=mode==='academy'?progress.count(moduleId)===0:completed.size===0&&lessonIndex===0&&stepIndex===0&&status==='playing';
     }
 
     renderMemo(lesson, game);
@@ -516,6 +566,7 @@ export function createTutorialController({
     if (idx < 0) return false;
     clearReplyTimer();
     active = true;
+    mode='fundamentals';moduleId=null;confirmModuleReset=false;
     lessonIndex = idx;
     stepIndex = 0;
     status = 'playing';
@@ -531,10 +582,11 @@ export function createTutorialController({
   function resetCurrentStep() {
     if (!active || status === 'waiting_reply') return false;
     clearReplyTimer();
+    confirmModuleReset=false;
     status = 'playing';
     feedback = 'Étape réinitialisée. ' + currentStep().hint;
     const lesson = currentLesson();
-    const g = replayTutorialToStep(lesson.id, stepHistory);
+    let g;try{g=mode==='academy'?createModuleStep(lesson,stepIndex):replayTutorialToStep(lesson.id,stepHistory);}catch{status='retry';feedback='Impossible de reconstruire cette étape. Retourne à l’Académie.';renderBar();onLockChange?.();return false;}
     loadGame(g, currentStep().focusSquare);
     renderBar();
     return true;
@@ -542,18 +594,31 @@ export function createTutorialController({
 
   function replayCurrentLesson() {
     if (!active) return false;
+    if(mode==='academy')return startModule(moduleId,{restart:true});
     completed.delete(currentLesson().id);
     return startLesson(currentLesson().id);
   }
 
   function resetAll() {
     if (!active) return false;
+    if(mode==='academy'){
+      if(progress.count(moduleId)===0)return false;
+      if(!confirmModuleReset){confirmModuleReset=true;renderBar();return false;}
+      confirmModuleReset=false;progress.clearModule(moduleId);renderAcademySelection();return startModule(moduleId,{restart:true});
+    }
     completed.clear();
     return startLesson(STARTER_IDS[0]);
   }
 
   function goNext() {
     if (!active) return false;
+    if(mode==='academy'){
+      if(confirmModuleReset){confirmModuleReset=false;renderBar();}
+      if(status==='module_done'){exit();return true;}
+      if(status!=='step_done')return false;
+      const next=stepIndex+1,lesson=currentLesson();let g;try{g=createModuleStep(lesson,next);}catch{status='retry';feedback='Étape suivante indisponible. Retourne à l’Académie.';renderBar();onLockChange?.();return false;}
+      stepIndex=next;status='playing';feedback='';loadGame(g,currentStep().focusSquare);renderBar();return true;
+    }
     if (status === 'all_done') {
       completed.clear();
       return startLesson(STARTER_IDS[0]);
@@ -567,14 +632,15 @@ export function createTutorialController({
 
   function exit() {
     if (!active) return;
-    cleanup();
+    const wasModule=mode==='academy';cleanup();
     onExit();
-    $('openTutorial')?.focus();
+    (wasModule?$('openAcademyLesson'):$('openTutorial'))?.focus();
   }
 
   function cleanup() {
     clearReplyTimer();
     active = false;
+    confirmModuleReset=false;
     status = 'idle';
     feedback = '';
     stepHistory = [];
@@ -585,9 +651,16 @@ export function createTutorialController({
   }
 
   function onActionCommitted(game) {
-    if (!active || applyingReply) return;
+    if (!active || applyingReply || status!=='playing'||game!==getGame()) return;
     const lesson = currentLesson();
     const step = currentStep();
+    if(mode==='academy'){
+      confirmModuleReset=false;
+      const verdict=evaluateAcademyStep(step,game);
+      if(!verdict.ok){status='retry';feedback=verdict.reason;}
+      else{progress.mark(moduleId,step.id);status=stepIndex+1<lesson.steps.length?'step_done':'module_done';feedback=verdict.message+(status==='module_done'?' Module terminé !':'');renderAcademySelection();}
+      renderBar();onLockChange?.();return;
+    }
     const verdict = evaluateTutorialStep(lesson, stepIndex, game);
 
     if (verdict.outcome === 'retry') {
@@ -658,6 +731,12 @@ export function createTutorialController({
 
   function bindUi() {
     $('openTutorial')?.addEventListener('click', () => startLesson(STARTER_IDS[0]));
+    $('academyFundamentals')?.addEventListener('click',()=>startLesson(STARTER_IDS[0]));
+    $('academyTier')?.addEventListener('change',renderAcademySelection);
+    $('academySearch')?.addEventListener('input',renderAcademySelection);
+    $('academyFrame')?.addEventListener('change',()=>{const btn=$('openAcademyLesson');if(btn)btn.disabled=!isAcademyTrack()||!registry?.get($('academyFrame').value);});
+    $('openAcademyLesson')?.addEventListener('click',()=>startModule($('academyFrame')?.value));
+    if($('academyFrame')||$('academyModuleList'))void prepareAcademy();
     for (const btn of doc?.querySelectorAll('[data-tutorial-frame]') || []) {
       btn.addEventListener('click', () => startLesson(btn.dataset.tutorialFrame));
     }
@@ -675,7 +754,9 @@ export function createTutorialController({
   return {
     bindUi,
     syncEntry,
-    startLesson,
+    startLesson,startModule,prepareAcademy,renderAcademySelection,
+    getLearnerSide:()=>active&&mode==='academy'?(currentStep()?.learnerSide??'w'):'w',
+    getAcademyProgress:()=>progress?.snapshot()??{},
     resetCurrentStep,
     replayCurrentLesson,
     resetAll,
@@ -690,7 +771,7 @@ export function createTutorialController({
       lessonId: active ? currentLesson().id : null,
       stepIndex,
       status,
-      completed: [...completed],
+      mode,resetConfirmation:confirmModuleReset,completed: mode==='academy'?(progress?.completed()??[]):[...completed],
       feedback,
     }),
   };

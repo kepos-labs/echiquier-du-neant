@@ -1,8 +1,8 @@
 // Minimal local UI controller for the AI replay journal: list, verify,
 // manual JSON export (Blob download, zero network) and local deletion.
-import {FRAMES} from './engine.mjs?v=20.0';
-import {AI_REPLAY_STORAGE_KEY,createAiReplayStore,isReplayCompatible} from './ai-replay.mjs?v=20.0';
-import {verifyAiReplay} from './ai-replay-verifier.mjs?v=20.0';
+import {FRAMES} from './engine.mjs?v=21.0';
+import {AI_REPLAY_STORAGE_KEY,createAiReplayStore,isReplayCompatible} from './ai-replay.mjs?v=21.0';
+import {verifyAiReplay} from './ai-replay-verifier.mjs?v=21.0';
 
 const $=id=>document.getElementById(id);
 const make=(tag,cls='',txt='')=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt)el.textContent=txt;return el;};

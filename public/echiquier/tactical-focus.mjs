@@ -1,6 +1,6 @@
 // Text for the short board hint. Only compare the states already simulated by presentation.
-import {boardMap,pinnedPawn} from './terrain.mjs?v=20.0';
-import {EFFECT_LABELS} from './tactical-notes.mjs?v=20.0';
+import {boardMap,pinnedPawn} from './terrain.mjs?v=21.0';
+import {EFFECT_LABELS} from './tactical-notes.mjs?v=21.0';
 
 const cells=list=>list.join(', ');
 const brotherName={sirius:'Sirius',orion:'Orion'};

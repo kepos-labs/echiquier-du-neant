@@ -23,24 +23,24 @@ try{
 
  await cdp('Page.enable');await cdp('Runtime.enable');
  await cdp('Page.navigate',{url:origin+'/echiquier/'});await until("document.getElementById('previewW')?.textContent.includes('Attraction')&&document.getElementById('profileBalance')?.textContent==='0'");
- await ev("(async()=>{const {openProfileAuthority}=await import('/echiquier/profile-authority.mjs?v=20.0');const a=await openProfileAuthority({migration:'probe'});a.close();return true})()");
- await select('playTrack','progression');await until("!document.getElementById('start').disabled");
+ await ev("(async()=>{const {openProfileAuthority}=await import('/echiquier/profile-authority.mjs?v=21.0');const a=await openProfileAuthority({migration:'probe'});a.close();return true})()");
+ await click('journeySolo');await click('chooseProgression');await until("!document.getElementById('start').disabled");
  // A genuine IndexedDB readwrite transaction in another connection keeps the app's read pending.
  await ev("(async()=>{const db=await new Promise((ok,fail)=>{const r=indexedDB.open('echiquier-du-neant-profile-authority-v1',1);r.onsuccess=()=>ok(r.result);r.onerror=fail});window.holdDb=db;window.keep=true;window.held=false;const tx=db.transaction('profile','readwrite'),store=tx.objectStore('profile');const loop=()=>{const req=store.get('current');req.onsuccess=()=>{window.held=true;if(window.keep)loop()}};loop();window.holdDone=new Promise((ok,fail)=>{tx.oncomplete=ok;tx.onabort=fail});return true})()");
  await until("window.held");
  await click('start');await until("document.getElementById('start').disabled&&document.getElementById('game').hidden");
- await select('playTrack','discovery');
+ await click('journeyBack');await click('chooseDiscovery');
  assert.equal(await ev("document.getElementById('start').disabled"),false,'Découverte doit rester jouable pendant une lecture IDB réellement en attente');
  await click('start');await until("!document.getElementById('game').hidden");
  assert.ok(await ev("window.keep&&document.getElementById('playTrack').value==='discovery'&&!document.getElementById('game').hidden"));
  await ev("(async()=>{window.keep=false;await window.holdDone;window.holdDb.close();return true})()");
- const state=await ev("(async()=>{const {openProfileAuthority}=await import('/echiquier/profile-authority.mjs?v=20.0');const a=await openProfileAuthority({migration:'probe'});try{return await a.read()}finally{a.close()}})()");
+ const state=await ev("(async()=>{const {openProfileAuthority}=await import('/echiquier/profile-authority.mjs?v=21.0');const a=await openProfileAuthority({migration:'probe'});try{return await a.read()}finally{a.close()}})()");
  assert.equal(state.counter,0);assert.equal(state.profile.balance,0);assert.equal(state.profile.ledger.length,0);
  assert.ok(await ev("!document.getElementById('game').hidden&&document.getElementById('playTrack').value==='discovery'"));
  // Once the blocker is gone, a genuinely new progression start and settlement work normally.
- await click('restart');await select('playTrack','progression');await until("!document.getElementById('start').disabled");await click('start');await until("!document.getElementById('game').hidden");
+ await click('restart');await click('journeyBack');await click('chooseProgression');await until("!document.getElementById('start').disabled");await click('start');await until("!document.getElementById('game').hidden");
  await click('abandon');await click('yesAbandon');await until("document.getElementById('rewardText').textContent.includes('+0 Vestiges')");
- const subsequent=await ev("(async()=>{const {openProfileAuthority}=await import('/echiquier/profile-authority.mjs?v=20.0');const a=await openProfileAuthority({migration:'probe'});try{return await a.read()}finally{a.close()}})()");
+ const subsequent=await ev("(async()=>{const {openProfileAuthority}=await import('/echiquier/profile-authority.mjs?v=21.0');const a=await openProfileAuthority({migration:'probe'});try{return await a.read()}finally{a.close()}})()");
  assert.equal(subsequent.counter,1);assert.equal(subsequent.profile.ledger.length,1);
  assert.deepEqual(errors,[]);
  console.log('PASS Discovery starts with real pending IDB read; stale progression start discarded after release, no profile write');

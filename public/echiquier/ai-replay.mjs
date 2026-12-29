@@ -1,6 +1,6 @@
 // Bounded local AI (Céphalon) replay journal and manual JSON export.
 // Strictly excludes local duel and PvP; zero network calls, zero profile/PII fields.
-import {outcome} from './engine.mjs?v=20.0';
+import {outcome} from './engine.mjs?v=21.0';
 import {
   AI_REPLAY_SCHEMA,
   AI_REPLAY_BUNDLE_SCHEMA,
@@ -12,7 +12,7 @@ import {
   createInitialDescriptor,
   extractActionSnapshot,
   findForbiddenPrivacyKey
-} from './ai-replay-verifier.mjs?v=20.0';
+} from './ai-replay-verifier.mjs?v=21.0';
 
 export const AI_REPLAY_STORAGE_KEY='echiquier-du-neant.ai-replay.v1';
 export const AI_REPLAY_STORE_SCHEMA='echiquier.ai-replay.store';

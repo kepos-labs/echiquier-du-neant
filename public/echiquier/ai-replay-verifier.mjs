@@ -1,10 +1,10 @@
 // Pure deterministic verifier for local AI (Céphalon) match replays.
 // No DOM, no storage, no network. Distinguishes same-engine divergence detection
 // from independent external legality proof.
-import {newGame,normalMoves,spellActions,playMove,playSpell,outcome,FRAMES} from './engine.mjs?v=20.0';
-import {encodeCanonical} from './match-codec.mjs?v=20.0';
-import {ENGINE_REVISION,CODEC_VERSION,MAX_ACTIONS,SQUARE,DECREES} from './match-schema.mjs?v=20.0';
-import {cpuAcceptsDraw} from './match-end.mjs?v=20.0';
+import {newGame,normalMoves,spellActions,playMove,playSpell,outcome,FRAMES} from './engine.mjs?v=21.0';
+import {encodeCanonical} from './match-codec.mjs?v=21.0';
+import {ENGINE_REVISION,CODEC_VERSION,MAX_ACTIONS,SQUARE,DECREES} from './match-schema.mjs?v=21.0';
+import {cpuAcceptsDraw} from './match-end.mjs?v=21.0';
 
 export const AI_REPLAY_SCHEMA='echiquier.ai-replay.match';
 export const AI_REPLAY_BUNDLE_SCHEMA='echiquier.ai-replay.bundle';

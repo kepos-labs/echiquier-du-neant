@@ -1,4 +1,4 @@
-import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,tokenAt,forceImmune,inRift,rayClear,allowedLanding,pieceKind,cheb,noStop,cageAllows,protectionPurge,terrainPseudoMoves,attacked,stoppingTile} from './terrain.mjs?v=20.0';
+import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,tokenAt,forceImmune,inRift,rayClear,allowedLanding,pieceKind,cheb,noStop,cageAllows,protectionPurge,terrainPseudoMoves,attacked,stoppingTile} from './terrain.mjs?v=21.0';
 const ORTH=[[0,1],[0,-1],[1,0],[-1,0]],RING=[[0,1],[1,1],[1,0],[1,-1],[0,-1],[-1,-1],[-1,0],[-1,1]];
 export const WAVE6_SINGLE=new Set(['tharros','laststand','aegis','thrall','danse','desiccate','sandstorm']);
 export const WAVE6_GLOBAL=new Set(['chaos']);

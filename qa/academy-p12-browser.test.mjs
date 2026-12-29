@@ -1,0 +1,118 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {spawn} from 'node:child_process';
+import {createServer} from 'node:http';
+
+// Read-only browser recipe against a supplied candidate checkout. Engine data
+// is used as an independent expected-state oracle; the page only receives
+// ordinary pointer/touch/select actions. Do not copy or patch the candidate.
+const checkout=path.resolve(process.argv[2]||'.');
+const root=path.join(checkout,'public');
+const importFrom=p=>import(pathToFileURL(path.join(root,'echiquier',p)).href);
+const E=await importFrom('engine.mjs'),{lessons}=await importFrom('academy-p12.mjs'),{ACADEMY_STORAGE_KEY}=await importFrom('academy-core.mjs');
+assert.deepEqual(lessons.map(l=>l.id),E.FRAME_TIERS.slice(0,2).flatMap(t=>t.keys));
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),q=JSON.stringify;
+const requests=[],remote=[],errors=[];
+const server=createServer(async(req,res)=>{try{
+ const u=new URL(req.url,'http://127.0.0.1');requests.push({method:req.method,path:u.pathname});let p=path.resolve(root,'.'+u.pathname);
+ if(!p.startsWith(root+path.sep)&&p!==root){res.writeHead(403);res.end();return;}if((await fs.stat(p)).isDirectory())p=path.join(p,'index.html');
+ const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.txt':'text/plain; charset=utf-8'};
+ res.setHeader('content-type',mime[path.extname(p)]||'application/octet-stream');res.end(await fs.readFile(p));
+ }catch{res.writeHead(404);res.end();}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const origin='http://127.0.0.1:'+server.address().port,profile=await fs.mkdtemp(path.join(os.tmpdir(),'void-academy-p12-chrome-')),proof=await fs.mkdtemp(path.join(os.tmpdir(),'void-academy-p12-proof-'));
+const candidates=[process.env.CHROME_PATH,process.platform==='win32'?'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe':process.platform==='darwin'?'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome':'/usr/bin/google-chrome',process.platform==='linux'?'/usr/bin/chromium':null].filter(Boolean);
+let chromePath;for(const p of candidates){try{await fs.access(p);chromePath=p;break;}catch{}}
+let chrome,socket;let current='startup',mobile=false,debug=async()=>{};
+try{
+ assert.ok(chromePath,'Chrome/Chromium required');
+ chrome=spawn(chromePath,['--headless=new','--disable-gpu','--disable-background-networking','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+profile,'--window-size=1280,920','about:blank'],{windowsHide:true,stdio:'ignore'});
+ let port;for(let i=0;i<80;i++){try{port=(await fs.readFile(path.join(profile,'DevToolsActivePort'),'utf8')).split('\n')[0];break;}catch{await wait(100);}}
+ assert.ok(port,'CDP available');const tabs=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();socket=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise((ok,fail)=>{socket.onopen=ok;socket.onerror=fail;});
+ let seq=0;const pending=new Map();socket.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){const [ok,fail]=pending.get(m.id);pending.delete(m.id);m.error?fail(Error(JSON.stringify(m.error))):ok(m.result);}else if(m.method==='Runtime.exceptionThrown'){errors.push(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);}else if(m.method==='Network.requestWillBeSent'&&/^https?:/.test(m.params.request.url)&&!m.params.request.url.startsWith(origin+'/'))remote.push(m.params.request.url);};
+ const cdp=(method,params={})=>new Promise((ok,fail)=>{const id=++seq;pending.set(id,[ok,fail]);socket.send(JSON.stringify({id,method,params}));});
+ const ev=async expression=>{const r=await cdp('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;};
+ async function until(expression){for(let i=0;i<140;i++){if(await ev(expression))return;await wait(50);}throw Error('Timeout '+current+': '+expression);}
+ const isVisible=sel=>'(()=>{const e=document.querySelector('+q(sel)+');return !!e&&!!e.getClientRects().length&&!e.disabled})()';
+ async function press(sel){
+  await until(isVisible(sel));
+  const point=await ev('(()=>{const e=document.querySelector('+q(sel)+');e.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"});const r=e.getBoundingClientRect();const x=r.x+r.width/2,y=r.y+r.height/2;const top=document.elementFromPoint(x,y);return {x,y,hit:top===e||e.contains(top),top:top?.outerHTML.slice(0,200)}})()');
+  assert.ok(point.hit,'Pointer target obstructed: '+sel+' by '+point.top);
+  const {x,y}=point;
+  if(mobile){await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}
+  else {await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',x,y});await cdp('Input.dispatchMouseEvent',{type:'mousePressed',x,y,button:'left',clickCount:1});await cdp('Input.dispatchMouseEvent',{type:'mouseReleased',x,y,button:'left',clickCount:1});}
+  await wait(60);
+ }
+ const select=(id,v)=>ev('(()=>{const e=document.getElementById('+q(id)+');e.value='+q(v)+';e.dispatchEvent(new Event("change",{bubbles:true}))})()');
+ const square=s=>'#board [data-square="'+s+'"]';
+ const power=s=>(mobile?'#quickbar':'#powers')+' button[data-spell="'+s+'"]';
+ const history=()=>ev("document.querySelectorAll('#history li:not(.empty)').length");
+ const done=()=>ev('JSON.parse(localStorage.getItem('+q(ACADEMY_STORAGE_KEY)+')||\'{"modules":{}}\').modules');
+ const isolated=()=>ev("({profile:localStorage.getItem('echiquier-du-neant.profile.v1'),replay:localStorage.getItem('echiquier-du-neant.ai-replay.v1')})");
+ async function proofShot(name){await wait(250);const raw=await cdp('Page.captureScreenshot',{format:'png'});await fs.writeFile(path.join(proof,name+'.png'),Buffer.from(raw.data,'base64'));}
+ debug=async()=>{await proofShot('failure');console.error('UI state:',await ev("({heading:document.getElementById('tutorialHeading')?.textContent,title:document.getElementById('tutorialStepTitle')?.textContent,feedback:document.getElementById('tutorialFeedback')?.textContent,tone:document.getElementById('tutorialFeedback')?.dataset.tone,hint:document.getElementById('boardHint')?.textContent,history:document.getElementById('history')?.innerText,selected:[...document.querySelectorAll('.square.selected')].map(e=>e.dataset.square),targets:[...document.querySelectorAll('.square.target')].map(e=>e.dataset.square),locked:!!document.querySelector('.square[aria-disabled=true]')})"));};
+ async function choose(label){
+  await until("!document.getElementById('graveTray').hidden");
+  const index=await ev("[...document.querySelectorAll('#graveChoices button')].findIndex(b=>!b.disabled&&b.textContent.trim().includes("+q(label)+"))");
+  assert.ok(index>=0,'Option visible '+label);await press('#graveChoices button:nth-of-type('+(index+1)+')');
+ }
+ // Touch previews must not silently play; final touch is deliberately
+ // confirmed a second time only if the first did not commit.
+ async function commit(sel){const before=await history();await press(sel);if(mobile&&await history()===before&&await ev("!document.querySelector('#board .square[aria-disabled=true]')"))await press(sel);}
+ const label={left:'Gauche',right:'Droite',effigy:'Autoportrait',spring:'Tremplin',anvil:'Enclume',sirius:'Sirius',orion:'Orion',light:'Sanctuaire',blackhole:'Ergosphère'};
+ async function play(i){
+  if(i.kind==='move'){await press(square(i.from));await commit(square(i.to));return;}
+  if(i.from==='global'){await commit(power(i.spellId));return;}
+  await press(power(i.spellId));
+  if(i.from.startsWith('mode:')){await choose(label[i.from.slice(5)]);await commit(square(i.to));return;}
+  if(i.from.startsWith('belly:')){const [,key,launcher]=i.from.split(':');await choose(decodeURIComponent(key).split(':').at(-1));await press(square(launcher));await commit(square(i.to));return;}
+  if(i.from.includes(':')){for(const s of i.from.split(':').slice(1))await press(square(s));await commit(square(i.to));return;}
+  if(i.from!==i.to){await press(square(i.from));await commit(square(i.to));return;}
+  if(E.isSingleSpell(i.spellId)||i.spellId==='clash')await commit(square(i.to));else {await press(square(i.from));await commit(square(i.to));}
+ }
+ async function size(isMobile){mobile=isMobile;await cdp('Emulation.setDeviceMetricsOverride',{width:mobile?390:1280,height:mobile?844:920,deviceScaleFactor:1,mobile});await cdp('Emulation.setTouchEmulationEnabled',{enabled:mobile,maxTouchPoints:1});await wait(150);}
+ async function enter(lesson){
+  await cdp('Page.navigate',{url:origin+'/echiquier/'});await until(isVisible('#journeyAcademy'));await press('#journeyAcademy');
+  await until("document.getElementById('academyFrame').options.length>0");const tier=E.FRAME_TIERS.findIndex(t=>t.keys.includes(lesson.id));await select('academyTier',String(tier+1));await until("document.getElementById('academyFrame').options.length==="+E.FRAME_TIERS[tier].keys.length);
+  await ev("(()=>{const e=document.getElementById('academySearch');e.value="+q(E.FRAMES[lesson.id].name)+";e.dispatchEvent(new Event('input',{bubbles:true}))})()");
+  await until("[...document.getElementById('academyFrame').options].some(o=>o.value==="+q(lesson.id)+")");await select('academyFrame',lesson.id);await press('#openAcademyLesson');
+  await until("!document.getElementById('tutorialBar').hidden&&document.querySelectorAll('#board .square').length===64");
+ }
+ function engineAction(g,i){return i.kind==='move'?E.playMove(g,i.from,i.to,i.promotion):E.playSpell(g,i.spellId,i.from,i.to);}
+ function wrongMove(step){for(const m of E.normalMoves(step.createGame())){const g=step.createGame();if(!m.promotion&&E.playMove(g,m.from,m.to)&&!step.verify(g).ok)return {kind:'move',from:m.from,to:m.to};}return null;}
+ async function board(g){
+  const cells=await ev("[...document.querySelectorAll('#board .square')].map(b=>({sq:b.dataset.square,occupied:b.classList.contains('occupied'),kind:b.querySelector('.piece')?.dataset.kind??null,color:b.querySelector('.piece')?.classList.contains('w')?'w':b.querySelector('.piece')?.classList.contains('b')?'b':null,terrain:[...b.classList].filter(x=>x.startsWith('terrain-')).map(x=>x.slice(8)).sort(),balloon:b.classList.contains('balloon-reserved'),stunned:b.classList.contains('stunned')})).sort((a,b)=>a.sq.localeCompare(b.sq))");
+  const expected=E.SQ.map(s=>({sq:s,occupied:!!g.chess.get(s),color:g.chess.get(s)?.color??null,kind:E.logicalPiece(g,s)?.kind??null,terrain:g.terrain[s]?[g.terrain[s].kind]:[],balloon:Object.values(g.offboard).some(x=>x.type==='balloon'&&x.square===s),stunned:Boolean(E.stunnedAt(g,s))})).sort((a,b)=>a.sq.localeCompare(b.sq));
+  assert.deepEqual(cells,expected,'Visible board independently matches executed engine effect: '+current);
+  assert.equal(await history(),g.log.length,'history action count');
+ }
+ await cdp('Page.enable');await cdp('Runtime.enable');await cdp('Network.enable');
+ await cdp('Page.navigate',{url:origin+'/echiquier/'});await until("document.getElementById('journeyAcademy')");const isolatedBefore=await isolated();
+ let solved=0;
+ for(const lesson of lessons){
+  // Composite, global and reactive paths on touch; remaining modules on real desktop mouse.
+  await size(['garuda','voruna','trinity','chroma','revenant'].includes(lesson.id));current=lesson.id+'/enter';await enter(lesson);assert.equal(await ev("document.getElementById('aiReplayBar').hidden"),true);
+  for(const [index,step] of lesson.steps.entries()){
+   current=lesson.id+'/'+step.id;
+   await until("document.getElementById('tutorialStepTitle').textContent.includes("+q(step.title)+")");
+   assert.equal(await ev('document.documentElement.scrollWidth<=innerWidth+1'),true,'no horizontal overflow '+current);
+   const expected=step.createGame();await board(expected);assert.equal(await ev("document.querySelector('#powers').closest('[data-camp]').dataset.camp"),step.learnerSide??'w','correct learner arsenal');
+   if(index===0){const wrong=wrongMove(step);assert.ok(wrong,'module has legal wrong action');await play(wrong);await until("document.getElementById('tutorialFeedback').dataset.tone==='warn'");assert.ok(!(await done())[lesson.id]?.includes(step.id));assert.equal(await ev("[...document.querySelectorAll('#board .square')].every(b=>b.getAttribute('aria-disabled')==='true')"),true);await press('#tutorialResetStep');await until("!document.querySelector('#board .square[aria-disabled=true]')");await board(expected);}
+   const solve=step.solution;assert.ok(engineAction(expected,solve));assert.equal(step.verify(expected).ok,true);
+   await play(solve);await until("document.getElementById('tutorialFeedback').dataset.tone==='ok'");await board(expected);
+   assert.ok((await done())[lesson.id]?.includes(step.id),'real effect recorded as complete');assert.equal(await ev("[...document.querySelectorAll('#board .square')].every(b=>b.getAttribute('aria-disabled')==='true')"),true);
+   if(index===lesson.steps.length-1)await proofShot((mobile?'touch-':'desktop-')+step.id);
+   solved++;console.log('PASS',mobile?'touch':'mouse',current);
+   if(index<lesson.steps.length-1)await press('#tutorialNext');
+  }
+  assert.equal((await done())[lesson.id].length,lesson.steps.length);await press('#tutorialExit');await until("document.getElementById('game').hidden&&document.getElementById('tutorialBar').hidden");assert.deepEqual(await isolated(),isolatedBefore);
+ }
+ assert.equal(solved,lessons.reduce((n,l)=>n+l.steps.length,0));
+ assert.deepEqual(errors,[],'no JavaScript exceptions');assert.deepEqual(remote,[],'no external traffic');
+ assert.ok(requests.every(r=>r.method==='GET'&&(r.path.startsWith('/echiquier/')||r.path==='/favicon.svg')),'only local static GET requests');
+ console.log('PASS all '+solved+' P1/P2 exercises via actual mouse/touch, board+status+history, wrong/reset, completion and isolation. Proof: '+proof);
+} catch(error){console.error('FAIL '+current+'; proof: '+proof);await debug().catch(()=>{});throw error;}
+finally{try{socket?.close();}catch{}try{chrome?.kill();}catch{}await new Promise(r=>server.close(r));await fs.rm(profile,{recursive:true,force:true}).catch(()=>{});}

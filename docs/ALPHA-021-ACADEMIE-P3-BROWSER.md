@@ -1,0 +1,15 @@
+# Académie 0.21 — recette navigateur des 24 Spécialistes (P3)
+
+Candidat exact `8da64a9` (moteur et cache final 0.21), serveur statique local éphémère, Chrome headless avec profil jetable. Aucun accès production. La recette `qa/academy-p3-browser.test.mjs [checkout]` dérive de la recette P5 et pilote les contrôles visibles via événements souris ou tactiles CDP ; elle ne charge ni n'exécute le moteur du jeu dans le navigateur pour jouer à la place du joueur. Les intentions de référence ne servent qu'à choisir les actions visibles et à calculer séparément l'état moteur attendu.
+
+## Résultat
+
+**120/120 exercices réussis d'une traite**, 24/24 modules, 72 pouvoirs principaux, 24 passifs, 24 défis. 90 actions au pointeur souris sur 1280×920 et 30 au tactile réel émulé 390×844 (Ember, Wisp, Lavos, Gara, Narin, Octavia). Le reste au pointeur. Inclut 14 étapes adverses, 4 bonus (Nova/Protea/Wisp/Octavia), 72 pouvoirs avec cibles simples, globales, doubles, composites (Chakram, Lame brisée, Hakchum, Creuset), cimetière (Inferno), modes Hâte, Colonne/Rangée et Slowva. Les 5 exercices de chaque module sont parcourus en ordre, sans injection de complétion.
+
+Pour **chaque** étape : 64 cases comparées avant/après à un état moteur calculé indépendamment (type/camp/occupation, terrain, réserve Ballon, immobilisation, compte du journal), bon arsenal actif côté élève, progression persistée après succès réel, verrouillage des cases après résultat, passage explicite par Suivant. À la première étape de chaque module, une action légale mais incorrecte est jouée au préalable : échec pédagogique sans progression, verrouillage, réinitialisation puis identité exacte du plateau restauré. Aucune exception JS, aucun débordement horizontal constaté, aucune requête HTTP externe, uniquement GET locaux, aucune modification du profil de progression ou du journal IA. Captures PNG des 24 défis en fin de module ; contrôle visuel d'Octavia tactile (tour noir, badge interdiction restant visible) et Hydroid bureau (inondations, badge, journal et résultat lisibles).
+
+## Libellés de mode après contre-audit
+
+Sur `8da64a9`, le seul libellé divergent rencontré : Amorce moléculaire affichait `Slow`/`Speed` alors que le texte pédagogique disait Ralentir/Accélérer. Le correctif UI indépendant est dans `4ff1d9e`. Recette ciblée sur ce checkout exact : **5/5 exercices Nova**, deux boutons visibles non désactivés avec `data-mode=slow`→« Ralentir », `data-mode=speed`→« Accélérer ». Speedva réellement joué via le bouton, refus pédagogique attendu (l'exercice demande Slowva), état/journal et absence de validation contrôlés, reset, puis Ralentir via bouton validé et module terminé. Le script privilégie `data-mode` et conserve le fallback des libellés historiques ; le test explicite vérifie ces deux choix.
+
+Commande ciblée Windows : `$env:ACADEMY_P3_FRAME='nova'; $env:ACADEMY_EXPECT_FRENCH_MODES='1'; node qa/academy-p3-browser.test.mjs <checkout 4ff1d9e>`. Sans variable, les 24 modules sont parcourus. Le script imprime l'emplacement local des preuves en fin de recette. Aucun changement de fonctionnalité, déploiement ou package dans ce lot QA.

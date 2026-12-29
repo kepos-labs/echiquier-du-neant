@@ -92,7 +92,7 @@ try{
   assert.match(await ev("document.getElementById('aiReplayNotice').textContent"),/illisible/i);
 
   // Local duel still starts and plays cleanly even with corrupt replay store
-  await select('mode','local');
+  await click('journeyMulti');await click('chooseLocal');
   await click('start');
   await until("document.querySelectorAll('.square').length===64");
   assert.equal(await ev("document.getElementById('aiReplayBar').hidden"),true);
@@ -103,13 +103,14 @@ try{
   await click('yesReset');
   await until("document.getElementById('game').hidden");
 
-  // Explicit user clear resets the corrupt journal cleanly
+  // Explicit user clear resets the corrupt journal cleanly (Solo archive panel).
+  await click('journeyBack');await click('journeyBack');await click('journeySolo');await click('chooseDiscovery');
   await ev("document.getElementById('aiReplayPanel').open=true");
   await click('aiReplayClear');
   assert.equal(await ev("localStorage.getItem('echiquier-du-neant.ai-replay.v1')"),null);
 
   // 1. Local duel with clean store must NOT record anything in AI replay journal
-  await select('mode','local');
+  await click('journeyBack');await click('journeyBack');await click('journeyMulti');await click('chooseLocal');
   await click('start');
   await until("document.querySelectorAll('.square').length===64");
   assert.equal(await ev("document.getElementById('aiReplayBar').hidden"),true);
@@ -121,7 +122,7 @@ try{
   await until("document.getElementById('game').hidden");
 
   // 2. Solo vs Céphalon (Discovery) records committed human + CPU actions, survives bfcache pagehide/pageshow, and verifies cleanly
-  await select('mode','cpu');
+  await click('journeyBack');await click('journeyBack');await click('journeySolo');await click('chooseDiscovery');
   await click('start');
   await until("document.querySelectorAll('.square').length===64");
   assert.equal(await ev("document.getElementById('aiReplayBar').hidden"),false);
@@ -198,6 +199,7 @@ try{
   await ev('localStorage.setItem("echiquier-du-neant.ai-replay.v1",'+JSON.stringify(oldRaw)+')');
   await cdp('Page.reload',{ignoreCache:true});
   await until("document.getElementById('previewW')?.textContent.includes('Attraction') && document.getElementById('aiReplaySummary')?.textContent.includes('Kio')");
+  await click('journeySolo');await click('chooseDiscovery');
   assert.equal(await ev("localStorage.getItem('echiquier-du-neant.ai-replay.v1')"),oldRaw);
   assert.match(await ev("document.getElementById('aiReplayList').textContent"),/Version incompatible.*0\.13\.9/);
   assert.equal(await ev("document.querySelector('[data-replay-verify=historical-browser]').disabled"),true);
@@ -205,7 +207,7 @@ try{
   await ev(`(() => {const real=URL.createObjectURL.bind(URL);URL.createObjectURL=b=>{window.__blob=b;return real(b)};const click=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){if(!this.href.startsWith('blob:'))return click.call(this);};})()`);
   await ev("document.querySelector('[data-replay-export=historical-browser]').click()");
   assert.deepEqual(JSON.parse(await ev('window.__blob.text()')),old);
-  await select('mode','cpu');await click('start');
+  await click('start');
   await until("document.querySelectorAll('.square').length===64");await square('e2');await square('e4');
   await until("document.querySelectorAll('#history li:not(.empty)').length>=2 && document.getElementById('status').textContent.startsWith('Blancs')");
   await click('aiReplayVerifyCurrent');assert.match(await ev("document.getElementById('aiReplayBarStatus').textContent"),/Vérifié \(même moteur/);

@@ -103,7 +103,7 @@
 - Non tranchés : nombre et ordre de bans/picks, disponibilité simultanée d'une même Warframe, cas de réserves identiques ou insuffisantes, délais/reconnexion et sanctions éventuelles. À spécifier et tester avant l'implémentation.
 - Ce mécanisme concerne seulement le futur classé ; ne rien imposer aux duels privés anonymes ni au mode solo. Dépend d'un classement et d'un MMR fiables, d'une phase de draft arbitrée serveur et des futures règles du matchmaking.
 
-## Alpha 0.21 - Académie et parcours de jeu (en développement)
+## Alpha 0.21 - Académie et parcours de jeu
 - Accueil séparant Solo, Multijoueur et Académie.
 - Parcours Solo contre le Céphalon et Conclave privé clairement distincts.
-- Exercices guidés pour les 67 Warframes ; effets vérifiés par le moteur, sans incidence sur la progression.
+- 341 exercices guidés pour les 67 Warframes : 201 pouvoirs, passifs, formations et défis, sans incidence sur la progression.
