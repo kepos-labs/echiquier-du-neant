@@ -77,10 +77,10 @@
 - Moteur révision 0.14.1 : corrections Venari et répétition EP, compatibilité export des journaux historiques, outil d'audit local de lots. 
 - Recette d'endurance 4 salons/8 sièges, nouvelles protections de maintenance, aucune interruption des parties pendant publication.
 
-## Alpha 0.20 - candidat local vérifié
+## Livré : Alpha 0.20 - version publique vérifiée
 - Audit individuel de 201 pouvoirs sur 67 Warframes, interactions et relectures canoniques. Moteur 0.14.7, 839 tests d'audit verts.
 - Refonte des pièces et journal ; choix des camps et revanche dans le même lobby ; six arbitrages R4 détaillés dans [les règles](AUDIT-020-R4-ARBITRAGES.md).
-- Le live reste en 0.19 ; la reconstruction du relais et la recette de déploiement restent distinctes.
+- Le jeu et le Conclave sont en 0.20 ; la recette WAN confirme le choix du camp, le retour au salon et la conservation des sièges.
 
 ## Prochain : multijoueur distant
 - Après stabilisation des matchs privés : matchmaking aléatoire ; étude des modes de progression et des règles équitables avant toute récompense en ligne.
@@ -102,3 +102,8 @@
 - Le joueur ayant le **MMR le plus faible choisit la couleur** (Blancs ou Noirs). L'égalité exacte du MMR reste à définir séparément de l'égalité de rang.
 - Non tranchés : nombre et ordre de bans/picks, disponibilité simultanée d'une même Warframe, cas de réserves identiques ou insuffisantes, délais/reconnexion et sanctions éventuelles. À spécifier et tester avant l'implémentation.
 - Ce mécanisme concerne seulement le futur classé ; ne rien imposer aux duels privés anonymes ni au mode solo. Dépend d'un classement et d'un MMR fiables, d'une phase de draft arbitrée serveur et des futures règles du matchmaking.
+
+## Alpha 0.21 - Académie et parcours de jeu (en développement)
+- Accueil séparant Solo, Multijoueur et Académie.
+- Parcours Solo contre le Céphalon et Conclave privé clairement distincts.
+- Exercices guidés pour les 67 Warframes ; effets vérifiés par le moteur, sans incidence sur la progression.
