@@ -2,8 +2,8 @@
  * A24a candidate: IndexedDB is the only mutable authority after initial migration.
  * Not connected to the release 0.17 UI. No network, localStorage writes or mirrored state.
  */
-import {PROFILE_KEY,freshProfile} from './progression.mjs?v=21.0';
-import {exportProfile as exportTransfer,prepareImport as parseImport,commitImport as validateImport} from './profile-transfer.mjs?v=21.0';
+import {PROFILE_KEY,freshProfile} from './progression.mjs?v=21.1';
+import {exportProfile as exportTransfer,prepareImport as parseImport,commitImport as validateImport} from './profile-transfer.mjs?v=21.1';
 
 export const PROFILE_DATABASE='echiquier-du-neant-profile-authority-v1';
 export const PROFILE_OBJECT_STORE='profile';

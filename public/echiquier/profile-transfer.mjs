@@ -1,5 +1,5 @@
-import {FRAMES,classifyFrame} from './engine.mjs?v=21.0';
-import {PROFILE_KEY,freshProfile,validateProfile,CONTRACTS,priceFor} from './progression.mjs?v=21.0';
+import {FRAMES,classifyFrame} from './engine.mjs?v=21.1';
+import {PROFILE_KEY,freshProfile,validateProfile,CONTRACTS,priceFor} from './progression.mjs?v=21.1';
 export const MAX_PROFILE_BYTES=8*1024*1024;
 const FORMAT='echiquier-du-neant-profile',MAX_ENTRIES=50000;
 const fail=()=>{throw Error('Fichier de profil invalide ou incompatible. Les données locales restent intactes.');};

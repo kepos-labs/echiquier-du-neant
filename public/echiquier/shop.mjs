@@ -1,10 +1,10 @@
-import {PROFILE_AUTHORITY_ENABLED,PROFILE_IMPORT_ENABLED} from './profile-gates.mjs?v=21.0';
-import {openProfileAuthority} from './profile-authority.mjs?v=21.0';
-import {bindAuthorityTransfer} from './profile-authority-ui.mjs?v=21.0';
-import {formatPowerMeta} from './draft-overlays.mjs?v=21.0';
-import {bindProfileTransfer} from './profile-transfer.mjs?v=21.0';
-import {FRAMES,FRAME_TIERS,classifyFrame} from './engine.mjs?v=21.0';
-import {freshProfile,createStore,priceFor,purchase,mastery,kitLevel,CONTRACTS,renewContracts,localDay,PROFILE_KEY,withProfileLock} from './progression.mjs?v=21.0';
+import {PROFILE_AUTHORITY_ENABLED,PROFILE_IMPORT_ENABLED} from './profile-gates.mjs?v=21.1';
+import {openProfileAuthority} from './profile-authority.mjs?v=21.1';
+import {bindAuthorityTransfer} from './profile-authority-ui.mjs?v=21.1';
+import {formatPowerMeta} from './draft-overlays.mjs?v=21.1';
+import {bindProfileTransfer} from './profile-transfer.mjs?v=21.1';
+import {FRAMES,FRAME_TIERS,classifyFrame} from './engine.mjs?v=21.1';
+import {freshProfile,createStore,priceFor,purchase,mastery,kitLevel,CONTRACTS,renewContracts,localDay,PROFILE_KEY,withProfileLock} from './progression.mjs?v=21.1';
 const $=id=>document.getElementById(id);
 const make=(tag,cls='',text='')=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text)el.textContent=text;return el;};
 let storage;try{storage=window.localStorage;}catch{}

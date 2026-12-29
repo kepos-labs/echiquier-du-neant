@@ -1,7 +1,7 @@
 // Private-state schema for the 0.14 engine. Unknown fields fail closed; this is a
 // storage boundary, not a way to accept arbitrary board positions from clients.
 import {Chess} from './chess.mjs';
-import {FRAMES} from './engine.mjs?v=21.0';
+import {FRAMES} from './engine.mjs?v=21.1';
 export const ENGINE_REVISION='0.14.7';
 export const CODEC_VERSION=1;
 export const MAX_ACTIONS=4096;

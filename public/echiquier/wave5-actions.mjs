@@ -1,4 +1,4 @@
-import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,tokenAt,forceImmune,rayClear,allowedLanding,pieceKind,cheb,noStop,cageAllows,blessedAt,trinityLinked,boardMap,immolationActive} from './terrain.mjs?v=21.0';
+import {SQ,other,delta,adjacent,man,at,royal,empty,blocks,fxAt,tokenAt,forceImmune,rayClear,allowedLanding,pieceKind,cheb,noStop,cageAllows,blessedAt,trinityLinked,boardMap,immolationActive} from './terrain.mjs?v=21.1';
 const ORTH=[[0,1],[0,-1],[1,0],[-1,0]],DIR=[...ORTH,[1,1],[1,-1],[-1,1],[-1,-1]];
 export const WAVE5_SINGLE=new Set(['sonar','penance','splinter','halo','elude','lull']);
 export const WAVE5_GLOBAL=new Set(['silence']);

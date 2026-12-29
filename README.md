@@ -2,9 +2,9 @@
 
 **Le jeu des rois, réinventé par les Tenno.** Échecs tactiques asymétriques inspirés de Warframe : 67 Warframes, 201 pouvoirs principaux, cinq paliers. Chaque camp choisit sa formation, son passif et son arsenal. Une capacité remplace le coup du tour, sauf les actions gratuites ou bonus explicitement prévues par le kit.
 
-[**Jouer à l’alpha publique 0.19**](https://archimedean.pages.dev/echiquier/) · [Feuille de route](docs/ROADMAP.md) · [Roster complet](docs/ROSTER-0.20.md)
+[**Jouer à l’alpha publique**](https://archimedean.pages.dev/echiquier/) · [Feuille de route](docs/ROADMAP.md) · [Roster complet](docs/ROSTER-0.20.md)
 
-Le dépôt présente **Alpha 0.21 (moteur 0.14.7)**, avec le nouvel accueil et l'Académie.
+**Alpha 0.21.1 (moteur 0.14.7)** : configuration du duel simplifiée, sans modification de l'arbitre Conclave 0.21.0 ni du protocole.
 
 ## Jouer aujourd’hui
 
@@ -14,7 +14,7 @@ Le dépôt présente **Alpha 0.21 (moteur 0.14.7)**, avec le nouvel accueil et l
 | Progression | Solo contre le Céphalon Normal, qui utilise autant de pouvoirs que le joueur | Vestiges, contrats et maîtrise |
 | Conclave | Duel privé en ligne par invitation, sans compte ([ouvrir](https://echiquier-du-neant-duels.pages.dev/)); roster selon le serveur et le salon | Aucune |
 
-Le mode Découverte permet de désactiver les Anomalies et de tester les pouvoirs dès le premier tour sans supprimer leurs charges ni leurs CD. En Progression, les trois Starters sont offerts avec leur Mineure ; la boutique permet d’acquérir les châssis, l’Intermédiaire puis la Majeure. Trois kits complets ouvrent les Anomalies. Le profil est stocké localement dans le navigateur, sans compte ni synchronisation. Les parties locales en cours ne sont pas reprises automatiquement ; leurs journaux IA sont conservés localement et exportables. Les salons PvP sont arbitrés côté serveur et les sièges peuvent être repris avant leur expiration. Dans la 0.20, le créateur choisit Blancs ou Noirs ; une revanche acceptée par les deux joueurs ramène au même salon, avec nouvelle préparation et confirmation Prêt.
+En Découverte, toutes les Warframes sont accessibles, y compris les Anomalies ; les pouvoirs respectent leur délai initial. Les exercices de l’Académie permettent de s’entraîner dans des positions préparées. En Progression, les trois Starters sont offerts avec leur Mineure ; la boutique permet d’acquérir les châssis, l’Intermédiaire puis la Majeure. Trois kits complets ouvrent les Anomalies. Le profil est stocké localement dans le navigateur, sans compte ni synchronisation. Les parties locales en cours ne sont pas reprises automatiquement ; leurs journaux IA sont conservés localement et exportables. Les salons PvP sont arbitrés côté serveur et les sièges peuvent être repris avant leur expiration. Dans la 0.20, le créateur choisit Blancs ou Noirs ; une revanche acceptée par les deux joueurs ramène au même salon, avec nouvelle préparation et confirmation Prêt.
 
 ### Roster et complexité
 
@@ -39,7 +39,8 @@ Le palier exprime la complexité, pas une hiérarchie de puissance.
 
 ## Dernières versions
 
-- **0.21 - Académie et accueil :** trois parcours distincts, 341 exercices interactifs pour les 67 Warframes, progression pédagogique indépendante. Moteur et codec inchangés.
+- **0.21.1 :** cartes de difficulté, configuration épurée et bouton de duel centré ; Conclave inchangé.
+- **0.21 :** nouvel accueil avec chemins Solo, Multijoueur et Académie ; 341 exercices interactifs sur les 67 Warframes, progression pédagogique locale, aucun gain de Vestiges. Règles moteur inchangées.
 
 - **0.20 - Version précédente auditée :** pièces Orokin/obsidienne pour les deux camps, historique interactif, choix du camp et revanche dans le même lobby ; audit individuel des 201 pouvoirs, 839 tests d'audit réussis, moteur 0.14.7. Six arbitrages cohérents documentés dans [Règles 0.20](docs/AUDIT-020-R4-ARBITRAGES.md).
 

@@ -11,8 +11,8 @@ import {
   playSpell,
   isCheck,
   stunnedAt,
-} from './engine.mjs?v=21.0';
-import {createAcademyProgress,loadAcademyRegistry,evaluateAcademyStep} from './academy-core.mjs?v=21.0';
+} from './engine.mjs?v=21.1';
+import {createAcademyProgress,loadAcademyRegistry,evaluateAcademyStep} from './academy-core.mjs?v=21.1';
 
 const STARTER_IDS = Object.freeze(['mag', 'volt', 'excalibur']);
 
@@ -208,7 +208,7 @@ export const TUTORIAL_LESSONS = Object.freeze([
     rapid: true,
     fen: '4k3/p7/3r4/8/3N4/8/3P4/4K3 w - - 0 1',
     tagline: 'Offensive · immobilisation (CD 4), Ultime à distance (1 charge) et Parade',
-    cooldownNote: 'En duel standard : Élan tranchant T2 (CD 4), Aveuglement T5 (CD 4), Lame exaltée T12 (Ultime 1 charge). Ici le Test rapide lève le délai initial mais conserve charges et CD.',
+    cooldownNote: 'En duel standard : Élan tranchant T2 (CD 4), Aveuglement T5 (CD 4), Lame exaltée T12 (Ultime 1 charge). Dans cet exercice, le délai initial est levé, mais les charges et les CD restent actifs.',
     steps: Object.freeze([
       Object.freeze({
         id: 'excalibur-blind',

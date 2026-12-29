@@ -1,6 +1,6 @@
 // Progression locale : une transaction pure + sauvegarde atomique d'un document JSON.
 // Aucun compte ni garantie anti-triche : ce registre est une commodité du navigateur.
-import {FRAMES,classifyFrame,outcome} from './engine.mjs?v=21.0';
+import {FRAMES,classifyFrame,outcome} from './engine.mjs?v=21.1';
 export const PROFILE_KEY='echiquier-du-neant.profile.v1';
 export const PRICE=Object.freeze({1:[0,60,120],2:[200,80,150],3:[350,120,200],4:[550,160,280],5:[900,200,350]});
 export const CONTRACTS=Object.freeze([{id:'finished',name:'Tenir la ligne',desc:'Terminer 2 parties de progression',goal:2},{id:'powers',name:'Maîtriser le Néant',desc:'Lancer 6 pouvoirs consommant le tour en parties terminées',goal:6},{id:'directWin',name:'Assaut direct',desc:'Gagner une partie avec une Directe (P2)',goal:1}]);

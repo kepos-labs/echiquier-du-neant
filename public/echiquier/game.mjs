@@ -1,18 +1,18 @@
-import {PROFILE_AUTHORITY_ENABLED} from './profile-gates.mjs?v=21.0';
-import {cpuAcceptsDraw} from './match-end.mjs?v=21.0';
-import {renderPieceArt,artImage,bindPieceTheme} from './art.mjs?v=21.0';
-import {snapshotImpactState,deriveImpactEvent,impactArt} from './impact-events.mjs?v=21.0';
-import {pieceKind,defyCaptureBlocked} from './terrain.mjs?v=21.0';
-import {pieceLabel,pieceKindLabel,refusalHint,actionPreview} from './presentation.mjs?v=21.0';
-import {beginMatch,settleMatch,kitLevel,mastery,PROFILE_KEY,noteProfileStorageChange,invalidateProfileMatch,PROFILE_MATCH_CHANGED} from './progression.mjs?v=21.0';
-import {bindShop,loadProfile,currentProfile,storageError,profileTransaction,currentProfileRevision} from './shop.mjs?v=21.0';
-import {decorateSquare,drawPreview,inspect,addPlayerWidgets,updateRail,resetInspector,inspectAbility,drawOpponentArsenal,powerInfoCard} from './hud.mjs?v=21.0';
-import {createAiReplaySession} from './ai-replay.mjs?v=21.0';
-import {aiReplayStore,bindAiReplayUi,syncAiReplayUi} from './ai-replay-ui.mjs?v=21.0';
-import {bindCpuDifficulty} from './cpu-difficulty-ui.mjs?v=21.0';
-import {createDraftOverlays,renderFormationSquares,FORMATION_NOTES} from './draft-overlays.mjs?v=21.0';
-import {createTutorialController,tutorialLockPresentation} from './tutorial.mjs?v=21.0';
-import {FRAMES,FORMATIONS,FRAME_TIERS,anomalyFlags,SQ,newGame,info,normalMoves,spellActions,playMove,playSpell,outcome,cpuChoice,isCheck,stunnedAt,burnedAt,RES_COST,isSingleSpell,availableSpells,GLOBAL,MODES} from './engine.mjs?v=21.0';
+import {PROFILE_AUTHORITY_ENABLED} from './profile-gates.mjs?v=21.1';
+import {cpuAcceptsDraw} from './match-end.mjs?v=21.1';
+import {renderPieceArt,artImage,bindPieceTheme} from './art.mjs?v=21.1';
+import {snapshotImpactState,deriveImpactEvent,impactArt} from './impact-events.mjs?v=21.1';
+import {pieceKind,defyCaptureBlocked} from './terrain.mjs?v=21.1';
+import {pieceLabel,pieceKindLabel,refusalHint,actionPreview} from './presentation.mjs?v=21.1';
+import {beginMatch,settleMatch,kitLevel,mastery,PROFILE_KEY,noteProfileStorageChange,invalidateProfileMatch,PROFILE_MATCH_CHANGED} from './progression.mjs?v=21.1';
+import {bindShop,loadProfile,currentProfile,storageError,profileTransaction,currentProfileRevision} from './shop.mjs?v=21.1';
+import {decorateSquare,drawPreview,inspect,addPlayerWidgets,updateRail,resetInspector,inspectAbility,drawOpponentArsenal,powerInfoCard} from './hud.mjs?v=21.1';
+import {createAiReplaySession} from './ai-replay.mjs?v=21.1';
+import {aiReplayStore,bindAiReplayUi,syncAiReplayUi} from './ai-replay-ui.mjs?v=21.1';
+import {bindCpuDifficulty} from './cpu-difficulty-ui.mjs?v=21.1';
+import {createDraftOverlays,renderFormationSquares,FORMATION_NOTES} from './draft-overlays.mjs?v=21.1';
+import {createTutorialController,tutorialLockPresentation} from './tutorial.mjs?v=21.1';
+import {FRAMES,FORMATIONS,FRAME_TIERS,anomalyFlags,SQ,newGame,info,normalMoves,spellActions,playMove,playSpell,outcome,cpuChoice,isCheck,stunnedAt,burnedAt,RES_COST,isSingleSpell,availableSpells,GLOBAL,MODES} from './engine.mjs?v=21.1';
 const $=id=>document.getElementById(id);
 bindPieceTheme($('pieceTheme'),document);
 const pieces={p:'♟',n:'♞',b:'♝',r:'♜',q:'♛',k:'♚'};
@@ -40,8 +40,6 @@ function archiveStream(id,frame,tier){
  for(const line of ['> INDEX // '+id.toUpperCase()+' · '+tier,'> SIGNATURE // '+frame.role.toUpperCase(),'> CANAUX // '+frame.spells.length+' · DOSSIER SYNCHRONISÉ'])row.append(make('span','archive-stream-line',line));
  stream.append(status,row);return stream;
 }
-const motionControl=$('draftMotion'),draftGrid=document.querySelector('.draft-grid');
-motionControl.addEventListener('click',()=>{const off=draftGrid.dataset.motion!=='off';draftGrid.dataset.motion=off?'off':'on';motionControl.textContent=off?'Reprendre les animations':'Pause des animations';});
 const draftOverlays=createDraftOverlays({setupEl:$('setup'),rosterOverview:$('rosterTiers').closest('.roster-overview'),rosterTiers:$('rosterTiers'),tierRoster:$('tierRoster'),tierTitle:$('tierRosterTitle'),tierCount:$('tierRosterCount'),tierFrames:$('tierFrames'),frames:FRAMES,tiers:FRAME_TIERS,formations:FORMATIONS,anomalyFlags,powerMeta});
 
 function preview(id,idOut){
@@ -73,11 +71,9 @@ const journeyLabels={solo:'Accueil / Solo',multi:'Accueil / Multijoueur',academy
 const journeyButtons={solo:'journeySolo',multi:'journeyMulti',academy:'journeyAcademy',discovery:'chooseDiscovery',progression:'chooseProgression',local:'chooseLocal'};
 function syncDuelPresentation(){
  const progress=$('playTrack').value==='progression',solo=$('mode').value==='cpu'||progress;
- $('profileStrip').hidden=!progress;$('aiReplayPanel').hidden=!solo;$('rapidField').hidden=progress;
+ $('profileStrip').hidden=!progress;$('aiReplayPanel').hidden=!solo;
  $('whiteFrameLabel').textContent=solo?'Ta Warframe · Blancs':'Joueur blanc';$('blackFrameLabel').textContent=solo?'Adversaire · Céphalon noir':'Joueur noir';
  $('duelSetupTitle').textContent=progress?'Configurer la Progression':solo?'Configurer la Découverte':'Configurer le duel local';
- $('duelLaunchLabel').textContent=progress?'Céphalon Normal · Kit équivalent':solo?'Entraînement libre · Arsenal complet':'Deux joueurs · Arsenal complet';
- $('duelLaunchHint').textContent=progress?'Les Vestiges et contrats restent enregistrés localement.':solo?'Aucun gain de Vestiges. Difficulté et test rapide disponibles.':'Aucun gain de Vestiges ni journal IA.';
  $('start').textContent=progress?'Lancer la partie de progression →':solo?'Affronter le Céphalon →':'Lancer le duel local →';
 }
 function showJourney(next,{focus=true,focusId=null}={}){
@@ -92,7 +88,7 @@ function showJourney(next,{focus=true,focusId=null}={}){
  }else syncTrack();
  if(focus){const target=$(focusId||journeyHeadings[next]);target?.focus({preventScroll:true});if(focusId==='start')target?.scrollIntoView?.({block:'nearest'});else (next==='home'?$('journeyLanding'):$('journeyToolbar')).scrollIntoView?.({block:'start'});}
 }
-function syncTrack(){const progress=$('playTrack').value==='progression';if(progress){$('mode').value='cpu';$('labUnlock').checked=false;}$('mode').disabled=progress;$('labUnlock').disabled=progress;$('start').disabled=progress&&(startPending||!!storageError());$('trackHint').textContent=progress?'Progression solo · difficulté Normal · ton adversaire utilise le même nombre de pouvoirs débloqués. Aucun test rapide ni duel local ne rapporte de Vestiges.':'Découverte : toutes les Warframes et tous les pouvoirs accessibles, sans gain de Vestiges.';cpuDifficulty.sync();populateRoster();syncDuelPresentation();tutorial.syncEntry();}
+function syncTrack(){const progress=$('playTrack').value==='progression';if(progress){$('mode').value='cpu';$('labUnlock').checked=false;}$('mode').disabled=progress;$('labUnlock').disabled=progress;$('start').disabled=progress&&(startPending||!!storageError());$('trackHint').hidden=!progress;$('trackHint').textContent=progress?'Difficulté Normal · kits de même niveau.':'';cpuDifficulty.sync();populateRoster();syncDuelPresentation();tutorial.syncEntry();}
 const tutorial=createTutorialController({
  isDiscoveryTrack:()=>journey==='academy'||$('playTrack').value==='discovery',
  isAcademyTrack:()=>journey==='academy',

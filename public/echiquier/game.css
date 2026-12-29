@@ -140,18 +140,14 @@ body.playing .player{margin:0}.player.active .hud-resources:not(:has(.hud-resour
 .archive-stream-line:not(:first-child){display:none}
 .archive-stream b{font-weight:500;color:var(--gold)}
 .archive-cursor{display:inline-block;width:.46em;height:.85em;background:#d7bc81;vertical-align:-.05em;opacity:.85}
-.draft-motion{font:.7rem/1.4 var(--mono);letter-spacing:.025em;white-space:normal;align-self:start;padding:.45rem .65rem}
-.draft-controls{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.draft-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem}
 @media (prefers-reduced-motion:no-preference){
- .draft-grid:not([data-motion="off"]) .archive-reveal{animation:archive-reveal .38s steps(9,end) both;animation-delay:calc(var(--line,0)*90ms)}
- .draft-grid:not([data-motion="off"]) .archive-stream-line{display:block;animation:archive-type 12s steps(32,end) infinite;animation-delay:var(--stream-delay,0s)}
- .draft-grid:not([data-motion="off"]) .archive-stream-line:nth-child(2){--stream-delay:-8s}
- .draft-grid:not([data-motion="off"]) .archive-stream-line:nth-child(3){--stream-delay:-4s}
- .draft-grid:not([data-motion="off"]) .archive-cursor{animation:archive-cursor 2s ease-in-out infinite}
- .draft-grid:not([data-motion="off"]) .archive-reveal:focus-within{animation:none}
+ .draft-grid .archive-reveal{animation:archive-reveal .38s steps(9,end) both;animation-delay:calc(var(--line,0)*90ms)}
+ .draft-grid .archive-stream-line:first-child{animation:archive-reveal .6s steps(24,end) both}
+ .draft-grid .archive-cursor{animation:archive-cursor 1.15s ease-in-out 2}
+ .draft-grid .archive-reveal:focus-within{animation:none}
 }
 @keyframes archive-reveal{from{opacity:.4;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
-@keyframes archive-type{0%{opacity:1;clip-path:inset(0 100% 0 0)}16%{opacity:1;clip-path:inset(0 0 0 0)}32%{opacity:1;clip-path:inset(0 0 0 0)}33.2%,100%{opacity:0;clip-path:inset(0 0 0 0)}}
 @keyframes archive-cursor{0%,100%{opacity:.8}50%{opacity:.35}}
 @media(max-width:760px){.draft-grid{grid-template-columns:minmax(0,1fr)}.draft{padding:.85rem}.archive-terminal .preview-spell summary span:last-child{font-size:.64rem}.archive-index{font-size:.6rem}}
 
@@ -494,7 +490,7 @@ body.tutorial-active .match-controls,body.tutorial-active #aiReplayBar{display:n
 }
 
 /* Discovery CPU difficulty: native radios, no custom keyboard semantics. */
-.cpu-difficulty{margin:0 0 .85rem;padding:.45rem .7rem;border:1px solid #44493b;border-radius:8px;min-inline-size:0}.cpu-difficulty legend{padding-inline:.3rem;color:var(--gold);font-size:.84rem;font-weight:650}.cpu-difficulty-options{display:flex;flex-wrap:wrap;gap:.45rem 1rem}.cpu-difficulty-options label{display:flex;align-items:center;gap:.35rem;min-height:44px;cursor:pointer}.cpu-difficulty-options input{accent-color:var(--gold)}.cpu-difficulty p,.cpu-status{margin:.25rem 0;font-size:.81rem;color:var(--dim)}
+.cpu-difficulty{width:min(100%,42rem);margin:0 auto 1.45rem;padding:0;border:0;min-inline-size:0}.cpu-difficulty legend{margin:0 auto .65rem;padding:0;color:var(--gold);font:650 .83rem/1.35 var(--mono);letter-spacing:.045em;text-align:center}.cpu-difficulty-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.35rem,1.3vw,.8rem)}.difficulty-choice{position:relative;min-width:0}.difficulty-choice input{position:absolute;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.cpu-difficulty-card{position:relative;display:grid;justify-items:center;align-content:center;gap:.28rem;min-height:110px;padding:1rem .5rem;border:1px solid #52594a;border-radius:9px;background:#1a2019;color:var(--ink);cursor:pointer;text-align:center}.cpu-difficulty-card strong{font-size:clamp(.95rem,2vw,1.18rem);line-height:1.2}.cpu-difficulty-card small{font-size:.76rem;line-height:1.25;color:var(--dim);text-wrap:pretty}.difficulty-signal{display:flex;align-items:end;gap:3px;height:21px;color:#c5b88e;margin-bottom:.3rem}.difficulty-signal i{width:7px;background:#383f31;border:1px solid #6b715e;border-radius:2px;height:8px}.difficulty-signal i:nth-child(2){height:14px}.difficulty-signal i:nth-child(3){height:21px}.difficulty-signal.easy i:first-child,.difficulty-signal.normal i:nth-child(-n+2),.difficulty-signal.hard i{background:currentColor;border-color:currentColor}.cpu-difficulty-card:hover{border-color:#b9a371;background:#292e23}.difficulty-choice input:checked+.cpu-difficulty-card{border-color:var(--gold);background:linear-gradient(145deg,#393426,#252b20);box-shadow:inset 0 0 0 1px var(--gold);color:var(--gold)}.difficulty-choice input:checked+.cpu-difficulty-card .difficulty-signal{color:var(--gold)}.difficulty-choice input:checked+.cpu-difficulty-card::after{content:"✓";position:absolute;top:.45rem;right:.55rem;color:var(--gold);font-weight:750;font-size:.81rem}.difficulty-choice input:focus-visible+.cpu-difficulty-card{outline:2px solid #fbe0a4;outline-offset:3px}.difficulty-choice input:disabled+.cpu-difficulty-card{cursor:default;opacity:.65}.cpu-status{margin:.25rem 0;font-size:.81rem;color:var(--dim)}
 
 /* A24f: native profile confirmations, scroll containment and stable action layout. */
 #authorityMigrationDialog,#profileImportDialog{max-height:calc(100% - 24px);overflow:auto}
@@ -585,3 +581,16 @@ body.tutorial-active .match-controls,body.tutorial-active #aiReplayBar{display:n
 @media (forced-colors:active){.journey-door,.journey-option,.academy-catalog{background:Canvas;color:CanvasText;border:1px solid CanvasText}.journey-door-title,.journey-door-caption,.journey-door-action,.journey-option-action,.journey-option-number{color:CanvasText}.journey-door:focus-visible,.journey-option:focus-visible{outline:3px solid Highlight;box-shadow:none}.journey-door::before,.journey-door::after{display:none}}
 
 .journey-door:disabled{opacity:.7;cursor:wait;transform:none}
+
+/* 0.21 setup refinement: the route decides which mode is shown, so the launch is singular. */
+.duel-configuration .setup-intro{justify-content:center;text-align:center;margin:0 auto 1.05rem}
+.duel-configuration .setup-intro h2{font-size:clamp(1.3rem,2.4vw,1.8rem);letter-spacing:-.025em;margin:.1rem 0}
+.duel-configuration .track-hint{text-align:center;margin:.45rem auto .7rem}
+.duel-configuration .draft-controls{margin:.35rem 0 .45rem}
+.duel-configuration .draft-controls .eyebrow,.duel-configuration .draft-meta-legend{margin:0}
+.duel-configuration .draft-meta-legend{font-size:.76rem;color:var(--dim)}
+.duel-configuration .start-row{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;margin:1.35rem 0 1rem}
+.duel-configuration .start-row #start{min-height:52px;min-width:min(100%,19rem);max-width:100%;font-size:1rem;padding:.85rem 1.6rem}
+.duel-configuration .seed-field{align-self:center}
+@media (max-width:480px){.cpu-difficulty-card{min-height:92px;padding:.7rem .25rem;gap:.25rem}.cpu-difficulty-card small{font-size:.66rem}.difficulty-choice input:checked+.cpu-difficulty-card::after{top:.25rem;right:.3rem}.difficulty-signal{margin:0}.duel-configuration .start-row #start{width:min(100%,23rem)}}
+@media (forced-colors:active){.cpu-difficulty-card{border-color:ButtonText;background:Canvas;color:CanvasText}.difficulty-choice input:checked+.cpu-difficulty-card{border:2px solid Highlight;color:CanvasText;box-shadow:none}.difficulty-choice input:checked+.cpu-difficulty-card::after{color:Highlight}.difficulty-choice input:focus-visible+.cpu-difficulty-card{outline-color:Highlight}.difficulty-signal i{forced-color-adjust:none;background:GrayText;border-color:GrayText}.difficulty-signal.easy i:first-child,.difficulty-signal.normal i:nth-child(-n+2),.difficulty-signal.hard i{background:ButtonText;border-color:ButtonText}}

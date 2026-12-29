@@ -1,8 +1,8 @@
-import {extendedTacticalFocus,EFFECT_LABELS} from './tactical-notes.mjs?v=21.0';
-import {tacticalFocus} from './tactical-focus.mjs?v=21.0';
+import {extendedTacticalFocus,EFFECT_LABELS} from './tactical-notes.mjs?v=21.1';
+import {tacticalFocus} from './tactical-focus.mjs?v=21.1';
 // Read-only presentation adapters. Legal actions are evaluated by engine.mjs, never by the renderer.
-import {stunnedAt,info,FRAMES,classifyFrame,simulateLegalOption} from './engine.mjs?v=21.0';
-import {reach,boardMap,attacked,other,kingInCheck,pieceKind,specialLimit,SQ,cheb,terrainPseudoMoves,immolationActive,defyCaptureBlocked} from './terrain.mjs?v=21.0';
+import {stunnedAt,info,FRAMES,classifyFrame,simulateLegalOption} from './engine.mjs?v=21.1';
+import {reach,boardMap,attacked,other,kingInCheck,pieceKind,specialLimit,SQ,cheb,terrainPseudoMoves,immolationActive,defyCaptureBlocked} from './terrain.mjs?v=21.1';
 const square=s=>typeof s==='string'&&/^[a-h][1-8]$/.test(s);
 export const xy=s=>[s.charCodeAt(0)-97,8-Number(s[1])];
 const active=(value,clock)=>Number(value)>clock;

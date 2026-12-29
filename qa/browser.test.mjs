@@ -62,11 +62,10 @@ try{
  assert.ok(await ev("[...document.querySelectorAll('#previewW .preview-spell')].every(e=>getComputedStyle(e).animationName==='none'&&getComputedStyle(e).clipPath==='none')"),'Ability cards must never restart the reveal animation after focus changes');
  assert.equal(await ev("document.querySelectorAll('#previewW .preview-spell-trigger[aria-expanded=true]').length"),1);
   assert.equal(await ev("document.querySelectorAll('#previewW .preview-spell-trigger')[1].getAttribute('aria-expanded')"),'true');
- await click('draftMotion');assert.equal(await ev("document.querySelector('.draft-grid').dataset.motion"),'off');
- assert.ok(await ev("[...document.querySelectorAll('.archive-reveal,.archive-stream-line')].every(e=>getComputedStyle(e).animationName==='none')"));
+ assert.equal(await ev("document.getElementById('draftMotion')===null"),true);
+ assert.ok(await ev("[...document.querySelectorAll('.archive-reveal,.archive-stream-line,.archive-cursor')].every(e=>getComputedStyle(e).animationIterationCount!=='infinite')"));
  await select('whiteFrame','frost');assert.ok(await ev("document.querySelector('#previewW .archive-spell-description').textContent.includes('glisse')"));
  assert.ok(await ev("!document.getElementById('start').disabled"));
- await click('draftMotion');
  await cdp('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
  assert.ok(await ev("[...document.querySelectorAll('.archive-reveal,.archive-stream-line')].every(e=>getComputedStyle(e).animationName==='none')"));
  await cdp('Emulation.setEmulatedMedia',{features:[]});

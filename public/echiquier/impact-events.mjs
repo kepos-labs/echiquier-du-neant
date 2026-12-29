@@ -1,6 +1,6 @@
 // Presentation-only proof adapter. No legal-action enumeration, predicted actions,
 // rule evaluation, text parsing, network or mutation of the committed engine state.
-import {moveAt} from './terrain.mjs?v=21.0';
+import {moveAt} from './terrain.mjs?v=21.1';
 export function snapshotImpactState(g){
  const pieces=Object.entries(g.ids).flatMap(([square,id])=>{const p=g.chess.get(square);return p?[{square,id,color:p.color,type:p.type}]:[];});
  const grave=['w','b'].flatMap(c=>g.grave[c].map(p=>({id:p.id,color:p.color,type:p.type})));

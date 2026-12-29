@@ -1,6 +1,6 @@
 // Academy 0.21: independent scenario registry and dedicated local progress.
 // This module never touches game profiles, rewards, replay storage or networking.
-import {FRAMES,FRAME_TIERS} from './engine.mjs?v=21.0';
+import {FRAMES,FRAME_TIERS} from './engine.mjs?v=21.1';
 export const ACADEMY_STORAGE_KEY='echiquier-du-neant.academy.v1';
 export const ACADEMY_FRAME_IDS=Object.freeze(FRAME_TIERS.flatMap(t=>t.keys));
 const tierById=new Map(FRAME_TIERS.flatMap((tier,index)=>tier.keys.map(id=>[id,index+1])));
@@ -24,7 +24,7 @@ export function createAcademyRegistry(lessons,{requireFull=true}={}){
 }
 export async function loadAcademyRegistry(){
  const packs=await Promise.all([
-  import('./academy-p12.mjs?v=21.0'),import('./academy-p3.mjs?v=21.0'),import('./academy-p4.mjs?v=21.0'),import('./academy-p5.mjs?v=21.0'),
+  import('./academy-p12.mjs?v=21.1'),import('./academy-p3.mjs?v=21.1'),import('./academy-p4.mjs?v=21.1'),import('./academy-p5.mjs?v=21.1'),
  ]);
  assertLesson(packs.every(p=>Array.isArray(p.lessons)),'un lot de modules est absent');return createAcademyRegistry(packs.flatMap(p=>p.lessons));
 }

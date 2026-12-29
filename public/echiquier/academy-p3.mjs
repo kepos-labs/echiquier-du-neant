@@ -1,6 +1,6 @@
 // Exercices P3. Chaque plateau est une position pédagogique indépendante ;
 // les préconditions notées « préparée » sont des fixtures, pas une ouverture.
-import * as E from './engine.mjs?v=21.0';
+import * as E from './engine.mjs?v=21.1';
 const p=(g,s)=>g.chess.get(s),fx=(g,s)=>g.fx[g.ids[s]]||{},tile=(g,s)=>g.terrain[s],kind=(g,s)=>E.logicalPiece(g,s)?.kind;
 const is=(g,s,type,color='w')=>p(g,s)?.type===type&&p(g,s)?.color===color;
 const live=(g,s,key)=>fx(g,s)[key]>g.ply, muted=(g,s)=>fx(g,s).silence>g.turns[p(g,s)?.color],frozen=(g,s)=>E.stunnedAt(g,s);

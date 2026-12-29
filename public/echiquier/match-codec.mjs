@@ -1,10 +1,10 @@
 // Versioned private storage, public projection and deterministic offline replay.
 // This module is NOT a transport/API; never send canonical states/digests/intents
 // to the opposing seat. The legacy 32-bit RNG is unsuitable for adversarial play.
-import {snapshot,privateRepetitionKey,normalMoves,legalSpellAnchors,availableSpells,playMove,playSpell,outcome,logicalPiece,info,FRAMES} from './engine.mjs?v=21.0';
-import {pieceStatuses,terrainToken,resourceWidgets,geometryInfo} from './presentation.mjs?v=21.0';
-import {pieceKind} from './terrain.mjs?v=21.0';
-import {validateSnapshot,ENGINE_REVISION,CODEC_VERSION,MAX_ACTIONS,MAX_BYTES,SQUARE,DECREES,CHALLENGES} from './match-schema.mjs?v=21.0';
+import {snapshot,privateRepetitionKey,normalMoves,legalSpellAnchors,availableSpells,playMove,playSpell,outcome,logicalPiece,info,FRAMES} from './engine.mjs?v=21.1';
+import {pieceStatuses,terrainToken,resourceWidgets,geometryInfo} from './presentation.mjs?v=21.1';
+import {pieceKind} from './terrain.mjs?v=21.1';
+import {validateSnapshot,ENGINE_REVISION,CODEC_VERSION,MAX_ACTIONS,MAX_BYTES,SQUARE,DECREES,CHALLENGES} from './match-schema.mjs?v=21.1';
 const SCHEMA='echiquier.private-state';
 export const PRIVATE_ENGINE_VERSION=ENGINE_REVISION;
 const SIDE=['w','b'];

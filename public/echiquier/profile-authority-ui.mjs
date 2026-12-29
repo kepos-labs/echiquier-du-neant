@@ -1,5 +1,5 @@
-import {PROFILE_KEY} from './progression.mjs?v=21.0';
-import {MAX_PROFILE_BYTES,exportProfile} from './profile-transfer.mjs?v=21.0';
+import {PROFILE_KEY} from './progression.mjs?v=21.1';
+import {MAX_PROFILE_BYTES,exportProfile} from './profile-transfer.mjs?v=21.1';
 const $=id=>document.getElementById(id);
 function download(text,name,type='application/json'){
  const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');

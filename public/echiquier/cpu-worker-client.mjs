@@ -1,6 +1,6 @@
-import {encodeCanonical,PRIVATE_ENGINE_VERSION} from './match-codec.mjs?v=21.0';
+import {encodeCanonical,PRIVATE_ENGINE_VERSION} from './match-codec.mjs?v=21.1';
 
-export function createCpuWorkerClient({createWorker=()=>new Worker(new URL('./cpu-worker.mjs?v=21.0',import.meta.url),{type:'module'}),timeoutMs=5000}={}){
+export function createCpuWorkerClient({createWorker=()=>new Worker(new URL('./cpu-worker.mjs?v=21.1',import.meta.url),{type:'module'}),timeoutMs=5000}={}){
  let active=null,sequence=0;
  function cancel(){active?.finish({cancelled:true});}
  function choose(game,difficulty){
