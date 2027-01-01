@@ -1,0 +1,9691 @@
+{
+  "schema": 1,
+  "native": false,
+  "sourceSha": "ed701b9b7981aa05465733c74f03a96167e23e8b5ffb30512bace590ad2b3a74",
+  "registrySha": "0a5019aa539219f986cef9fd0236fa0ce35e847eb8f8658e491c74ef7fb69f60",
+  "searches": [
+    {
+      "maps": [
+        "obstacles",
+        "cross",
+        "ring",
+        "archipelago",
+        "archipelago_links"
+      ],
+      "tested": 5,
+      "best": [
+        {
+          "plan": {
+            "a3": "d3",
+            "h3": "k4"
+          },
+          "cost": 1
+        },
+        {
+          "plan": {
+            "a3": "d4",
+            "h3": "k3"
+          },
+          "cost": 1
+        }
+      ]
+    },
+    {
+      "maps": [
+        "island_deployment",
+        "island_deployment_v2"
+      ],
+      "tested": 93,
+      "best": [
+        {
+          "plan": {
+            "a3": "d3",
+            "h3": "j4"
+          },
+          "cost": 5
+        }
+      ]
+    }
+  ],
+  "shapes": {
+    "obstacles": {
+      "sourceTopology": "obstacles",
+      "sourceStatus": "capture-hold",
+      "proofSha": "2bc9ccb443620e6117d46a08a3b98a4ed3de07b3475135260e6382208d0b455a",
+      "units": [
+        [
+          "w:a1",
+          "r",
+          "d1",
+          0,
+          "m"
+        ],
+        [
+          "w:b1",
+          "n",
+          "e1",
+          0,
+          "m"
+        ],
+        [
+          "w:c1",
+          "b",
+          "f1",
+          0,
+          "m"
+        ],
+        [
+          "w:d1",
+          "q",
+          "g1",
+          0,
+          "m"
+        ],
+        [
+          "w:e1",
+          "k",
+          "h1",
+          0,
+          "m"
+        ],
+        [
+          "w:f1",
+          "b",
+          "i1",
+          0,
+          "m"
+        ],
+        [
+          "w:g1",
+          "n",
+          "j1",
+          0,
+          "m"
+        ],
+        [
+          "w:h1",
+          "r",
+          "k1",
+          0,
+          "m"
+        ],
+        [
+          "w:b2",
+          "p",
+          "e2",
+          0,
+          "m"
+        ],
+        [
+          "w:c2",
+          "p",
+          "f2",
+          0,
+          "m"
+        ],
+        [
+          "w:d2",
+          "p",
+          "g2",
+          0,
+          "m"
+        ],
+        [
+          "w:e2",
+          "p",
+          "h2",
+          0,
+          "m"
+        ],
+        [
+          "w:f2",
+          "p",
+          "i2",
+          0,
+          "m"
+        ],
+        [
+          "w:g2",
+          "p",
+          "j2",
+          0,
+          "m"
+        ],
+        [
+          "w:a3",
+          "p",
+          "d3",
+          1,
+          "m"
+        ],
+        [
+          "w:h3",
+          "p",
+          "k4",
+          1,
+          "m"
+        ]
+      ],
+      "variantSha": "21ea0b8e7e4282dad59cec7876a76a6f8003ff825ab6b1b51aa873f5f09691f7",
+      "evidenceSha": "ef413bb637637005050c4bfae5dea251acde2ad4f190266401c6d15dfa6e8838",
+      "plan": {
+        "a3": "d3",
+        "h3": "k4"
+      },
+      "cost": 1,
+      "sourceCaptures": 16,
+      "proof": {
+        "contexts": 40,
+        "initialCaptures": 0,
+        "checks": 0,
+        "starts": 16,
+        "firstActions": 376,
+        "safe": 352,
+        "exposed": 24,
+        "cycles": 64
+      },
+      "cycles": [
+        {
+          "mode": "ffa",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "mag",
+            "volt",
+            "excalibur"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "l4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k12"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "c11"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "e",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "e",
+          "frames": [
+            "excalibur",
+            "zephyr",
+            "mag",
+            "volt"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k12"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "c11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "f3"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "n",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "n",
+          "frames": [
+            "volt",
+            "excalibur",
+            "zephyr",
+            "mag"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "c11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d3"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "l4"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "w",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "w",
+          "frames": [
+            "mag",
+            "volt",
+            "excalibur",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "f3"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "l4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k12"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "mag",
+            "volt",
+            "excalibur"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "l4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k12"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "c11"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "e",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "e",
+          "frames": [
+            "excalibur",
+            "zephyr",
+            "mag",
+            "volt"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k12"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "c11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "f3"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "n",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "n",
+          "frames": [
+            "volt",
+            "excalibur",
+            "zephyr",
+            "mag"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "c11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d3"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "l4"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "w",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "w",
+          "frames": [
+            "mag",
+            "volt",
+            "excalibur",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "f3"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "l4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k12"
+            }
+          ]
+        }
+      ],
+      "verdict": "CANDIDATE_EXPLICIT_REVIEW_REQUIRED"
+    },
+    "cross": {
+      "sourceTopology": "cross",
+      "sourceStatus": "capture-hold",
+      "proofSha": "50d444ac64407e62bcfed43a1d4bb1f99875c43802115868e8b69837783adf7a",
+      "units": [
+        [
+          "w:a1",
+          "r",
+          "d1",
+          0,
+          "m"
+        ],
+        [
+          "w:b1",
+          "n",
+          "e1",
+          0,
+          "m"
+        ],
+        [
+          "w:c1",
+          "b",
+          "f1",
+          0,
+          "m"
+        ],
+        [
+          "w:d1",
+          "q",
+          "g1",
+          0,
+          "m"
+        ],
+        [
+          "w:e1",
+          "k",
+          "h1",
+          0,
+          "m"
+        ],
+        [
+          "w:f1",
+          "b",
+          "i1",
+          0,
+          "m"
+        ],
+        [
+          "w:g1",
+          "n",
+          "j1",
+          0,
+          "m"
+        ],
+        [
+          "w:h1",
+          "r",
+          "k1",
+          0,
+          "m"
+        ],
+        [
+          "w:b2",
+          "p",
+          "e2",
+          0,
+          "m"
+        ],
+        [
+          "w:c2",
+          "p",
+          "f2",
+          0,
+          "m"
+        ],
+        [
+          "w:d2",
+          "p",
+          "g2",
+          0,
+          "m"
+        ],
+        [
+          "w:e2",
+          "p",
+          "h2",
+          0,
+          "m"
+        ],
+        [
+          "w:f2",
+          "p",
+          "i2",
+          0,
+          "m"
+        ],
+        [
+          "w:g2",
+          "p",
+          "j2",
+          0,
+          "m"
+        ],
+        [
+          "w:a3",
+          "p",
+          "d3",
+          1,
+          "m"
+        ],
+        [
+          "w:h3",
+          "p",
+          "k4",
+          1,
+          "m"
+        ]
+      ],
+      "variantSha": "21ea0b8e7e4282dad59cec7876a76a6f8003ff825ab6b1b51aa873f5f09691f7",
+      "evidenceSha": "6c2f44db270a1c6f382c204ee3a4f8f3a28bc99c39ab8659af1b2aad15d4adad",
+      "plan": {
+        "a3": "d3",
+        "h3": "k4"
+      },
+      "cost": 1,
+      "sourceCaptures": 16,
+      "proof": {
+        "contexts": 40,
+        "initialCaptures": 0,
+        "checks": 0,
+        "starts": 16,
+        "firstActions": 312,
+        "safe": 288,
+        "exposed": 24,
+        "cycles": 64
+      },
+      "cycles": [
+        {
+          "mode": "ffa",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "mag",
+            "volt",
+            "excalibur"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "l4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k12"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "c11"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "e",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "e",
+          "frames": [
+            "excalibur",
+            "zephyr",
+            "mag",
+            "volt"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k12"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "c11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "f3"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "n",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "n",
+          "frames": [
+            "volt",
+            "excalibur",
+            "zephyr",
+            "mag"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "c11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d3"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "l4"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "w",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "w",
+          "frames": [
+            "mag",
+            "volt",
+            "excalibur",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "f3"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "l4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k12"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "mag",
+            "volt",
+            "excalibur"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "l4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k12"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "c11"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "e",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "e",
+          "frames": [
+            "excalibur",
+            "zephyr",
+            "mag",
+            "volt"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k12"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "c11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "f3"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "n",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "n",
+          "frames": [
+            "volt",
+            "excalibur",
+            "zephyr",
+            "mag"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "c11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d3"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "l4"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "w",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "w",
+          "frames": [
+            "mag",
+            "volt",
+            "excalibur",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "f3"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "l4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k12"
+            }
+          ]
+        }
+      ],
+      "verdict": "CANDIDATE_EXPLICIT_REVIEW_REQUIRED"
+    },
+    "ring": {
+      "sourceTopology": "ring",
+      "sourceStatus": "capture-hold",
+      "proofSha": "4f988594694135f51f10df78dd2841d344f9c6c2886a433f15d3f7586294ec18",
+      "units": [
+        [
+          "w:a1",
+          "r",
+          "d1",
+          0,
+          "m"
+        ],
+        [
+          "w:b1",
+          "n",
+          "e1",
+          0,
+          "m"
+        ],
+        [
+          "w:c1",
+          "b",
+          "f1",
+          0,
+          "m"
+        ],
+        [
+          "w:d1",
+          "q",
+          "g1",
+          0,
+          "m"
+        ],
+        [
+          "w:e1",
+          "k",
+          "h1",
+          0,
+          "m"
+        ],
+        [
+          "w:f1",
+          "b",
+          "i1",
+          0,
+          "m"
+        ],
+        [
+          "w:g1",
+          "n",
+          "j1",
+          0,
+          "m"
+        ],
+        [
+          "w:h1",
+          "r",
+          "k1",
+          0,
+          "m"
+        ],
+        [
+          "w:b2",
+          "p",
+          "e2",
+          0,
+          "m"
+        ],
+        [
+          "w:c2",
+          "p",
+          "f2",
+          0,
+          "m"
+        ],
+        [
+          "w:d2",
+          "p",
+          "g2",
+          0,
+          "m"
+        ],
+        [
+          "w:e2",
+          "p",
+          "h2",
+          0,
+          "m"
+        ],
+        [
+          "w:f2",
+          "p",
+          "i2",
+          0,
+          "m"
+        ],
+        [
+          "w:g2",
+          "p",
+          "j2",
+          0,
+          "m"
+        ],
+        [
+          "w:a3",
+          "p",
+          "d3",
+          1,
+          "m"
+        ],
+        [
+          "w:h3",
+          "p",
+          "k4",
+          1,
+          "m"
+        ]
+      ],
+      "variantSha": "21ea0b8e7e4282dad59cec7876a76a6f8003ff825ab6b1b51aa873f5f09691f7",
+      "evidenceSha": "6c2f44db270a1c6f382c204ee3a4f8f3a28bc99c39ab8659af1b2aad15d4adad",
+      "plan": {
+        "a3": "d3",
+        "h3": "k4"
+      },
+      "cost": 1,
+      "sourceCaptures": 16,
+      "proof": {
+        "contexts": 40,
+        "initialCaptures": 0,
+        "checks": 0,
+        "starts": 16,
+        "firstActions": 312,
+        "safe": 288,
+        "exposed": 24,
+        "cycles": 64
+      },
+      "cycles": [
+        {
+          "mode": "ffa",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "mag",
+            "volt",
+            "excalibur"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "l4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k12"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "c11"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "e",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "e",
+          "frames": [
+            "excalibur",
+            "zephyr",
+            "mag",
+            "volt"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k12"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "c11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "f3"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "n",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "n",
+          "frames": [
+            "volt",
+            "excalibur",
+            "zephyr",
+            "mag"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "c11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d3"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "l4"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "w",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "w",
+          "frames": [
+            "mag",
+            "volt",
+            "excalibur",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "f3"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "l4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k12"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "mag",
+            "volt",
+            "excalibur"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "l4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k12"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "c11"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "e",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "e",
+          "frames": [
+            "excalibur",
+            "zephyr",
+            "mag",
+            "volt"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k12"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "c11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "f3"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "n",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "n",
+          "frames": [
+            "volt",
+            "excalibur",
+            "zephyr",
+            "mag"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "c11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d3"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "l4"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "w",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "w",
+          "frames": [
+            "mag",
+            "volt",
+            "excalibur",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "f3"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "l4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k12"
+            }
+          ]
+        }
+      ],
+      "verdict": "CANDIDATE_EXPLICIT_REVIEW_REQUIRED"
+    },
+    "archipelago": {
+      "sourceTopology": "archipelago",
+      "sourceStatus": "capture-hold",
+      "proofSha": "e63c51e998904fbbb42a39e2902e08663944b74acdad71c4905cb3a613a04388",
+      "units": [
+        [
+          "w:a1",
+          "r",
+          "d1",
+          0,
+          "m"
+        ],
+        [
+          "w:b1",
+          "n",
+          "e1",
+          0,
+          "m"
+        ],
+        [
+          "w:c1",
+          "b",
+          "f1",
+          0,
+          "m"
+        ],
+        [
+          "w:d1",
+          "q",
+          "g1",
+          0,
+          "m"
+        ],
+        [
+          "w:e1",
+          "k",
+          "h1",
+          0,
+          "m"
+        ],
+        [
+          "w:f1",
+          "b",
+          "i1",
+          0,
+          "m"
+        ],
+        [
+          "w:g1",
+          "n",
+          "j1",
+          0,
+          "m"
+        ],
+        [
+          "w:h1",
+          "r",
+          "k1",
+          0,
+          "m"
+        ],
+        [
+          "w:b2",
+          "p",
+          "e2",
+          0,
+          "m"
+        ],
+        [
+          "w:c2",
+          "p",
+          "f2",
+          0,
+          "m"
+        ],
+        [
+          "w:d2",
+          "p",
+          "g2",
+          0,
+          "m"
+        ],
+        [
+          "w:e2",
+          "p",
+          "h2",
+          0,
+          "m"
+        ],
+        [
+          "w:f2",
+          "p",
+          "i2",
+          0,
+          "m"
+        ],
+        [
+          "w:g2",
+          "p",
+          "j2",
+          0,
+          "m"
+        ],
+        [
+          "w:a3",
+          "p",
+          "d3",
+          1,
+          "m"
+        ],
+        [
+          "w:h3",
+          "p",
+          "k4",
+          1,
+          "m"
+        ]
+      ],
+      "variantSha": "21ea0b8e7e4282dad59cec7876a76a6f8003ff825ab6b1b51aa873f5f09691f7",
+      "evidenceSha": "6c2f44db270a1c6f382c204ee3a4f8f3a28bc99c39ab8659af1b2aad15d4adad",
+      "plan": {
+        "a3": "d3",
+        "h3": "k4"
+      },
+      "cost": 1,
+      "sourceCaptures": 16,
+      "proof": {
+        "contexts": 40,
+        "initialCaptures": 0,
+        "checks": 0,
+        "starts": 16,
+        "firstActions": 312,
+        "safe": 288,
+        "exposed": 24,
+        "cycles": 64
+      },
+      "cycles": [
+        {
+          "mode": "ffa",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "mag",
+            "volt",
+            "excalibur"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "l4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k12"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "c11"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "e",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "e",
+          "frames": [
+            "excalibur",
+            "zephyr",
+            "mag",
+            "volt"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k12"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "c11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "f3"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "n",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "n",
+          "frames": [
+            "volt",
+            "excalibur",
+            "zephyr",
+            "mag"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "c11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d3"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "l4"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "w",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "w",
+          "frames": [
+            "mag",
+            "volt",
+            "excalibur",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "f3"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "l4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k12"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "mag",
+            "volt",
+            "excalibur"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "l4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k12"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "c11"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "e",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "e",
+          "frames": [
+            "excalibur",
+            "zephyr",
+            "mag",
+            "volt"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k12"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "c11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "f3"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "n",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "n",
+          "frames": [
+            "volt",
+            "excalibur",
+            "zephyr",
+            "mag"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "c11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d3"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "l4"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "w",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "w",
+          "frames": [
+            "mag",
+            "volt",
+            "excalibur",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "f3"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "l4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k12"
+            }
+          ]
+        }
+      ],
+      "verdict": "CANDIDATE_EXPLICIT_REVIEW_REQUIRED"
+    },
+    "fortified": {
+      "sourceTopology": "fortified",
+      "sourceStatus": "pass",
+      "proofSha": "ee62cdeb331cc7451a341e73362af10b61e203a16aafd0ff76b765fb19f71d99",
+      "units": [
+        [
+          "w:a1",
+          "r",
+          "d1",
+          0,
+          "m"
+        ],
+        [
+          "w:b1",
+          "n",
+          "e1",
+          0,
+          "m"
+        ],
+        [
+          "w:c1",
+          "b",
+          "f1",
+          0,
+          "m"
+        ],
+        [
+          "w:d1",
+          "q",
+          "g1",
+          0,
+          "m"
+        ],
+        [
+          "w:e1",
+          "k",
+          "h1",
+          0,
+          "m"
+        ],
+        [
+          "w:f1",
+          "b",
+          "i1",
+          0,
+          "m"
+        ],
+        [
+          "w:g1",
+          "n",
+          "j1",
+          0,
+          "m"
+        ],
+        [
+          "w:h1",
+          "r",
+          "k1",
+          0,
+          "m"
+        ],
+        [
+          "w:b2",
+          "p",
+          "e2",
+          0,
+          "m"
+        ],
+        [
+          "w:c2",
+          "p",
+          "f2",
+          0,
+          "m"
+        ],
+        [
+          "w:d2",
+          "p",
+          "g2",
+          0,
+          "m"
+        ],
+        [
+          "w:e2",
+          "p",
+          "h2",
+          0,
+          "m"
+        ],
+        [
+          "w:f2",
+          "p",
+          "i2",
+          0,
+          "m"
+        ],
+        [
+          "w:g2",
+          "p",
+          "j2",
+          0,
+          "m"
+        ],
+        [
+          "w:a3",
+          "p",
+          "e3",
+          1,
+          "m"
+        ],
+        [
+          "w:h3",
+          "p",
+          "j3",
+          1,
+          "m"
+        ]
+      ],
+      "variantSha": "469bbe08cfa49eabe350febe92c8494b34492ed0343a3851ead74a265d353e9c",
+      "evidenceSha": "1a2cbf44dab033670109e3579a7d704e9aaf82d331ac4938f527f035449679c6",
+      "plan": {},
+      "cost": 0,
+      "sourceCaptures": 0,
+      "proof": {
+        "contexts": 40,
+        "initialCaptures": 0,
+        "checks": 0,
+        "starts": 16,
+        "firstActions": 384,
+        "safe": 384,
+        "exposed": 0,
+        "cycles": 64
+      },
+      "cycles": [
+        {
+          "mode": "ffa",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "mag",
+            "volt",
+            "excalibur"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "l6"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "i12"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "c9"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "e",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "e",
+          "frames": [
+            "excalibur",
+            "zephyr",
+            "mag",
+            "volt"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "i12"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "c9"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "f3"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "n",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "n",
+          "frames": [
+            "volt",
+            "excalibur",
+            "zephyr",
+            "mag"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "c9"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "f3"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "l6"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "w",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "w",
+          "frames": [
+            "mag",
+            "volt",
+            "excalibur",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "f3"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "l6"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "i12"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "mag",
+            "volt",
+            "excalibur"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "l6"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "i12"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "c9"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "e",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "e",
+          "frames": [
+            "excalibur",
+            "zephyr",
+            "mag",
+            "volt"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "i12"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "c9"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "f3"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "n",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "n",
+          "frames": [
+            "volt",
+            "excalibur",
+            "zephyr",
+            "mag"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "c9"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "f3"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "l6"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "w",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "w",
+          "frames": [
+            "mag",
+            "volt",
+            "excalibur",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "f3"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "l6"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "i12"
+            }
+          ]
+        }
+      ],
+      "verdict": "CANONICAL_BOUNDED_ORACLE"
+    },
+    "expedition": {
+      "sourceTopology": "expedition",
+      "sourceStatus": "pass",
+      "proofSha": "de02e1ae97c123939ed063eddfc9c0f3bbac606f0c89325c2dd5314edad3f6a5",
+      "units": [
+        [
+          "w:d1",
+          "q",
+          "e1",
+          1,
+          "m"
+        ],
+        [
+          "w:f1",
+          "b",
+          "f1",
+          1,
+          "m"
+        ],
+        [
+          "w:e1",
+          "k",
+          "g1",
+          1,
+          "m"
+        ],
+        [
+          "w:h1",
+          "r",
+          "h1",
+          1,
+          "m"
+        ],
+        [
+          "w:g1",
+          "n",
+          "i1",
+          1,
+          "m"
+        ],
+        [
+          "w:d2",
+          "p",
+          "e2",
+          0,
+          "m"
+        ],
+        [
+          "w:e2",
+          "p",
+          "f2",
+          0,
+          "m"
+        ],
+        [
+          "w:f2",
+          "p",
+          "g2",
+          0,
+          "m"
+        ],
+        [
+          "w:g2",
+          "p",
+          "h2",
+          0,
+          "m"
+        ],
+        [
+          "w:a1",
+          "r",
+          "d4",
+          1,
+          "d"
+        ],
+        [
+          "w:c1",
+          "b",
+          "e4",
+          1,
+          "d"
+        ],
+        [
+          "w:b1",
+          "n",
+          "f4",
+          1,
+          "d"
+        ],
+        [
+          "w:b2",
+          "p",
+          "e5",
+          1,
+          "d"
+        ],
+        [
+          "w:c2",
+          "p",
+          "f5",
+          1,
+          "d"
+        ],
+        [
+          "w:a3",
+          "p",
+          "d5",
+          1,
+          "d"
+        ],
+        [
+          "w:h3",
+          "p",
+          "d3",
+          1,
+          "m"
+        ]
+      ],
+      "variantSha": "7d107ccda1b0d7e4ce8309a512b26c7622d9eace5cd430068d967b27993ddd6b",
+      "evidenceSha": "389a7ac31d54751803c7c0e2071724b5e3ef72e981ec34db6b5f638924a73603",
+      "plan": {},
+      "cost": 0,
+      "sourceCaptures": 0,
+      "proof": {
+        "contexts": 40,
+        "initialCaptures": 0,
+        "checks": 0,
+        "starts": 16,
+        "firstActions": 352,
+        "safe": 336,
+        "exposed": 16,
+        "cycles": 64
+      },
+      "cycles": [
+        {
+          "mode": "ffa",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "d1"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "n4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k14"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "a11"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "mag",
+            "volt",
+            "excalibur"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "d1"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "n4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k14"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "a11"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "e",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "n4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k14"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "a11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "d1"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "e",
+          "frames": [
+            "excalibur",
+            "zephyr",
+            "mag",
+            "volt"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "n4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k14"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "a11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "d1"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "n",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k14"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "a11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "d1"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "n4"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "n",
+          "frames": [
+            "volt",
+            "excalibur",
+            "zephyr",
+            "mag"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k14"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "a11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "d1"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "n4"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "w",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "a11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "d1"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "n4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k14"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "w",
+          "frames": [
+            "mag",
+            "volt",
+            "excalibur",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "a11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "d1"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "n4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k14"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "d1"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "n4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k14"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "a11"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "mag",
+            "volt",
+            "excalibur"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "d1"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "n4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k14"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "a11"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "e",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "n4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k14"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "a11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "d1"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "e",
+          "frames": [
+            "excalibur",
+            "zephyr",
+            "mag",
+            "volt"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "n4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k14"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "a11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "d1"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "n",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k14"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "a11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "d1"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "n4"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "n",
+          "frames": [
+            "volt",
+            "excalibur",
+            "zephyr",
+            "mag"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k14"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "a11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "d1"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "n4"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "w",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "a11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "d1"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "n4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k14"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "w",
+          "frames": [
+            "mag",
+            "volt",
+            "excalibur",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "a11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "d1"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "n4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k14"
+            }
+          ]
+        }
+      ],
+      "verdict": "CANONICAL_BOUNDED_ORACLE"
+    },
+    "island_deployment": {
+      "sourceTopology": "island_deployment",
+      "sourceStatus": "capture-hold",
+      "proofSha": "5040e3ee46bc09cfbbd784da182642a69c560e79bbeabc6fb48f90a0f884daf9",
+      "units": [
+        [
+          "w:b1",
+          "n",
+          "b1",
+          1,
+          "r"
+        ],
+        [
+          "w:b2",
+          "p",
+          "a2",
+          1,
+          "r"
+        ],
+        [
+          "w:a1",
+          "r",
+          "d1",
+          1,
+          "m"
+        ],
+        [
+          "w:c1",
+          "b",
+          "e1",
+          1,
+          "m"
+        ],
+        [
+          "w:d1",
+          "q",
+          "f1",
+          1,
+          "m"
+        ],
+        [
+          "w:e1",
+          "k",
+          "g1",
+          1,
+          "m"
+        ],
+        [
+          "w:f1",
+          "b",
+          "h1",
+          1,
+          "m"
+        ],
+        [
+          "w:g1",
+          "n",
+          "i1",
+          1,
+          "m"
+        ],
+        [
+          "w:h1",
+          "r",
+          "j1",
+          1,
+          "m"
+        ],
+        [
+          "w:c2",
+          "p",
+          "e2",
+          0,
+          "m"
+        ],
+        [
+          "w:d2",
+          "p",
+          "f2",
+          0,
+          "m"
+        ],
+        [
+          "w:e2",
+          "p",
+          "g2",
+          0,
+          "m"
+        ],
+        [
+          "w:f2",
+          "p",
+          "h2",
+          0,
+          "m"
+        ],
+        [
+          "w:g2",
+          "p",
+          "i2",
+          0,
+          "m"
+        ],
+        [
+          "w:a3",
+          "p",
+          "d3",
+          1,
+          "m"
+        ],
+        [
+          "w:h3",
+          "p",
+          "j4",
+          1,
+          "m"
+        ]
+      ],
+      "variantSha": "724f30564a43f8a15e600ac550467dd5b9adc07188ee4d0b7b24724e4496bf9b",
+      "evidenceSha": "b991715c0eda48d502679e799c5684f9799ba59b18500f4243c0e8ebdd437625",
+      "plan": {
+        "a3": "d3",
+        "h3": "j4"
+      },
+      "cost": 5,
+      "sourceCaptures": 8,
+      "proof": {
+        "contexts": 40,
+        "initialCaptures": 0,
+        "checks": 0,
+        "starts": 16,
+        "firstActions": 352,
+        "safe": 352,
+        "exposed": 0,
+        "cycles": 64
+      },
+      "cycles": [
+        {
+          "mode": "ffa",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "mag",
+            "volt",
+            "excalibur"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n9",
+              "to": "l8"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k12"
+            },
+            {
+              "kind": "move",
+              "from": "a6",
+              "to": "c7"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "e",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "e",
+          "frames": [
+            "excalibur",
+            "zephyr",
+            "mag",
+            "volt"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "f14",
+              "to": "g12"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "c11"
+            },
+            {
+              "kind": "move",
+              "from": "i1",
+              "to": "j3"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "n",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "n",
+          "frames": [
+            "volt",
+            "excalibur",
+            "zephyr",
+            "mag"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a6",
+              "to": "c7"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d3"
+            },
+            {
+              "kind": "move",
+              "from": "n9",
+              "to": "l8"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "w",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "w",
+          "frames": [
+            "mag",
+            "volt",
+            "excalibur",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "i1",
+              "to": "j3"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "l4"
+            },
+            {
+              "kind": "move",
+              "from": "f14",
+              "to": "g12"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "mag",
+            "volt",
+            "excalibur"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n9",
+              "to": "l8"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k12"
+            },
+            {
+              "kind": "move",
+              "from": "a6",
+              "to": "c7"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "e",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "e",
+          "frames": [
+            "excalibur",
+            "zephyr",
+            "mag",
+            "volt"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "f14",
+              "to": "g12"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "c11"
+            },
+            {
+              "kind": "move",
+              "from": "i1",
+              "to": "j3"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "n",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "n",
+          "frames": [
+            "volt",
+            "excalibur",
+            "zephyr",
+            "mag"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a6",
+              "to": "c7"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d3"
+            },
+            {
+              "kind": "move",
+              "from": "n9",
+              "to": "l8"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "w",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "w",
+          "frames": [
+            "mag",
+            "volt",
+            "excalibur",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "i1",
+              "to": "j3"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "l4"
+            },
+            {
+              "kind": "move",
+              "from": "f14",
+              "to": "g12"
+            }
+          ]
+        }
+      ],
+      "verdict": "CANDIDATE_EXPLICIT_REVIEW_REQUIRED"
+    },
+    "archipelago_links": {
+      "sourceTopology": "archipelago_links",
+      "sourceStatus": "capture-hold",
+      "proofSha": "2583d00f8dc9b08336217508a336029e4785a1089e3b02a0924af5d9a89bdbc6",
+      "units": [
+        [
+          "w:a1",
+          "r",
+          "d1",
+          0,
+          "m"
+        ],
+        [
+          "w:b1",
+          "n",
+          "e1",
+          0,
+          "m"
+        ],
+        [
+          "w:c1",
+          "b",
+          "f1",
+          0,
+          "m"
+        ],
+        [
+          "w:d1",
+          "q",
+          "g1",
+          0,
+          "m"
+        ],
+        [
+          "w:e1",
+          "k",
+          "h1",
+          0,
+          "m"
+        ],
+        [
+          "w:f1",
+          "b",
+          "i1",
+          0,
+          "m"
+        ],
+        [
+          "w:g1",
+          "n",
+          "j1",
+          0,
+          "m"
+        ],
+        [
+          "w:h1",
+          "r",
+          "k1",
+          0,
+          "m"
+        ],
+        [
+          "w:b2",
+          "p",
+          "e2",
+          0,
+          "m"
+        ],
+        [
+          "w:c2",
+          "p",
+          "f2",
+          0,
+          "m"
+        ],
+        [
+          "w:d2",
+          "p",
+          "g2",
+          0,
+          "m"
+        ],
+        [
+          "w:e2",
+          "p",
+          "h2",
+          0,
+          "m"
+        ],
+        [
+          "w:f2",
+          "p",
+          "i2",
+          0,
+          "m"
+        ],
+        [
+          "w:g2",
+          "p",
+          "j2",
+          0,
+          "m"
+        ],
+        [
+          "w:a3",
+          "p",
+          "d3",
+          1,
+          "m"
+        ],
+        [
+          "w:h3",
+          "p",
+          "k4",
+          1,
+          "m"
+        ]
+      ],
+      "variantSha": "21ea0b8e7e4282dad59cec7876a76a6f8003ff825ab6b1b51aa873f5f09691f7",
+      "evidenceSha": "6c2f44db270a1c6f382c204ee3a4f8f3a28bc99c39ab8659af1b2aad15d4adad",
+      "plan": {
+        "a3": "d3",
+        "h3": "k4"
+      },
+      "cost": 1,
+      "sourceCaptures": 16,
+      "proof": {
+        "contexts": 40,
+        "initialCaptures": 0,
+        "checks": 0,
+        "starts": 16,
+        "firstActions": 312,
+        "safe": 288,
+        "exposed": 24,
+        "cycles": 64
+      },
+      "cycles": [
+        {
+          "mode": "ffa",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "mag",
+            "volt",
+            "excalibur"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "l4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k12"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "c11"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "e",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "e",
+          "frames": [
+            "excalibur",
+            "zephyr",
+            "mag",
+            "volt"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k12"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "c11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "f3"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "n",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "n",
+          "frames": [
+            "volt",
+            "excalibur",
+            "zephyr",
+            "mag"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "c11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d3"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "l4"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "w",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "w",
+          "frames": [
+            "mag",
+            "volt",
+            "excalibur",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "f3"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "l4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k12"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "mag",
+            "volt",
+            "excalibur"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "l4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k12"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "c11"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "e",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "e",
+          "frames": [
+            "excalibur",
+            "zephyr",
+            "mag",
+            "volt"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k12"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "c11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "f3"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "n",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "n",
+          "frames": [
+            "volt",
+            "excalibur",
+            "zephyr",
+            "mag"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a10",
+              "to": "c11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d3"
+            },
+            {
+              "kind": "move",
+              "from": "n5",
+              "to": "l4"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "w",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "w",
+          "frames": [
+            "mag",
+            "volt",
+            "excalibur",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "e1",
+              "to": "f3"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "l4"
+            },
+            {
+              "kind": "move",
+              "from": "j14",
+              "to": "k12"
+            }
+          ]
+        }
+      ],
+      "verdict": "CANDIDATE_EXPLICIT_REVIEW_REQUIRED"
+    },
+    "island_deployment_v2": {
+      "sourceTopology": "island_deployment",
+      "sourceStatus": "capture-hold",
+      "proofSha": "5040e3ee46bc09cfbbd784da182642a69c560e79bbeabc6fb48f90a0f884daf9",
+      "units": [
+        [
+          "w:b1",
+          "n",
+          "b1",
+          1,
+          "r"
+        ],
+        [
+          "w:b2",
+          "p",
+          "a2",
+          1,
+          "r"
+        ],
+        [
+          "w:a1",
+          "r",
+          "d1",
+          1,
+          "m"
+        ],
+        [
+          "w:c1",
+          "b",
+          "e1",
+          1,
+          "m"
+        ],
+        [
+          "w:d1",
+          "q",
+          "f1",
+          1,
+          "m"
+        ],
+        [
+          "w:e1",
+          "k",
+          "g1",
+          1,
+          "m"
+        ],
+        [
+          "w:f1",
+          "b",
+          "h1",
+          1,
+          "m"
+        ],
+        [
+          "w:g1",
+          "n",
+          "i1",
+          1,
+          "m"
+        ],
+        [
+          "w:h1",
+          "r",
+          "j1",
+          1,
+          "m"
+        ],
+        [
+          "w:c2",
+          "p",
+          "e2",
+          0,
+          "m"
+        ],
+        [
+          "w:d2",
+          "p",
+          "f2",
+          0,
+          "m"
+        ],
+        [
+          "w:e2",
+          "p",
+          "g2",
+          0,
+          "m"
+        ],
+        [
+          "w:f2",
+          "p",
+          "h2",
+          0,
+          "m"
+        ],
+        [
+          "w:g2",
+          "p",
+          "i2",
+          0,
+          "m"
+        ],
+        [
+          "w:a3",
+          "p",
+          "d3",
+          1,
+          "m"
+        ],
+        [
+          "w:h3",
+          "p",
+          "j4",
+          1,
+          "m"
+        ]
+      ],
+      "variantSha": "724f30564a43f8a15e600ac550467dd5b9adc07188ee4d0b7b24724e4496bf9b",
+      "evidenceSha": "66402f65b1dc7d9817f9bd93770c57a9de7e8756a1a52c49f21ce85746f7de4f",
+      "plan": {
+        "a3": "d3",
+        "h3": "j4"
+      },
+      "cost": 5,
+      "sourceCaptures": 8,
+      "proof": {
+        "contexts": 40,
+        "initialCaptures": 0,
+        "checks": 0,
+        "starts": 16,
+        "firstActions": 336,
+        "safe": 336,
+        "exposed": 0,
+        "cycles": 64
+      },
+      "cycles": [
+        {
+          "mode": "ffa",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "mag",
+            "volt",
+            "excalibur"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n9",
+              "to": "l8"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k12"
+            },
+            {
+              "kind": "move",
+              "from": "a6",
+              "to": "c7"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "e",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "e",
+          "frames": [
+            "excalibur",
+            "zephyr",
+            "mag",
+            "volt"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "f14",
+              "to": "g12"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "c11"
+            },
+            {
+              "kind": "move",
+              "from": "i1",
+              "to": "j3"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "n",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "n",
+          "frames": [
+            "volt",
+            "excalibur",
+            "zephyr",
+            "mag"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a6",
+              "to": "c7"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d3"
+            },
+            {
+              "kind": "move",
+              "from": "n9",
+              "to": "l8"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "w",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            }
+          ]
+        },
+        {
+          "mode": "ffa",
+          "turn": "w",
+          "frames": [
+            "mag",
+            "volt",
+            "excalibur",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "i1",
+              "to": "j3"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "l4"
+            },
+            {
+              "kind": "move",
+              "from": "f14",
+              "to": "g12"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "s",
+          "frames": [
+            "zephyr",
+            "mag",
+            "volt",
+            "excalibur"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n9",
+              "to": "l8"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k12"
+            },
+            {
+              "kind": "move",
+              "from": "a6",
+              "to": "c7"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "e",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "e",
+          "frames": [
+            "excalibur",
+            "zephyr",
+            "mag",
+            "volt"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "f14",
+              "to": "g12"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "c11"
+            },
+            {
+              "kind": "move",
+              "from": "i1",
+              "to": "j3"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "n",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "n",
+          "frames": [
+            "volt",
+            "excalibur",
+            "zephyr",
+            "mag"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            },
+            {
+              "kind": "move",
+              "from": "a6",
+              "to": "c7"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d3"
+            },
+            {
+              "kind": "move",
+              "from": "n9",
+              "to": "l8"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "w",
+          "frames": [
+            "zephyr",
+            "zephyr",
+            "zephyr",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "d1",
+              "to": "d2"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "m4"
+            },
+            {
+              "kind": "move",
+              "from": "k14",
+              "to": "k13"
+            }
+          ]
+        },
+        {
+          "mode": "teams",
+          "turn": "w",
+          "frames": [
+            "mag",
+            "volt",
+            "excalibur",
+            "zephyr"
+          ],
+          "actions": [
+            {
+              "kind": "move",
+              "from": "a11",
+              "to": "b11"
+            },
+            {
+              "kind": "move",
+              "from": "i1",
+              "to": "j3"
+            },
+            {
+              "kind": "move",
+              "from": "n4",
+              "to": "l4"
+            },
+            {
+              "kind": "move",
+              "from": "f14",
+              "to": "g12"
+            }
+          ]
+        }
+      ],
+      "verdict": "CANDIDATE_EXPLICIT_REVIEW_REQUIRED"
+    }
+  },
+  "alternatives": [
+    {
+      "topology": "obstacles",
+      "plan": {
+        "a3": "d4",
+        "h3": "k3"
+      },
+      "contexts": 40,
+      "proofSha": "c2b44efaf4009db62307b9c8ccfa987dd8aaca6e5638f537a816924abfde1bce"
+    },
+    {
+      "topology": "cross",
+      "plan": {
+        "a3": "d4",
+        "h3": "k3"
+      },
+      "contexts": 40,
+      "proofSha": "bedbaeabf0861b5e885982caee8dfba93ffa0f8147f604e54efb0c765e031f78"
+    },
+    {
+      "topology": "ring",
+      "plan": {
+        "a3": "d4",
+        "h3": "k3"
+      },
+      "contexts": 40,
+      "proofSha": "bedbaeabf0861b5e885982caee8dfba93ffa0f8147f604e54efb0c765e031f78"
+    },
+    {
+      "topology": "archipelago",
+      "plan": {
+        "a3": "d4",
+        "h3": "k3"
+      },
+      "contexts": 40,
+      "proofSha": "bedbaeabf0861b5e885982caee8dfba93ffa0f8147f604e54efb0c765e031f78"
+    },
+    {
+      "topology": "archipelago_links",
+      "plan": {
+        "a3": "d4",
+        "h3": "k3"
+      },
+      "contexts": 40,
+      "proofSha": "bedbaeabf0861b5e885982caee8dfba93ffa0f8147f604e54efb0c765e031f78"
+    }
+  ],
+  "routes": [
+    {
+      "topology": "obstacles",
+      "mode": "ffa",
+      "turn": "s",
+      "identity": "s:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "g2",
+          "to": "g4"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "g4",
+          "to": "g5"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "i12"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "a10"
+        },
+        {
+          "kind": "move",
+          "from": "g5",
+          "to": "g6"
+        }
+      ],
+      "target": "g6"
+    },
+    {
+      "topology": "obstacles",
+      "mode": "ffa",
+      "turn": "e",
+      "identity": "e:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "m7",
+          "to": "k7"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "k7",
+          "to": "j7"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "j14"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c9"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "e1"
+        },
+        {
+          "kind": "move",
+          "from": "j7",
+          "to": "i7"
+        }
+      ],
+      "target": "i7"
+    },
+    {
+      "topology": "obstacles",
+      "mode": "ffa",
+      "turn": "n",
+      "identity": "n:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "h13",
+          "to": "h11"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "d3"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "h11",
+          "to": "h10"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "a10"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "kind": "move",
+          "from": "h10",
+          "to": "h9"
+        }
+      ],
+      "target": "h9"
+    },
+    {
+      "topology": "obstacles",
+      "mode": "ffa",
+      "turn": "w",
+      "identity": "w:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "b8",
+          "to": "d8"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "d8",
+          "to": "e8"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "e1"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l6"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "j14"
+        },
+        {
+          "kind": "move",
+          "from": "e8",
+          "to": "f8"
+        }
+      ],
+      "target": "f8"
+    },
+    {
+      "topology": "obstacles",
+      "mode": "teams",
+      "turn": "s",
+      "identity": "s:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "g2",
+          "to": "g4"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "g4",
+          "to": "g5"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "i12"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "a10"
+        },
+        {
+          "kind": "move",
+          "from": "g5",
+          "to": "g6"
+        }
+      ],
+      "target": "g6"
+    },
+    {
+      "topology": "obstacles",
+      "mode": "teams",
+      "turn": "e",
+      "identity": "e:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "m7",
+          "to": "k7"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "k7",
+          "to": "j7"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "j14"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c9"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "e1"
+        },
+        {
+          "kind": "move",
+          "from": "j7",
+          "to": "i7"
+        }
+      ],
+      "target": "i7"
+    },
+    {
+      "topology": "obstacles",
+      "mode": "teams",
+      "turn": "n",
+      "identity": "n:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "h13",
+          "to": "h11"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "d3"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "h11",
+          "to": "h10"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "a10"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "kind": "move",
+          "from": "h10",
+          "to": "h9"
+        }
+      ],
+      "target": "h9"
+    },
+    {
+      "topology": "obstacles",
+      "mode": "teams",
+      "turn": "w",
+      "identity": "w:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "b8",
+          "to": "d8"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "d8",
+          "to": "e8"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "e1"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l6"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "j14"
+        },
+        {
+          "kind": "move",
+          "from": "e8",
+          "to": "f8"
+        }
+      ],
+      "target": "f8"
+    },
+    {
+      "topology": "cross",
+      "mode": "ffa",
+      "turn": "s",
+      "identity": "s:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "g2",
+          "to": "g4"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "g4",
+          "to": "g5"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "i12"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "a10"
+        },
+        {
+          "kind": "move",
+          "from": "g5",
+          "to": "g6"
+        }
+      ],
+      "target": "g6"
+    },
+    {
+      "topology": "cross",
+      "mode": "ffa",
+      "turn": "e",
+      "identity": "e:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "m7",
+          "to": "k7"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "k7",
+          "to": "j7"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "j14"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c9"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "e1"
+        },
+        {
+          "kind": "move",
+          "from": "j7",
+          "to": "i7"
+        }
+      ],
+      "target": "i7"
+    },
+    {
+      "topology": "cross",
+      "mode": "ffa",
+      "turn": "n",
+      "identity": "n:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "h13",
+          "to": "h11"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "d3"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "h11",
+          "to": "h10"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "a10"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "kind": "move",
+          "from": "h10",
+          "to": "h9"
+        }
+      ],
+      "target": "h9"
+    },
+    {
+      "topology": "cross",
+      "mode": "ffa",
+      "turn": "w",
+      "identity": "w:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "b8",
+          "to": "d8"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "d8",
+          "to": "e8"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "e1"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l6"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "j14"
+        },
+        {
+          "kind": "move",
+          "from": "e8",
+          "to": "f8"
+        }
+      ],
+      "target": "f8"
+    },
+    {
+      "topology": "cross",
+      "mode": "teams",
+      "turn": "s",
+      "identity": "s:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "g2",
+          "to": "g4"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "g4",
+          "to": "g5"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "i12"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "a10"
+        },
+        {
+          "kind": "move",
+          "from": "g5",
+          "to": "g6"
+        }
+      ],
+      "target": "g6"
+    },
+    {
+      "topology": "cross",
+      "mode": "teams",
+      "turn": "e",
+      "identity": "e:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "m7",
+          "to": "k7"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "k7",
+          "to": "j7"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "j14"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c9"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "e1"
+        },
+        {
+          "kind": "move",
+          "from": "j7",
+          "to": "i7"
+        }
+      ],
+      "target": "i7"
+    },
+    {
+      "topology": "cross",
+      "mode": "teams",
+      "turn": "n",
+      "identity": "n:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "h13",
+          "to": "h11"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "d3"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "h11",
+          "to": "h10"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "a10"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "kind": "move",
+          "from": "h10",
+          "to": "h9"
+        }
+      ],
+      "target": "h9"
+    },
+    {
+      "topology": "cross",
+      "mode": "teams",
+      "turn": "w",
+      "identity": "w:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "b8",
+          "to": "d8"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "d8",
+          "to": "e8"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "e1"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l6"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "j14"
+        },
+        {
+          "kind": "move",
+          "from": "e8",
+          "to": "f8"
+        }
+      ],
+      "target": "f8"
+    },
+    {
+      "topology": "ring",
+      "mode": "ffa",
+      "turn": "s",
+      "identity": "s:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "g2",
+          "to": "g4"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "g4",
+          "to": "g5"
+        }
+      ],
+      "target": "g5"
+    },
+    {
+      "topology": "ring",
+      "mode": "ffa",
+      "turn": "e",
+      "identity": "e:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "m7",
+          "to": "k7"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "k7",
+          "to": "j7"
+        }
+      ],
+      "target": "j7"
+    },
+    {
+      "topology": "ring",
+      "mode": "ffa",
+      "turn": "n",
+      "identity": "n:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "h13",
+          "to": "h11"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "d3"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "h11",
+          "to": "h10"
+        }
+      ],
+      "target": "h10"
+    },
+    {
+      "topology": "ring",
+      "mode": "ffa",
+      "turn": "w",
+      "identity": "w:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "b8",
+          "to": "d8"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "d8",
+          "to": "e8"
+        }
+      ],
+      "target": "e8"
+    },
+    {
+      "topology": "ring",
+      "mode": "teams",
+      "turn": "s",
+      "identity": "s:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "g2",
+          "to": "g4"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "g4",
+          "to": "g5"
+        }
+      ],
+      "target": "g5"
+    },
+    {
+      "topology": "ring",
+      "mode": "teams",
+      "turn": "e",
+      "identity": "e:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "m7",
+          "to": "k7"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "k7",
+          "to": "j7"
+        }
+      ],
+      "target": "j7"
+    },
+    {
+      "topology": "ring",
+      "mode": "teams",
+      "turn": "n",
+      "identity": "n:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "h13",
+          "to": "h11"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "d3"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "h11",
+          "to": "h10"
+        }
+      ],
+      "target": "h10"
+    },
+    {
+      "topology": "ring",
+      "mode": "teams",
+      "turn": "w",
+      "identity": "w:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "b8",
+          "to": "d8"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "d8",
+          "to": "e8"
+        }
+      ],
+      "target": "e8"
+    },
+    {
+      "topology": "archipelago",
+      "mode": "ffa",
+      "turn": "s",
+      "identity": "s:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "g2",
+          "to": "g4"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "g4",
+          "to": "g5"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "i12"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "a10"
+        },
+        {
+          "kind": "move",
+          "from": "g5",
+          "to": "g6"
+        }
+      ],
+      "target": "g6"
+    },
+    {
+      "topology": "archipelago",
+      "mode": "ffa",
+      "turn": "e",
+      "identity": "e:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "m7",
+          "to": "k7"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "k7",
+          "to": "j7"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "j14"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c9"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "e1"
+        },
+        {
+          "kind": "move",
+          "from": "j7",
+          "to": "i7"
+        }
+      ],
+      "target": "i7"
+    },
+    {
+      "topology": "archipelago",
+      "mode": "ffa",
+      "turn": "n",
+      "identity": "n:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "h13",
+          "to": "h11"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "d3"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "h11",
+          "to": "h10"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "a10"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "kind": "move",
+          "from": "h10",
+          "to": "h9"
+        }
+      ],
+      "target": "h9"
+    },
+    {
+      "topology": "archipelago",
+      "mode": "ffa",
+      "turn": "w",
+      "identity": "w:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "b8",
+          "to": "d8"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "d8",
+          "to": "e8"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "e1"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l6"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "j14"
+        },
+        {
+          "kind": "move",
+          "from": "e8",
+          "to": "f8"
+        }
+      ],
+      "target": "f8"
+    },
+    {
+      "topology": "archipelago",
+      "mode": "teams",
+      "turn": "s",
+      "identity": "s:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "g2",
+          "to": "g4"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "g4",
+          "to": "g5"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "i12"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "a10"
+        },
+        {
+          "kind": "move",
+          "from": "g5",
+          "to": "g6"
+        }
+      ],
+      "target": "g6"
+    },
+    {
+      "topology": "archipelago",
+      "mode": "teams",
+      "turn": "e",
+      "identity": "e:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "m7",
+          "to": "k7"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "k7",
+          "to": "j7"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "j14"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c9"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "e1"
+        },
+        {
+          "kind": "move",
+          "from": "j7",
+          "to": "i7"
+        }
+      ],
+      "target": "i7"
+    },
+    {
+      "topology": "archipelago",
+      "mode": "teams",
+      "turn": "n",
+      "identity": "n:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "h13",
+          "to": "h11"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "d3"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "h11",
+          "to": "h10"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "a10"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "kind": "move",
+          "from": "h10",
+          "to": "h9"
+        }
+      ],
+      "target": "h9"
+    },
+    {
+      "topology": "archipelago",
+      "mode": "teams",
+      "turn": "w",
+      "identity": "w:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "b8",
+          "to": "d8"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "d8",
+          "to": "e8"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "e1"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l6"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "j14"
+        },
+        {
+          "kind": "move",
+          "from": "e8",
+          "to": "f8"
+        }
+      ],
+      "target": "f8"
+    },
+    {
+      "topology": "fortified",
+      "mode": "ffa",
+      "turn": "s",
+      "identity": "s:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "g2",
+          "to": "g4"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l6"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "i12"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c9"
+        },
+        {
+          "kind": "move",
+          "from": "g4",
+          "to": "g5"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "j14"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "a10"
+        },
+        {
+          "kind": "move",
+          "from": "g5",
+          "to": "g6"
+        }
+      ],
+      "target": "g6"
+    },
+    {
+      "topology": "fortified",
+      "mode": "ffa",
+      "turn": "e",
+      "identity": "e:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "m7",
+          "to": "k7"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "i12"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c9"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "k7",
+          "to": "j7"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "j14"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "a10"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "e1"
+        },
+        {
+          "kind": "move",
+          "from": "j7",
+          "to": "i7"
+        }
+      ],
+      "target": "i7"
+    },
+    {
+      "topology": "fortified",
+      "mode": "ffa",
+      "turn": "n",
+      "identity": "n:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "h13",
+          "to": "h11"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c9"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l6"
+        },
+        {
+          "kind": "move",
+          "from": "h11",
+          "to": "h10"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "a10"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "e1"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "kind": "move",
+          "from": "h10",
+          "to": "h9"
+        }
+      ],
+      "target": "h9"
+    },
+    {
+      "topology": "fortified",
+      "mode": "ffa",
+      "turn": "w",
+      "identity": "w:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "b8",
+          "to": "d8"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l6"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "i12"
+        },
+        {
+          "kind": "move",
+          "from": "d8",
+          "to": "e8"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "e1"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "j14"
+        },
+        {
+          "kind": "move",
+          "from": "e8",
+          "to": "f8"
+        }
+      ],
+      "target": "f8"
+    },
+    {
+      "topology": "fortified",
+      "mode": "teams",
+      "turn": "s",
+      "identity": "s:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "g2",
+          "to": "g4"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l6"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "i12"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c9"
+        },
+        {
+          "kind": "move",
+          "from": "g4",
+          "to": "g5"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "j14"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "a10"
+        },
+        {
+          "kind": "move",
+          "from": "g5",
+          "to": "g6"
+        }
+      ],
+      "target": "g6"
+    },
+    {
+      "topology": "fortified",
+      "mode": "teams",
+      "turn": "e",
+      "identity": "e:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "m7",
+          "to": "k7"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "i12"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c9"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "k7",
+          "to": "j7"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "j14"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "a10"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "e1"
+        },
+        {
+          "kind": "move",
+          "from": "j7",
+          "to": "i7"
+        }
+      ],
+      "target": "i7"
+    },
+    {
+      "topology": "fortified",
+      "mode": "teams",
+      "turn": "n",
+      "identity": "n:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "h13",
+          "to": "h11"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c9"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l6"
+        },
+        {
+          "kind": "move",
+          "from": "h11",
+          "to": "h10"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "a10"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "e1"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "kind": "move",
+          "from": "h10",
+          "to": "h9"
+        }
+      ],
+      "target": "h9"
+    },
+    {
+      "topology": "fortified",
+      "mode": "teams",
+      "turn": "w",
+      "identity": "w:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "b8",
+          "to": "d8"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l6"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "i12"
+        },
+        {
+          "kind": "move",
+          "from": "d8",
+          "to": "e8"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "e1"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "j14"
+        },
+        {
+          "kind": "move",
+          "from": "e8",
+          "to": "f8"
+        }
+      ],
+      "target": "f8"
+    },
+    {
+      "topology": "expedition",
+      "mode": "ffa",
+      "turn": "s",
+      "identity": "s:w:f2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "g2",
+          "to": "g4"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "n4"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "k14"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "a11"
+        },
+        {
+          "kind": "move",
+          "from": "g4",
+          "to": "g5"
+        },
+        {
+          "kind": "move",
+          "from": "n9",
+          "to": "l8"
+        },
+        {
+          "kind": "move",
+          "from": "g14",
+          "to": "g12"
+        },
+        {
+          "kind": "move",
+          "from": "a6",
+          "to": "c7"
+        },
+        {
+          "kind": "move",
+          "from": "g5",
+          "to": "g6"
+        }
+      ],
+      "target": "g6"
+    },
+    {
+      "topology": "expedition",
+      "mode": "ffa",
+      "turn": "e",
+      "identity": "e:w:f2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "m7",
+          "to": "k7"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "k14"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "a11"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "d1"
+        },
+        {
+          "kind": "move",
+          "from": "k7",
+          "to": "j7"
+        },
+        {
+          "kind": "move",
+          "from": "f14",
+          "to": "g12"
+        },
+        {
+          "kind": "move",
+          "from": "a7",
+          "to": "c7"
+        },
+        {
+          "kind": "move",
+          "from": "i1",
+          "to": "j3"
+        },
+        {
+          "kind": "move",
+          "from": "j7",
+          "to": "i7"
+        }
+      ],
+      "target": "i7"
+    },
+    {
+      "topology": "expedition",
+      "mode": "ffa",
+      "turn": "n",
+      "identity": "n:w:f2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "h13",
+          "to": "h11"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "a11"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "d1"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "n4"
+        },
+        {
+          "kind": "move",
+          "from": "h11",
+          "to": "h10"
+        },
+        {
+          "kind": "move",
+          "from": "a6",
+          "to": "c7"
+        },
+        {
+          "kind": "move",
+          "from": "h1",
+          "to": "h3"
+        },
+        {
+          "kind": "move",
+          "from": "n9",
+          "to": "l8"
+        },
+        {
+          "kind": "move",
+          "from": "h10",
+          "to": "h9"
+        }
+      ],
+      "target": "h9"
+    },
+    {
+      "topology": "expedition",
+      "mode": "ffa",
+      "turn": "w",
+      "identity": "w:w:f2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "b8",
+          "to": "d8"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "d1"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "n4"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "k14"
+        },
+        {
+          "kind": "move",
+          "from": "d8",
+          "to": "e8"
+        },
+        {
+          "kind": "move",
+          "from": "i1",
+          "to": "j3"
+        },
+        {
+          "kind": "move",
+          "from": "n8",
+          "to": "l8"
+        },
+        {
+          "kind": "move",
+          "from": "f14",
+          "to": "g12"
+        },
+        {
+          "kind": "move",
+          "from": "e8",
+          "to": "f8"
+        }
+      ],
+      "target": "f8"
+    },
+    {
+      "topology": "expedition",
+      "mode": "teams",
+      "turn": "s",
+      "identity": "s:w:f2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "g2",
+          "to": "g4"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "n4"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "k14"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "a11"
+        },
+        {
+          "kind": "move",
+          "from": "g4",
+          "to": "g5"
+        },
+        {
+          "kind": "move",
+          "from": "n9",
+          "to": "l8"
+        },
+        {
+          "kind": "move",
+          "from": "g14",
+          "to": "g12"
+        },
+        {
+          "kind": "move",
+          "from": "a6",
+          "to": "c7"
+        },
+        {
+          "kind": "move",
+          "from": "g5",
+          "to": "g6"
+        }
+      ],
+      "target": "g6"
+    },
+    {
+      "topology": "expedition",
+      "mode": "teams",
+      "turn": "e",
+      "identity": "e:w:f2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "m7",
+          "to": "k7"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "k14"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "a11"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "d1"
+        },
+        {
+          "kind": "move",
+          "from": "k7",
+          "to": "j7"
+        },
+        {
+          "kind": "move",
+          "from": "f14",
+          "to": "g12"
+        },
+        {
+          "kind": "move",
+          "from": "a7",
+          "to": "c7"
+        },
+        {
+          "kind": "move",
+          "from": "i1",
+          "to": "j3"
+        },
+        {
+          "kind": "move",
+          "from": "j7",
+          "to": "i7"
+        }
+      ],
+      "target": "i7"
+    },
+    {
+      "topology": "expedition",
+      "mode": "teams",
+      "turn": "n",
+      "identity": "n:w:f2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "h13",
+          "to": "h11"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "a11"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "d1"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "n4"
+        },
+        {
+          "kind": "move",
+          "from": "h11",
+          "to": "h10"
+        },
+        {
+          "kind": "move",
+          "from": "a6",
+          "to": "c7"
+        },
+        {
+          "kind": "move",
+          "from": "h1",
+          "to": "h3"
+        },
+        {
+          "kind": "move",
+          "from": "n9",
+          "to": "l8"
+        },
+        {
+          "kind": "move",
+          "from": "h10",
+          "to": "h9"
+        }
+      ],
+      "target": "h9"
+    },
+    {
+      "topology": "expedition",
+      "mode": "teams",
+      "turn": "w",
+      "identity": "w:w:f2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "b8",
+          "to": "d8"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "d1"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "n4"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "k14"
+        },
+        {
+          "kind": "move",
+          "from": "d8",
+          "to": "e8"
+        },
+        {
+          "kind": "move",
+          "from": "i1",
+          "to": "j3"
+        },
+        {
+          "kind": "move",
+          "from": "n8",
+          "to": "l8"
+        },
+        {
+          "kind": "move",
+          "from": "f14",
+          "to": "g12"
+        },
+        {
+          "kind": "move",
+          "from": "e8",
+          "to": "f8"
+        }
+      ],
+      "target": "f8"
+    },
+    {
+      "topology": "island_deployment",
+      "mode": "ffa",
+      "turn": "s",
+      "identity": "s:w:b1",
+      "actions": [
+        {
+          "kind": "teleport",
+          "from": "b1",
+          "to": "e3"
+        },
+        {
+          "kind": "move",
+          "from": "n9",
+          "to": "l8"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "a6",
+          "to": "c7"
+        },
+        {
+          "kind": "move",
+          "from": "e3",
+          "to": "f5"
+        },
+        {
+          "kind": "move",
+          "from": "n10",
+          "to": "n11"
+        },
+        {
+          "kind": "move",
+          "from": "f14",
+          "to": "g12"
+        },
+        {
+          "kind": "move",
+          "from": "a5",
+          "to": "a6"
+        },
+        {
+          "kind": "move",
+          "from": "f5",
+          "to": "g7"
+        }
+      ],
+      "target": "g7"
+    },
+    {
+      "topology": "island_deployment",
+      "mode": "ffa",
+      "turn": "e",
+      "identity": "e:w:b1",
+      "actions": [
+        {
+          "kind": "teleport",
+          "from": "n2",
+          "to": "l5"
+        },
+        {
+          "kind": "move",
+          "from": "f14",
+          "to": "g12"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "i1",
+          "to": "j3"
+        },
+        {
+          "kind": "move",
+          "from": "l5",
+          "to": "j6"
+        },
+        {
+          "kind": "move",
+          "from": "e14",
+          "to": "f14"
+        },
+        {
+          "kind": "move",
+          "from": "a6",
+          "to": "c7"
+        },
+        {
+          "kind": "move",
+          "from": "j1",
+          "to": "k1"
+        },
+        {
+          "kind": "move",
+          "from": "j6",
+          "to": "h7"
+        }
+      ],
+      "target": "h7"
+    },
+    {
+      "topology": "island_deployment",
+      "mode": "ffa",
+      "turn": "n",
+      "identity": "n:w:b1",
+      "actions": [
+        {
+          "kind": "teleport",
+          "from": "m14",
+          "to": "j12"
+        },
+        {
+          "kind": "move",
+          "from": "a6",
+          "to": "c7"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "d3"
+        },
+        {
+          "kind": "move",
+          "from": "n9",
+          "to": "l8"
+        },
+        {
+          "kind": "move",
+          "from": "j12",
+          "to": "i10"
+        },
+        {
+          "kind": "move",
+          "from": "a5",
+          "to": "a6"
+        },
+        {
+          "kind": "move",
+          "from": "i1",
+          "to": "j3"
+        },
+        {
+          "kind": "move",
+          "from": "n10",
+          "to": "n11"
+        },
+        {
+          "kind": "move",
+          "from": "i10",
+          "to": "h8"
+        }
+      ],
+      "target": "h8"
+    },
+    {
+      "topology": "island_deployment",
+      "mode": "ffa",
+      "turn": "w",
+      "identity": "w:w:b1",
+      "actions": [
+        {
+          "kind": "teleport",
+          "from": "a13",
+          "to": "c10"
+        },
+        {
+          "kind": "move",
+          "from": "i1",
+          "to": "j3"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "f14",
+          "to": "g12"
+        },
+        {
+          "kind": "move",
+          "from": "c10",
+          "to": "e9"
+        },
+        {
+          "kind": "move",
+          "from": "j1",
+          "to": "k1"
+        },
+        {
+          "kind": "move",
+          "from": "n9",
+          "to": "l8"
+        },
+        {
+          "kind": "move",
+          "from": "e14",
+          "to": "f14"
+        },
+        {
+          "kind": "move",
+          "from": "e9",
+          "to": "g8"
+        }
+      ],
+      "target": "g8"
+    },
+    {
+      "topology": "island_deployment",
+      "mode": "teams",
+      "turn": "s",
+      "identity": "s:w:b1",
+      "actions": [
+        {
+          "kind": "teleport",
+          "from": "b1",
+          "to": "e3"
+        },
+        {
+          "kind": "move",
+          "from": "n9",
+          "to": "l8"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "a6",
+          "to": "c7"
+        },
+        {
+          "kind": "move",
+          "from": "e3",
+          "to": "f5"
+        },
+        {
+          "kind": "move",
+          "from": "n10",
+          "to": "n11"
+        },
+        {
+          "kind": "move",
+          "from": "f14",
+          "to": "g12"
+        },
+        {
+          "kind": "move",
+          "from": "a5",
+          "to": "a6"
+        },
+        {
+          "kind": "move",
+          "from": "f5",
+          "to": "g7"
+        }
+      ],
+      "target": "g7"
+    },
+    {
+      "topology": "island_deployment",
+      "mode": "teams",
+      "turn": "e",
+      "identity": "e:w:b1",
+      "actions": [
+        {
+          "kind": "teleport",
+          "from": "n2",
+          "to": "l5"
+        },
+        {
+          "kind": "move",
+          "from": "f14",
+          "to": "g12"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "i1",
+          "to": "j3"
+        },
+        {
+          "kind": "move",
+          "from": "l5",
+          "to": "j6"
+        },
+        {
+          "kind": "move",
+          "from": "e14",
+          "to": "f14"
+        },
+        {
+          "kind": "move",
+          "from": "a6",
+          "to": "c7"
+        },
+        {
+          "kind": "move",
+          "from": "j1",
+          "to": "k1"
+        },
+        {
+          "kind": "move",
+          "from": "j6",
+          "to": "h7"
+        }
+      ],
+      "target": "h7"
+    },
+    {
+      "topology": "island_deployment",
+      "mode": "teams",
+      "turn": "n",
+      "identity": "n:w:b1",
+      "actions": [
+        {
+          "kind": "teleport",
+          "from": "m14",
+          "to": "j12"
+        },
+        {
+          "kind": "move",
+          "from": "a6",
+          "to": "c7"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "d3"
+        },
+        {
+          "kind": "move",
+          "from": "n9",
+          "to": "l8"
+        },
+        {
+          "kind": "move",
+          "from": "j12",
+          "to": "i10"
+        },
+        {
+          "kind": "move",
+          "from": "a5",
+          "to": "a6"
+        },
+        {
+          "kind": "move",
+          "from": "i1",
+          "to": "j3"
+        },
+        {
+          "kind": "move",
+          "from": "n10",
+          "to": "n11"
+        },
+        {
+          "kind": "move",
+          "from": "i10",
+          "to": "h8"
+        }
+      ],
+      "target": "h8"
+    },
+    {
+      "topology": "island_deployment",
+      "mode": "teams",
+      "turn": "w",
+      "identity": "w:w:b1",
+      "actions": [
+        {
+          "kind": "teleport",
+          "from": "a13",
+          "to": "c10"
+        },
+        {
+          "kind": "move",
+          "from": "i1",
+          "to": "j3"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "f14",
+          "to": "g12"
+        },
+        {
+          "kind": "move",
+          "from": "c10",
+          "to": "e9"
+        },
+        {
+          "kind": "move",
+          "from": "j1",
+          "to": "k1"
+        },
+        {
+          "kind": "move",
+          "from": "n9",
+          "to": "l8"
+        },
+        {
+          "kind": "move",
+          "from": "e14",
+          "to": "f14"
+        },
+        {
+          "kind": "move",
+          "from": "e9",
+          "to": "g8"
+        }
+      ],
+      "target": "g8"
+    },
+    {
+      "topology": "archipelago_links",
+      "mode": "ffa",
+      "turn": "s",
+      "identity": "s:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "g2",
+          "to": "g4"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "g4",
+          "to": "g5"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "i12"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "a10"
+        },
+        {
+          "kind": "move",
+          "from": "g5",
+          "to": "g6"
+        }
+      ],
+      "target": "g6"
+    },
+    {
+      "topology": "archipelago_links",
+      "mode": "ffa",
+      "turn": "e",
+      "identity": "e:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "m7",
+          "to": "k7"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "k7",
+          "to": "j7"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "j14"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c9"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "e1"
+        },
+        {
+          "kind": "move",
+          "from": "j7",
+          "to": "i7"
+        }
+      ],
+      "target": "i7"
+    },
+    {
+      "topology": "archipelago_links",
+      "mode": "ffa",
+      "turn": "n",
+      "identity": "n:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "h13",
+          "to": "h11"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "d3"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "h11",
+          "to": "h10"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "a10"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "kind": "move",
+          "from": "h10",
+          "to": "h9"
+        }
+      ],
+      "target": "h9"
+    },
+    {
+      "topology": "archipelago_links",
+      "mode": "ffa",
+      "turn": "w",
+      "identity": "w:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "b8",
+          "to": "d8"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "d8",
+          "to": "e8"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "e1"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l6"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "j14"
+        },
+        {
+          "kind": "move",
+          "from": "e8",
+          "to": "f8"
+        }
+      ],
+      "target": "f8"
+    },
+    {
+      "topology": "archipelago_links",
+      "mode": "teams",
+      "turn": "s",
+      "identity": "s:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "g2",
+          "to": "g4"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "g4",
+          "to": "g5"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "i12"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "a10"
+        },
+        {
+          "kind": "move",
+          "from": "g5",
+          "to": "g6"
+        }
+      ],
+      "target": "g6"
+    },
+    {
+      "topology": "archipelago_links",
+      "mode": "teams",
+      "turn": "e",
+      "identity": "e:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "m7",
+          "to": "k7"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "k7",
+          "to": "j7"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "j14"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c9"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "e1"
+        },
+        {
+          "kind": "move",
+          "from": "j7",
+          "to": "i7"
+        }
+      ],
+      "target": "i7"
+    },
+    {
+      "topology": "archipelago_links",
+      "mode": "teams",
+      "turn": "n",
+      "identity": "n:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "h13",
+          "to": "h11"
+        },
+        {
+          "kind": "move",
+          "from": "a10",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "d3"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "h11",
+          "to": "h10"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "a10"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "kind": "move",
+          "from": "h10",
+          "to": "h9"
+        }
+      ],
+      "target": "h9"
+    },
+    {
+      "topology": "archipelago_links",
+      "mode": "teams",
+      "turn": "w",
+      "identity": "w:w:d2",
+      "actions": [
+        {
+          "kind": "move",
+          "from": "b8",
+          "to": "d8"
+        },
+        {
+          "kind": "move",
+          "from": "e1",
+          "to": "f3"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "j14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "d8",
+          "to": "e8"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "e1"
+        },
+        {
+          "kind": "move",
+          "from": "n5",
+          "to": "l6"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "j14"
+        },
+        {
+          "kind": "move",
+          "from": "e8",
+          "to": "f8"
+        }
+      ],
+      "target": "f8"
+    },
+    {
+      "topology": "island_deployment_v2",
+      "mode": "ffa",
+      "turn": "s",
+      "identity": "s:w:b1",
+      "actions": [
+        {
+          "kind": "teleport",
+          "from": "b1",
+          "to": "e3"
+        },
+        {
+          "kind": "move",
+          "from": "n9",
+          "to": "l8"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "a6",
+          "to": "c7"
+        },
+        {
+          "kind": "move",
+          "from": "e3",
+          "to": "f5"
+        },
+        {
+          "kind": "move",
+          "from": "n10",
+          "to": "n11"
+        },
+        {
+          "kind": "move",
+          "from": "f14",
+          "to": "g12"
+        },
+        {
+          "kind": "move",
+          "from": "a5",
+          "to": "a6"
+        },
+        {
+          "kind": "move",
+          "from": "f5",
+          "to": "g7"
+        }
+      ],
+      "target": "g7"
+    },
+    {
+      "topology": "island_deployment_v2",
+      "mode": "ffa",
+      "turn": "e",
+      "identity": "e:w:b1",
+      "actions": [
+        {
+          "kind": "teleport",
+          "from": "n2",
+          "to": "l5"
+        },
+        {
+          "kind": "move",
+          "from": "f14",
+          "to": "g12"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "i1",
+          "to": "j3"
+        },
+        {
+          "kind": "move",
+          "from": "l5",
+          "to": "j6"
+        },
+        {
+          "kind": "move",
+          "from": "e14",
+          "to": "f14"
+        },
+        {
+          "kind": "move",
+          "from": "a6",
+          "to": "c7"
+        },
+        {
+          "kind": "move",
+          "from": "j1",
+          "to": "k1"
+        },
+        {
+          "kind": "move",
+          "from": "j6",
+          "to": "h7"
+        }
+      ],
+      "target": "h7"
+    },
+    {
+      "topology": "island_deployment_v2",
+      "mode": "ffa",
+      "turn": "n",
+      "identity": "n:w:b1",
+      "actions": [
+        {
+          "kind": "teleport",
+          "from": "m14",
+          "to": "j12"
+        },
+        {
+          "kind": "move",
+          "from": "a6",
+          "to": "c7"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "d3"
+        },
+        {
+          "kind": "move",
+          "from": "n9",
+          "to": "l8"
+        },
+        {
+          "kind": "move",
+          "from": "j12",
+          "to": "i10"
+        },
+        {
+          "kind": "move",
+          "from": "a5",
+          "to": "a6"
+        },
+        {
+          "kind": "move",
+          "from": "i1",
+          "to": "j3"
+        },
+        {
+          "kind": "move",
+          "from": "n10",
+          "to": "n11"
+        },
+        {
+          "kind": "move",
+          "from": "i10",
+          "to": "h8"
+        }
+      ],
+      "target": "h8"
+    },
+    {
+      "topology": "island_deployment_v2",
+      "mode": "ffa",
+      "turn": "w",
+      "identity": "w:w:b1",
+      "actions": [
+        {
+          "kind": "teleport",
+          "from": "a13",
+          "to": "c10"
+        },
+        {
+          "kind": "move",
+          "from": "i1",
+          "to": "j3"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "f14",
+          "to": "g12"
+        },
+        {
+          "kind": "move",
+          "from": "c10",
+          "to": "e9"
+        },
+        {
+          "kind": "move",
+          "from": "j1",
+          "to": "k1"
+        },
+        {
+          "kind": "move",
+          "from": "n9",
+          "to": "l8"
+        },
+        {
+          "kind": "move",
+          "from": "e14",
+          "to": "f14"
+        },
+        {
+          "kind": "move",
+          "from": "e9",
+          "to": "g8"
+        }
+      ],
+      "target": "g8"
+    },
+    {
+      "topology": "island_deployment_v2",
+      "mode": "teams",
+      "turn": "s",
+      "identity": "s:w:b1",
+      "actions": [
+        {
+          "kind": "teleport",
+          "from": "b1",
+          "to": "e3"
+        },
+        {
+          "kind": "move",
+          "from": "n9",
+          "to": "l8"
+        },
+        {
+          "kind": "move",
+          "from": "k14",
+          "to": "k12"
+        },
+        {
+          "kind": "move",
+          "from": "a6",
+          "to": "c7"
+        },
+        {
+          "kind": "move",
+          "from": "e3",
+          "to": "f5"
+        },
+        {
+          "kind": "move",
+          "from": "n10",
+          "to": "n11"
+        },
+        {
+          "kind": "move",
+          "from": "f14",
+          "to": "g12"
+        },
+        {
+          "kind": "move",
+          "from": "a5",
+          "to": "a6"
+        },
+        {
+          "kind": "move",
+          "from": "f5",
+          "to": "g7"
+        }
+      ],
+      "target": "g7"
+    },
+    {
+      "topology": "island_deployment_v2",
+      "mode": "teams",
+      "turn": "e",
+      "identity": "e:w:b1",
+      "actions": [
+        {
+          "kind": "teleport",
+          "from": "n2",
+          "to": "l5"
+        },
+        {
+          "kind": "move",
+          "from": "f14",
+          "to": "g12"
+        },
+        {
+          "kind": "move",
+          "from": "a11",
+          "to": "c11"
+        },
+        {
+          "kind": "move",
+          "from": "i1",
+          "to": "j3"
+        },
+        {
+          "kind": "move",
+          "from": "l5",
+          "to": "j6"
+        },
+        {
+          "kind": "move",
+          "from": "e14",
+          "to": "f14"
+        },
+        {
+          "kind": "move",
+          "from": "a6",
+          "to": "c7"
+        },
+        {
+          "kind": "move",
+          "from": "j1",
+          "to": "k1"
+        },
+        {
+          "kind": "move",
+          "from": "j6",
+          "to": "h7"
+        }
+      ],
+      "target": "h7"
+    },
+    {
+      "topology": "island_deployment_v2",
+      "mode": "teams",
+      "turn": "n",
+      "identity": "n:w:b1",
+      "actions": [
+        {
+          "kind": "teleport",
+          "from": "m14",
+          "to": "j12"
+        },
+        {
+          "kind": "move",
+          "from": "a6",
+          "to": "c7"
+        },
+        {
+          "kind": "move",
+          "from": "d1",
+          "to": "d3"
+        },
+        {
+          "kind": "move",
+          "from": "n9",
+          "to": "l8"
+        },
+        {
+          "kind": "move",
+          "from": "j12",
+          "to": "i10"
+        },
+        {
+          "kind": "move",
+          "from": "a5",
+          "to": "a6"
+        },
+        {
+          "kind": "move",
+          "from": "i1",
+          "to": "j3"
+        },
+        {
+          "kind": "move",
+          "from": "n10",
+          "to": "n11"
+        },
+        {
+          "kind": "move",
+          "from": "i10",
+          "to": "h8"
+        }
+      ],
+      "target": "h8"
+    },
+    {
+      "topology": "island_deployment_v2",
+      "mode": "teams",
+      "turn": "w",
+      "identity": "w:w:b1",
+      "actions": [
+        {
+          "kind": "teleport",
+          "from": "a13",
+          "to": "c10"
+        },
+        {
+          "kind": "move",
+          "from": "i1",
+          "to": "j3"
+        },
+        {
+          "kind": "move",
+          "from": "n4",
+          "to": "l4"
+        },
+        {
+          "kind": "move",
+          "from": "f14",
+          "to": "g12"
+        },
+        {
+          "kind": "move",
+          "from": "c10",
+          "to": "e9"
+        },
+        {
+          "kind": "move",
+          "from": "j1",
+          "to": "k1"
+        },
+        {
+          "kind": "move",
+          "from": "n9",
+          "to": "l8"
+        },
+        {
+          "kind": "move",
+          "from": "e14",
+          "to": "f14"
+        },
+        {
+          "kind": "move",
+          "from": "e9",
+          "to": "g8"
+        }
+      ],
+      "target": "g8"
+    }
+  ]
+}

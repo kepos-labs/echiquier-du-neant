@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {simulateFour} from '../tools/four-playtest-lab.mjs';
+test('seeded map simulation reports censored runs deterministically',()=>{let a=simulateFour({topology:'obstacles',mode:'ffa',firstSeat:'s',seed:42,maxPly:8});let b=simulateFour({topology:'obstacles',mode:'ffa',firstSeat:'s',seed:42,maxPly:8});delete a.elapsedMs;delete b.elapsedMs;assert.deepEqual(a,b);assert.equal(a.censored,true);assert.equal(a.actions,8);assert.ok(a.legalMean>0);});

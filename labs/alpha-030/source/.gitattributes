@@ -1,0 +1,3 @@
+# Replay archives are verified by the SHA-256 of their exact stored bytes.
+qa/fixtures/engine-0145-audit020-round3.json -text
+qa/fixtures/engine-0146-audit020-round4.json -text

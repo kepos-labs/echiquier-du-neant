@@ -1,0 +1,7 @@
+import {SLICE} from './ultimate-vfx-c3.mjs?v=27.0';
+import {frozenAt} from './engine.mjs?v=22.0';
+import {heavyImmune,specialistImmune,immolationActive} from './terrain.mjs?v=22.0';
+const seats=['w','b'],kitSpell=Object.fromEntries(SLICE.signatures.map(s=>[s.kitId,s.spellId])),timer=x=>Number.isSafeInteger(x)&&x>=0?x:0;
+function own(o,k){const d=Object.getOwnPropertyDescriptor(o??{},k);if(d&&!Object.hasOwn(d,'value'))throw Error('opaque');return d?.value;}
+function observeDuel(g){const units=[];for(const [square,id] of Object.entries(g.ids)){const p=g.chess.get(square);if(!p)continue;const f=own(g.fx,id)??{},freeze=own(g.frozen,id)??{},frozenUntil=timer(own(freeze,'until')),captureUntil=timer(own(f,'silence')),crystalUntil=timer(own(f,'crystalUntil')),crystalOwner=own(f,'crystalOwner'),majorUntil=timer(own(f,'crystallizedUntil')),token=own(f,'token');units.push({id,square,regular:!token,prism:token==='prism',frozenUntil,frozenActive:frozenAt(g,square),captureUntil,captureActive:captureUntil>g.turns[p.color]&&!heavyImmune(g,p)&&!specialistImmune(g,square,p)&&!immolationActive(g,square,p),crystalUntil,crystalOwner:seats.includes(crystalOwner)?crystalOwner:null,majorUntil});}const camps=seats.map(seat=>{const sp=kitSpell[g.frames[seat]];return {seat,turn:g.turns[seat],remaining:sp?g.slots[seat][sp].remaining:0,shards:timer(g.team[seat].shards)}});return {units,camps};}
+export const DUEL_SLICE={...SLICE,observeDuel};

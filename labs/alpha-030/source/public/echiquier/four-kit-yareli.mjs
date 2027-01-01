@@ -1,0 +1,14 @@
+import {cageAllows} from './four-kit-khora.mjs?v=25.0';
+const spell=(id,name,uses,cd,unlock,desc)=>({id,name,uses,cd,unlock,desc});
+export const merulina=p=>p?.logical==='merulina'&&p.type==='q'&&p.seat!==null;
+const own=(s,p,ctx)=>p?.seat===s&&p.type!=='k'&&!ctx.isInvocation(p);
+const hostile=(g,s,p,ctx)=>p&&p.type!=='k'&&!ctx.isInvocation(p)&&ctx.enemy(g,s,p.seat);
+const inRange=(g,s,t,ctx,allowFallback)=>Object.entries(g.board).some(([a,p])=>own(s,p,ctx)&&(merulina(p)||allowFallback&&g.merulinaDissipated[s])&&ctx.terrainRange(g,a,t,3));
+export const snaresTargets=(g,s,ctx)=>Object.keys(g.board).filter(t=>hostile(g,s,g.board[t],ctx)&&inRange(g,s,t,ctx,true)&&(ctx.hasProtection(g,g.board[t],t)||!ctx.blocksImmobilization(g,g.board[t],s)));
+export const bladesTargets=(g,s,ctx)=>Object.keys(g.board).filter(t=>own(s,g.board[t],ctx)&&(merulina(g.board[t])||g.merulinaDissipated[s]&&g.board[t].type!=='q'));
+export function tideTarget(g,s,ctx,t){if(!ctx.available(g,t,s)||!inRange(g,s,t,ctx,false)||ctx.KING.some(([x,y])=>g.board[ctx.offset(t,x,y)]?.type==='k'))return null;
+ const [fx,fy]=ctx.FORWARD[s],[rx,ry]=ctx.RIGHT[s];const dirs=[[fx,fy],[-fx,-fy],[rx,ry],[-rx,-ry],[fx+rx,fy+ry],[fx-rx,fy-ry],[-fx+rx,-fy+ry],[-fx-rx,-fy-ry]];
+ return dirs.map(([x,y])=>ctx.offset(t,x,y)).find(a=>{const p=g.board[a];return hostile(g,s,p,ctx)&&!ctx.inRift(g,p)&&ctx.forceAllowed(g,p)&&ctx.available(g,t,p.seat)&&ctx.pawnLanding(p,t)&&cageAllows(g,p,a,t,ctx,false)})??null;
+}
+const cast=(id,operation,targets)=>({operations:[operation],generate(g,s,ctx){return targets(g,s,ctx).map(t=>({intent:{kind:'spell',spellId:id,from:t,to:t},operation}))}});
+export const YARELI_FOUR_KIT={meta:{name:'Yareli',passive:'Monture aquatique : Méruline remplace la Tour latérale gauche, portée 3 orthogonale et diagonale, ignore la glace. Première tentative de capture classique : devient Cavalier sur sa case.',spells:[spell('seasnares','Pièges marins',3,3,2,'Retire les protections et immobilise un hostile non royal à portée terrain 3 de Méruline, ou d’un allié non royal après dissipation.'),spell('aquablades','Aqualames',2,4,5,'Cible Méruline, ou un allié non royal hors Dame après dissipation. Aura jusqu’au prochain début de ton tour : chaque hostile non royal arrivant orthogonalement voisin lors de son tour reçoit Capture interdite au prochain tour personnel.'),spell('riptide','Courant de marée',1,0,12,'Case libre à portée terrain 3 de Méruline, sans Roi dans les huit voisines. Attire le premier hostile admissible, priorité locale avant/arrière/droite/gauche puis diagonales, et l’immobilise à son prochain tour.') ]},features:['timed-status','yareli-system'],casts:{seasnares:cast('seasnares','yareliSnares',snaresTargets),aquablades:cast('aquablades','yareliBlades',bladesTargets),riptide:cast('riptide','yareliTide',(g,s,ctx)=>ctx.squares.filter(t=>tideTarget(g,s,ctx,t)))}};

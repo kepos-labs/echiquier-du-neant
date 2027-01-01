@@ -1,0 +1,48 @@
+.account-home{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.7rem;padding:.7rem;border-top:1px solid #67604b;margin-top:.7rem}
+.account-home p,.account-note{margin:.25rem 0;color:var(--dim);font-size:.87rem;line-height:1.55}
+.account-journey{min-width:0;overflow-wrap:anywhere}
+#accountContent{display:grid;gap:.85rem;min-width:0}
+#accountStatus,#accountNotice{margin:.55rem 0}
+#accountNotice:not([hidden]){color:#ffc1a8;padding:.65rem;background:#3a261c;border:1px solid #b46c50;border-radius:.5rem}
+.account-card{border:1px solid #555642;border-radius:10px;padding:.9rem;min-width:0;background:#22271e}
+.account-card h3,.account-card h4{margin:.2rem 0 .65rem}
+.account-card p{margin:.35rem 0;line-height:1.45}
+.account-actions,.account-grid{display:flex;flex-wrap:wrap;gap:.65rem;align-items:end}
+.account-grid>*{min-width:0;flex:1 1 11rem}
+.account-journey button,.account-home button,.account-field input,.account-field select{min-height:44px;font:inherit}
+.account-actions button,.account-home button{flex:1 1 10rem}
+.account-field{display:grid;gap:.3rem;min-width:0;color:var(--dim)}
+.account-field input,.account-field select{width:100%;min-width:0;border:1px solid #777052;border-radius:.45rem;background:#1a2017;color:var(--ink);padding:.55rem}
+.account-form{display:grid;gap:.7rem;max-width:38rem}
+.account-form .account-field{width:100%}
+.account-journey button:focus-visible,.account-journey input:focus-visible,.account-journey select:focus-visible,.account-home button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.account-recovery{border-color:var(--gold)}
+.account-secret{display:block;user-select:all;overflow-wrap:anywhere;color:var(--gold);padding:.75rem;background:#171b15;font-family:var(--mono)}
+.account-recovery button{margin:.5rem .3rem 0 0}
+.account-device{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;border-top:1px solid #555642;padding:.5rem 0}
+.account-balance{padding:1rem;background:#1b2019;border:1px solid #67604b;border-radius:10px}
+.account-balance strong{color:var(--gold);font:700 1.6rem/1.3 var(--mono)}
+.account-progression{display:grid;gap:.75rem}
+.account-board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:min(100%,36rem);aspect-ratio:1;margin:1rem auto;gap:0;border:2px solid #93825c;min-width:0}
+.account-board .account-square{position:relative;display:grid;place-items:center;min-height:0;min-width:0;aspect-ratio:1;width:100%;height:auto;line-height:1;font-size:clamp(1.05rem,5vw,2.4rem);padding:0;border:0;border-radius:0;color:#171c19;background:#d6ccb1;box-sizing:border-box}
+.account-board .account-square.dark{background:#646e56}
+.account-board .account-square .piece{position:absolute;inset:8%;font-size:inherit;display:grid;place-items:center}
+.account-board .account-square .piece img{max-width:100%;max-height:100%;pointer-events:none}
+.account-board .account-square.account-source{box-shadow:inset 0 0 0 2px #37cada}
+.account-board .account-square.account-target::after{content:'';position:absolute;inset:25%;border:2px solid #c8933c;border-radius:50%;pointer-events:none}
+.account-board .account-square.account-selected{outline:3px solid #e8c67b;outline-offset:-3px}
+.account-board .account-square.account-last{background-image:linear-gradient(#e9bc6c55,#e9bc6c55)}
+.account-board .account-square:focus-visible{outline:3px solid #f4cf67;outline-offset:-3px;z-index:1}
+.account-effect{position:absolute;right:2px;bottom:2px;font-size:clamp(.65rem,2.5vw,.9rem);background:#191d17d9;color:#fff4d8;border-radius:.2rem;padding:1px;z-index:2}
+.account-rank,.account-file{position:absolute;font:bold .57rem/1 var(--mono);pointer-events:none}
+.account-rank{left:2px;top:2px}.account-file{right:2px;bottom:2px}
+.account-action{margin:.9rem 0}
+.account-match>.account-grid{margin:.8rem 0}
+.account-danger{border-color:#a9674d}
+@media(max-width:600px){.account-grid>*{flex-basis:100%}.account-actions button,.account-home button{flex-basis:100%}.account-home{padding:.5rem}.account-card{padding:.65rem}.account-board{width:100%}}
+@media(forced-colors:active){.account-board .account-square{border:1px solid CanvasText}.account-board .account-square.account-source,.account-board .account-square.account-selected,.account-board .account-square:focus-visible{outline:2px solid Highlight;outline-offset:-2px}.account-board .account-square.account-target::after{border-color:Highlight}}
+.privacy-notice{max-width:48rem;margin:1.5rem auto;min-width:0;overflow-wrap:anywhere;line-height:1.6}
+.privacy-notice h1{margin:.4rem 0 .65rem}
+.privacy-notice h2{color:var(--gold);font-size:1.1rem;margin:0 0 .5rem}
+.privacy-notice .account-card{margin:.8rem 0}
+.privacy-notice a:focus-visible,#accountPrivacyLink:focus-visible,#gamePrivacyLink:focus-visible{outline:2px solid var(--gold);outline-offset:3px}

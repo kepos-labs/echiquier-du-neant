@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createVisualRegistry} from '../public/echiquier/ultimate-vfx-registry.mjs';
+import {createUltimateBatchMotion} from '../public/echiquier/ultimate-vfx-batch-motion.mjs';
+const a={kitId:'harrow',spellId:'pact',stages:['cast','expiry'],limits:{status:1},values:{status:['noCapture']},appearance:{color:'#bb9977',motif:'pact',duration:400}},b={kitId:'nezha',spellId:'halo',stages:['cast','trigger'],limits:{guard:1},values:{guard:['absorb']},appearance:{color:'#aabbcc',motif:'halo',duration:450}};
+const slice={id:'mixedFixture',kitIds:['harrow','nezha'],signatures:[a,b],observeDuel:()=>null,deriveDuel:()=>[],deriveFour:()=>[]};
+const registry=createVisualRegistry([slice]);
+test('D mixed causes on one real final cell retain both source signatures, one grouped decoration, no second transform',()=>{
+ const animations=[],win={matchMedia:()=>({matches:false,addEventListener(){},removeEventListener(){}}),addEventListener(){},removeEventListener(){}},doc={defaultView:win,createElement:()=>element(),addEventListener(){},removeEventListener(){}};
+ function element(){return {ownerDocument:doc,isConnected:true,dataset:{},style:{},children:[],textContent:'',getBoundingClientRect:()=>({left:0,top:0,width:40,height:40}),classList:{add(){},remove(){}},setAttribute(){},append(e){this.children.push(e);e.parentElement=this},remove(){if(this.parentElement)this.parentElement.children=this.parentElement.children.filter(x=>x!==this)},animate(frames,opts){let finish;const x={target:this,frames,opts,finished:new Promise(r=>finish=r),cancel(){this.canceled=true;finish()}};animations.push(x);return x;}}}
+ const board=element(),cell=element(),square=element(),piece=element();board.append(cell);cell.append(square);square.append(piece);piece.dataset.vfxPieceId='p';
+ const ctl=createUltimateBatchMotion(board,{getSquare:s=>s==='a1'?square:null,getPiece:b=>b.children[0],signatures:registry.signatures}),batch=[{seat:'w',spellId:'pact',stage:'expiry',effects:[{kind:'status',id:'p',square:'a1',status:'noCapture',source:'w',change:'grant'}]},{seat:'b',spellId:'halo',stage:'trigger',effects:[{kind:'guard',id:'p',square:'a1',guard:'absorb',source:'b',change:'grant'}]}];
+ assert.ok(ctl.playBatch(batch));assert.equal(cell.children.length,2);const mark=cell.children.at(-1);assert.equal(mark.dataset.ultimateBatchSpells,'pact halo');assert.equal(mark.dataset.ultimateBatchSources,'w b');assert.equal(mark.dataset.ultimateBatchStages,'expiry trigger');assert.deepEqual(mark.children.map(x=>[x.dataset.ultimateSpell,x.dataset.vfxSourceSeat,x.dataset.vfxStage,x.style.color]),[['pact','w','expiry','#bb9977'],['halo','b','trigger','#aabbcc']]);assert.equal(animations.length,1);assert.notEqual(animations[0].target,piece);ctl.cancel();assert.equal(cell.children.length,1);
+});

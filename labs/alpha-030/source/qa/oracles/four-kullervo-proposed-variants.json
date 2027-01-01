@@ -1,0 +1,1286 @@
+{
+  "schema": 1,
+  "sourceSha": "b51c07ad0ae331a4cff9bfb8e42df0eb9e4621137699cd72853473af73d75ab5",
+  "registrySha": "0a5019aa539219f986cef9fd0236fa0ce35e847eb8f8658e491c74ef7fb69f60",
+  "search": [
+    {
+      "maps": [
+        "obstacles",
+        "cross",
+        "ring",
+        "archipelago",
+        "fortified",
+        "archipelago_links"
+      ],
+      "attempts": 196,
+      "total": 232,
+      "best": {
+        "plan": {
+          "c3": "d2",
+          "f3": "k2",
+          "a2": "e3",
+          "h2": "j3"
+        },
+        "cost": 10
+      }
+    },
+    {
+      "maps": [
+        "expedition"
+      ],
+      "attempts": 6,
+      "total": 79,
+      "best": {
+        "plan": {
+          "c3": "e2",
+          "f3": "f2",
+          "d2": "d3",
+          "e2": "g3"
+        },
+        "cost": 8
+      }
+    },
+    {
+      "maps": [
+        "island_deployment"
+      ],
+      "attempts": 10,
+      "total": 172,
+      "best": {
+        "plan": {
+          "c3": "d2",
+          "f3": "e2",
+          "b2": "d3",
+          "c2": "f3"
+        },
+        "cost": 6
+      }
+    }
+  ],
+  "rows": [
+    {
+      "topology": "obstacles",
+      "sourceCapture": {
+        "mode": "ffa",
+        "firstSeat": "s",
+        "intent": {
+          "kind": "move",
+          "from": "f3",
+          "to": "l9"
+        }
+      },
+      "plan": {
+        "c3": "d2",
+        "f3": "k2",
+        "a2": "e3",
+        "h2": "j3"
+      },
+      "cost": 10,
+      "sourceSha": "b51c07ad0ae331a4cff9bfb8e42df0eb9e4621137699cd72853473af73d75ab5",
+      "sourceAuditSha": "6550cbf14f98cb12c344b745d7a3b9b0212cb902da26444da1db7fd39a626889",
+      "units": [
+        [
+          "w:a1",
+          "r",
+          "d1",
+          0,
+          "main"
+        ],
+        [
+          "w:a2",
+          "p",
+          "e3",
+          1,
+          "main"
+        ],
+        [
+          "w:b1",
+          "n",
+          "e1",
+          0,
+          "main"
+        ],
+        [
+          "w:b2",
+          "p",
+          "e2",
+          0,
+          "main"
+        ],
+        [
+          "w:c1",
+          "b",
+          "f1",
+          0,
+          "main"
+        ],
+        [
+          "w:c2",
+          "p",
+          "f2",
+          0,
+          "main"
+        ],
+        [
+          "w:c3",
+          "b",
+          "d2",
+          0,
+          "main"
+        ],
+        [
+          "w:d1",
+          "n",
+          "g1",
+          0,
+          "main"
+        ],
+        [
+          "w:d2",
+          "p",
+          "g2",
+          0,
+          "main"
+        ],
+        [
+          "w:e1",
+          "k",
+          "h1",
+          0,
+          "main"
+        ],
+        [
+          "w:e2",
+          "p",
+          "h2",
+          0,
+          "main"
+        ],
+        [
+          "w:f1",
+          "b",
+          "i1",
+          0,
+          "main"
+        ],
+        [
+          "w:f2",
+          "p",
+          "i2",
+          0,
+          "main"
+        ],
+        [
+          "w:f3",
+          "b",
+          "k2",
+          0,
+          "main"
+        ],
+        [
+          "w:g1",
+          "n",
+          "j1",
+          0,
+          "main"
+        ],
+        [
+          "w:g2",
+          "p",
+          "j2",
+          0,
+          "main"
+        ],
+        [
+          "w:h1",
+          "r",
+          "k1",
+          0,
+          "main"
+        ],
+        [
+          "w:h2",
+          "p",
+          "j3",
+          1,
+          "main"
+        ]
+      ],
+      "starts": 16,
+      "firstActions": 512,
+      "actualSteps": 64,
+      "verdict": "PROPOSED_VARIANT_HOLD_PENDING_REVIEW"
+    },
+    {
+      "topology": "cross",
+      "sourceCapture": {
+        "mode": "ffa",
+        "firstSeat": "s",
+        "intent": {
+          "kind": "move",
+          "from": "f3",
+          "to": "l9"
+        }
+      },
+      "plan": {
+        "c3": "d2",
+        "f3": "k2",
+        "a2": "e3",
+        "h2": "j3"
+      },
+      "cost": 10,
+      "sourceSha": "b51c07ad0ae331a4cff9bfb8e42df0eb9e4621137699cd72853473af73d75ab5",
+      "sourceAuditSha": "707fa78936881fe94f6e186a82841d93ce4cf180722a6559b3dbf1b8541793dd",
+      "units": [
+        [
+          "w:a1",
+          "r",
+          "d1",
+          0,
+          "main"
+        ],
+        [
+          "w:a2",
+          "p",
+          "e3",
+          1,
+          "main"
+        ],
+        [
+          "w:b1",
+          "n",
+          "e1",
+          0,
+          "main"
+        ],
+        [
+          "w:b2",
+          "p",
+          "e2",
+          0,
+          "main"
+        ],
+        [
+          "w:c1",
+          "b",
+          "f1",
+          0,
+          "main"
+        ],
+        [
+          "w:c2",
+          "p",
+          "f2",
+          0,
+          "main"
+        ],
+        [
+          "w:c3",
+          "b",
+          "d2",
+          0,
+          "main"
+        ],
+        [
+          "w:d1",
+          "n",
+          "g1",
+          0,
+          "main"
+        ],
+        [
+          "w:d2",
+          "p",
+          "g2",
+          0,
+          "main"
+        ],
+        [
+          "w:e1",
+          "k",
+          "h1",
+          0,
+          "main"
+        ],
+        [
+          "w:e2",
+          "p",
+          "h2",
+          0,
+          "main"
+        ],
+        [
+          "w:f1",
+          "b",
+          "i1",
+          0,
+          "main"
+        ],
+        [
+          "w:f2",
+          "p",
+          "i2",
+          0,
+          "main"
+        ],
+        [
+          "w:f3",
+          "b",
+          "k2",
+          0,
+          "main"
+        ],
+        [
+          "w:g1",
+          "n",
+          "j1",
+          0,
+          "main"
+        ],
+        [
+          "w:g2",
+          "p",
+          "j2",
+          0,
+          "main"
+        ],
+        [
+          "w:h1",
+          "r",
+          "k1",
+          0,
+          "main"
+        ],
+        [
+          "w:h2",
+          "p",
+          "j3",
+          1,
+          "main"
+        ]
+      ],
+      "starts": 16,
+      "firstActions": 396,
+      "actualSteps": 64,
+      "verdict": "PROPOSED_VARIANT_HOLD_PENDING_REVIEW"
+    },
+    {
+      "topology": "ring",
+      "sourceCapture": {
+        "mode": "ffa",
+        "firstSeat": "s",
+        "intent": {
+          "kind": "move",
+          "from": "f3",
+          "to": "c6"
+        }
+      },
+      "plan": {
+        "c3": "d2",
+        "f3": "k2",
+        "a2": "e3",
+        "h2": "j3"
+      },
+      "cost": 10,
+      "sourceSha": "b51c07ad0ae331a4cff9bfb8e42df0eb9e4621137699cd72853473af73d75ab5",
+      "sourceAuditSha": "1c5735052b3403426d1a54a886945b4f6b685b6b9598e240100d3190e4f5bcb4",
+      "units": [
+        [
+          "w:a1",
+          "r",
+          "d1",
+          0,
+          "main"
+        ],
+        [
+          "w:a2",
+          "p",
+          "e3",
+          1,
+          "main"
+        ],
+        [
+          "w:b1",
+          "n",
+          "e1",
+          0,
+          "main"
+        ],
+        [
+          "w:b2",
+          "p",
+          "e2",
+          0,
+          "main"
+        ],
+        [
+          "w:c1",
+          "b",
+          "f1",
+          0,
+          "main"
+        ],
+        [
+          "w:c2",
+          "p",
+          "f2",
+          0,
+          "main"
+        ],
+        [
+          "w:c3",
+          "b",
+          "d2",
+          0,
+          "main"
+        ],
+        [
+          "w:d1",
+          "n",
+          "g1",
+          0,
+          "main"
+        ],
+        [
+          "w:d2",
+          "p",
+          "g2",
+          0,
+          "main"
+        ],
+        [
+          "w:e1",
+          "k",
+          "h1",
+          0,
+          "main"
+        ],
+        [
+          "w:e2",
+          "p",
+          "h2",
+          0,
+          "main"
+        ],
+        [
+          "w:f1",
+          "b",
+          "i1",
+          0,
+          "main"
+        ],
+        [
+          "w:f2",
+          "p",
+          "i2",
+          0,
+          "main"
+        ],
+        [
+          "w:f3",
+          "b",
+          "k2",
+          0,
+          "main"
+        ],
+        [
+          "w:g1",
+          "n",
+          "j1",
+          0,
+          "main"
+        ],
+        [
+          "w:g2",
+          "p",
+          "j2",
+          0,
+          "main"
+        ],
+        [
+          "w:h1",
+          "r",
+          "k1",
+          0,
+          "main"
+        ],
+        [
+          "w:h2",
+          "p",
+          "j3",
+          1,
+          "main"
+        ]
+      ],
+      "starts": 16,
+      "firstActions": 396,
+      "actualSteps": 64,
+      "verdict": "PROPOSED_VARIANT_HOLD_PENDING_REVIEW"
+    },
+    {
+      "topology": "archipelago",
+      "sourceCapture": {
+        "mode": "ffa",
+        "firstSeat": "s",
+        "intent": {
+          "kind": "move",
+          "from": "f3",
+          "to": "l9"
+        }
+      },
+      "plan": {
+        "c3": "d2",
+        "f3": "k2",
+        "a2": "e3",
+        "h2": "j3"
+      },
+      "cost": 10,
+      "sourceSha": "b51c07ad0ae331a4cff9bfb8e42df0eb9e4621137699cd72853473af73d75ab5",
+      "sourceAuditSha": "4ec0c12031079b4ac2df301e5dab1a09fa9b0aad38b581819ed88b352625a84d",
+      "units": [
+        [
+          "w:a1",
+          "r",
+          "d1",
+          0,
+          "main"
+        ],
+        [
+          "w:a2",
+          "p",
+          "e3",
+          1,
+          "main"
+        ],
+        [
+          "w:b1",
+          "n",
+          "e1",
+          0,
+          "main"
+        ],
+        [
+          "w:b2",
+          "p",
+          "e2",
+          0,
+          "main"
+        ],
+        [
+          "w:c1",
+          "b",
+          "f1",
+          0,
+          "main"
+        ],
+        [
+          "w:c2",
+          "p",
+          "f2",
+          0,
+          "main"
+        ],
+        [
+          "w:c3",
+          "b",
+          "d2",
+          0,
+          "main"
+        ],
+        [
+          "w:d1",
+          "n",
+          "g1",
+          0,
+          "main"
+        ],
+        [
+          "w:d2",
+          "p",
+          "g2",
+          0,
+          "main"
+        ],
+        [
+          "w:e1",
+          "k",
+          "h1",
+          0,
+          "main"
+        ],
+        [
+          "w:e2",
+          "p",
+          "h2",
+          0,
+          "main"
+        ],
+        [
+          "w:f1",
+          "b",
+          "i1",
+          0,
+          "main"
+        ],
+        [
+          "w:f2",
+          "p",
+          "i2",
+          0,
+          "main"
+        ],
+        [
+          "w:f3",
+          "b",
+          "k2",
+          0,
+          "main"
+        ],
+        [
+          "w:g1",
+          "n",
+          "j1",
+          0,
+          "main"
+        ],
+        [
+          "w:g2",
+          "p",
+          "j2",
+          0,
+          "main"
+        ],
+        [
+          "w:h1",
+          "r",
+          "k1",
+          0,
+          "main"
+        ],
+        [
+          "w:h2",
+          "p",
+          "j3",
+          1,
+          "main"
+        ]
+      ],
+      "starts": 16,
+      "firstActions": 416,
+      "actualSteps": 64,
+      "verdict": "PROPOSED_VARIANT_HOLD_PENDING_REVIEW"
+    },
+    {
+      "topology": "fortified",
+      "sourceCapture": {
+        "mode": "ffa",
+        "firstSeat": "s",
+        "intent": {
+          "kind": "move",
+          "from": "f3",
+          "to": "l9"
+        }
+      },
+      "plan": {
+        "c3": "d2",
+        "f3": "k2",
+        "a2": "e3",
+        "h2": "j3"
+      },
+      "cost": 10,
+      "sourceSha": "b51c07ad0ae331a4cff9bfb8e42df0eb9e4621137699cd72853473af73d75ab5",
+      "sourceAuditSha": "e7ecf323d36131b05cdf88726e6851d04071ec35230af434ce407bf63a0eb439",
+      "units": [
+        [
+          "w:a1",
+          "r",
+          "d1",
+          0,
+          "main"
+        ],
+        [
+          "w:a2",
+          "p",
+          "e3",
+          1,
+          "main"
+        ],
+        [
+          "w:b1",
+          "n",
+          "e1",
+          0,
+          "main"
+        ],
+        [
+          "w:b2",
+          "p",
+          "e2",
+          0,
+          "main"
+        ],
+        [
+          "w:c1",
+          "b",
+          "f1",
+          0,
+          "main"
+        ],
+        [
+          "w:c2",
+          "p",
+          "f2",
+          0,
+          "main"
+        ],
+        [
+          "w:c3",
+          "b",
+          "d2",
+          0,
+          "main"
+        ],
+        [
+          "w:d1",
+          "n",
+          "g1",
+          0,
+          "main"
+        ],
+        [
+          "w:d2",
+          "p",
+          "g2",
+          0,
+          "main"
+        ],
+        [
+          "w:e1",
+          "k",
+          "h1",
+          0,
+          "main"
+        ],
+        [
+          "w:e2",
+          "p",
+          "h2",
+          0,
+          "main"
+        ],
+        [
+          "w:f1",
+          "b",
+          "i1",
+          0,
+          "main"
+        ],
+        [
+          "w:f2",
+          "p",
+          "i2",
+          0,
+          "main"
+        ],
+        [
+          "w:f3",
+          "b",
+          "k2",
+          0,
+          "main"
+        ],
+        [
+          "w:g1",
+          "n",
+          "j1",
+          0,
+          "main"
+        ],
+        [
+          "w:g2",
+          "p",
+          "j2",
+          0,
+          "main"
+        ],
+        [
+          "w:h1",
+          "r",
+          "k1",
+          0,
+          "main"
+        ],
+        [
+          "w:h2",
+          "p",
+          "j3",
+          1,
+          "main"
+        ]
+      ],
+      "starts": 16,
+      "firstActions": 460,
+      "actualSteps": 64,
+      "verdict": "PROPOSED_VARIANT_HOLD_PENDING_REVIEW"
+    },
+    {
+      "topology": "expedition",
+      "sourceCapture": {
+        "mode": "ffa",
+        "firstSeat": "s",
+        "intent": {
+          "kind": "move",
+          "from": "d3",
+          "to": "a6"
+        }
+      },
+      "plan": {
+        "c3": "e2",
+        "f3": "f2",
+        "d2": "d3",
+        "e2": "g3"
+      },
+      "cost": 8,
+      "sourceSha": "b51c07ad0ae331a4cff9bfb8e42df0eb9e4621137699cd72853473af73d75ab5",
+      "sourceAuditSha": "239cea06d324038a79cdead7a385bb267795fe60a6e90ae21f82dcab4e697f80",
+      "units": [
+        [
+          "w:a1",
+          "r",
+          "d4",
+          1,
+          "detachment"
+        ],
+        [
+          "w:a2",
+          "p",
+          "d5",
+          1,
+          "detachment"
+        ],
+        [
+          "w:b1",
+          "n",
+          "f4",
+          1,
+          "detachment"
+        ],
+        [
+          "w:b2",
+          "p",
+          "e5",
+          1,
+          "detachment"
+        ],
+        [
+          "w:c1",
+          "b",
+          "e4",
+          1,
+          "detachment"
+        ],
+        [
+          "w:c2",
+          "p",
+          "f5",
+          1,
+          "detachment"
+        ],
+        [
+          "w:c3",
+          "b",
+          "e2",
+          1,
+          "main"
+        ],
+        [
+          "w:d1",
+          "n",
+          "e1",
+          1,
+          "main"
+        ],
+        [
+          "w:d2",
+          "p",
+          "d3",
+          1,
+          "main"
+        ],
+        [
+          "w:e1",
+          "k",
+          "g1",
+          1,
+          "main"
+        ],
+        [
+          "w:e2",
+          "p",
+          "g3",
+          1,
+          "main"
+        ],
+        [
+          "w:f1",
+          "b",
+          "f1",
+          1,
+          "main"
+        ],
+        [
+          "w:f2",
+          "p",
+          "g2",
+          0,
+          "main"
+        ],
+        [
+          "w:f3",
+          "b",
+          "f2",
+          1,
+          "main"
+        ],
+        [
+          "w:g1",
+          "n",
+          "i1",
+          1,
+          "main"
+        ],
+        [
+          "w:g2",
+          "p",
+          "h2",
+          0,
+          "main"
+        ],
+        [
+          "w:h1",
+          "r",
+          "h1",
+          1,
+          "main"
+        ],
+        [
+          "w:h2",
+          "p",
+          "i2",
+          0,
+          "main"
+        ]
+      ],
+      "starts": 16,
+      "firstActions": 584,
+      "actualSteps": 64,
+      "verdict": "PROPOSED_VARIANT_HOLD_PENDING_REVIEW"
+    },
+    {
+      "topology": "island_deployment",
+      "sourceCapture": {
+        "mode": "ffa",
+        "firstSeat": "s",
+        "intent": {
+          "kind": "move",
+          "from": "d3",
+          "to": "b5"
+        }
+      },
+      "plan": {
+        "c3": "d2",
+        "f3": "e2",
+        "b2": "d3",
+        "c2": "f3"
+      },
+      "cost": 6,
+      "sourceSha": "b51c07ad0ae331a4cff9bfb8e42df0eb9e4621137699cd72853473af73d75ab5",
+      "sourceAuditSha": "c861b55985512c0335ad09506d089ac06e3f86dcd72f35afd1b86742e2b24b6c",
+      "units": [
+        [
+          "w:a1",
+          "r",
+          "d1",
+          1,
+          "main"
+        ],
+        [
+          "w:a2",
+          "p",
+          "a2",
+          1,
+          "reserve"
+        ],
+        [
+          "w:b1",
+          "n",
+          "b1",
+          1,
+          "reserve"
+        ],
+        [
+          "w:b2",
+          "p",
+          "d3",
+          1,
+          "main"
+        ],
+        [
+          "w:c1",
+          "b",
+          "e1",
+          1,
+          "main"
+        ],
+        [
+          "w:c2",
+          "p",
+          "f3",
+          1,
+          "main"
+        ],
+        [
+          "w:c3",
+          "b",
+          "d2",
+          1,
+          "main"
+        ],
+        [
+          "w:d1",
+          "n",
+          "f1",
+          1,
+          "main"
+        ],
+        [
+          "w:d2",
+          "p",
+          "f2",
+          0,
+          "main"
+        ],
+        [
+          "w:e1",
+          "k",
+          "g1",
+          1,
+          "main"
+        ],
+        [
+          "w:e2",
+          "p",
+          "g2",
+          0,
+          "main"
+        ],
+        [
+          "w:f1",
+          "b",
+          "h1",
+          1,
+          "main"
+        ],
+        [
+          "w:f2",
+          "p",
+          "h2",
+          0,
+          "main"
+        ],
+        [
+          "w:f3",
+          "b",
+          "e2",
+          1,
+          "main"
+        ],
+        [
+          "w:g1",
+          "n",
+          "i1",
+          1,
+          "main"
+        ],
+        [
+          "w:g2",
+          "p",
+          "i2",
+          0,
+          "main"
+        ],
+        [
+          "w:h1",
+          "r",
+          "j1",
+          1,
+          "main"
+        ],
+        [
+          "w:h2",
+          "p",
+          "j2",
+          0,
+          "main"
+        ]
+      ],
+      "starts": 16,
+      "firstActions": 504,
+      "actualSteps": 64,
+      "verdict": "PROPOSED_VARIANT_HOLD_PENDING_REVIEW"
+    },
+    {
+      "topology": "archipelago_links",
+      "sourceCapture": {
+        "mode": "ffa",
+        "firstSeat": "s",
+        "intent": {
+          "kind": "move",
+          "from": "f3",
+          "to": "l9"
+        }
+      },
+      "plan": {
+        "c3": "d2",
+        "f3": "k2",
+        "a2": "e3",
+        "h2": "j3"
+      },
+      "cost": 10,
+      "sourceSha": "b51c07ad0ae331a4cff9bfb8e42df0eb9e4621137699cd72853473af73d75ab5",
+      "sourceAuditSha": "6dc90290085ce7a9b4b1f230e9738c8518761d17f34fc36bcee3917374076ac9",
+      "units": [
+        [
+          "w:a1",
+          "r",
+          "d1",
+          0,
+          "main"
+        ],
+        [
+          "w:a2",
+          "p",
+          "e3",
+          1,
+          "main"
+        ],
+        [
+          "w:b1",
+          "n",
+          "e1",
+          0,
+          "main"
+        ],
+        [
+          "w:b2",
+          "p",
+          "e2",
+          0,
+          "main"
+        ],
+        [
+          "w:c1",
+          "b",
+          "f1",
+          0,
+          "main"
+        ],
+        [
+          "w:c2",
+          "p",
+          "f2",
+          0,
+          "main"
+        ],
+        [
+          "w:c3",
+          "b",
+          "d2",
+          0,
+          "main"
+        ],
+        [
+          "w:d1",
+          "n",
+          "g1",
+          0,
+          "main"
+        ],
+        [
+          "w:d2",
+          "p",
+          "g2",
+          0,
+          "main"
+        ],
+        [
+          "w:e1",
+          "k",
+          "h1",
+          0,
+          "main"
+        ],
+        [
+          "w:e2",
+          "p",
+          "h2",
+          0,
+          "main"
+        ],
+        [
+          "w:f1",
+          "b",
+          "i1",
+          0,
+          "main"
+        ],
+        [
+          "w:f2",
+          "p",
+          "i2",
+          0,
+          "main"
+        ],
+        [
+          "w:f3",
+          "b",
+          "k2",
+          0,
+          "main"
+        ],
+        [
+          "w:g1",
+          "n",
+          "j1",
+          0,
+          "main"
+        ],
+        [
+          "w:g2",
+          "p",
+          "j2",
+          0,
+          "main"
+        ],
+        [
+          "w:h1",
+          "r",
+          "k1",
+          0,
+          "main"
+        ],
+        [
+          "w:h2",
+          "p",
+          "j3",
+          1,
+          "main"
+        ]
+      ],
+      "starts": 16,
+      "firstActions": 406,
+      "actualSteps": 64,
+      "verdict": "PROPOSED_VARIANT_HOLD_PENDING_REVIEW"
+    }
+  ]
+}

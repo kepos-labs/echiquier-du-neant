@@ -1,0 +1,937 @@
+{
+  "base": "017709c",
+  "reports": [
+    {
+      "frame": "jade",
+      "topology": "obstacles",
+      "starts": 16,
+      "actions": 608,
+      "actualInitialCaptures": 0,
+      "risky": 32,
+      "safe": 576,
+      "forcedRisk": 0,
+      "replyRiskExamples": [
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "same",
+          "a": {
+            "kind": "move",
+            "from": "j1",
+            "to": "i3"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "m7",
+            "to": "i3"
+          }
+        },
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "same",
+          "a": {
+            "kind": "move",
+            "from": "g2",
+            "to": "k6"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "l7",
+            "to": "k6"
+          }
+        }
+      ],
+      "captureExamples": [],
+      "directCheck": 0,
+      "earlyTerminal": 0,
+      "detachmentMoves": 0,
+      "reserveMoves": 0,
+      "errors": [],
+      "replaySteps": 64,
+      "verdict": "GO_CHOSEN_RISK_SAFE_ALTERNATIVE"
+    },
+    {
+      "frame": "jade",
+      "topology": "cross",
+      "starts": 16,
+      "actions": 512,
+      "actualInitialCaptures": 0,
+      "risky": 32,
+      "safe": 480,
+      "forcedRisk": 0,
+      "replyRiskExamples": [
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "same",
+          "a": {
+            "kind": "move",
+            "from": "j1",
+            "to": "i3"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "m7",
+            "to": "i3"
+          }
+        },
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "same",
+          "a": {
+            "kind": "move",
+            "from": "g2",
+            "to": "k6"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "l7",
+            "to": "k6"
+          }
+        }
+      ],
+      "captureExamples": [],
+      "directCheck": 0,
+      "earlyTerminal": 0,
+      "detachmentMoves": 0,
+      "reserveMoves": 0,
+      "errors": [],
+      "replaySteps": 64,
+      "verdict": "GO_CHOSEN_RISK_SAFE_ALTERNATIVE"
+    },
+    {
+      "frame": "jade",
+      "topology": "ring",
+      "starts": 16,
+      "actions": 496,
+      "actualInitialCaptures": 0,
+      "risky": 32,
+      "safe": 464,
+      "forcedRisk": 0,
+      "replyRiskExamples": [
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "same",
+          "a": {
+            "kind": "move",
+            "from": "j1",
+            "to": "i3"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "m7",
+            "to": "i3"
+          }
+        },
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "same",
+          "a": {
+            "kind": "move",
+            "from": "g2",
+            "to": "k6"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "l7",
+            "to": "k6"
+          }
+        }
+      ],
+      "captureExamples": [],
+      "directCheck": 0,
+      "earlyTerminal": 0,
+      "detachmentMoves": 0,
+      "reserveMoves": 0,
+      "errors": [],
+      "replaySteps": 64,
+      "verdict": "GO_CHOSEN_RISK_SAFE_ALTERNATIVE"
+    },
+    {
+      "frame": "jade",
+      "topology": "archipelago",
+      "starts": 16,
+      "actions": 512,
+      "actualInitialCaptures": 0,
+      "risky": 32,
+      "safe": 480,
+      "forcedRisk": 0,
+      "replyRiskExamples": [
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "same",
+          "a": {
+            "kind": "move",
+            "from": "j1",
+            "to": "i3"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "m7",
+            "to": "i3"
+          }
+        },
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "same",
+          "a": {
+            "kind": "move",
+            "from": "g2",
+            "to": "k6"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "l7",
+            "to": "k6"
+          }
+        }
+      ],
+      "captureExamples": [],
+      "directCheck": 0,
+      "earlyTerminal": 0,
+      "detachmentMoves": 0,
+      "reserveMoves": 0,
+      "errors": [],
+      "replaySteps": 64,
+      "verdict": "GO_CHOSEN_RISK_SAFE_ALTERNATIVE"
+    },
+    {
+      "frame": "jade",
+      "topology": "fortified",
+      "starts": 16,
+      "actions": 576,
+      "actualInitialCaptures": 0,
+      "risky": 32,
+      "safe": 544,
+      "forcedRisk": 0,
+      "replyRiskExamples": [
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "same",
+          "a": {
+            "kind": "move",
+            "from": "j1",
+            "to": "i3"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "m7",
+            "to": "i3"
+          }
+        },
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "same",
+          "a": {
+            "kind": "move",
+            "from": "g2",
+            "to": "k6"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "l7",
+            "to": "k6"
+          }
+        }
+      ],
+      "captureExamples": [],
+      "directCheck": 0,
+      "earlyTerminal": 0,
+      "detachmentMoves": 0,
+      "reserveMoves": 0,
+      "errors": [],
+      "replaySteps": 64,
+      "verdict": "GO_CHOSEN_RISK_SAFE_ALTERNATIVE"
+    },
+    {
+      "frame": "jade",
+      "topology": "expedition",
+      "starts": 16,
+      "actions": 496,
+      "actualInitialCaptures": 0,
+      "risky": 64,
+      "safe": 432,
+      "forcedRisk": 0,
+      "replyRiskExamples": [
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "same",
+          "a": {
+            "kind": "move",
+            "from": "i1",
+            "to": "k2"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "k4",
+            "to": "k2"
+          }
+        },
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "same",
+          "a": {
+            "kind": "move",
+            "from": "e2",
+            "to": "i6"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "j5",
+            "to": "i6"
+          }
+        }
+      ],
+      "captureExamples": [],
+      "directCheck": 0,
+      "earlyTerminal": 0,
+      "detachmentMoves": 176,
+      "reserveMoves": 0,
+      "errors": [],
+      "replaySteps": 64,
+      "verdict": "GO_CHOSEN_RISK_SAFE_ALTERNATIVE"
+    },
+    {
+      "frame": "jade",
+      "topology": "island_deployment",
+      "starts": 16,
+      "actions": 0,
+      "actualInitialCaptures": 16,
+      "risky": 0,
+      "safe": 0,
+      "forcedRisk": 0,
+      "replyRiskExamples": [],
+      "captureExamples": [
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "same",
+          "a": {
+            "kind": "move",
+            "from": "f2",
+            "to": "b6"
+          }
+        },
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "mixed",
+          "a": {
+            "kind": "move",
+            "from": "f2",
+            "to": "b6"
+          }
+        }
+      ],
+      "directCheck": 0,
+      "earlyTerminal": 0,
+      "detachmentMoves": 0,
+      "reserveMoves": 32,
+      "errors": [],
+      "replaySteps": 0,
+      "verdict": "HOLD"
+    },
+    {
+      "frame": "jade",
+      "topology": "archipelago_links",
+      "starts": 16,
+      "actions": 512,
+      "actualInitialCaptures": 0,
+      "risky": 32,
+      "safe": 480,
+      "forcedRisk": 0,
+      "replyRiskExamples": [
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "same",
+          "a": {
+            "kind": "move",
+            "from": "j1",
+            "to": "i3"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "m7",
+            "to": "i3"
+          }
+        },
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "same",
+          "a": {
+            "kind": "move",
+            "from": "g2",
+            "to": "k6"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "l7",
+            "to": "k6"
+          }
+        }
+      ],
+      "captureExamples": [],
+      "directCheck": 0,
+      "earlyTerminal": 0,
+      "detachmentMoves": 0,
+      "reserveMoves": 0,
+      "errors": [],
+      "replaySteps": 64,
+      "verdict": "GO_CHOSEN_RISK_SAFE_ALTERNATIVE"
+    },
+    {
+      "frame": "titania",
+      "topology": "obstacles",
+      "starts": 16,
+      "actions": 640,
+      "actualInitialCaptures": 0,
+      "risky": 16,
+      "safe": 624,
+      "forcedRisk": 0,
+      "replyRiskExamples": [
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "same",
+          "a": {
+            "kind": "move",
+            "from": "d1",
+            "to": "l9"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "n10",
+            "to": "l9"
+          }
+        },
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "mixed",
+          "a": {
+            "kind": "move",
+            "from": "d1",
+            "to": "l9"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "n10",
+            "to": "l9"
+          }
+        }
+      ],
+      "captureExamples": [],
+      "directCheck": 0,
+      "earlyTerminal": 0,
+      "detachmentMoves": 0,
+      "reserveMoves": 0,
+      "errors": [],
+      "replaySteps": 64,
+      "verdict": "GO_CHOSEN_RISK_SAFE_ALTERNATIVE"
+    },
+    {
+      "frame": "titania",
+      "topology": "cross",
+      "starts": 16,
+      "actions": 544,
+      "actualInitialCaptures": 0,
+      "risky": 16,
+      "safe": 528,
+      "forcedRisk": 0,
+      "replyRiskExamples": [
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "same",
+          "a": {
+            "kind": "move",
+            "from": "d1",
+            "to": "l9"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "n10",
+            "to": "l9"
+          }
+        },
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "mixed",
+          "a": {
+            "kind": "move",
+            "from": "d1",
+            "to": "l9"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "n10",
+            "to": "l9"
+          }
+        }
+      ],
+      "captureExamples": [],
+      "directCheck": 0,
+      "earlyTerminal": 0,
+      "detachmentMoves": 0,
+      "reserveMoves": 0,
+      "errors": [],
+      "replaySteps": 64,
+      "verdict": "GO_CHOSEN_RISK_SAFE_ALTERNATIVE"
+    },
+    {
+      "frame": "titania",
+      "topology": "ring",
+      "starts": 16,
+      "actions": 416,
+      "actualInitialCaptures": 0,
+      "risky": 0,
+      "safe": 416,
+      "forcedRisk": 0,
+      "replyRiskExamples": [],
+      "captureExamples": [],
+      "directCheck": 0,
+      "earlyTerminal": 0,
+      "detachmentMoves": 0,
+      "reserveMoves": 0,
+      "errors": [],
+      "replaySteps": 64,
+      "verdict": "GO_BOUNDED"
+    },
+    {
+      "frame": "titania",
+      "topology": "archipelago",
+      "starts": 16,
+      "actions": 544,
+      "actualInitialCaptures": 0,
+      "risky": 16,
+      "safe": 528,
+      "forcedRisk": 0,
+      "replyRiskExamples": [
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "same",
+          "a": {
+            "kind": "move",
+            "from": "d1",
+            "to": "l9"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "n10",
+            "to": "l9"
+          }
+        },
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "mixed",
+          "a": {
+            "kind": "move",
+            "from": "d1",
+            "to": "l9"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "n10",
+            "to": "l9"
+          }
+        }
+      ],
+      "captureExamples": [],
+      "directCheck": 0,
+      "earlyTerminal": 0,
+      "detachmentMoves": 0,
+      "reserveMoves": 0,
+      "errors": [],
+      "replaySteps": 64,
+      "verdict": "GO_CHOSEN_RISK_SAFE_ALTERNATIVE"
+    },
+    {
+      "frame": "titania",
+      "topology": "fortified",
+      "starts": 16,
+      "actions": 608,
+      "actualInitialCaptures": 0,
+      "risky": 16,
+      "safe": 592,
+      "forcedRisk": 0,
+      "replyRiskExamples": [
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "same",
+          "a": {
+            "kind": "move",
+            "from": "d1",
+            "to": "l9"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "n10",
+            "to": "l9"
+          }
+        },
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "mixed",
+          "a": {
+            "kind": "move",
+            "from": "d1",
+            "to": "l9"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "n10",
+            "to": "l9"
+          }
+        }
+      ],
+      "captureExamples": [],
+      "directCheck": 0,
+      "earlyTerminal": 0,
+      "detachmentMoves": 0,
+      "reserveMoves": 0,
+      "errors": [],
+      "replaySteps": 64,
+      "verdict": "GO_CHOSEN_RISK_SAFE_ALTERNATIVE"
+    },
+    {
+      "frame": "titania",
+      "topology": "expedition",
+      "starts": 16,
+      "actions": 0,
+      "actualInitialCaptures": 16,
+      "risky": 0,
+      "safe": 0,
+      "forcedRisk": 0,
+      "replyRiskExamples": [],
+      "captureExamples": [
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "same",
+          "a": {
+            "kind": "move",
+            "from": "d4",
+            "to": "b6"
+          }
+        },
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "mixed",
+          "a": {
+            "kind": "move",
+            "from": "d4",
+            "to": "b6"
+          }
+        }
+      ],
+      "directCheck": 0,
+      "earlyTerminal": 0,
+      "detachmentMoves": 256,
+      "reserveMoves": 0,
+      "errors": [],
+      "replaySteps": 0,
+      "verdict": "HOLD"
+    },
+    {
+      "frame": "titania",
+      "topology": "island_deployment",
+      "starts": 16,
+      "actions": 528,
+      "actualInitialCaptures": 0,
+      "risky": 16,
+      "safe": 512,
+      "forcedRisk": 0,
+      "replyRiskExamples": [
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "same",
+          "a": {
+            "kind": "move",
+            "from": "d1",
+            "to": "l9"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "m8",
+            "to": "l9"
+          }
+        },
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "mixed",
+          "a": {
+            "kind": "move",
+            "from": "d1",
+            "to": "l9"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "m8",
+            "to": "l9"
+          }
+        }
+      ],
+      "captureExamples": [],
+      "directCheck": 0,
+      "earlyTerminal": 0,
+      "detachmentMoves": 0,
+      "reserveMoves": 32,
+      "errors": [],
+      "replaySteps": 64,
+      "verdict": "GO_CHOSEN_RISK_SAFE_ALTERNATIVE"
+    },
+    {
+      "frame": "titania",
+      "topology": "archipelago_links",
+      "starts": 16,
+      "actions": 544,
+      "actualInitialCaptures": 0,
+      "risky": 16,
+      "safe": 528,
+      "forcedRisk": 0,
+      "replyRiskExamples": [
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "same",
+          "a": {
+            "kind": "move",
+            "from": "d1",
+            "to": "l9"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "n10",
+            "to": "l9"
+          }
+        },
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "mixed",
+          "a": {
+            "kind": "move",
+            "from": "d1",
+            "to": "l9"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "n10",
+            "to": "l9"
+          }
+        }
+      ],
+      "captureExamples": [],
+      "directCheck": 0,
+      "earlyTerminal": 0,
+      "detachmentMoves": 0,
+      "reserveMoves": 0,
+      "errors": [],
+      "replaySteps": 64,
+      "verdict": "GO_CHOSEN_RISK_SAFE_ALTERNATIVE"
+    },
+    {
+      "frame": "siriusorion",
+      "topology": "obstacles",
+      "starts": 16,
+      "actions": 384,
+      "actualInitialCaptures": 0,
+      "risky": 0,
+      "safe": 384,
+      "forcedRisk": 0,
+      "replyRiskExamples": [],
+      "captureExamples": [],
+      "directCheck": 0,
+      "earlyTerminal": 0,
+      "detachmentMoves": 0,
+      "reserveMoves": 0,
+      "errors": [],
+      "replaySteps": 64,
+      "verdict": "GO_BOUNDED"
+    },
+    {
+      "frame": "siriusorion",
+      "topology": "cross",
+      "starts": 16,
+      "actions": 288,
+      "actualInitialCaptures": 0,
+      "risky": 0,
+      "safe": 288,
+      "forcedRisk": 0,
+      "replyRiskExamples": [],
+      "captureExamples": [],
+      "directCheck": 0,
+      "earlyTerminal": 0,
+      "detachmentMoves": 0,
+      "reserveMoves": 0,
+      "errors": [],
+      "replaySteps": 64,
+      "verdict": "GO_BOUNDED"
+    },
+    {
+      "frame": "siriusorion",
+      "topology": "ring",
+      "starts": 16,
+      "actions": 288,
+      "actualInitialCaptures": 0,
+      "risky": 0,
+      "safe": 288,
+      "forcedRisk": 0,
+      "replyRiskExamples": [],
+      "captureExamples": [],
+      "directCheck": 0,
+      "earlyTerminal": 0,
+      "detachmentMoves": 0,
+      "reserveMoves": 0,
+      "errors": [],
+      "replaySteps": 64,
+      "verdict": "GO_BOUNDED"
+    },
+    {
+      "frame": "siriusorion",
+      "topology": "archipelago",
+      "starts": 16,
+      "actions": 288,
+      "actualInitialCaptures": 0,
+      "risky": 0,
+      "safe": 288,
+      "forcedRisk": 0,
+      "replyRiskExamples": [],
+      "captureExamples": [],
+      "directCheck": 0,
+      "earlyTerminal": 0,
+      "detachmentMoves": 0,
+      "reserveMoves": 0,
+      "errors": [],
+      "replaySteps": 64,
+      "verdict": "GO_BOUNDED"
+    },
+    {
+      "frame": "siriusorion",
+      "topology": "fortified",
+      "starts": 16,
+      "actions": 352,
+      "actualInitialCaptures": 0,
+      "risky": 0,
+      "safe": 352,
+      "forcedRisk": 0,
+      "replyRiskExamples": [],
+      "captureExamples": [],
+      "directCheck": 0,
+      "earlyTerminal": 0,
+      "detachmentMoves": 0,
+      "reserveMoves": 0,
+      "errors": [],
+      "replaySteps": 64,
+      "verdict": "GO_BOUNDED"
+    },
+    {
+      "frame": "siriusorion",
+      "topology": "expedition",
+      "starts": 16,
+      "actions": 384,
+      "actualInitialCaptures": 0,
+      "risky": 48,
+      "safe": 336,
+      "forcedRisk": 0,
+      "replyRiskExamples": [
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "same",
+          "a": {
+            "kind": "move",
+            "from": "i1",
+            "to": "k2"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "k4",
+            "to": "k2"
+          }
+        },
+        {
+          "mode": "ffa",
+          "firstSeat": "s",
+          "cohort": "same",
+          "a": {
+            "kind": "move",
+            "from": "i2",
+            "to": "i3"
+          },
+          "reply": {
+            "kind": "move",
+            "from": "j4",
+            "to": "i3"
+          }
+        }
+      ],
+      "captureExamples": [],
+      "directCheck": 0,
+      "earlyTerminal": 0,
+      "detachmentMoves": 176,
+      "reserveMoves": 0,
+      "errors": [],
+      "replaySteps": 64,
+      "verdict": "GO_CHOSEN_RISK_SAFE_ALTERNATIVE"
+    },
+    {
+      "frame": "siriusorion",
+      "topology": "island_deployment",
+      "starts": 16,
+      "actions": 288,
+      "actualInitialCaptures": 0,
+      "risky": 0,
+      "safe": 288,
+      "forcedRisk": 0,
+      "replyRiskExamples": [],
+      "captureExamples": [],
+      "directCheck": 0,
+      "earlyTerminal": 0,
+      "detachmentMoves": 0,
+      "reserveMoves": 32,
+      "errors": [],
+      "replaySteps": 64,
+      "verdict": "GO_BOUNDED"
+    },
+    {
+      "frame": "siriusorion",
+      "topology": "archipelago_links",
+      "starts": 16,
+      "actions": 288,
+      "actualInitialCaptures": 0,
+      "risky": 0,
+      "safe": 288,
+      "forcedRisk": 0,
+      "replyRiskExamples": [],
+      "captureExamples": [],
+      "directCheck": 0,
+      "earlyTerminal": 0,
+      "detachmentMoves": 0,
+      "reserveMoves": 0,
+      "errors": [],
+      "replaySteps": 64,
+      "verdict": "GO_BOUNDED"
+    }
+  ]
+}

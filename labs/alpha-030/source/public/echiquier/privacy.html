@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#161813"><meta name="description" content="Données et confidentialité du compte facultatif et de la progression synchronisée de l’Échiquier du Néant.">
+<title>Confidentialité · Échiquier du Néant</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./game.css?v=22.0"><link rel="stylesheet" href="./account.css?v=24.0.0">
+</head>
+<body>
+<a class="skip" href="#privacy-main">Aller à la notice</a>
+<div class="shell">
+<header class="top"><a href="./" class="brand">◆ ÉCHIQUIER DU NÉANT</a><span class="code">ALPHA 0.24.0</span></header>
+<main id="privacy-main" class="privacy-notice">
+<header><p class="eyebrow">TRANSMISSION // COMPTE FACULTATIF</p><h1>Notice de confidentialité</h1><p>Ce document décrit les données utilisées pour faire fonctionner le compte et la Progression synchronisée du jeu. Découverte, Académie et duels privés restent accessibles sans compte.</p></header>
+<section class="account-card" aria-labelledby="privacy-identity"><h2 id="privacy-identity">1. À la création du compte</h2>
+<p>Aucun nom civil, email ni mot de passe n’est demandé. Tu peux choisir un pseudo ou laisser le champ vide : un pseudo Tenno aléatoire est alors généré. Évite d’y inscrire des informations personnelles.</p>
+<p>Le serveur conserve le pseudo, un identifiant unique aléatoire (UUID), la date de création du compte et les données techniques nécessaires à sa connexion et sa récupération.</p></section>
+<section class="account-card" aria-labelledby="privacy-keys"><h2 id="privacy-keys">2. Clés d’accès et sessions</h2>
+<p>La connexion repose sur une clé d’accès (passkey). Le jeu conserve l’identifiant et la clé publique, le compteur de l’authentificateur, son type, l’état de sauvegarde et les dates de création et de dernière utilisation. La clé privée et les données biométriques éventuelles restent gérées par ton authentificateur ; elles ne sont pas transmises au jeu.</p>
+<p>Le navigateur conserve un cookie de session, nécessaire pour rester connecté, d’une durée maximale de sept jours, ainsi qu’un cookie temporaire pour les opérations d’authentification. Le serveur conserve les empreintes cryptographiques (hashes) des jetons de session et du code de récupération, pas leur valeur d’origine. Les défis de connexion sont temporaires (cinq minutes).</p>
+<p>Conserve ton code de récupération en lieu sûr. Il permet de remplacer tes clés d’accès. Si tu perds toutes tes clés et ce code, le jeu ne dispose pas d’une récupération par email ou par pseudo.</p></section>
+<section class="account-card" aria-labelledby="privacy-progression"><h2 id="privacy-progression">3. Progression et jeu sans compte</h2>
+<p>Le compte permet de retrouver tes Vestiges, kits débloqués, maîtrise, achats, récompenses et contrats, ainsi que l’état et les coups de ta partie de Progression. Le service conserve également des identifiants techniques d’actions pour éviter d’appliquer deux fois une même opération.</p>
+<p>Une partie de Progression expire après sept jours sans coup. Elle n’est plus reprenable ; l’état de la dernière partie peut rester associé au compte jusqu’à son remplacement. Le profil de Progression et ses historiques sont conservés tant que le compte existe.</p>
+<p>Les anciennes sauvegardes locales de Vestiges et de kits sont ignorées et ne sont pas importées vers le compte. Les préférences, l’avancement de l’Académie et le journal IA en Découverte peuvent rester sur ton navigateur. Tu peux effacer le journal depuis ses contrôles ou supprimer les données locales du site depuis les paramètres de ton navigateur.</p></section>
+<section class="account-card" aria-labelledby="privacy-infrastructure"><h2 id="privacy-infrastructure">4. Infrastructure et prévention des abus</h2>
+<p>Le site utilise Cloudflare pour héberger les pages et acheminer les requêtes vers un service de comptes dédié sur un VPS. Les requêtes d’authentification et de Progression passent par ce relais. Cloudflare et le VPS traitent les métadonnées réseau nécessaires à l’acheminement et à la sécurité du service.</p>
+<p>L’adresse IP issue du relais authentifié sert aux limites de fréquence et de récupération de compte. Ces compteurs IP sont transitoires, en mémoire, et les IP ne sont pas inscrites dans la base des comptes. Cette description ne constitue pas une garantie sur la journalisation propre aux prestataires d’infrastructure.</p></section>
+<section class="account-card" aria-labelledby="privacy-control"><h2 id="privacy-control">5. Exporter ou supprimer tes données</h2>
+<p>Dans « Compte et progression synchronisée », connecte-toi puis utilise « Exporter mon compte (JSON) » pour télécharger ton identité de compte, ton profil et la partie enregistrée. L’export n’inclut pas les secrets de session, les codes de récupération ni les clés privées.</p>
+<p>Tu peux révoquer des clés d’accès, renouveler le code de récupération ou déconnecter tous tes appareils. La suppression du compte demande une nouvelle authentification et une confirmation explicite ; elle efface le compte, ses clés, sessions et données de Progression de la base active. Les copies locales de tes exports ne sont pas supprimées à distance.</p>
+<p>La politique de conservation retenue pour les sauvegardes techniques du service est une protection par chiffrement ou contrôle d’accès, et une conservation maximale de sept jours. Une copie antérieure à la suppression peut subsister jusqu’à l’expiration de sa sauvegarde. La suppression dans la base active et l’expiration des copies techniques sont deux opérations distinctes. Un journal indépendant conserve uniquement l'identifiant aléatoire du compte effacé et la date d'effacement pendant sept jours : il empêche qu'une sauvegarde ancienne ne recrée ton compte.</p></section>
+<p><a href="./">Retour à l’Échiquier du Néant</a></p>
+</main><footer><span>The Path to Tau · Prototype communautaire non officiel, inspiré de Warframe.</span></footer>
+</div>
+</body>
+</html>

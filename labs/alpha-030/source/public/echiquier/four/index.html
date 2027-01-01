@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#161813"><meta name="description" content="Prototype local du Conclave à quatre : deux modes, cartes expérimentales, règles classiques expérimentales.">
+<title>Conclave IV · Échiquier du Néant</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./four.css?v=25.0">
+<script type="module" src="./four-page.mjs?v=25.0"></script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au prototype</a>
+<div class="shell">
+<header class="top"><a href="../" class="brand">◆ ÉCHIQUIER DU NÉANT</a><span class="code">CONCLAVE IV / PROTOTYPE 0.25</span></header>
+<main id="main">
+ <header class="mast"><div><p class="eyebrow">TRANSMISSION // QUATRE CAMPS</p><h1>Conclave IV</h1><p>Un plateau partagé, quatre souverains. Choisis une bataille chacun pour soi ou une alliance face à face.</p></div><p class="prototype-tag">LOCAL · RÈGLES CLASSIQUES</p></header>
+ <section id="four-setup" class="setup" aria-labelledby="setup-title">
+  <h2 id="setup-title" tabindex="-1">Configurer la bataille</h2>
+  <p class="lead">Prototype classique ou trois starters expérimentaux, sans IA ni Vestiges. En local, chaque joueur prend son tour sur le même appareil. Le salon privé est un prototype réseau sur cet appareil uniquement.</p>
+  <fieldset class="choices"><legend>Mode de jeu</legend><div class="choice-grid">
+   <label class="choice"><input name="four-mode" type="radio" value="ffa" checked><span class="choice-body"><span class="eyebrow">I / CHACUN POUR SOI</span><strong>Quatre souverains</strong><span>1v1v1v1 · dernier camp actif vainqueur.</span></span></label>
+   <label class="choice"><input name="four-mode" type="radio" value="teams"><span class="choice-body"><span class="eyebrow">II / ALLIANCE</span><strong>Deux contre deux</strong><span>Sud + Nord contre Est + Ouest. La perte d’un roi entraîne la défaite de l’équipe.</span></span></label>
+  </div></fieldset>
+
+  <fieldset class="choices"><legend>Règles</legend><div class="choice-grid">
+   <label class="choice"><input name="four-ruleset" type="radio" value="classic" checked><span class="choice-body"><span class="eyebrow">RÈGLES CLASSIQUES</span><strong>Échecs à quatre</strong><span>Sans capacités spéciales.</span></span></label>
+   <label class="choice"><input name="four-ruleset" type="radio" value="starters"><span class="choice-body"><span class="eyebrow">PILOTE EXPÉRIMENTAL</span><strong>Mag · Volt · Excalibur</strong><span>Un starter obligatoire par camp. Pouvoirs et passifs adaptés à quatre.</span></span></label>
+  </div><div id="four-kit-choices" class="kit-choices" hidden></div></fieldset>
+  <fieldset class="choices"><legend>Carte</legend><div class="choice-grid" id="four-map-choices">
+   <label class="choice map-choice"><input name="four-map" type="radio" value="cross" checked><span class="choice-body"><span class="map-icon cross" aria-hidden="true"></span><span class="eyebrow">TOPOLOGIE I</span><strong>Croix de référence</strong><span>14 × 14 · 160 cases jouables. Les quatre coins sont absents.</span></span></label>
+   <label class="choice map-choice"><input name="four-map" type="radio" value="obstacles"><span class="choice-body"><span class="map-icon ramparts" aria-hidden="true"></span><span class="eyebrow">TOPOLOGIE II</span><strong>Remparts Orokin</strong><span>160 → 196 cases. Deux frappes légales ouvrent chacun des quatre remparts.</span></span></label>
+  </div><p class="hint"><a href="#mapPool">Voir les concepts du futur pool de cartes</a>.</p></fieldset>
+  <div class="setup-actions"><label for="four-first">Premier camp<select id="four-first"><option value="random">Tirage au sort</option><option value="s">Sud</option><option value="e">Est</option><option value="n">Nord</option><option value="w">Ouest</option></select></label><button id="four-start" class="primary" type="button" disabled>Lancer le Conclave →</button></div>
+  <div class="setup-actions"><button id="four-private-open" type="button" disabled>Salon privé (arbitre local)</button><span id="four-private-availability">Arbitre en ligne non déployé.</span></div>
+  <p id="four-load" class="hint" role="status">Chargement du moteur classique local…</p>
+  <noscript><p>JavaScript est nécessaire pour jouer. Aucun compte n’est requis.</p></noscript>
+ </section>
+
+ <section id="four-private" class="setup" hidden aria-labelledby="private-title">
+  <h2 id="private-title" tabindex="-1">Salon privé à quatre</h2>
+  <p>Expérimental : accessible sur cet appareil via l'arbitre local, pas sur Internet. Quatre sièges, sans compte.</p>
+  <p id="four-network-status" role="status" aria-live="polite"></p><p id="four-private-ruleset" class="hint"></p>
+  <div id="four-admission" class="setup-actions">
+   <button id="four-private-create" type="button" class="primary">Créer avec la configuration choisie</button>
+   <label>Code du salon<input id="four-private-code" maxlength="16" autocomplete="off" spellcheck="false"></label>
+   <button id="four-private-join" type="button">Rejoindre</button>
+  </div>
+  <div id="four-room" hidden>
+   <h3 id="four-room-title"></h3><p id="four-room-info"></p><p class="formation-note" id="four-room-formation" hidden></p>
+   <ul id="four-room-seats" class="room-seats"></ul>
+   <div id="four-room-kit" class="setup-actions" hidden>
+    <label>Ta Warframe<select id="four-room-kit-select"><option value="">Choisir un starter</option></select></label>
+    <button id="four-room-kit-save" type="button">Valider la Warframe</button>
+    <p id="four-room-kit-info" class="hint"></p>
+   </div>
+   <div class="setup-actions"><button id="four-copy" type="button">Copier le lien local</button><button id="four-ready" type="button" hidden>Prêt</button><button id="four-rematch-online" type="button" hidden>Demander une revanche</button><button id="four-abandon" type="button" hidden>Abandonner</button><button id="four-leave-room" type="button" hidden>Libérer mon siège</button><button id="four-cancel-room" type="button" hidden>Annuler le salon</button></div>
+  </div>
+  <div class="setup-actions"><button id="four-network-retry" type="button" hidden>Réessayer la même commande</button><button id="four-network-refresh" type="button" hidden>Actualiser</button><button id="four-network-forget" type="button" hidden>Oublier le siège</button><button id="four-private-back" type="button">Retour au jeu local (conserver le siège)</button></div>
+ </section>
+ <section id="four-game" hidden aria-labelledby="game-title">
+  <header class="game-head"><div><p class="eyebrow" id="four-config"></p><h2 id="game-title" tabindex="-1">Bataille à quatre camps</h2><p id="four-turn" role="status" aria-live="polite"></p><p class="formation-note" id="four-formation" hidden></p></div><div class="game-actions"><button id="four-reset-selection" type="button">Annuler le choix</button><button id="four-overview" type="button" aria-pressed="false">Vue d’ensemble</button></div></header>
+  <section id="four-cast" class="cast" hidden aria-labelledby="cast-title"><h3 id="cast-title">Actions du camp actif</h3><div id="four-cast-buttons" class="cast-buttons"></div><p id="four-cast-desc"></p></section>
+  <p class="board-hint" id="four-hint" role="status" aria-live="polite">Choisis une pièce du camp actif.</p>
+  <div id="four-result" class="result" hidden><h3 id="four-result-title"></h3><p id="four-result-detail"></p><button id="four-rematch" class="primary" type="button">Rejouer (premier camp suivant)</button></div>
+  <div class="arena">
+   <section id="camp-n" class="camp" data-camp="n" aria-label="Nord"></section>
+   <section id="camp-w" class="camp" data-camp="w" aria-label="Ouest"></section>
+   <section class="board-panel"><p class="board-mode-hint" id="four-view-hint">Sur petit écran, fais défiler le plateau pour conserver des cibles confortables. Utilise Vue d’ensemble pour voir la carte entière.</p>
+    <div id="four-scroll" class="board-scroll" role="region" aria-label="Plateau défilable" tabindex="0">
+     <div id="four-board" class="four-board" role="grid" aria-label="Plateau quatorze colonnes et rangées, Nord en haut" aria-rowcount="14" aria-colcount="14"></div>
+    </div>
+    <p class="legend"><span>◎ Source</span><span>● Déplacement</span><span>□ Prise</span><span>× Brèche</span><span>⇄ Portail</span><span>‖ Échec</span></p>
+    <p id="four-links-legend" class="legend links-legend" hidden><span>R · Refuge insulaire : Roi exclu</span><span>L · Liaison longue : Roi et pion exclus</span><span>Sortie libre requise · 1 action sans capture</span></p>
+    <p id="four-inspection" class="inspection" aria-live="off"></p>
+   </section>
+   <section id="camp-e" class="camp" data-camp="e" aria-label="Est"></section>
+   <section id="camp-s" class="camp" data-camp="s" aria-label="Sud"></section>
+  </div>
+  <section id="four-arsenals" class="arsenals" hidden aria-label="Arsenaux des quatre camps"></section>
+  <div class="game-footer" id="four-local-footer"><button id="four-restart" type="button">Recommencer</button><button id="four-change" type="button">Changer le mode ou la carte</button></div>
+  <details class="journal" open><summary>Journal tactique <span id="four-count">0 action</span></summary><ol id="four-log"></ol></details>
+ </section>
+ <section class="map-pool" id="mapPool" aria-labelledby="pool-heading"><p class="eyebrow">LABORATOIRE // CARTES CANDIDATES</p><h2 id="pool-heading">Un futur pool de cartes</h2><p>Concepts non jouables dans cette version. Ils restent à tester avant intégration au moteur ou aux Warframes.</p>
+  <ul class="concept-list">
+   <li data-concept="ring"><strong>Anneau du Néant</strong><span>14 × 14 · 144 cases · vide central et contrôle des passages.</span></li>
+   <li data-concept="archipelago"><strong>Archipel des îlots</strong><span>14 × 14 · 176 cases · îlots et portails à action dédiée.</span></li>
+   <li data-concept="archipelago_links"><strong>Archipel des relais</strong><span>14 × 14 · 176 cases · refuges et liaisons entre fronts.</span></li>
+   <li><strong>Citadelle fissurée</strong><span>14 × 14 · 156 → 160 cases · trou central destructible.</span></li>
+   <li><strong>Croix compacte</strong><span>12 × 12 · 128 cases · fronts serrés.</span></li>
+   <li><strong>Grande croisade</strong><span>16 × 16 · 192 cases · distances longues.</span></li>
+  </ul><a href="#setup-title">Retour à la configuration</a>
+ </section>
+ <details class="rules"><summary>Règles du prototype</summary><div>
+  <p>Les camps jouent dans l’ordre Sud, Est, Nord, Ouest, depuis le premier camp choisi. Les pions avancent vers le camp opposé ; leur rang de promotion est relatif au camp. Roque et prise en passant sont gérés par le moteur. Sur les cartes à formation divisée (Avant-postes et Insertion des relais), le roque est désactivé. Les pions déployés loin du bastion sont déjà considérés comme déplacés : pas de double pas initial pour eux.</p>
+  <p>Dans le pilote starters, un pouvoir consomme une action. T indique le tour personnel de déblocage, CD le nombre de tours personnels de recharge ; les charges sont propres à chaque camp. Les pouvoirs ne déclenchent ni promotion ni traversée de portail implicite.</p>
+  <p>Les rois ne sont jamais capturés. Au début du tour d’un camp, le moteur évalue mat ou pat. En chacun pour soi, le camp maté est éliminé et ses autres pièces deviennent des statues neutres ; en équipe, la perte d’un roi met fin à la partie. Un camp paté passe automatiquement.</p>
+  <p>Sur une carte à portails, une traversée autorisée est une action distincte, sans capture ni bonus. Les rois ne peuvent pas l’utiliser. Les liaisons longues (L) de l’Archipel des relais excluent aussi les pions ; les refuges (R) gardent les règles habituelles. Toutes les sorties doivent être libres et peuvent donc être contestées. Insertion des relais place deux pièces par camp (un Cavalier et un pion), chacune sur une sortie prête à l’emploi ; elles peuvent rejoindre le plateau principal par une traversée légale dès leur premier tour.</p>
+  <p>Les remparts sont des groupes de cases bloquées ; une frappe autorisée consomme un tour et retire une résistance au groupe. À zéro, le coin devient traversable. Aucun bonus ni capture n’est attribué.</p>
+  <p>Flèches : déplacer le focus dans le plateau, Entrée/Espace : choisir. Échap : annuler une sélection ou un choix de promotion. Uniquement les actions légales fournies par le moteur peuvent être jouées.</p>
+ </div></details>
+</main><footer>Prototype communautaire non officiel · The Path to Tau.</footer>
+</div>
+<dialog id="four-action-dialog" aria-labelledby="four-action-title"><h2 id="four-action-title">Choisir l’action</h2><p>Plusieurs actions légales aboutissent à cette case.</p><div id="four-action-choices" class="dialog-actions"></div><button id="four-action-cancel" type="button" autofocus>Annuler</button></dialog>
+<dialog id="four-confirm" aria-labelledby="four-confirm-title"><h2 id="four-confirm-title">Terminer cette bataille ?</h2><p id="four-confirm-detail">La partie locale actuelle sera perdue.</p><div class="dialog-actions"><button id="four-confirm-no" type="button" autofocus>Reprendre</button><button id="four-confirm-yes" class="primary" type="button">Confirmer</button></div></dialog>
+</body></html>
